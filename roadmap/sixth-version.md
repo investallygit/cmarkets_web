@@ -180,6 +180,28 @@ real upload, the live site needs a database without the demo's data and the mark
 the demo's rows carry the source `FILE` as an upload does, and the simulator trades over the
 uploaded prices.
 
+## The client's question of 28 November
+
+The demo was removed from the live database by hand on 27 November, keeping eight demo logins
+and the real accounts. The client then asked: "Is there a way to restore and clean those data in
+one click?" ADMCFG has a panel for it, "Demo data", with two buttons (CMarket.Api
+`/admin/demo-data`, `Database:DemoDataActions`, on in development, where the live site runs, never
+in production):
+
+- **Remove the demo**: one SQL Server transaction removes the demo's rows and what its simulator
+  wrote. It keeps the reference data, what EODHD loads (ETFs, rates, FX, macro, commodities,
+  international news and events), the real accounts (an e-mail not ending in `.example`) with
+  their lists, portfolios, alerts and plans, and the eight demo logins with their organisations
+  and plans. Conversations, research, RFQ and partner news go whole, those of real accounts too:
+  the demo's accounts take part in all of them.
+- **Restore the demo**: what is left of it goes first, then the demo is seeded as a first start
+  seeds it, today's dates, beside what the removal keeps. Each seeder now looks for the demo's
+  own rows, not for any row of its table, so the real accounts and EODHD's rows no longer stop it.
+- Refused once the Data admin has loaded real files: BVMAC's and BEAC's rows carry the source
+  `FILE` as the demo's do, so a removal would take them.
+- The market simulator runs again on the live site: it trades the demo's securities and publishes
+  its news while the demo is there, and nothing without it.
+
 ## Decisions taken
 
 The decisions of the earlier versions stand (1 to 48). Where the sixth is silent or contradicts

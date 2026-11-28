@@ -1,3 +1,4 @@
+export { DemoDataPanel } from './ui/DemoDataPanel'
 export { DirectorySettingsPanel } from './ui/DirectorySettingsPanel'
 export { MacroSettingsPanel } from './ui/MacroSettingsPanel'
 export { PermissionsPanel } from './ui/PermissionsPanel'

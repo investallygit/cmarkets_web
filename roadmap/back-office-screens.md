@@ -263,6 +263,12 @@ by which step, and what is still to do. The terminal's screens are in
 - **Built in step 67**: "Show EODHD's international events on CAL", off until the licence and the
   key's plan are checked (on in the demo), audited as "International events on CAL"; turned on, the
   events load at once, then each morning.
+- **Built on 28 November 2026 (the client's question)**: "Demo data", the demo in one click
+  ([sixth version](sixth-version.md#the-clients-question-of-28-november)): what the database holds
+  of it (the demo accounts, BVMAC and BEAC securities, news, conversations, notes, RFQ requests),
+  the demo logins always kept, and two actions after a confirmation, run on the server for a few
+  minutes while the panel follows them: remove the demo, restore it. SQL Server only; refused
+  once the Data admin has loaded real files.
 
 ## AUDT · Audit log (no mockup): done
 

@@ -6,6 +6,9 @@ GET /admin/analyst-requests/{id}/documents/{kind}
 POST /admin/analyst-requests/{id}/reject
 GET /admin/audit-log
 GET /admin/conversations/{id}
+GET /admin/demo-data
+POST /admin/demo-data/remove
+POST /admin/demo-data/restore
 GET /admin/descriptions/{type}/{id}
 PUT /admin/descriptions/{type}/{id}
 GET /admin/exports/log

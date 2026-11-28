@@ -607,5 +607,46 @@
     "none": "No entry matches.",
     "choose": "Click an entry to see its values before and after.",
     "riskFreeRateOf": "Risk-free rate ({{currency}})"
+  },
+  "demoData": {
+    "intro": "The demo fills every screen with made-up data. Remove it before real data comes in; restore it to show the platform.",
+    "present": "The demo is in the database.",
+    "absent": "No demo data in the database.",
+    "counts": {
+      "accounts": "Demo accounts",
+      "securities": "BVMAC and BEAC securities",
+      "news": "News items (outside EODHD)",
+      "conversations": "Conversations",
+      "publications": "Research notes",
+      "requests": "RFQ requests"
+    },
+    "kept": "Always kept: the reference data, what EODHD loads, the real accounts and these demo logins (with their organisations and plans):",
+    "restore": "Restore the demo",
+    "remove": "Remove the demo",
+    "restoreTitle": "Restore the demo data",
+    "restoreMessage": "The demo is seeded again with today's dates, beside the real data. What is left of it is removed first, with the conversations, research notes and RFQ requests of every account. It takes a few minutes.",
+    "removeTitle": "Remove the demo data",
+    "removeMessage": "The demo's rows go: BVMAC and BEAC securities and prices, CMarket indices, curves, BEAC, auctions, ratings, calendar, research, RFQ, partner news, conversations, portfolios, alerts and the demo accounts. The conversations, research notes and RFQ requests of real accounts go too. It takes about a minute.",
+    "running": {
+      "restore": "Restoring the demo, started at {{time}}…",
+      "remove": "Removing the demo, started at {{time}}…"
+    },
+    "done": {
+      "restore": "Demo restored at {{time}}.",
+      "remove": "Demo removed at {{time}}."
+    },
+    "failed": {
+      "restore": "The restore failed at {{time}}: {{error}}",
+      "remove": "The removal failed at {{time}}: {{error}}"
+    },
+    "finished": {
+      "restore": "The demo is restored.",
+      "remove": "The demo is removed."
+    },
+    "blocker": {
+      "provider": "This database runs on SQLite: the demo comes with each start.",
+      "disabled": "Off on this server, as in production.",
+      "dataAdminFiles": "The Data admin has loaded real files: the demo can no longer be removed or restored here."
+    }
   }
 }

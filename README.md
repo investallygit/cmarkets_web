@@ -222,8 +222,8 @@ src/
               create-account,
               manage-account,
               review-analyst-request, moderate-publication, moderate-report, mark-payout-paid,
-              edit-platform-settings, edit-permissions, switch-language, switch-account,
-              workspace-layout
+              edit-platform-settings, manage-demo-data (ADMCFG's demo in one click),
+              edit-permissions, switch-language, switch-account, workspace-layout
   entities/   business data: session, data-export (DL), subscription (CFG's plan and
               checkout, SUBS's
               subscriptions, payments and actions), organization, security (with its

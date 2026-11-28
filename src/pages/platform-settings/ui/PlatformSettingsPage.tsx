@@ -1,5 +1,6 @@
 import { ScreenWorkspace, type ScreenPanel } from '@/features/workspace-layout'
 import {
+  DemoDataPanel,
   DirectorySettingsPanel,
   MacroSettingsPanel,
   PermissionsPanel,
@@ -23,6 +24,8 @@ const LAYOUT: readonly ScreenPanel[] = [
   { i: 'rfq', name: 'rfqSettings', x: 6, y: 26, w: 6, h: 16, minW: 3, minH: 8 },
   // DL's sources and limits (screen 30, fifth version; ROADMAP decision 41).
   { i: 'exports', name: 'exportAdmin', x: 0, y: 42, w: 8, h: 16, minW: 5, minH: 8 },
+  // The demo data in one click (client's question of 28 November 2026).
+  { i: 'demoData', name: 'demoData', x: 8, y: 42, w: 4, h: 16, minW: 3, minH: 8 },
 ]
 
 /**
@@ -41,6 +44,7 @@ export function PlatformSettingsPage() {
     macro: <MacroSettingsPanel />,
     rfq: <RfqSettingsPanel />,
     exports: <ExportSettingsPanel />,
+    demoData: <DemoDataPanel />,
   }
   return <ScreenWorkspace screenId="ADMCFG" defaultLayout={LAYOUT} panels={panels} />
 }

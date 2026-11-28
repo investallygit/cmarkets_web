@@ -607,5 +607,46 @@
     "none": "Aucune entrée ne correspond.",
     "choose": "Cliquez sur une entrée pour voir ses valeurs avant et après.",
     "riskFreeRateOf": "Taux sans risque ({{currency}})"
+  },
+  "demoData": {
+    "intro": "La démonstration remplit chaque écran de données fictives. Retirez-la avant l'arrivée des données réelles ; restaurez-la pour présenter la plateforme.",
+    "present": "La démonstration est dans la base.",
+    "absent": "Aucune donnée de démonstration dans la base.",
+    "counts": {
+      "accounts": "Comptes de démonstration",
+      "securities": "Titres BVMAC et BEAC",
+      "news": "Actualités (hors EODHD)",
+      "conversations": "Conversations",
+      "publications": "Notes de recherche",
+      "requests": "Demandes RFQ"
+    },
+    "kept": "Toujours conservés : les données de référence, ce qu'EODHD charge, les comptes réels et ces comptes de démonstration (avec leurs organisations et abonnements) :",
+    "restore": "Restaurer la démonstration",
+    "remove": "Retirer la démonstration",
+    "restoreTitle": "Restaurer les données de démonstration",
+    "restoreMessage": "La démonstration est recréée aux dates d'aujourd'hui, à côté des données réelles. Ce qu'il en reste est d'abord retiré, avec les conversations, notes de recherche et demandes RFQ de tous les comptes. Cela prend quelques minutes.",
+    "removeTitle": "Retirer les données de démonstration",
+    "removeMessage": "Les lignes de la démonstration partent : titres et cours BVMAC et BEAC, indices CMarket, courbes, BEAC, adjudications, notations, calendrier, recherche, RFQ, actualités partenaires, conversations, portefeuilles, alertes et comptes de démonstration. Les conversations, notes de recherche et demandes RFQ des comptes réels partent aussi. Cela prend environ une minute.",
+    "running": {
+      "restore": "Restauration de la démonstration, commencée à {{time}}…",
+      "remove": "Retrait de la démonstration, commencé à {{time}}…"
+    },
+    "done": {
+      "restore": "Démonstration restaurée à {{time}}.",
+      "remove": "Démonstration retirée à {{time}}."
+    },
+    "failed": {
+      "restore": "La restauration a échoué à {{time}} : {{error}}",
+      "remove": "Le retrait a échoué à {{time}} : {{error}}"
+    },
+    "finished": {
+      "restore": "La démonstration est restaurée.",
+      "remove": "La démonstration est retirée."
+    },
+    "blocker": {
+      "provider": "Cette base tourne sur SQLite : la démonstration est recréée à chaque démarrage.",
+      "disabled": "Désactivé sur ce serveur, comme en production.",
+      "dataAdminFiles": "L'administrateur de données a chargé de vrais fichiers : la démonstration ne peut plus être retirée ni restaurée ici."
+    }
   }
 }

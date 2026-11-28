@@ -359,3 +359,19 @@ test('PAY marks a September payout paid', async ({ page }) => {
   await payouts.getByRole('combobox', { name: 'Status' }).selectOption('paid')
   await expect(payouts.getByRole('row', { name: /M\. Ndong/ })).toContainText(/Paid.*L\. Mvogo/)
 })
+
+// The demo data in one click (client's question of 28 November 2026): on SQL Server the Admin
+// removes and restores it (CMarket.Api's DemoDataActionsTests run both); the flows' SQLite database
+// seeds it at each start, so the panel counts it and offers neither action.
+test('ADMCFG counts the demo data and keeps its actions to SQL Server', async ({ page }) => {
+  await asAdmin(page)
+  await page.goto('/admin/settings')
+  const demo = panel(page, 'Demo data')
+  await expect(demo.getByText('The demo is in the database.')).toBeVisible()
+  await expect(demo.getByText('l.mvogo@cmarket.example')).toBeVisible()
+  await expect(
+    demo.getByText('This database runs on SQLite: the demo comes with each start.'),
+  ).toBeVisible()
+  await expect(demo.getByRole('button', { name: 'Restore the demo' })).toBeDisabled()
+  await expect(demo.getByRole('button', { name: 'Remove the demo' })).toBeDisabled()
+})

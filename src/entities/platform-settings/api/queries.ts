@@ -1,4 +1,4 @@
-import { useMutation, useQueries, useQuery } from '@tanstack/react-query'
+import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ADMIN_QUERY_ROOT, useRefreshAdminData } from '@/shared/api'
 import {
   ACCOUNT_TYPES,
@@ -16,6 +16,28 @@ export const settingsKeys = {
   macro: () => [...settingsKeys.all, 'macro'] as const,
   rfq: () => [...settingsKeys.all, 'rfq'] as const,
   specialties: () => [...settingsKeys.all, 'specialties'] as const,
+  demoData: () => [...settingsKeys.all, 'demo-data'] as const,
+}
+
+/** While a demo data action runs, its status is read again this often. */
+const DEMO_DATA_POLL_MS = 3_000
+
+/** GET /admin/demo-data: the demo's rows, the action running and the last one. */
+export function useDemoData() {
+  return useQuery({
+    queryKey: settingsKeys.demoData(),
+    queryFn: ({ signal }) => adminApi.demoData(signal),
+    refetchInterval: (query) => (query.state.data?.running ? DEMO_DATA_POLL_MS : false),
+  })
+}
+
+/** POST /admin/demo-data/{restore|remove}: the action starts on the server (202). */
+export function useStartDemoData() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: adminApi.startDemoData,
+    onSuccess: (status) => queryClient.setQueryData(settingsKeys.demoData(), status),
+  })
 }
 
 /** GET /admin/settings: quotas, research pricing and moderation, risk-free rate. */

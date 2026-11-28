@@ -25,6 +25,8 @@ import type {
   ClickAnomalyDto,
   DailyReportSettingsDto,
   DailyReportSettingsInput,
+  DemoDataAction,
+  DemoDataDto,
   DirectorySettingsDto,
   DirectorySettingsUpdateDto,
   DisputeResolutionWriteDto,
@@ -175,6 +177,10 @@ export const adminRoutes = {
     answer<RolePermissionsDto>(),
   ),
   directorySettings: route('GET', '/admin/settings/directory', answer<DirectorySettingsDto>()),
+  // The demo data in one click (client's question of 28 November 2026).
+  demoData: route('GET', '/admin/demo-data', answer<DemoDataDto>()),
+  restoreDemoData: route('POST', '/admin/demo-data/restore', answer<DemoDataDto>()),
+  removeDemoData: route('POST', '/admin/demo-data/remove', answer<DemoDataDto>()),
   saveDirectorySettings: route('PUT', '/admin/settings/directory', answer<DirectorySettingsDto>()),
   macroSettings: route('GET', '/admin/macro/settings', answer<MacroSettingsDto>()),
   saveMacroSettings: route('PUT', '/admin/macro/settings', answer<MacroSettingsDto>()),
@@ -460,6 +466,11 @@ export const adminApi = {
     send(adminRoutes.saveRolePermissions, { params: { role }, body: { role, permissions } }),
   /** Default contact rules, daily limits, report threshold. */
   directorySettings: (signal?: AbortSignal) => send(adminRoutes.directorySettings, { signal }),
+  /** What the database holds of the demo, the action running and the last one. */
+  demoData: (signal?: AbortSignal) => send(adminRoutes.demoData, { signal }),
+  /** Starts the action; it runs on the server for a few minutes (202), `demoData` follows it. */
+  startDemoData: (action: DemoDataAction) =>
+    send(action === 'restore' ? adminRoutes.restoreDemoData : adminRoutes.removeDemoData),
   saveDirectorySettings: (settings: DirectorySettingsUpdateDto) =>
     send(adminRoutes.saveDirectorySettings, { body: settings }),
   /** FX's currencies against the XAF and those of its matrix. */

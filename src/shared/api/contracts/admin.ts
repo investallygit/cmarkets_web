@@ -553,3 +553,45 @@ export interface AuditEntryDto {
   changes: AuditChangeDto[]
   reason: string | null
 }
+
+/** What an Admin does with the demo data from ADMCFG (client's question of 28 November 2026). */
+export type DemoDataAction = 'restore' | 'remove'
+
+/**
+ * Why neither action is offered: a SQLite database, the setting off (production), or the Data
+ * admin's real files loaded (BVMAC's and BEAC's rows are no longer only the demo's).
+ */
+export type DemoDataBlocker = 'provider' | 'disabled' | 'dataAdminFiles'
+
+/** The demo's rows by area, as GET /admin/demo-data counts them. */
+export interface DemoDataCountsDto {
+  /** The demo's accounts beyond the kept logins (the real accounts never count). */
+  accounts: number
+  securities: number
+  /** The news outside EODHD's international feed. */
+  news: number
+  conversations: number
+  publications: number
+  requests: number
+}
+
+/** An action: who started it, when, how it ended (`succeeded` null while it runs). */
+export interface DemoDataRunDto {
+  action: DemoDataAction
+  startedBy: string
+  startedAt: string
+  finishedAt: string | null
+  succeeded: boolean | null
+  error: string | null
+}
+
+/** GET /admin/demo-data; POST /admin/demo-data/{restore|remove} answers it too (202). */
+export interface DemoDataDto {
+  blocker: DemoDataBlocker | null
+  present: boolean
+  counts: DemoDataCountsDto
+  /** The demo logins a removal keeps, with their organisations and plans. */
+  keptLogins: string[]
+  running: DemoDataRunDto | null
+  last: DemoDataRunDto | null
+}
