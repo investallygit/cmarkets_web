@@ -23,6 +23,22 @@ test('the market dashboard loads its panels and real-time data', async ({ page }
   await expect(first).not.toHaveText(before, { timeout: 15_000 })
 })
 
+test('the index chart gives the date and value of the point under the pointer', async ({
+  page,
+}) => {
+  await page.goto('/mkt')
+  const chart = page.getByRole('figure', { name: /BVMAC Equities/ })
+  await expect(chart).toBeVisible()
+  await page.waitForLoadState('networkidle')
+  const box = await chart.boundingBox()
+  if (!box) throw new Error('The index chart has no box')
+  await page.mouse.move(box.x + box.width / 3, box.y + box.height / 2)
+  const legend = chart.locator('xpath=following-sibling::div')
+  await expect(legend).toHaveText(/^\d{2}\/\d{2}\/\d{4}\s*\d[\d\s,. ]*\d$/)
+  await page.mouse.move(box.x + box.width + 50, box.y - 50)
+  await expect(legend).toBeHidden()
+})
+
 test('the command bar opens a security profile', async ({ page }) => {
   await page.goto('/mkt')
   await expect(page.getByRole('heading', { name: 'Indices' })).toBeVisible()

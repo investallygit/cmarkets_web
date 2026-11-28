@@ -1,9 +1,24 @@
-import { AreaSeries, createChart, type IChartApi, type ISeriesApi } from 'lightweight-charts'
+import {
+  AreaSeries,
+  createChart,
+  CrosshairMode,
+  type IChartApi,
+  type ISeriesApi,
+  type MouseEventParams,
+  type Time,
+} from 'lightweight-charts'
 import { useEffect, useRef, useState } from 'react'
 import type { HistoryPointDto } from '@/shared/api/contracts'
 import { useLocale } from '@/shared/i18n'
+import { formatNumber } from '@/shared/lib/format'
 import { cssVar, withAlpha } from '@/shared/lib/theme'
-import { baseChartOptions, chartLocalization, toChartTime } from './chartOptions'
+import { baseChartOptions, chartLocalization, formatChartTime, toChartTime } from './chartOptions'
+
+/** The point under the crosshair. */
+interface HoveredPoint {
+  time: Time
+  value: number
+}
 
 interface AreaChartProps {
   points: readonly HistoryPointDto[]
@@ -19,7 +34,10 @@ interface AreaChartProps {
   fixed?: boolean
 }
 
-/** Price area chart (TradingView Lightweight Charts, spec section 7). */
+/**
+ * Price area chart (TradingView Lightweight Charts, spec section 7). The crosshair snaps to the
+ * line, and the date and value of the point under it show at the top left.
+ */
 export function AreaChart({
   points,
   label,
@@ -35,24 +53,40 @@ export function AreaChart({
   const chartRef = useRef<IChartApi | null>(null)
   const seriesRef = useRef<ISeriesApi<'Area'> | null>(null)
   const locale = useLocale()
+  const [hovered, setHovered] = useState<HoveredPoint | null>(null)
 
   useEffect(() => {
     const container = containerRef.current
     if (!container) return
+    const crosshairLabel = { labelBackgroundColor: cssVar('--bg-selected') }
     const chart = createChart(container, {
       ...baseChartOptions(),
+      // Magnet: the horizontal line and its axis label give the value of the point, not the
+      // height of the pointer.
+      crosshair: { mode: CrosshairMode.Magnet, vertLine: crosshairLabel, horzLine: crosshairLabel },
       ...(style.fixed && { handleScroll: false, handleScale: false }),
     })
     const lineColor = cssVar(style.color)
-    seriesRef.current = chart.addSeries(AreaSeries, {
+    const series = chart.addSeries(AreaSeries, {
       lineColor,
       lineWidth: 2,
       topColor: withAlpha(lineColor, 0.3),
       bottomColor: withAlpha(lineColor, 0.02),
       priceLineColor: cssVar('--accent-amber'),
     })
+    seriesRef.current = series
+    const onCrosshairMove = (param: MouseEventParams) => {
+      const point = param.point && param.seriesData.get(series)
+      setHovered(
+        param.time !== undefined && point && 'value' in point
+          ? { time: param.time, value: point.value }
+          : null,
+      )
+    }
+    chart.subscribeCrosshairMove(onCrosshairMove)
     chartRef.current = chart
     return () => {
+      chart.unsubscribeCrosshairMove(onCrosshairMove)
       chart.remove()
       chartRef.current = null
       seriesRef.current = null
@@ -80,5 +114,15 @@ export function AreaChart({
     seriesRef.current?.update({ time: toChartTime(last.time, intraday), value: liveValue })
   }, [liveValue, points, intraday])
 
-  return <div ref={containerRef} role="figure" aria-label={label} className="h-full w-full" />
+  return (
+    <div className="relative h-full w-full">
+      <div ref={containerRef} role="figure" aria-label={label} className="h-full w-full" />
+      {hovered && (
+        <div className="pointer-events-none absolute top-1 left-2 z-10 flex items-baseline gap-x-3 font-mono text-title">
+          <span className="text-secondary">{formatChartTime(hovered.time)}</span>
+          <span className="text-primary">{formatNumber(hovered.value, locale, decimals)}</span>
+        </div>
+      )}
+    </div>
+  )
 }
