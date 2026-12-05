@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { loginPath, newsPath, safeNextPath, shareableUrl, signUpPath } from './paths'
+import {
+  AFTER_LOGIN,
+  isAfterLogin,
+  loginPath,
+  newsPath,
+  safeNextPath,
+  shareableUrl,
+  signUpPath,
+} from './paths'
 
 describe('the way in and out of the login pages', () => {
   it('brings the user back to the page asked for, and to the home screen otherwise', () => {
@@ -25,6 +33,14 @@ describe('the way in and out of the login pages', () => {
     expect(safeNextPath('/port/portfolio-cemac/risk?view=1#limits')).toBe(
       '/port/portfolio-cemac/risk?view=1#limits',
     )
+  })
+
+  it('tells the page a login opened from a page opened otherwise', () => {
+    expect(isAfterLogin(AFTER_LOGIN)).toBe(true)
+    expect(isAfterLogin(null)).toBe(false)
+    expect(isAfterLogin(undefined)).toBe(false)
+    expect(isAfterLogin({ afterLogin: 'true' })).toBe(false)
+    expect(isAfterLogin({ from: '/eqs' })).toBe(false)
   })
 
   it('opens the sign-up with the account type the home page offers', () => {

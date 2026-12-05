@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { cemacPortfolioId } from './demoIds.js'
+import { panel } from './msg.js'
 import { logIn, NO_SESSION } from './session.js'
 
 // Login, one-time code, sign-up, password reset and logout of step 7 (ROADMAP.md).
@@ -105,6 +106,52 @@ test('logging out closes every tab of the browser', async ({ page, context }) =>
   await expect(other).toHaveURL(/\/login\?next=%2Feqs$/)
   await page.goto('/mkt')
   await expect(page).toHaveURL(/\/login\?next=%2Fmkt$/)
+})
+
+test('after a logout, an account that may not open the last page starts on its home screen', async ({
+  page,
+}) => {
+  const forbidden = page.getByText('This screen is not open to your account', { exact: false })
+  await page.goto('/login')
+  await logIn(page, 'a.mbarga@cmarket.example')
+  await page.goto('/data/history')
+  await expect(panel(page, 'Upload history')).toBeVisible()
+  await page.getByRole('button', { name: /^data admin$/i }).click()
+  await page.getByRole('menuitem', { name: 'Log out' }).click()
+  await expect(page).toHaveURL(/\/login\?next=%2Fdata%2Fhistory$/)
+
+  // The Admin may not open HIST: USER, the Admin's home screen, opens instead of a locked page.
+  await logIn(page, 'l.mvogo@cmarket.example')
+  await expect(page).toHaveURL(/\/admin\/users$/)
+  await expect(panel(page, 'Accounts')).toBeVisible()
+  await expect(forbidden).toBeHidden()
+
+  // The page asked for stays the way back for an account that may open it.
+  await page.getByRole('button', { name: /^admin$/i }).click()
+  await page.getByRole('menuitem', { name: 'Log out' }).click()
+  await page.goto('/data/history')
+  await expect(page).toHaveURL(/\/login\?next=%2Fdata%2Fhistory$/)
+  await logIn(page, 'a.mbarga@cmarket.example')
+  await expect(page).toHaveURL(/\/data\/history$/)
+  await expect(panel(page, 'Upload history')).toBeVisible()
+})
+
+test("after a logout, a screen outside the next account's plan gives way to its home screen", async ({
+  page,
+}) => {
+  await page.goto('/login')
+  await logIn(page, 'k.atangana@analyst.example')
+  await page.goto(`/port/${FUND}/risk`)
+  await expect(page.getByRole('heading', { name: 'Risk metrics' })).toBeVisible()
+  await page.getByRole('button', { name: /K\. Analyst/i }).click()
+  await page.getByRole('menuitem', { name: 'Log out' }).click()
+  await expect(page).toHaveURL(new RegExp(`/login\\?next=%2Fport%2F${FUND}%2Frisk$`))
+
+  // Bank C's Analysis plan, as seeded, has no Portfolio module: MKT opens, not the plans offer.
+  await logIn(page, 't.bekale@bank.example')
+  await expect(page).toHaveURL(/\/mkt$/)
+  await expect(page.getByRole('heading', { name: 'Indices' })).toBeVisible()
+  await expect(page.getByText('The Portfolio module is not in your plan.')).toBeHidden()
 })
 
 test('30 minutes without activity log the user out, after a warning', async ({ page }) => {
