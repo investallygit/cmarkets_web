@@ -39,8 +39,11 @@ export function TopBar({ className }: { className?: string }) {
   // portfolio screen names the portfolio, as in the screen 5 mockup.
   const profile = useSecurityProfile(subject).data
   const subjectName = profile?.name ?? subject ?? portfolioName
-  // The news studio names its newspaper after it, as the screen 13 mockup does.
-  const newspaper = useProviderSource({ enabled: open && screen.id === 'NEWSNEW' }).data?.name
+  // The news studio names its newspaper after it, as the screen 13 mockup does. A News provider
+  // waiting for its approval has none yet (the approval opens it) and its studio only says why.
+  const newspaper = useProviderSource({
+    enabled: open && screen.id === 'NEWSNEW' && user.verificationStatus === 'approved',
+  }).data?.name
   // DES names the profile of the security's type: "Bond profile" (screen 20 mockup).
   const screenTitle = !screen
     ? ''

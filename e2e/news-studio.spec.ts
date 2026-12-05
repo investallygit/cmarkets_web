@@ -72,6 +72,34 @@ test('the studio of Media I shows its news, its earnings and its last import', a
   await expect(imports).toContainText('Updates (known external_id)')
 })
 
+test('a News provider waiting for its approval is told why, and no newspaper is asked for', async ({
+  page,
+}) => {
+  // L. Mballa's status is approved: the account's /me says it is under review, as after a sign-up.
+  await page.route('**/api/v1/me', async (route) => {
+    if (route.request().method() !== 'GET') return route.fallback()
+    const response = await route.fetch()
+    await route.fulfill({
+      response,
+      json: { ...(await response.json()), verificationStatus: 'pending' },
+    })
+  })
+  const asked: string[] = []
+  page.on('request', (request) => {
+    if (new URL(request.url()).pathname.startsWith('/api/v1/provider/')) asked.push(request.url())
+  })
+  await asMediaI(page)
+  const menu = page.getByRole('navigation', { name: 'Main menu' })
+  await menu.getByRole('link', { name: /^NEWS/ }).click()
+  await expect(page).toHaveURL(/\/n\/new/)
+  await expect(page.getByText('Your News provider status is being reviewed')).toBeVisible()
+
+  // The approval opens the newspaper: until then neither the studio nor the top bar asks for it.
+  await page.waitForLoadState('networkidle')
+  await expect(page.getByRole('banner')).not.toContainText('Media I')
+  expect(asked).toEqual([])
+})
+
 test('a draft publishes once complete and its rights stated, and reaches N', async ({ page }) => {
   await asMediaI(page)
   await page.goto('/n/new')
