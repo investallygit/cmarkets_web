@@ -336,6 +336,20 @@ export function safeNextPath(next: string | null): string {
   return url.origin === NO_SITE ? `${url.pathname}${url.search}${url.hash}` : routes.app
 }
 
+/**
+ * The history state of the page a login opens. That page may be the one the last account of the
+ * browser had open when it logged out: an account that may not open it, or whose plan lacks it,
+ * starts on its home screen.
+ */
+export const AFTER_LOGIN = { afterLogin: true } as const
+
+/** Whether a login opened this page (`location.state`), rather than a link or the menu. */
+export function isAfterLogin(state: unknown): boolean {
+  return typeof state === 'object' && state !== null && 'afterLogin' in state
+    ? state.afterLogin === true
+    : false
+}
+
 /** The sign-up page with an account type chosen, as the home page offers: /signup?type=analyst. */
 export function signUpPath(accountType?: ClientAccountType): string {
   return withQuery(routes.signUp, 'type', accountType)
