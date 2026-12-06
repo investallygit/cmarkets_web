@@ -127,8 +127,15 @@ test('A Treasury calendar plans an auction that its result completes on AUC @fre
     `${date};CM;BTA 52 wk;18000;`,
   ])
   await switchAccount(page, /data admin/i, 'Analyst', /analyst/i)
+  // AUC NEXT lists from today, and a result is taken for a past session only: on a weekend or a
+  // holiday the session's auction would be gone from AUC NEXT. The browser's today is the
+  // session's (noon in Douala, UTC+1); the API reads the day AUC NEXT sends.
+  const [sessionDay, sessionMonth, sessionYear] = day.split('/')
+  await page.clock.setFixedTime(
+    new Date(`${sessionYear}-${sessionMonth}-${sessionDay}T12:00:00+01:00`),
+  )
   await page.goto('/auc/next')
-  // AUC NEXT lists from today: the session's auction is there while it waits for its result.
+  // The session's auction is there while it waits for its result.
   await expect(
     panel(page, 'Upcoming auctions').getByRole('row', { name: new RegExp(`${day}.*BTA 52 wk`) }),
   ).toBeVisible()

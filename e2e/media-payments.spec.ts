@@ -23,6 +23,25 @@ const MONTH_NAME = new Intl.DateTimeFormat('en-GB', {
 const ADMIN = /^admin$/i
 const PROVIDER = /news provider/i
 
+/**
+ * Early in a month, Media I's news studio items of the last days (the demo's DemoNewsStudio) fall
+ * in the month before too, with clicks drawn up to now: MEDIA I's figures, and so the month's
+ * totals, are the API's. The other newspapers' are the mockup's.
+ */
+interface MonthSummary {
+  amountDue: number
+  payableClicks: number
+  excludedClicks: number
+}
+interface StatementRow {
+  reference: string
+  payableClicks: number
+  amountDue: number
+}
+
+/** A number as the English screens write it: 1,269,100. */
+const figure = (value: number) => value.toLocaleString('en-GB')
+
 /** The prototype's account switch reloads the app: wait for the new account's badge in the top bar. */
 async function switchAccount(
   page: Page,
@@ -76,19 +95,23 @@ test('MPAY shows the month as the mockup, invalidates an anomaly and waits for a
     .click()
   await expect(page).toHaveURL(/\/admin\/media-payments/)
 
-  // The header and the statements of the mockup.
+  // The header and the statements of the mockup; the totals with MEDIA I's month as it is.
   const header = page.getByRole('region', { name: 'Media payments' })
   await expect(header.getByLabel('Month')).toHaveValue(MONTH)
-  await expect(header).toContainText('XAF 1,269,100')
-  await expect(header).toContainText('72,925')
-  await expect(header).toContainText('2,439')
+  const call = await apiAs(page)
+  const month = await call<MonthSummary>('GET', `/admin/news-statements/summary?month=${MONTH}`)
+  await expect(header).toContainText(`XAF ${figure(month.amountDue)}`)
+  await expect(header).toContainText(figure(month.payableClicks))
+  await expect(header).toContainText(figure(month.excludedClicks))
   await expect(header).toContainText('XAF 122,100')
   const statements = panel(page, 'Monthly statements by newspaper')
   await expect(statements.getByRole('row', { name: /DAILY K/ })).toContainText(
     /15\s*214\s*33,060\s*1,860\s*31,200\s*468,000\s*400,000\s*400,000\s*Under review/,
   )
   await expect(statements.getByRole('row', { name: /TCHAD MATIN/ })).toContainText('Disputed')
-  await expect(statements.getByRole('row', { name: /Total/ })).toContainText('1,269,100')
+  await expect(statements.getByRole('row', { name: /Total/ })).toContainText(
+    figure(month.amountDue),
+  )
 
   // DAILY K's anomalies and statement.
   const anomalies = panel(page, 'Click anomalies · DAILY K')
@@ -143,6 +166,11 @@ test('the newspaper downloads its approved statement and disputes it; the Admin 
   test.slow()
   // MEDIA I's month approved by two Admins.
   await asAdmin(page)
+  const call = await apiAs(page)
+  const media = (await call<StatementRow[]>('GET', `/admin/news-statements?month=${MONTH}`)).find(
+    (statement) => statement.reference === `MPAY-${MONTH}-MEDIAI`,
+  )
+  expect(media, 'MEDIA I’s statement').toBeDefined()
   await page.goto(`/admin/media-payments?month=${MONTH}`)
   await panel(page, 'Monthly statements by newspaper')
     .getByRole('row', { name: /MEDIA I/ })
@@ -164,7 +192,9 @@ test('the newspaper downloads its approved statement and disputes it; the Admin 
   await page.goto('/n/new')
   const mine = panel(page, 'Statements')
   const row = mine.getByRole('row', { name: new RegExp(MONTH_NAME) })
-  await expect(row).toContainText(/18,420\s*368,400\s*Approved/)
+  await expect(row).toContainText(
+    new RegExp(`${figure(media!.payableClicks)}\\s*${figure(media!.amountDue)}\\s*Approved`),
+  )
   const download = page.waitForEvent('download')
   await row.getByRole('button', { name: 'PDF' }).click()
   expect((await download).suggestedFilename()).toBe(`MPAY-${MONTH}-MEDIAI.pdf`)

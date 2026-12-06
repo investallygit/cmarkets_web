@@ -49,8 +49,10 @@ test('BEAC shows the indicators, the corridor, the decisions and a release, the 
   await page.keyboard.press('Escape')
   await expect(release).toBeHidden()
 
+  // The latest Tuesday's 7-day injection. From a month's first Thursday to the next Tuesday, that
+  // month's 28-day one is newer and comes first.
   const operations = panel(page, 'Liquidity injection operations')
-  await expect(operations.getByRole('row').nth(1)).toContainText(
+  await expect(operations.getByRole('row').filter({ hasText: '7 days' }).first()).toContainText(
     /7 days\s*250\.0\s*312\.4\s*250\.0\s*4\.50%/,
   )
   await expect(operations).toContainText('Demand above the offer: bank liquidity is tight.')
