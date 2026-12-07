@@ -120,6 +120,13 @@ export interface MeDto {
   modules: ModuleCode[]
   /** First day after the free trial, while it runs. */
   trialEndsAt: IsoDate | null
+  /** What the screens remember for the user (PUT /me/preferences). */
+  preferences: MePreferencesDto
+}
+
+/** What the screens remember for the user: RFQ ORG's "My RFQs only" (seventh version, step 72). */
+export interface MePreferencesDto {
+  rfqMineOnly: boolean
 }
 
 export type VerificationStatus = 'pending' | 'approved' | 'rejected'

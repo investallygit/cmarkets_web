@@ -3,6 +3,7 @@ import type {
   CustomCurveUpdateDto,
   CustomCurveWriteDto,
   MeDto,
+  MePreferencesDto,
   MeUpdateDto,
   PasswordChangeDto,
   ScreenLayoutDto,
@@ -13,6 +14,7 @@ import { answer, route, send } from './define'
 export const meRoutes = {
   get: route('GET', '/me', answer<MeDto>()),
   update: route('PUT', '/me', answer<MeDto>()),
+  preferences: route('PUT', '/me/preferences', answer<MeDto>()),
   changePassword: route('PUT', '/me/password'),
   layout: route('GET', '/me/layouts/{screen}', answer<ScreenLayoutDto>()),
   saveLayout: route('PUT', '/me/layouts/{screen}'),
@@ -26,6 +28,9 @@ export const meApi = {
   get: (signal?: AbortSignal) => send(meRoutes.get, { signal }),
   /** The profile of CFG; the language and time zone apply at once. */
   update: (update: MeUpdateDto) => send(meRoutes.update, { body: update }),
+  /** What the screens remember for the user (RFQ ORG's "My RFQs only"). */
+  updatePreferences: (preferences: MePreferencesDto) =>
+    send(meRoutes.preferences, { body: preferences }),
   /** The current password, then the new one; the other sessions end. */
   changePassword: (change: PasswordChangeDto) => send(meRoutes.changePassword, { body: change }),
   /** 404 when the screen's layout was never saved. */

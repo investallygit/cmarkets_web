@@ -1,0 +1,134 @@
+{
+  "rfqOrg": {
+    "indicators": {
+      "label": "Indicators of the period",
+      "requests": "Requests (period)",
+      "open": "Open",
+      "awaitingSvt": "Awaiting SVT",
+      "concluded": "Concluded",
+      "drafts": "Drafts",
+      "nominalConcluded": "Nominal concluded"
+    },
+    "filters": {
+      "period": "Period",
+      "from": "First day",
+      "to": "Last day",
+      "trader": "Trader",
+      "all": "All",
+      "mine": "My RFQs only",
+      "mineFailed": "\"My RFQs only\" could not be kept: {{message}}",
+      "status": "Status",
+      "type": "Type",
+      "side": "Side",
+      "export": "Export XLSX",
+      "exportFailed": "The export failed: {{message}}"
+    },
+    "types": {
+      "security": "Security",
+      "criteria": "Criteria"
+    },
+    "status": {
+      "draft": "Draft",
+      "published": "Published",
+      "inSelection": "In selection",
+      "awaitingSvt": "Awaiting SVT",
+      "concluded": "Concluded",
+      "partial": "Partial",
+      "expired": "Expired",
+      "cancelled": "Cancelled",
+      "svtRefused": "SVT refused"
+    },
+    "list": {
+      "title": "{{organization}} RFQ requests",
+      "summary_one": "{{count}} request · sort: {{sort}}",
+      "summary_other": "{{count}} requests · sort: {{sort}}",
+      "newestFirst": "newest first",
+      "sortedBy": "{{column}}",
+      "columns": {
+        "number": "Ref.",
+        "createdAt": "Created",
+        "trader": "Trader",
+        "type": "Type",
+        "side": "Side",
+        "subject": "Security or criteria",
+        "faceAmount": "Nominal",
+        "anonymous": "Anon.",
+        "responses": "Resp.",
+        "filled": "Filled",
+        "averageYield": "Avg. yield",
+        "status": "Status"
+      },
+      "yes": "Yes",
+      "no": "No",
+      "mine": "My request",
+      "none": "No request in the period.",
+      "noneFiltered": "No request matches the filters.",
+      "noOrganization": "Your account belongs to no organisation: RFQ ORG lists the requests of an organisation's traders. Ask the Admin to attach your account to yours.",
+      "notes": "Amber bar: my requests. Other company traders' requests are read-only; only the author can confirm, cancel or duplicate.",
+      "draftNote": "Draft: request entered but not published (kept 24 h, never sent without confirmation). Double-click opens the request in RFQ Trading."
+    },
+    "detail": {
+      "title": "Detail",
+      "titleOf": "Detail · {{number}}",
+      "draft": "Draft",
+      "none": "Pick a request in the list to see its tracking.",
+      "byCriteria": "By criteria",
+      "bySecurity": "Specific security",
+      "anonymous": "Anonymous RFQ",
+      "named": "Named RFQ",
+      "countries": "Countries {{countries}}",
+      "svt": "SVT {{name}}",
+      "keptUntil": "Kept as a draft until {{time}}",
+      "readOnly": "{{name}}'s request: read only.",
+      "tracking": "Tracking",
+      "agreements": "Agreements",
+      "columns": {
+        "counterparty": "Counterparty",
+        "security": "Security",
+        "quantity": "Qty",
+        "yield": "Yield",
+        "svt": "SVT"
+      },
+      "approvals": "{{approved}} of {{approvals}} SVT approvals",
+      "noAgreement": "No agreement yet.",
+      "open": "Open in RFQ Trading",
+      "duplicate": "Duplicate",
+      "duplicated": "A draft of {{number}} opens in RFQ Trading.",
+      "duplicateFailed": "The draft could not be made: {{message}}",
+      "pdf": "Agreements PDF",
+      "pdfFailed": "The PDF could not be downloaded: {{message}}",
+      "noPdf": "The PDF holds the tickets of the agreements both SVTs approved."
+    },
+    "timeline": {
+      "pending": "pending",
+      "entryStarted": "Entry started (draft)",
+      "published": "Published",
+      "publishedConfirmed": "Published after confirmation · {{count}} traders",
+      "responses_one": "{{count}} response received",
+      "responses_other": "{{count}} responses received",
+      "selectionConfirmed_one": "Selection confirmed: {{count}} agreement, {{amount}}",
+      "selectionConfirmed_other": "Selection confirmed: {{count}} agreements, {{amount}}",
+      "cancelled": "Request cancelled",
+      "expired": "Request expired without confirmation",
+      "sentToSvts": "Agreements sent to SVTs",
+      "svtApproved": "{{name}} (SVT): approved",
+      "svtRejected": "{{name}} (SVT): rejected · {{reason}}",
+      "svtExpired": "{{name}} (SVT): no decision in time",
+      "svtPending": "{{name}} (SVT)",
+      "ticketSent": "Ticket {{name}} sent to both parties (PDF)",
+      "agreementCancelled": "Agreement {{name}} cancelled"
+    },
+    "byTrader": {
+      "title": "By trader · period",
+      "columns": {
+        "trader": "Trader",
+        "requests": "Requests",
+        "concluded": "Concluded",
+        "nominal": "Nominal",
+        "completion": "Completion"
+      },
+      "total": "Total",
+      "note": "Completion: published requests that end in an agreement approved by both SVTs (drafts excluded)."
+    }
+  }
+}

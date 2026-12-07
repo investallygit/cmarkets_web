@@ -7,14 +7,15 @@ import { ScreenTabs } from '@/shared/ui/ScreenTabs'
 /** The RFQ module's screens by code, with their tab's label. */
 const TABS: readonly (readonly [code: string, label: TranslationKey])[] = [
   ['RFQ', 'rfqTrading.tabs.trading'],
+  ['RFQ ORG', 'rfqTrading.tabs.organization'],
   ['RFQ AGR', 'rfqTrading.tabs.agreements'],
   ['RFQ REP', 'rfqTrading.tabs.reporting'],
   ['RFQ CPL', 'rfqTrading.tabs.completion'],
 ]
 
 /**
- * The RFQ module's screens under one tab bar (spec section 9: "Trading (screen 22), Agreements
- * (screen 23) and BEAC reporting (screen 24)"), by their codes: each shows once its screen exists
+ * The RFQ module's screens under one tab bar (spec section 9: "Trading (screen 22), Company requests
+ * (screen 22c), Agreements (screen 23) and BEAC reporting (screen 24)"), by their codes: each shows once its screen exists
  * (ROADMAP steps 46 and 47 add theirs) and the user may open it. A single tab is no tab bar.
  */
 export function RfqTabs() {

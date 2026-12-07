@@ -1,0 +1,134 @@
+{
+  "rfqOrg": {
+    "indicators": {
+      "label": "Indicateurs de la période",
+      "requests": "Demandes (période)",
+      "open": "Ouvertes",
+      "awaitingSvt": "En attente SVT",
+      "concluded": "Conclues",
+      "drafts": "Brouillons",
+      "nominalConcluded": "Nominal conclu"
+    },
+    "filters": {
+      "period": "Période",
+      "from": "Premier jour",
+      "to": "Dernier jour",
+      "trader": "Trader",
+      "all": "Tous",
+      "mine": "Mes RFQ uniquement",
+      "mineFailed": "« Mes RFQ uniquement » n'a pas pu être conservé : {{message}}",
+      "status": "Statut",
+      "type": "Type",
+      "side": "Sens",
+      "export": "Export XLSX",
+      "exportFailed": "L'export a échoué : {{message}}"
+    },
+    "types": {
+      "security": "Titre",
+      "criteria": "Critères"
+    },
+    "status": {
+      "draft": "Brouillon",
+      "published": "Publiée",
+      "inSelection": "En sélection",
+      "awaitingSvt": "En attente SVT",
+      "concluded": "Conclue",
+      "partial": "Partielle",
+      "expired": "Expirée",
+      "cancelled": "Annulée",
+      "svtRefused": "Refus SVT"
+    },
+    "list": {
+      "title": "Demandes RFQ de {{organization}}",
+      "summary_one": "{{count}} demande · tri : {{sort}}",
+      "summary_other": "{{count}} demandes · tri : {{sort}}",
+      "newestFirst": "plus récentes d'abord",
+      "sortedBy": "{{column}}",
+      "columns": {
+        "number": "Réf.",
+        "createdAt": "Créée",
+        "trader": "Trader",
+        "type": "Type",
+        "side": "Sens",
+        "subject": "Titre ou critères",
+        "faceAmount": "Nominal",
+        "anonymous": "Anon.",
+        "responses": "Rép.",
+        "filled": "Servi",
+        "averageYield": "Rdt moy.",
+        "status": "Statut"
+      },
+      "yes": "Oui",
+      "no": "Non",
+      "mine": "Ma demande",
+      "none": "Aucune demande sur la période.",
+      "noneFiltered": "Aucune demande ne correspond aux filtres.",
+      "noOrganization": "Votre compte n'appartient à aucune organisation : RFQ ORG liste les demandes des traders d'une organisation. Demandez à l'Admin de rattacher votre compte à la vôtre.",
+      "notes": "Barre ambre : mes demandes. Les demandes des autres traders de l'entreprise sont en lecture seule ; seul l'auteur confirme, annule ou duplique.",
+      "draftNote": "Brouillon : demande saisie mais non publiée (gardée 24 h, jamais envoyée sans confirmation). Un double-clic ouvre la demande dans RFQ Trading."
+    },
+    "detail": {
+      "title": "Détail",
+      "titleOf": "Détail · {{number}}",
+      "draft": "Brouillon",
+      "none": "Choisissez une demande dans la liste pour voir son suivi.",
+      "byCriteria": "Par critères",
+      "bySecurity": "Titre précis",
+      "anonymous": "RFQ anonyme",
+      "named": "RFQ nominative",
+      "countries": "Pays {{countries}}",
+      "svt": "SVT {{name}}",
+      "keptUntil": "Gardé en brouillon jusqu'à {{time}}",
+      "readOnly": "Demande de {{name}} : lecture seule.",
+      "tracking": "Suivi",
+      "agreements": "Accords",
+      "columns": {
+        "counterparty": "Contrepartie",
+        "security": "Titre",
+        "quantity": "Qté",
+        "yield": "Rdt",
+        "svt": "SVT"
+      },
+      "approvals": "{{approved}} approbation(s) SVT sur {{approvals}}",
+      "noAgreement": "Aucun accord pour l'instant.",
+      "open": "Ouvrir dans RFQ Trading",
+      "duplicate": "Dupliquer",
+      "duplicated": "Un brouillon de {{number}} s'ouvre dans RFQ Trading.",
+      "duplicateFailed": "Le brouillon n'a pas pu être créé : {{message}}",
+      "pdf": "PDF des accords",
+      "pdfFailed": "Le PDF n'a pas pu être téléchargé : {{message}}",
+      "noPdf": "Le PDF réunit les tickets des accords approuvés par les deux SVT."
+    },
+    "timeline": {
+      "pending": "en attente",
+      "entryStarted": "Saisie commencée (brouillon)",
+      "published": "Publiée",
+      "publishedConfirmed": "Publiée après confirmation · {{count}} traders",
+      "responses_one": "{{count}} réponse reçue",
+      "responses_other": "{{count}} réponses reçues",
+      "selectionConfirmed_one": "Sélection confirmée : {{count}} accord, {{amount}}",
+      "selectionConfirmed_other": "Sélection confirmée : {{count}} accords, {{amount}}",
+      "cancelled": "Demande annulée",
+      "expired": "Demande expirée sans confirmation",
+      "sentToSvts": "Accords envoyés aux SVT",
+      "svtApproved": "{{name}} (SVT) : approuvé",
+      "svtRejected": "{{name}} (SVT) : rejeté · {{reason}}",
+      "svtExpired": "{{name}} (SVT) : pas de décision à temps",
+      "svtPending": "{{name}} (SVT)",
+      "ticketSent": "Ticket {{name}} envoyé aux deux parties (PDF)",
+      "agreementCancelled": "Accord {{name}} annulé"
+    },
+    "byTrader": {
+      "title": "Par trader · période",
+      "columns": {
+        "trader": "Trader",
+        "requests": "Demandes",
+        "concluded": "Conclues",
+        "nominal": "Nominal",
+        "completion": "Complétion"
+      },
+      "total": "Total",
+      "note": "Complétion : demandes publiées qui aboutissent à un accord approuvé par les deux SVT (brouillons exclus)."
+    }
+  }
+}

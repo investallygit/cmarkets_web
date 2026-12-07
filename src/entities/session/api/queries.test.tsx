@@ -23,6 +23,7 @@ const ME: MeDto = {
   verificationStatus: 'approved',
   modules: [],
   trialEndsAt: null,
+  preferences: { rfqMineOnly: false },
 }
 
 function renderUpdate(cached: MeDto) {

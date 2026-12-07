@@ -49,6 +49,8 @@ export const routes = {
   svt: '/svt',
   /** TRD: an SVT's trader links, their requests and limits (ROADMAP decision 16). */
   svtTraders: '/svt/traders',
+  /** RFQ ORG (screen 22c): the organisation's requests, under RFQ's tabs (ROADMAP step 72). */
+  rfqOrg: '/rfq/org',
   /** RFQ AGR (screen 23): the organisation's agreements, under RFQ's tabs (ROADMAP step 46). */
   rfqAgreements: '/rfq/agreements',
   /** AGR: the agreements that name an SVT's bank, in its menu (ROADMAP decision 16). */

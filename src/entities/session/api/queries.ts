@@ -63,6 +63,26 @@ export function useUpdateProfileFields() {
   })
 }
 
+/**
+ * PUT /me/preferences: what a screen remembers for the user on the server (RFQ ORG's "My RFQs
+ * only", step 72), shown at once and put back if the server refuses.
+ */
+export function useUpdatePreferences() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: meApi.updatePreferences,
+    onMutate: (preferences) => {
+      const before = queryClient.getQueryData<MeDto>(sessionKeys.me)
+      if (before) queryClient.setQueryData(sessionKeys.me, { ...before, preferences })
+      return before
+    },
+    onError: (_error, _preferences, before) => {
+      if (before) queryClient.setQueryData(sessionKeys.me, before)
+    },
+    onSuccess: (me) => queryClient.setQueryData(sessionKeys.me, me),
+  })
+}
+
 /** PUT /me/password: the current password, then the new one. */
 export function useChangePassword() {
   return useMutation({

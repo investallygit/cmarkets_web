@@ -619,13 +619,15 @@ what is still to do. The Data admin's and the Admin's screens are in
   New request's title bar, kept 24 hours; the server publishes only with the window's token
   (decisions 66 to 68). See [step 71](steps/step-71-rfq-drafts-and-confirmations.md).
 
-## RFQ ORG · Company requests (screen 22c): to do
+## RFQ ORG · Company requests (screen 22c): done
 
-- **To do in step 72 (seventh version)**: the RFQ's fourth tab, between Trading and Agreements:
-  every request of the organisation's traders with "My RFQs only", the indicators, the filters
-  and XLSX, the list live, each request's tracking from its entry to its SVTs' approvals with
-  Open in RFQ Trading, Duplicate and Agreements PDF, the table by trader; other traders' requests
-  and the CEO's view read only (decision 69). See [step 72](steps/step-72-rfq-company-requests.md).
+- **Built in step 72 (seventh version)**: the RFQ's tab between Trading and Agreements: every
+  request of the organisation's traders and the user's drafts, "My RFQs only" kept on the server,
+  the six indicators, the filters and XLSX, the list live with the amber bar on one's own, each
+  request's tracking from its entry to its SVTs' approvals and tickets, its agreements, Open in
+  RFQ Trading, Duplicate (a draft) and Agreements PDF, the table by trader with each completion;
+  other traders' requests and the CEO's view read only (decision 69). See
+  [step 72](steps/step-72-rfq-company-requests.md).
 
 ## RFQ AGR · Agreements (screen 23): done
 

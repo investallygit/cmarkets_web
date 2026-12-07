@@ -38,9 +38,10 @@ export function MyRequestPanel({ scope, selectedId, onSelect, onShown }: MyReque
   const describe = useDescribeCriteria()
   const list = useMyRfqs(scope)
   const requests = list.data ?? []
-  const shownId = requests.some((request) => request.id === selectedId)
-    ? selectedId
-    : (requests[0]?.id ?? null)
+  // A request picked elsewhere (RFQ ORG's "Open in RFQ Trading", step 72) shows even when it is
+  // not among the day's.
+  const listed = selectedId === null || requests.some((request) => request.id === selectedId)
+  const shownId = selectedId ?? requests[0]?.id ?? null
   const detail = useRfqRequest(shownId)
   const request = detail.data
   const organization = scope === 'organization'
@@ -77,7 +78,7 @@ export function MyRequestPanel({ scope, selectedId, onSelect, onShown }: MyReque
     >
       <QueryView query={list}>
         {() =>
-          requests.length === 0 ? (
+          shownId === null ? (
             <p className="p-2 font-sans text-data text-secondary">
               {organization
                 ? t('rfqTrading.myRequest.noneOrganization')
@@ -85,23 +86,37 @@ export function MyRequestPanel({ scope, selectedId, onSelect, onShown }: MyReque
             </p>
           ) : (
             <div className="flex min-h-0 flex-1 flex-col overflow-auto">
-              {(requests.length > 1 || organization) && (
+              {(requests.length > 1 || organization || !listed) && (
                 <div className="shrink-0 px-2 pt-2">
                   <Field label={t('rfqTrading.myRequest.choose')} inline>
                     <Select
                       value={shownId ?? ''}
                       onChange={onSelect}
-                      options={requests.map((summary) => ({
-                        value: summary.id,
-                        label: [
-                          shortNumber(summary.number),
-                          organization ? summary.requester.name : null,
-                          `${t(`rfqTrading.side.${summary.side}`)} ${formatFace(summary.faceAmount, locale)} ${summary.security?.code ?? (summary.criteria ? describe(summary.criteria).short : '')}`,
-                          t(`rfqTrading.requestStatus.${summary.status}`),
-                        ]
-                          .filter(Boolean)
-                          .join(' · '),
-                      }))}
+                      options={[
+                        ...(!listed && request?.id === shownId
+                          ? [
+                              {
+                                value: request.id,
+                                label: [
+                                  shortNumber(request.number),
+                                  `${t(`rfqTrading.side.${request.side}`)} ${formatFace(request.faceAmount, locale)} ${request.security?.code ?? (request.criteria ? describe(request.criteria).short : '')}`,
+                                  t(`rfqTrading.requestStatus.${request.status}`),
+                                ].join(' · '),
+                              },
+                            ]
+                          : []),
+                        ...requests.map((summary) => ({
+                          value: summary.id,
+                          label: [
+                            shortNumber(summary.number),
+                            organization ? summary.requester.name : null,
+                            `${t(`rfqTrading.side.${summary.side}`)} ${formatFace(summary.faceAmount, locale)} ${summary.security?.code ?? (summary.criteria ? describe(summary.criteria).short : '')}`,
+                            t(`rfqTrading.requestStatus.${summary.status}`),
+                          ]
+                            .filter(Boolean)
+                            .join(' · '),
+                        })),
+                      ]}
                     />
                   </Field>
                 </div>

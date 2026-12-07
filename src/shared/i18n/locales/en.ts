@@ -29,6 +29,7 @@ import rfqAgreements from './en/rfqAgreements.json'
 import rfqCompletion from './en/rfqCompletion.json'
 import rfqCriteria from './en/rfqCriteria.json'
 import rfqEntry from './en/rfqEntry.json'
+import rfqOrg from './en/rfqOrg.json'
 import subscriptions from './en/subscriptions.json'
 
 /**
@@ -61,6 +62,7 @@ const en = {
   ...rfqCompletion,
   ...rfqCriteria,
   ...rfqEntry,
+  ...rfqOrg,
   ...network,
   ...newsStudio,
   ...newsAdmin,
