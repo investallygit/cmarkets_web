@@ -23,6 +23,7 @@ export const rfqKeys = {
   request: (id: string) => ['rfq', 'request', id] as const,
   eligiblePreview: (query: RfqEligibleQuery) => ['rfq', 'eligible-preview', query] as const,
   eligible: (id: string) => ['rfq', 'eligible', id] as const,
+  drafts: () => ['rfq', 'drafts'] as const,
 }
 
 /** GET /rfq/setup: the BTA and OTA traded, the settlement dates, the minimum, the confirmed SVTs. */
@@ -110,23 +111,47 @@ export function useRfqRequest(id: string | null) {
 }
 
 /** Every RFQ query read again after the user's own change: the hub tells the others. */
-function useRefreshRfq() {
+export function useRefreshRfq() {
   const queryClient = useQueryClient()
   return () => void queryClient.invalidateQueries({ queryKey: rfqKeys.all })
 }
 
-/** POST /rfq: on the board at once. */
+/**
+ * POST /rfq/{id}/publish with window ②'s token (seventh version, ROADMAP decision 68): on the
+ * board at once; the key, one per window, makes a double click publish once.
+ */
 export function usePublishRfq() {
   const refresh = useRefreshRfq()
-  return useMutation({ mutationFn: rfqApi.publish, onSuccess: refresh })
+  return useMutation({
+    mutationFn: ({
+      id,
+      confirmationId,
+      key,
+    }: {
+      id: string
+      confirmationId: string
+      key: string
+    }) => rfqApi.publish(id, { confirmationId }, key),
+    onSuccess: refresh,
+  })
 }
 
-/** POST /rfq/{id}/confirm at the version shown: 409 "Selection changed" when it moved. */
+/**
+ * POST /rfq/{id}/confirm at the version shown: 409 "Selection changed" when it moved. The key,
+ * one per confirmation window, makes a double click confirm once.
+ */
 export function useConfirmRfq() {
   const refresh = useRefreshRfq()
   return useMutation({
-    mutationFn: ({ id, allocationVersion }: { id: string; allocationVersion: number }) =>
-      rfqApi.confirm(id, { allocationVersion }),
+    mutationFn: ({
+      id,
+      allocationVersion,
+      key,
+    }: {
+      id: string
+      allocationVersion: number
+      key: string
+    }) => rfqApi.confirm(id, { allocationVersion }, key),
     onSettled: refresh,
   })
 }
@@ -137,16 +162,17 @@ export function useCancelRfq() {
   return useMutation({ mutationFn: rfqApi.cancel, onSettled: refresh })
 }
 
-/** POST /rfq/{id}/responses */
+/** POST /rfq/{id}/responses, once per key (one per confirmation window). */
 export function useSendRfqAnswer() {
   const refresh = useRefreshRfq()
   return useMutation({
-    mutationFn: ({ id, input }: { id: string; input: RfqAnswerInput }) => rfqApi.answer(id, input),
+    mutationFn: ({ id, input, key }: { id: string; input: RfqAnswerInput; key: string }) =>
+      rfqApi.answer(id, input, key),
     onSuccess: refresh,
   })
 }
 
-/** PUT /rfq/{id}/responses/{responseId}: the price kept or bettered. */
+/** PUT /rfq/{id}/responses/{responseId}: the price kept or bettered, once per key. */
 export function useImproveRfqAnswer() {
   const refresh = useRefreshRfq()
   return useMutation({
@@ -154,11 +180,13 @@ export function useImproveRfqAnswer() {
       id,
       responseId,
       input,
+      key,
     }: {
       id: string
       responseId: string
       input: RfqAnswerInput
-    }) => rfqApi.improve(id, responseId, input),
+      key: string
+    }) => rfqApi.improve(id, responseId, input, key),
     onSuccess: refresh,
   })
 }

@@ -612,11 +612,12 @@ what is still to do. The Data admin's and the Admin's screens are in
   on or off: the board read only, New request, the answer form and My SVTs saying why ("Add an SVT
   to publish or answer", no organisation, the RFQ off); what trades answers 409 (decisions 62, 64
   and 65). See [step 70](steps/step-70-trader-full-menu.md).
-- **To do in step 71 (seventh version)**: New request kept as a draft; window ① when the trader
-  leaves during an entry (stay, keep as draft, discard), window ② before publishing, confirming a
-  selection and answering; Enter in a field publishes nothing; the server refuses a publication
-  without the window's token (decisions 66 to 68). See
-  [step 71](steps/step-71-rfq-drafts-and-confirmations.md).
+- **Built in step 71 (seventh version)**: New request is "in progress" from its first change;
+  window ① on any way out of RFQ Trading (stay, keep as draft, discard) and the browser's
+  question on closing; Enter submits nothing; "Publish request", "Send my answer", "Improve" and
+  "Confirm selection" open window ②, whose own button alone sends, once per key; the drafts in
+  New request's title bar, kept 24 hours; the server publishes only with the window's token
+  (decisions 66 to 68). See [step 71](steps/step-71-rfq-drafts-and-confirmations.md).
 
 ## RFQ ORG · Company requests (screen 22c): to do
 

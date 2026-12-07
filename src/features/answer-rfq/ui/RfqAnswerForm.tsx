@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   answerSide,
@@ -8,9 +8,7 @@ import {
   quotedValue,
   RESPONSE_TONES,
   tradingClosedNote,
-  useImproveRfqAnswer,
   useRfqPricing,
-  useSendRfqAnswer,
   useServerNow,
 } from '@/entities/rfq'
 import { isApiError } from '@/shared/api'
@@ -27,7 +25,8 @@ import { Button } from '@/shared/ui/form/Button'
 import { Field } from '@/shared/ui/form/Field'
 import { NumberInput } from '@/shared/ui/form/NumberInput'
 import { Select } from '@/shared/ui/form/Select'
-import { toast } from '@/shared/ui/toast'
+import { useAnswerWindow } from '../model/useAnswerWindow'
+import { AnswerWindow } from './AnswerWindow'
 import { CriteriaAnswerForm } from './CriteriaAnswerForm'
 import { WithdrawAnswerButton } from './WithdrawAnswerButton'
 
@@ -80,8 +79,8 @@ function SecurityAnswerForm({
   const format = useFormat()
   const locale = useLocale()
   const now = useServerNow()
-  const send = useSendRfqAnswer()
-  const improve = useImproveRfqAnswer()
+  const [submitted, setSubmitted] = useState(false)
+  const answer = useAnswerWindow(request, () => setSubmitted(false))
   const mine = request.myResponse
   const inForce = mine !== null && (mine.status === 'sent' || mine.status === 'improved')
   const live = inForce && Date.parse(mine.validUntil) > now
@@ -97,7 +96,6 @@ function SecurityAnswerForm({
     const minutes = mine ? Math.round(mine.validitySeconds / 60) : 5
     return String(VALIDITIES.find((choice) => choice >= minutes) ?? 30)
   })
-  const [submitted, setSubmitted] = useState(false)
 
   const typed = useDebouncedValue(value, 300)
   const pricing = useRfqPricing({
@@ -126,8 +124,8 @@ function SecurityAnswerForm({
     quantity < least ||
     quantity > request.faceAmount ||
     !Number.isInteger(quantity)
-  const pending = send.isPending || improve.isPending
-  const error = send.error ?? improve.error
+  const pending = answer.busy
+  const error = answer.error
   const serverErrors = isApiError(error, 400) ? error.problem.errors : undefined
   const valueError =
     (submitted && (value === null || value <= 0)
@@ -142,34 +140,57 @@ function SecurityAnswerForm({
       : undefined) ?? serverErrors?.quantity?.[0]
   const otherError = error && !isApiError(error, 400) ? error.message : undefined
 
-  const submit = (event: FormEvent) => {
-    event.preventDefault()
-    setSubmitted(true)
-    if (blocked || value === null || value <= 0 || quantityInvalid || !svtId) return
-    const input = { value, quantity: quantity!, svtId, validitySeconds: Number(validity) * 60 }
-    const done = (key: 'sent' | 'improved') => () => {
-      toast.success(t(`rfqTrading.answer.${key}`, { number: request.number }))
-      setSubmitted(false)
-    }
-    if (live && mine)
-      improve.mutate(
-        { id: request.id, responseId: mine.id, input },
-        { onSuccess: done('improved') },
-      )
-    else send.mutate({ id: request.id, input }, { onSuccess: done('sent') })
-  }
-
   const quoted = request.quoteType
   const label = (type: RfqQuoteType, withSide: boolean) =>
     withSide ? t(`rfqTrading.answer.${type}`, { side: ownSide }) : t(`rfqTrading.quoteType.${type}`)
+  const shown = (type: RfqQuoteType, amount: number) =>
+    type === 'price'
+      ? formatQuote(amount, locale)
+      : `${format.number(amount, quoteDecimals(amount))}%`
+
+  // "Send my answer" sends nothing: window ② shows the answer, its own button sends it.
+  const check = () => {
+    setSubmitted(true)
+    if (blocked || value === null || value <= 0 || quantityInvalid || !svtId) return
+    const svt = svts.find((candidate) => candidate.id === svtId)
+    answer.open({
+      input: { value, quantity: quantity!, svtId, validitySeconds: Number(validity) * 60 },
+      responseId: live && mine ? mine.id : null,
+      rows: [
+        { label: t('rfqEntry.answer.request'), value: request.number },
+        {
+          label: t('rfqEntry.answer.security'),
+          value: request.security?.code ?? '',
+          tone: 'accent',
+        },
+        { label: t(`rfqEntry.answer.${quoted}`), value: shown(quoted, value) },
+        ...(workedOut !== null
+          ? [
+              {
+                label: t(`rfqEntry.answer.${WORKED_OUT[quoted]}`),
+                value: shown(WORKED_OUT[quoted], workedOut),
+              },
+            ]
+          : []),
+        { label: t('rfqEntry.answer.quantity'), value: `${format.number(quantity!, 0)} XAF` },
+        { label: t('rfqEntry.answer.svt'), value: svt ? `${svt.name} (SVT)` : '' },
+        {
+          label: t('rfqEntry.answer.validity'),
+          value: t('rfqTrading.newRequest.minutes', { count: Number(validity) }),
+        },
+      ],
+    })
+  }
 
   return (
     <form
       className="flex flex-col gap-2 border-t p-2"
-      onSubmit={submit}
+      // Enter in a field sends nothing (screen 22c, point 1): window ②'s button alone does.
+      onSubmit={(event) => event.preventDefault()}
       noValidate
       aria-label={t('rfqTrading.answer.formLabel', { number: request.number })}
     >
+      <AnswerWindow answer={answer} />
       <h3 className="font-sans text-label font-semibold tracking-title text-accent-amber uppercase">
         {t('rfqTrading.answer.title', {
           number: request.number,
@@ -260,7 +281,7 @@ function SecurityAnswerForm({
         </p>
       )}
       <div className="flex flex-wrap items-center gap-2">
-        <Button type="submit" variant="primary" busy={pending} disabled={blocked}>
+        <Button variant="primary" busy={pending} disabled={blocked} onClick={check}>
           {live ? t('rfqTrading.answer.improve') : t('rfqTrading.answer.send')}
         </Button>
         {live && mine && confirmable && (

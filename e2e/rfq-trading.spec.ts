@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test'
 import { panel } from './msg.js'
 import { expect, test } from './people.js'
+import { confirmInWindow } from './rfqWindows.js'
 
 // The RFQ's trading (screen 22), ROADMAP step 44, on the demo's day: T. Bekale (Bank C) publishes,
 // B. Ngoma (Pension fund G) answers on the board through Bank E and improves his price, T. Bekale
@@ -51,7 +52,12 @@ test('T. Bekale publishes, B. Ngoma answers on the board and improves, T. Bekale
     'Bank D (SVT)',
   )
   await expect(form).toContainText(/CMarket curve reference\s*\d+\.\d{2,4} · \d+\.\d\d%/)
+  // Window ② first (seventh version): the request as it will be published, who will see it.
   await form.getByRole('button', { name: 'Publish request' }).click()
+  await expect(page.getByRole('dialog')).toContainText(
+    /Nominal requested\s*300,000,000 XAF[\s\S]*Visible to\s*\d+ traders? from \d+ organisations?/,
+  )
+  await confirmInWindow(page, 'Publish request')
   const toast = page.getByText(/RFQ-\d{6}-\d{4} published: on the board for 10 min\./)
   await expect(toast).toBeVisible()
   const number = /RFQ-\d{6}-\d{4}/.exec((await toast.textContent()) ?? '')![0]
@@ -78,6 +84,7 @@ test('T. Bekale publishes, B. Ngoma answers on the board and improves, T. Bekale
   await expect(answer.getByRole('textbox', { name: 'Rendement' })).toHaveValue(/\d+,\d{4}/)
   await answer.getByRole('textbox', { name: /^Quantité/ }).fill('300000000')
   await answer.getByRole('button', { name: 'Envoyer ma réponse' }).click()
+  await confirmInWindow(ngoma, 'Envoyer ma réponse')
   await expect(ngoma.getByText(`Réponse envoyée à ${number}.`)).toBeVisible()
   await expect(row).toContainText('Envoyée')
 
@@ -92,11 +99,13 @@ test('T. Bekale publishes, B. Ngoma answers on the board and improves, T. Bekale
   // A better price: the selection follows.
   await answer.getByRole('textbox', { name: 'Prix pied de coupon (vente)' }).fill('100,15')
   await answer.getByRole('button', { name: 'Améliorer' }).click()
+  await confirmInWindow(ngoma, 'Améliorer ma réponse')
   await expect(ngoma.getByText(`Réponse à ${number} améliorée.`)).toBeVisible()
   await expect(mine).toContainText(/weighted average price 100\.15/)
 
   // The selection confirmed: an agreement awaiting both SVTs.
   await mine.getByRole('button', { name: 'Confirm selection (1 agreement)' }).click()
+  await confirmInWindow(page, 'Confirm selection')
   await expect(page.getByText(`${number} confirmed: its agreement awaits the SVTs.`)).toBeVisible()
   await expect(mine).toContainText(/Confirmed at \d\d:\d\d/)
   await expect(

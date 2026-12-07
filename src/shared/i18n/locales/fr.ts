@@ -28,6 +28,7 @@ import rfqReports from './fr/rfqReports.json'
 import rfqAgreements from './fr/rfqAgreements.json'
 import rfqCompletion from './fr/rfqCompletion.json'
 import rfqCriteria from './fr/rfqCriteria.json'
+import rfqEntry from './fr/rfqEntry.json'
 import subscriptions from './fr/subscriptions.json'
 
 /** The French strings: the same area files as en.ts, in ./fr. */
@@ -55,6 +56,7 @@ const fr = {
   ...rfqAgreements,
   ...rfqCompletion,
   ...rfqCriteria,
+  ...rfqEntry,
   ...network,
   ...newsStudio,
   ...newsAdmin,

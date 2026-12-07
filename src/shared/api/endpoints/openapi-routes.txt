@@ -404,11 +404,15 @@ GET /reports/{jobId}
 GET /reports/{jobId}/file
 GET /research-images/{id}
 POST /rfq
+DELETE /rfq/{id}
 GET /rfq/{id}
+PUT /rfq/{id}
 GET /rfq/{id}/allocation
 POST /rfq/{id}/cancel
 POST /rfq/{id}/confirm
+POST /rfq/{id}/confirmation
 GET /rfq/{id}/eligible-securities
+POST /rfq/{id}/publish
 POST /rfq/{id}/responses
 DELETE /rfq/{id}/responses/{responseId}
 PUT /rfq/{id}/responses/{responseId}
@@ -430,6 +434,7 @@ GET /rfq/daily-reports/{date}
 POST /rfq/daily-reports/{date}/send
 GET /rfq/daily-reports/{date}/summary.pdf
 GET /rfq/daily-reports/{date}/transactions.xlsx
+GET /rfq/drafts
 GET /rfq/eligible-securities
 GET /rfq/mine
 GET /rfq/participants/{orgId}/completion

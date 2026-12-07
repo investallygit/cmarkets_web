@@ -1,5 +1,5 @@
 import { clsx } from 'clsx'
-import { useState, type FormEvent } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   countryCode3,
@@ -10,10 +10,8 @@ import {
   RESPONSE_TONES,
   tradingClosedNote,
   useDescribeCriteria,
-  useImproveRfqAnswer,
   useRfqPricing,
   useRfqRequestEligible,
-  useSendRfqAnswer,
   useServerNow,
 } from '@/entities/rfq'
 import { isApiError } from '@/shared/api'
@@ -30,7 +28,8 @@ import { Button } from '@/shared/ui/form/Button'
 import { Field } from '@/shared/ui/form/Field'
 import { NumberInput } from '@/shared/ui/form/NumberInput'
 import { Select } from '@/shared/ui/form/Select'
-import { toast } from '@/shared/ui/toast'
+import { useAnswerWindow } from '../model/useAnswerWindow'
+import { AnswerWindow } from './AnswerWindow'
 import { WithdrawAnswerButton } from './WithdrawAnswerButton'
 
 /** How long an answer stays firm, in minutes (1 to 40: the request's life). */
@@ -63,8 +62,8 @@ export function CriteriaAnswerForm({
   const locale = useLocale()
   const describe = useDescribeCriteria()
   const now = useServerNow()
-  const send = useSendRfqAnswer()
-  const improve = useImproveRfqAnswer()
+  const [submitted, setSubmitted] = useState(false)
+  const answer = useAnswerWindow(request, () => setSubmitted(false))
   const eligible = useRfqRequestEligible(request.id)
   const list = eligible.data ?? []
   const mine = request.myResponse
@@ -84,7 +83,6 @@ export function CriteriaAnswerForm({
     const minutes = mine ? Math.round(mine.validitySeconds / 60) : 2
     return String(VALIDITIES.find((choice) => choice >= minutes) ?? 30)
   })
-  const [submitted, setSubmitted] = useState(false)
 
   const typed = useDebouncedValue(value, 300)
   const pricing = useRfqPricing(
@@ -114,8 +112,8 @@ export function CriteriaAnswerForm({
     quantity < least ||
     quantity > request.faceAmount ||
     !Number.isInteger(quantity)
-  const pending = send.isPending || improve.isPending
-  const error = send.error ?? improve.error
+  const pending = answer.busy
+  const error = answer.error
   const serverErrors = isApiError(error, 400) ? error.problem.errors : undefined
   const valueError =
     (submitted && (value === null || value <= 0)
@@ -133,27 +131,40 @@ export function CriteriaAnswerForm({
       : undefined) ?? serverErrors?.quantity?.[0]
   const otherError = error && !isApiError(error, 400) ? error.message : undefined
 
-  const submit = (event: FormEvent) => {
-    event.preventDefault()
+  // "Send my answer" sends nothing: window ② shows the answer, its own button sends it.
+  const confirm = () => {
     setSubmitted(true)
     if (blocked || !offered || value === null || value <= 0 || quantityInvalid || !svtId) return
-    const input = {
-      securityId: offered.security.id,
-      value,
-      quantity: quantity!,
-      svtId,
-      validitySeconds: Number(validity) * 60,
-    }
-    const done = (key: 'sent' | 'improved') => () => {
-      toast.success(t(`rfqTrading.answer.${key}`, { number: request.number }))
-      setSubmitted(false)
-    }
-    if (live && mine)
-      improve.mutate(
-        { id: request.id, responseId: mine.id, input },
-        { onSuccess: done('improved') },
-      )
-    else send.mutate({ id: request.id, input }, { onSuccess: done('sent') })
+    const svt = svts.find((candidate) => candidate.id === svtId)
+    answer.open({
+      input: {
+        securityId: offered.security.id,
+        value,
+        quantity: quantity!,
+        svtId,
+        validitySeconds: Number(validity) * 60,
+      },
+      responseId: live && mine ? mine.id : null,
+      rows: [
+        { label: t('rfqEntry.answer.request'), value: request.number },
+        { label: t('rfqEntry.answer.security'), value: offered.security.code, tone: 'accent' },
+        bill
+          ? {
+              label: t('rfqEntry.answer.rate'),
+              value: `${format.number(value, quoteDecimals(value))}%`,
+            }
+          : { label: t('rfqEntry.answer.price'), value: formatQuote(value, locale) },
+        ...(yieldPct !== null && yieldPct !== undefined
+          ? [{ label: t('rfqEntry.answer.yield'), value: `${format.number(yieldPct, 2)}%` }]
+          : []),
+        { label: t('rfqEntry.answer.quantity'), value: `${format.number(quantity!, 0)} XAF` },
+        { label: t('rfqEntry.answer.svt'), value: svt ? `${svt.name} (SVT)` : '' },
+        {
+          label: t('rfqEntry.answer.validity'),
+          value: t('rfqTrading.newRequest.minutes', { count: Number(validity) }),
+        },
+      ],
+    })
   }
 
   const check = (ok: boolean | null, text: string) =>
@@ -168,10 +179,12 @@ export function CriteriaAnswerForm({
   return (
     <form
       className="flex flex-col gap-2 border-t p-2"
-      onSubmit={submit}
+      // Enter in a field sends nothing (screen 22c, point 1): window ②'s button alone does.
+      onSubmit={(event) => event.preventDefault()}
       noValidate
       aria-label={t('rfqTrading.answer.formLabel', { number: request.number })}
     >
+      <AnswerWindow answer={answer} />
       <h3 className="font-sans text-label font-semibold tracking-title text-accent-amber uppercase">
         {t('rfqCriteria.answer.title', {
           number: request.number,
@@ -307,7 +320,7 @@ export function CriteriaAnswerForm({
         </p>
       )}
       <div className="flex flex-wrap items-center gap-2">
-        <Button type="submit" variant="primary" busy={pending} disabled={blocked}>
+        <Button variant="primary" busy={pending} disabled={blocked} onClick={confirm}>
           {live ? t('rfqTrading.answer.improve') : t('rfqTrading.answer.send')}
         </Button>
         {live && mine && confirmable && (

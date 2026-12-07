@@ -54,6 +54,8 @@ interface CommonOptions {
   anonymous?: boolean
   /** Sent through even if the page goes away meanwhile (client.ts). */
   keepalive?: boolean
+  /** The action's `Idempotency-Key` (client.ts). */
+  idempotencyKey?: string
 }
 
 /** Options of a call: `params` exactly when the path has parameters. */

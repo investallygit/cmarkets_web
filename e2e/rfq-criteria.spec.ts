@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test'
 import { panel } from './msg.js'
 import { expect, test } from './people.js'
+import { confirmInWindow } from './rfqWindows.js'
 
 // A request by criteria (screen 22, sixth version), ROADMAP step 61: T. Bekale (Bank C) buys an
 // amount within criteria, the eligible securities beside it in the place of "My SVTs"; B. Ngoma
@@ -55,6 +56,7 @@ test('T. Bekale buys by criteria, B. Ngoma offers an eligible security, T. Bekal
   // Highest yield first; none under the minimum nor past the maximum.
   await form.getByRole('combobox', { name: 'Request duration' }).selectOption('10')
   await form.getByRole('button', { name: 'Publish request' }).click()
+  await confirmInWindow(page, 'Publish request')
   const toast = page.getByText(/RFQ-\d{6}-\d{4} published: on the board for 10 min\./)
   await expect(toast).toBeVisible()
   const number = /RFQ-\d{6}-\d{4}/.exec((await toast.textContent()) ?? '')![0]
@@ -91,9 +93,11 @@ test('T. Bekale buys by criteria, B. Ngoma offers an eligible security, T. Bekal
   const checks = answer.getByRole('list', { name: 'Contrôle des critères' })
   await expect(checks).toContainText(/✗ Rendement calculé : -?\d+,\d\d % < 6,00 %/)
   await answer.getByRole('button', { name: 'Envoyer ma réponse' }).click()
+  await confirmInWindow(ngoma, 'Envoyer ma réponse')
   await expect(answer).toContainText(
     /Le rendement, -?\d+,\d\d %, est inférieur au minimum de 6,00 %\./,
   )
+  await ngoma.getByRole('dialog').getByRole('button', { name: 'Modifier ma réponse' }).click()
 
   // A price that meets it: the three checks in green, the answer sent.
   await value.fill(bill ? '9' : '92')
@@ -101,6 +105,7 @@ test('T. Bekale buys by criteria, B. Ngoma offers an eligible security, T. Bekal
   await expect(checks).toContainText(/✓ Maturité résiduelle : \d+,\d\d ans ≤ 3,00 ans/)
   await expect(checks).toContainText(/✓ Pays : .+, accepté/)
   await answer.getByRole('button', { name: 'Envoyer ma réponse' }).click()
+  await confirmInWindow(ngoma, 'Envoyer ma réponse')
   await expect(ngoma.getByText(`Réponse envoyée à ${number}.`)).toBeVisible()
 
   // T. Bekale sees it ranked with its security and yield, the selection's averages, and confirms.
@@ -114,6 +119,7 @@ test('T. Bekale buys by criteria, B. Ngoma offers an eligible security, T. Bekal
     /Selection: 400\sM \/ 400\sM · 1 agreement on 1 security · average yield \d+\.\d\d% · average maturity \d+\.\d yrs/,
   )
   await mine.getByRole('button', { name: 'Confirm selection (1 agreement)' }).click()
+  await confirmInWindow(page, 'Confirm selection')
   await expect(page.getByText(`${number} confirmed: its agreement awaits the SVTs.`)).toBeVisible()
   await expect(
     mine.getByRole('region', { name: 'Agreements' }).getByRole('row', { name: /B\. Ngoma/ }),

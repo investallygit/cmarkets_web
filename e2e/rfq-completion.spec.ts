@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test'
 import { panel } from './msg.js'
 import { expect, test } from './people.js'
+import { confirmInWindow } from './rfqWindows.js'
 
 // The completion ratio (screen 22, sixth version), ROADMAP step 62: T. Bekale reads "My
 // completion" in the blotter, opens its detail and disputes a failure; its request asks a
@@ -55,6 +56,7 @@ test('T. Bekale disputes a failure, its threshold keeps B. Ngoma out, the Admin 
   await form.getByRole('textbox', { name: 'Face amount requested (XAF)' }).fill('300000000')
   await form.getByRole('textbox', { name: /^Minimum responder completion/ }).fill('99')
   await form.getByRole('button', { name: 'Publish request' }).click()
+  await confirmInWindow(page, 'Publish request')
   const toast = page.getByText(/RFQ-\d{6}-\d{4} published/)
   await expect(toast).toBeVisible()
   const request = /RFQ-\d{6}-\d{4}/.exec((await toast.textContent()) ?? '')![0]

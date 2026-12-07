@@ -1,5 +1,4 @@
 import { useCallback, useState } from 'react'
-import { useSearchParams } from 'react-router'
 import { useCurrentUser, useHasPermission } from '@/entities/session'
 import type { RfqEligibleQuery, RfqRequestDto } from '@/shared/api/contracts'
 import { ScreenWorkspace } from '@/features/workspace-layout'
@@ -19,7 +18,7 @@ import { RFQ_LAYOUT, RFQ_READER_LAYOUT } from '../config/layout'
  * automatic selection, the board of the other organisations' requests with the answer form, the
  * SVTs it trades through (ROADMAP step 43) and the day's blotter (step 44). Its CEO reads the
  * organisation's requests and blotter. "Request a price (RFQ)" on BS or a bond's profile opens it
- * with the security (`?security=`). A request by criteria (sixth version) shows its eligible
+ * with the security (`?security=`), a draft with `?draft=` (seventh version). A request by criteria (sixth version) shows its eligible
  * securities in the place of "My SVTs": the new request's preview while its criteria are entered,
  * the request's own list once it is shown in "My request" or picked on the board. The blotter's
  * "My completion" opens the ratio's detail (ROADMAP step 62): the trader's own, its CEO's
@@ -30,7 +29,6 @@ export function RfqPage() {
   const user = useCurrentUser()
   const [completionOpen, setCompletionOpen] = useState(false)
   const showCompletion = () => setCompletionOpen(true)
-  const [params] = useSearchParams()
   // The request "My request" shows: the one just published, or one picked; the page holds it.
   const [selectedId, setSelectedId] = useState<string | null>(null)
   // Whose eligible securities take the place of "My SVTs": the last request by criteria in view.
@@ -58,7 +56,6 @@ export function RfqPage() {
     ? {
         newRequest: (
           <NewRequestPanel
-            initialSecurityId={params.get('security')}
             onPublished={(request) => {
               setSelectedId(request.id)
               showCriteria(request, false)

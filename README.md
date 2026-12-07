@@ -108,7 +108,7 @@ before upload.
 | 35 · Sovereign debt (DEBT)                                                | Done; outstanding, schedule, comparison, ratings behind ADMCFG |
 | 32 · Event calendar (CAL), calendar alerts                                | Done; nine types, agenda by day, ICS, calendar alerts, CORR    |
 | Every Trader's full menu (seventh version), plans of the Admin's accounts | Done; the RFQ read only without an SVT, no 403                 |
-| 22c · RFQ drafts and the two confirmation windows                         | To do (step 71)                                                |
+| 22c · RFQ drafts and the two confirmation windows                         | Done                                                           |
 | 22c · Company RFQ requests (RFQ ORG)                                      | To do (step 72)                                                |
 | 15, 19 · The ETFs' prices in XAF, the currency in brackets                | To do (step 73)                                                |
 | 36, 37 · Financial analysis of a company and of a bank (FA)               | To do (steps 75 and 76)                                        |

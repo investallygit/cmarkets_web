@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ReactNode } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -52,7 +52,12 @@ describe('the requester’s buttons (RFQ)', () => {
     const success = vi.spyOn(toast, 'success')
     const { user, readAgainByTheHub } = renderScreen(<ConfirmSelectionButton request={request} />)
 
+    // The button opens window ② (seventh version): only its own button confirms, with a key.
     await user.click(screen.getByRole('button', { name: 'Confirm selection (1 agreement)' }))
+    expect(rfqApi.confirm).not.toHaveBeenCalled()
+    await user.click(
+      within(screen.getByRole('dialog')).getByRole('button', { name: 'Confirm selection' }),
+    )
     readAgainByTheHub()
     held.answer()
 
@@ -61,6 +66,23 @@ describe('the requester’s buttons (RFQ)', () => {
         'RFQ-261118-0010 confirmed: its agreement awaits the SVTs.',
       ),
     )
+    expect(rfqApi.confirm).toHaveBeenCalledWith(
+      'rfq-1',
+      { allocationVersion: 4 },
+      expect.stringMatching(/^[0-9a-f-]{36}$/),
+    )
+  })
+
+  it('goes back from window ② with Escape, nothing sent', async () => {
+    vi.spyOn(rfqApi, 'confirm')
+    const { user } = renderScreen(<ConfirmSelectionButton request={request} />)
+
+    await user.click(screen.getByRole('button', { name: 'Confirm selection (1 agreement)' }))
+    // Escape: jsdom does not turn it into the dialog's cancel event.
+    fireEvent(screen.getByRole('dialog'), new Event('cancel', { cancelable: true }))
+
+    expect(screen.queryByRole('button', { name: 'Confirm selection' })).toBeNull()
+    expect(rfqApi.confirm).not.toHaveBeenCalled()
   })
 
   it('says the request is cancelled when the hub’s event took the button away first', async () => {

@@ -1,26 +1,31 @@
 import { clsx } from 'clsx'
-import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   criteriaQuery,
+  draftInputOf,
+  DURATIONS,
+  entryOfDraft,
   formatQuote,
+  newEntry,
   tradingClosedNote,
-  usePublishRfq,
+  useDiscardRfqDraft,
+  useOpenRfqConfirmation,
   useRfqEligiblePreview,
   useRfqPricing,
-  type CriteriaDraft,
+  useSaveRfqDraft,
+  type RfqEntry,
   type RfqPricingQuery,
 } from '@/entities/rfq'
 import { isApiError } from '@/shared/api'
 import type {
+  RfqDraftDto,
   RfqEligibleQuery,
-  RfqMode,
-  RfqQuoteType,
   RfqRequestDto,
   RfqSetupDto,
-  RfqSide,
 } from '@/shared/api/contracts'
 import { useFormat, useLocale } from '@/shared/i18n'
+import { newIdempotencyKey } from '@/shared/lib/idempotencyKey'
 import { useDebouncedValue } from '@/shared/lib/useDebouncedValue'
 import { Button } from '@/shared/ui/form/Button'
 import { Checkbox } from '@/shared/ui/form/Checkbox'
@@ -30,134 +35,136 @@ import { SegmentedControl } from '@/shared/ui/form/SegmentedControl'
 import { Select } from '@/shared/ui/form/Select'
 import { toast } from '@/shared/ui/toast'
 import { CriteriaFields } from './CriteriaFields'
-
-/** "Request duration (1 to 30 minutes)". */
-const DURATIONS = [1, 2, 3, 5, 10, 15, 20, 30] as const
+import { EntryLeaveGuard } from './EntryLeaveGuard'
+import { PublishWindow, type PublishWindowState } from './PublishWindow'
 
 interface NewRfqFormProps {
   setup: RfqSetupDto
   /** A security to start from: "Request a price (RFQ)" on BS or a bond's profile. */
   initialSecurityId?: string | null
+  /** A draft to go on with (seventh version): its fields, its entry's start. */
+  draft?: RfqDraftDto | null
   onPublished: (request: RfqRequestDto) => void
+  /** The draft the form went on with was discarded: the panel starts a new request. */
+  onDiscarded?: () => void
   /** By criteria, the preview's question as the criteria change (the page shows its list); null otherwise. */
   onCriteriaChange?: (query: RfqEligibleQuery | null) => void
 }
 
-const NO_CRITERIA: CriteriaDraft = {
-  minYield: null,
-  maxMaturityYears: null,
-  countries: [],
-  securityTypes: [],
-}
-
 /**
- * Screen 22's "New request" (spec section 9; API POST /rfq): a BTA or an OTA of the list, buy or
- * sell, the face amount, how the answers quote (a BTA in rate, an OTA in clean price or yield), the
- * agreed delivery-versus-payment date among the BEAC's business days, 1 to 30 minutes, one of the
+ * Screen 22's "New request" (spec section 9): a BTA or an OTA of the list, buy or sell, the face
+ * amount, how the answers quote (a BTA in rate, an OTA in clean price or yield), the agreed
+ * delivery-versus-payment date among the BEAC's business days, 1 to 30 minutes, one of the
  * trader's confirmed SVTs, anonymous or not; the CMarket curve's reference for the security at
- * that date. Without a confirmed SVT, outside an organisation or while the RFQ is off, the trader
- * reads the board only, New request saying why (ROADMAP decisions 64 and 65). By criteria (sixth
- * version, ROADMAP decision 49): a purchase of the amount alone, its criteria optional, the
- * securities they accept counted as they change; none, and the request is not published.
+ * that date. By criteria (sixth version, ROADMAP decision 49): a purchase of the amount alone, its
+ * criteria optional, the securities they accept counted as they change. Without a confirmed SVT,
+ * outside an organisation or while the RFQ is off, it says why (ROADMAP decisions 64 and 65).
+ *
+ * Nothing here publishes (seventh version, screen 22c; ROADMAP decisions 66 to 68): the first
+ * change starts the entry, which window ① guards; Enter in a field submits nothing; "Publish
+ * request" saves the entry as a draft and opens window ②, whose own button alone publishes.
  */
 export function NewRfqForm({
   setup,
   initialSecurityId,
+  draft,
   onPublished,
+  onDiscarded,
   onCriteriaChange,
 }: NewRfqFormProps) {
   const { t } = useTranslation()
   const format = useFormat()
   const locale = useLocale()
-  const publish = usePublishRfq()
-  const first =
-    setup.securities.find((security) => security.id === initialSecurityId) ?? setup.securities[0]
-  const [securityId, setSecurityId] = useState(first?.id ?? '')
-  const [side, setSide] = useState<RfqSide>('buy')
-  const [faceAmount, setFaceAmount] = useState<number | null>(null)
-  const [quoteType, setQuoteType] = useState<RfqQuoteType>(first?.quoteTypes[0] ?? 'price')
-  const [settlementDate, setSettlementDate] = useState(setup.settlementDates[0] ?? '')
-  const [duration, setDuration] = useState('5')
-  const [svtId, setSvtId] = useState(setup.svts[0]?.id ?? '')
-  const [anonymous, setAnonymous] = useState(true)
-  // The requester's filter on the responders (sixth version, ROADMAP decision 53).
-  const [minCompletion, setMinCompletion] = useState<number | null>(null)
-  const [excludeNewcomers, setExcludeNewcomers] = useState(false)
+  const save = useSaveRfqDraft()
+  const discard = useDiscardRfqDraft()
+  const confirmation = useOpenRfqConfirmation()
+  const [entry, setEntry] = useState<RfqEntry>(() =>
+    draft ? entryOfDraft(draft, setup) : newEntry(setup, initialSecurityId),
+  )
+  // The entry is in progress from its first change, or from its draft's.
+  const [startedAt, setStartedAt] = useState<Date | null>(() =>
+    draft ? new Date(draft.entryStartedAt) : null,
+  )
+  const [draftId, setDraftId] = useState<string | null>(draft?.id ?? null)
+  const [keptUntil, setKeptUntil] = useState<string | null>(draft?.expiresAt ?? null)
   const [submitted, setSubmitted] = useState(false)
-  const [mode, setMode] = useState<RfqMode>('security')
-  const [criteria, setCriteria] = useState<CriteriaDraft>(NO_CRITERIA)
-  const byCriteria = mode === 'criteria'
+  const [publication, setPublication] = useState<PublishWindowState | null>(null)
+  const update = (change: Partial<RfqEntry>) => {
+    setEntry((current) => ({ ...current, ...change }))
+    setStartedAt((current) => current ?? new Date())
+  }
+  const byCriteria = entry.mode === 'criteria'
 
   // By criteria, the securities the criteria accept now, asked again a moment after a change.
-  const typedCriteria = useDebouncedValue(criteria, 300)
+  const typedCriteria = useDebouncedValue(entry.criteria, 300)
   const preview = useMemo(
-    () => (byCriteria && settlementDate ? criteriaQuery(typedCriteria, settlementDate) : null),
-    [byCriteria, settlementDate, typedCriteria],
+    () =>
+      byCriteria && entry.settlementDate
+        ? criteriaQuery(typedCriteria, entry.settlementDate)
+        : null,
+    [byCriteria, entry.settlementDate, typedCriteria],
   )
   const eligible = useRfqEligiblePreview(preview)
   const eligibleCount = eligible.data?.length ?? null
   useEffect(() => onCriteriaChange?.(preview), [onCriteriaChange, preview])
 
-  const security = setup.securities.find((candidate) => candidate.id === securityId)
+  const security = setup.securities.find((candidate) => candidate.id === entry.securityId)
   const pricingQuery: RfqPricingQuery | null =
-    securityId && settlementDate && mode === 'security' ? { securityId, settlementDate } : null
+    entry.securityId && entry.settlementDate && !byCriteria
+      ? { securityId: entry.securityId, settlementDate: entry.settlementDate }
+      : null
   const pricing = useRfqPricing(pricingQuery)
   const reference = pricing.data?.reference
 
   const minimum = setup.minimumTradingAmount
-  const faceInvalid = faceAmount === null || faceAmount < minimum || !Number.isInteger(faceAmount)
-  const serverErrors = isApiError(publish.error, 400) ? publish.error.problem.errors : undefined
+  const face = entry.faceAmount
+  const faceInvalid = face === null || face < minimum || !Number.isInteger(face)
+  const refused = confirmation.error ?? save.error
+  const serverErrors = isApiError(refused, 400) ? refused.problem.errors : undefined
   const faceError =
     (submitted && faceInvalid
       ? t('rfqTrading.newRequest.errors.faceAmount', { minimum: format.number(minimum, 0) })
       : undefined) ?? serverErrors?.faceAmount?.[0]
-  const otherError =
-    publish.error && !isApiError(publish.error, 400) ? publish.error.message : undefined
+  const otherError = refused && !isApiError(refused, 400) ? refused.message : undefined
+  const completion = entry.minCompletion
   const completionInvalid =
-    minCompletion !== null &&
-    (minCompletion < 1 || minCompletion > 100 || !Number.isInteger(minCompletion))
+    completion !== null && (completion < 1 || completion > 100 || !Number.isInteger(completion))
   const completionError =
     (submitted && completionInvalid ? t('rfqCompletion.newRequest.invalid') : undefined) ??
     serverErrors?.minResponderCompletion?.[0]
 
   const chooseSecurity = (id: string) => {
-    setSecurityId(id)
     const next = setup.securities.find((candidate) => candidate.id === id)
-    if (next && !next.quoteTypes.includes(quoteType)) setQuoteType(next.quoteTypes[0] ?? 'price')
+    update({
+      securityId: id,
+      ...(next && !next.quoteTypes.includes(entry.quoteType)
+        ? { quoteType: next.quoteTypes[0] ?? 'price' }
+        : {}),
+    })
   }
 
-  const submit = (event: FormEvent) => {
-    event.preventDefault()
+  // "Publish request" sends nothing: the entry saved as a draft, window ② opens on its summary.
+  const openWindow = async () => {
     setSubmitted(true)
-    if (faceInvalid || (!byCriteria && !security) || !svtId || !settlementDate) return
-    if (byCriteria && eligibleCount === 0) return
-    if (completionInvalid) return
-    const common = {
-      faceAmount: faceAmount!,
-      settlementDate,
-      durationSeconds: Number(duration) * 60,
-      svtId,
-      anonymous,
-      minResponderCompletion: minCompletion,
-      excludeNewcomers,
+    if (faceInvalid || (!byCriteria && !security) || !entry.svtId || !entry.settlementDate) return
+    if ((byCriteria && eligibleCount === 0) || completionInvalid) return
+    confirmation.reset()
+    try {
+      const saved = await save.mutateAsync({
+        id: draftId,
+        input: draftInputOf(entry, startedAt ?? new Date()),
+      })
+      setDraftId(saved.id)
+      setKeptUntil(saved.expiresAt)
+      setStartedAt((current) => current ?? new Date(saved.entryStartedAt))
+      const summary = await confirmation.mutateAsync(saved.id)
+      setPublication({ summary, key: newIdempotencyKey() })
+    } catch {
+      // Said under the form: the fields refused, or why the trader may not publish.
     }
-    publish.mutate(
-      byCriteria
-        ? { mode: 'criteria', ...common, ...criteria }
-        : { mode: 'security', ...common, securityId, side, quoteType },
-      {
-        onSuccess: (request) => {
-          toast.success(
-            t('rfqTrading.newRequest.published', { number: request.number, minutes: duration }),
-          )
-          setSubmitted(false)
-          onPublished(request)
-        },
-      },
-    )
   }
 
-  if (!security)
+  if (!security && !byCriteria)
     return (
       <p className="p-2 font-sans text-data text-secondary">
         {t('rfqTrading.newRequest.noSecurity')}
@@ -167,23 +174,41 @@ export function NewRfqForm({
   return (
     <form
       className="flex min-h-0 flex-1 flex-col gap-2 overflow-auto p-2"
-      onSubmit={submit}
+      // Enter in a field submits nothing (screen 22c, point 1): only window ② publishes.
+      onSubmit={(event) => event.preventDefault()}
       noValidate
     >
+      {startedAt && (
+        <EntryLeaveGuard setup={setup} entry={entry} startedAt={startedAt} draftId={draftId} />
+      )}
+      <PublishWindow
+        state={publication}
+        onBack={() => setPublication(null)}
+        onPublished={(request) => {
+          setPublication(null)
+          toast.success(
+            t('rfqTrading.newRequest.published', {
+              number: request.number,
+              minutes: entry.duration,
+            }),
+          )
+          onPublished(request)
+        }}
+      />
       <Field label={t('rfqCriteria.requestType')} group>
         <SegmentedControl
-          value={mode}
-          onChange={setMode}
+          value={entry.mode}
+          onChange={(mode) => update({ mode })}
           options={[
             { value: 'security', label: t('rfqCriteria.types.security') },
             { value: 'criteria', label: t('rfqCriteria.types.criteria') },
           ]}
         />
       </Field>
-      {!byCriteria && (
-        <Field label={t('rfqTrading.newRequest.security')}>
+      {!byCriteria && security && (
+        <Field label={t('rfqTrading.newRequest.security')} error={serverErrors?.securityId?.[0]}>
           <Select
-            value={securityId}
+            value={entry.securityId}
             onChange={chooseSecurity}
             options={setup.securities.map((candidate) => ({
               value: candidate.id,
@@ -198,8 +223,8 @@ export function NewRfqForm({
         group
       >
         <SegmentedControl
-          value={byCriteria ? 'buy' : side}
-          onChange={setSide}
+          value={byCriteria ? 'buy' : entry.side}
+          onChange={(side) => update({ side })}
           options={[
             { value: 'buy', label: t('rfqTrading.side.buy'), tone: 'up' },
             { value: 'sell', label: t('rfqTrading.side.sell'), tone: 'down', disabled: byCriteria },
@@ -210,12 +235,16 @@ export function NewRfqForm({
         label={byCriteria ? t('rfqCriteria.amount') : t('rfqTrading.newRequest.faceAmount')}
         error={faceError}
       >
-        <NumberInput value={faceAmount} onChange={setFaceAmount} decimals={0} />
+        <NumberInput
+          value={entry.faceAmount}
+          onChange={(faceAmount) => update({ faceAmount })}
+          decimals={0}
+        />
       </Field>
       {byCriteria ? (
         <CriteriaFields
-          draft={criteria}
-          onChange={setCriteria}
+          draft={entry.criteria}
+          onChange={(criteria) => update({ criteria })}
           errors={{
             minYield: serverErrors?.minYield?.[0],
             maxMaturityYears: serverErrors?.maxMaturityYears?.[0],
@@ -226,9 +255,9 @@ export function NewRfqForm({
       ) : (
         <Field label={t('rfqTrading.newRequest.quoteType')} error={serverErrors?.quoteType?.[0]}>
           <Select
-            value={quoteType}
-            onChange={setQuoteType}
-            options={security.quoteTypes.map((type) => ({
+            value={entry.quoteType}
+            onChange={(quoteType) => update({ quoteType })}
+            options={(security?.quoteTypes ?? []).map((type) => ({
               value: type,
               label: t(`rfqTrading.quoteType.${type}`),
             }))}
@@ -240,8 +269,8 @@ export function NewRfqForm({
         error={serverErrors?.settlementDate?.[0]}
       >
         <Select
-          value={settlementDate}
-          onChange={setSettlementDate}
+          value={entry.settlementDate}
+          onChange={(settlementDate) => update({ settlementDate })}
           options={setup.settlementDates.map((date) => ({
             value: date,
             label: format.isoDate(date),
@@ -250,8 +279,8 @@ export function NewRfqForm({
       </Field>
       <Field label={t('rfqTrading.newRequest.duration')}>
         <Select
-          value={duration}
-          onChange={setDuration}
+          value={String(entry.duration)}
+          onChange={(minutes) => update({ duration: Number(minutes) })}
           options={DURATIONS.map((minutes) => ({
             value: String(minutes),
             label: t('rfqTrading.newRequest.minutes', { count: minutes }),
@@ -260,8 +289,8 @@ export function NewRfqForm({
       </Field>
       <Field label={t('rfqTrading.newRequest.svt')} error={serverErrors?.svtId?.[0]}>
         <Select
-          value={svtId}
-          onChange={setSvtId}
+          value={entry.svtId}
+          onChange={(svtId) => update({ svtId })}
           disabled={!setup.canTrade}
           options={
             setup.canTrade
@@ -275,8 +304,8 @@ export function NewRfqForm({
       </Field>
       <Field label={t('rfqTrading.newRequest.anonymous')} group>
         <SegmentedControl
-          value={anonymous ? 'yes' : 'no'}
-          onChange={(value) => setAnonymous(value === 'yes')}
+          value={entry.anonymous ? 'yes' : 'no'}
+          onChange={(value) => update({ anonymous: value === 'yes' })}
           options={[
             { value: 'yes', label: t('rfqTrading.newRequest.yes') },
             { value: 'no', label: t('rfqTrading.newRequest.no') },
@@ -292,11 +321,16 @@ export function NewRfqForm({
         }
         error={completionError}
       >
-        <NumberInput value={minCompletion} onChange={setMinCompletion} decimals={0} suffix="%" />
+        <NumberInput
+          value={entry.minCompletion}
+          onChange={(minCompletion) => update({ minCompletion })}
+          decimals={0}
+          suffix="%"
+        />
       </Field>
       <Checkbox
-        checked={excludeNewcomers}
-        onChange={setExcludeNewcomers}
+        checked={entry.excludeNewcomers}
+        onChange={(excludeNewcomers) => update({ excludeNewcomers })}
         label={t('rfqCompletion.newRequest.excludeNewcomers')}
       />
       {byCriteria ? (
@@ -333,15 +367,40 @@ export function NewRfqForm({
           {otherError}
         </p>
       )}
-      <Button
-        type="submit"
-        variant="primary"
-        className="mt-auto w-full"
-        busy={publish.isPending}
-        disabled={!setup.canTrade || (byCriteria && eligibleCount === 0)}
-      >
-        {t('rfqTrading.newRequest.publish')}
-      </Button>
+      <div className="mt-auto flex flex-col gap-2">
+        {draftId && keptUntil && (
+          <p className="flex flex-wrap items-center justify-between gap-2 font-sans text-label text-secondary">
+            {t('rfqEntry.drafts.until', {
+              date: format.date(keptUntil),
+              time: format.time(keptUntil),
+            })}
+            <Button
+              size="sm"
+              variant="link"
+              busy={discard.isPending}
+              onClick={() =>
+                discard.mutate(draftId, {
+                  onSuccess: () => {
+                    toast.success(t('rfqEntry.drafts.discarded'))
+                    onDiscarded?.()
+                  },
+                })
+              }
+            >
+              {t('rfqEntry.drafts.discard')}
+            </Button>
+          </p>
+        )}
+        <Button
+          variant="primary"
+          className="w-full"
+          busy={save.isPending || confirmation.isPending}
+          disabled={!setup.canTrade || (byCriteria && eligibleCount === 0)}
+          onClick={() => void openWindow()}
+        >
+          {t('rfqTrading.newRequest.publish')}
+        </Button>
+      </div>
     </form>
   )
 }

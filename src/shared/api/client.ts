@@ -14,6 +14,11 @@ interface RequestOptions {
   anonymous?: boolean
   /** Sent through even if the page goes away meanwhile: a save as the user leaves the tab. */
   keepalive?: boolean
+  /**
+   * The `Idempotency-Key` header: one per user action, so that a double click or a retry runs the
+   * action once and answers the first result again (RFQ, ROADMAP decision 68).
+   */
+  idempotencyKey?: string
 }
 
 function buildUrl(path: string, query?: QueryParams): string {
@@ -57,9 +62,10 @@ async function readJson<T>(response: Response): Promise<T> {
 }
 
 async function request<T>(method: string, path: string, options: RequestOptions = {}): Promise<T> {
-  const { query, body, signal, anonymous, keepalive } = options
+  const { query, body, signal, anonymous, keepalive, idempotencyKey } = options
   const headers: Record<string, string> = { Accept: 'application/json' }
   if (body !== undefined) headers['Content-Type'] = 'application/json'
+  if (idempotencyKey) headers['Idempotency-Key'] = idempotencyKey
 
   const init = {
     method,

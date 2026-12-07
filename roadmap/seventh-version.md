@@ -204,11 +204,12 @@ Where the seventh is silent or contradicts itself, steps 70 to 79 follow these; 
     line. Trading still needs an organisation (screen 22's participants are "a Trader or Manager
     account of a registered organisation"): outside one, My SVTs says to ask the Admin to attach
     the account to its organisation, and RFQ ORG opens empty, saying why.
-66. **Drafts**: a request is a draft until published, a status of the requests (`Draft`) with its
-    entry's start. It has no number until published (the list's "—") and stays out of the board,
-    the hub's events to others, the blotter, the SVTs, the BEAC's report, the completion ratio,
-    the curve feed and DL; its author alone reads it, in RFQ ORG and RFQ Trading. It is saved when
-    window ② opens and by "Keep as draft and leave"; "Discard" deletes it; a draft not changed
+66. **Drafts**: a request is a draft until published, with its entry's start, shown with the
+    status `Draft`; CMarket.Api keeps it beside the requests (rfq.Drafts, ADR-080, step 71), its
+    fields optional, the request taking its id. It has no number until published (the list's
+    "—") and stays out of the board, the hub's events to others, the blotter, the SVTs, the
+    BEAC's report, the completion ratio, the curve feed and DL; its author alone reads it, in RFQ
+    ORG and RFQ Trading. It is saved when window ② opens and by "Keep as draft and leave"; "Discard" deletes it; a draft not changed
     for 24 hours is deleted by a job every 15 minutes, never published. "Duplicate" makes a draft
     of the same fields, the settlement date moved to the first one offered when the old one has
     passed. The "Drafts" indicator counts the user's own.
