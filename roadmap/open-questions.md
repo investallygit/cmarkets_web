@@ -685,3 +685,40 @@ after }], reason }`; `?userId=` matches who acted or the account acted on, and `
   `INTERBANK_RATES`, fourth version), the CEMAC commodities' source (`COMMODITY_PRICES`), BVMAC's
   weights (`INDEX_CONSTITUENTS`, fifth version) and CAL's CEMAC statistics (by hand). Still open:
   the licences, how much history the launch loads, and who sends the files to the Data admin.
+
+## Seventh version
+
+- **Every Trader's menu**: "never from the individual account or the organisation": does it leave
+  the plans' modules as they are (the plan: yes, the answers of 7 December, decision 63)? What
+  does a Trader outside an organisation do in the RFQ, whose screen 22 still asks for "a
+  registered organisation" (the plan: it reads the board and cannot trade, decision 65)? Does the
+  RFQ's switch, which waits for the BEAC's answer, hide the RFQ from the Traders (the plan: no,
+  read only, decision 64)?
+- **Drafts and the confirmation windows**: is a draft saved as soon as the entry starts, or when
+  the trader keeps it (the plan: when window ② opens or the trader keeps it)? Do its 24 hours run
+  from its creation or its last change (the plan: the last change)? Does window ② also come before
+  an answer's improvement (the plan: yes)? Is the token also asked for confirming a selection and
+  answering (the plan: an idempotency key only, the spec naming the token for publishing)? Who
+  counts in "46 traders from 18 organisations" (the plan: those who may answer the request, its
+  completion filter applied)?
+- **RFQ ORG**: what are "Partial" and "SVT refused" exactly (the plan: decision 69)? May a Manager
+  duplicate a trader's request (the plan: no, its author only)? "Agreements PDF": one file of the
+  tickets (the plan)? The "Drafts" indicator: the user's own (the plan)?
+- **The prices in XAF**: only the ETFs, or every price in another currency, a portfolio's European
+  and US shares among them (the plan: every line of PORT, decision 70)? A day the ECB did not
+  publish (the plan: the last rate before it)?
+- **CAL** "without the auction part": CAL without the AUC screen of the bottom half of its image
+  (the plan: nothing to change), or CAL without its auction events (decision 71)?
+- **FA**: the tab VAL and the button "Compare with peers (RV) · Value (VAL)" are defined nowhere
+  (the plan: VAL left out, RV today's peer comparison, decision 72). Who approves on a platform
+  with one Data admin (the plan: a second one is needed, as the spec asks)? The COBAC thresholds
+  the spec asks to confirm (the plan: ADMCFG settings, 10.5% and 100%). The sub-Saharan peers of
+  the bank comparison need EODHD's fundamentals in the licence.
+- **LIQ**: where does the free float come from (the plan: the Data admin enters it)? The bonds'
+  "average gap between quoted prices": BVMAC's quotes only (the plan)?
+- **BT**: who rebuilds the OTA CEMAC index before 2019 for `CEMAC_BOND_INDEX`? How many backtests
+  may a user keep, and what does a CEO read of its organisation's (the plan: its type's portfolio
+  quota, counted apart; a CEO runs none, decision 75)? "Separate training and test": which figures
+  does the screen show (the plan: the test period's, the training period's beside them)?
+- **Mockups**: in the images of screens 9 to 12 the Trader's and the Journalist's badges changed
+  colour (grey-blue, beige) while the text keeps #B07CFF and #FF7AB6 (the plan: the text).

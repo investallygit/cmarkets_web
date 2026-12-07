@@ -1,12 +1,12 @@
 # Roadmap
 
 Screen-by-screen plan to finish the front end of `CMarket-developer-spec-EN.pdf`, the version of
-26 November 2026; the earlier versions are kept as `CMarket-developer-spec-EN-v1.pdf` (29 October),
+7 December 2026; the earlier versions are kept as `CMarket-developer-spec-EN-v1.pdf` (29 October),
 `CMarket-developer-spec-EN-v2.pdf` (2 November), `CMarket-developer-spec-EN-v3.pdf` (10 November),
-`CMarket-developer-spec-EN-v4.pdf` (13 November) and `CMarket-developer-spec-EN-v5.pdf`
-(21 November). This file is the entry point: what is built,
-the order of the steps and their status; the rest is in the [`roadmap/`](roadmap) folder, listed
-under [Where things are](#where-things-are).
+`CMarket-developer-spec-EN-v4.pdf` (13 November), `CMarket-developer-spec-EN-v5.pdf`
+(21 November) and `CMarket-developer-spec-EN-v6.pdf` (26 November). This file is the entry point:
+what is built, the order of the steps and their status; the rest is in the [`roadmap/`](roadmap)
+folder, listed under [Where things are](#where-things-are).
 
 Every screen of the first three versions is built: the client terminal (MKT, DES with its FA and ANA
 tabs, EQS, ETFS, YCRV, BP, BS, PORT, PUB, PUB NEW, NET, MSG, NET ME, N, NEWS NEW, CAL, ALRT and
@@ -28,7 +28,12 @@ steps 52 to 58, under [Fifth version of the spec](roadmap/fifth-version.md). The
 adds to the RFQ (screen 22) a request by criteria and a completion ratio, draws BP's entry panel
 (screen 16), rebuilds the calendar (screen 32) and adds the auctions, the BEAC's monetary policy
 and the sovereign debt (screens 33 to 35): steps 60 to 68, under
-[Sixth version of the spec](roadmap/sixth-version.md). What remains is listed
+[Sixth version of the spec](roadmap/sixth-version.md). The seventh version opens every entry of
+the menu to every Trader, keeps a request for quotes as a draft until two confirmation windows
+publish it, lists the company's requests (screen 22c), shows the ETFs' prices in XAF and adds the
+financial analysis of a company and of a bank, the securities' liquidity and backtesting (screens
+36 to 39): steps 69 to 79, under [Seventh version of the spec](roadmap/seventh-version.md), built
+on the `pre-product` branch. What remains is listed
 under "Still to do" for each screen and for the [shared groundwork](roadmap/shared-groundwork.md),
 in those steps and in the [open questions for the spec author](roadmap/open-questions.md).
 
@@ -37,26 +42,28 @@ relative: S < M < L < XL.
 
 ## Where things are
 
-| Document                                                | What it holds                                                                                                          |
-| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| [Second version of the spec](roadmap/second-version.md) | What the spec of 2 November 2026 changed                                                                               |
-| [Third version of the spec](roadmap/third-version.md)   | What the spec of 10 November 2026 changed, the decisions taken where it is silent (1 to 13), the spec author's answers |
-| [Fourth version of the spec](roadmap/fourth-version.md) | What the spec of 13 November 2026 changed, the decisions taken (14 to 37)                                              |
-| [Fifth version of the spec](roadmap/fifth-version.md)   | What the spec of 21 November 2026 changed, the decisions taken (38 to 48)                                              |
-| [Sixth version of the spec](roadmap/sixth-version.md)   | What the spec of 26 November 2026 changes, the decisions taken (from 49)                                               |
-| [Steps](roadmap/steps)                                  | A file per step from step 11, named after its number: what it built, checked, fixed and left to do                     |
-| [Client screens](roadmap/client-screens.md)             | Each screen of the terminal: what is built, by which step, what is still to do                                         |
-| [Back-office screens](roadmap/back-office-screens.md)   | The same for the screens of the Data admin and of the Admin                                                            |
-| [Shared groundwork](roadmap/shared-groundwork.md)       | What steps 1 to 10 added to the shared kit, and what it still lacks                                                    |
-| [Open questions](roadmap/open-questions.md)             | The questions for the spec author, by version of the spec, each with the choice made meanwhile                         |
-| [Lanes](roadmap/lanes.md)                               | Steps 41 to 48 in three lanes at once: who does which step, what waits for what, the files they share                  |
+| Document                                                  | What it holds                                                                                                          |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| [Second version of the spec](roadmap/second-version.md)   | What the spec of 2 November 2026 changed                                                                               |
+| [Third version of the spec](roadmap/third-version.md)     | What the spec of 10 November 2026 changed, the decisions taken where it is silent (1 to 13), the spec author's answers |
+| [Fourth version of the spec](roadmap/fourth-version.md)   | What the spec of 13 November 2026 changed, the decisions taken (14 to 37)                                              |
+| [Fifth version of the spec](roadmap/fifth-version.md)     | What the spec of 21 November 2026 changed, the decisions taken (38 to 48)                                              |
+| [Sixth version of the spec](roadmap/sixth-version.md)     | What the spec of 26 November 2026 changed, the decisions taken (49 to 61)                                              |
+| [Seventh version of the spec](roadmap/seventh-version.md) | What the spec of 7 December 2026 changes, the answers of 7 December, the decisions taken (from 62)                     |
+| [Steps](roadmap/steps)                                    | A file per step from step 11, named after its number: what it built, checked, fixed and left to do                     |
+| [Client screens](roadmap/client-screens.md)               | Each screen of the terminal: what is built, by which step, what is still to do                                         |
+| [Back-office screens](roadmap/back-office-screens.md)     | The same for the screens of the Data admin and of the Admin                                                            |
+| [Shared groundwork](roadmap/shared-groundwork.md)         | What steps 1 to 10 added to the shared kit, and what it still lacks                                                    |
+| [Open questions](roadmap/open-questions.md)               | The questions for the spec author, by version of the spec, each with the choice made meanwhile                         |
+| [Lanes](roadmap/lanes.md)                                 | Steps 41 to 48 in three lanes at once: who does which step, what waits for what, the files they share                  |
 
 The code's comments cite a step or a decision by its number ("ROADMAP step 27", "ROADMAP decision
 6"): a step is its file of [`roadmap/steps/`](roadmap/steps), decisions 1 to 13 are in the
 [third version](roadmap/third-version.md#decisions-taken), 14 to 37 in the
 [fourth](roadmap/fourth-version.md#decisions-taken), 38 to 48 in the
-[fifth](roadmap/fifth-version.md#decisions-taken) and those from 49 in the
-[sixth](roadmap/sixth-version.md#decisions-taken).
+[fifth](roadmap/fifth-version.md#decisions-taken), 49 to 61 in the
+[sixth](roadmap/sixth-version.md#decisions-taken) and those from 62 in the
+[seventh](roadmap/seventh-version.md#decisions-taken).
 
 A step has its file from the day it is planned. When it is done, its title says so, and its line
 in the order below, the screens it touched and the README's status are brought up to date.
@@ -133,6 +140,17 @@ in the order below, the screens it touched and the README's status are brought u
 | 66   | [DEBT: the sovereign debt (screen 35)](roadmap/steps/step-66-sovereign-debt.md)                                      | Done   |
 | 67   | [CAL: the event calendar (screen 32)](roadmap/steps/step-67-event-calendar.md)                                       | Done   |
 | 68   | [Sixth version done: README, accessibility, every flow](roadmap/steps/step-68-sixth-version-done.md)                 | Done   |
+| 69   | [Seventh version of the spec: the plan, its decisions, questions](roadmap/steps/step-69-seventh-version-plan.md)     | Done   |
+| 70   | [Every Trader's menu, a plan for the accounts the Admin creates](roadmap/steps/step-70-trader-full-menu.md)          | To do  |
+| 71   | [RFQ: drafts and the two confirmation windows (screen 22c)](roadmap/steps/step-71-rfq-drafts-and-confirmations.md)   | To do  |
+| 72   | [RFQ ORG: the company's requests (screen 22c)](roadmap/steps/step-72-rfq-company-requests.md)                        | To do  |
+| 73   | [The ETFs' prices in XAF (screens 15, 19 and 5)](roadmap/steps/step-73-etf-prices-in-xaf.md)                         | To do  |
+| 74   | [The first wave checked and brought to the pre-production site](roadmap/steps/step-74-first-wave-released.md)        | To do  |
+| 75   | [FA: a company's financial analysis (screen 36)](roadmap/steps/step-75-company-financial-analysis.md)                | To do  |
+| 76   | [FA: the bank model (screen 37)](roadmap/steps/step-76-bank-financial-analysis.md)                                   | To do  |
+| 77   | [LIQ: the securities' liquidity (screen 38)](roadmap/steps/step-77-security-liquidity.md)                            | To do  |
+| 78   | [BT: backtesting (screen 39)](roadmap/steps/step-78-backtesting.md)                                                  | To do  |
+| 79   | [Seventh version done: README, accessibility, every flow](roadmap/steps/step-79-seventh-version-done.md)             | To do  |
 
 Steps 41 to 48 run in three lanes at once, each with its own steps: see [Lanes](roadmap/lanes.md),
 which also says what waits for what. Step 49 came after them, on a rule step 48 had left open.
@@ -143,7 +161,10 @@ answer named the fifth version's four screens instead; steps 53 to 58 are the fi
 one lane, step 55's second part adding the entry panel of that answer (decision 46). Step 59 answers
 the client's report of errors on opening screens, after the fifth version's release. Steps 60 to
 68 are the sixth version, in one lane, screen 22's two additions first, as the client's note of
-26 November asks.
+26 November asks. Steps 69 to 79 are the seventh version, in one lane on the `pre-product` branch
+of both repositories: the four points the client's note of 7 December asks for production first
+(steps 70 to 73), checked and brought to the pre-production site in step 74, then the screens it
+leaves for later (steps 75 to 78).
 
 Steps 1 to 10 built the first version, screen by screen, and have no file of their own: their
 record is under each screen in [Client screens](roadmap/client-screens.md) and

@@ -64,6 +64,8 @@ what is still to do. The Data admin's and the Admin's screens are in
   data; the description under the chart (FR · EN, its source and date, edited by CMarket's
   analyst, decision 40); GP without 1D, 5D, candles or bars for a BVMAC security (decision 38); ANA
   stays (decision 39). The Download button in step 57.
+- **To do in steps 75 to 77 (seventh version)**: the FA tab becomes screen 36 for a company and 37
+  for a bank, a LIQ tab joins it (decisions 72 to 74).
 
 ## N · News (no mockup): done
 
@@ -109,6 +111,9 @@ what is still to do. The Data admin's and the Admin's screens are in
   "Create an alert on this event", "Add to my calendar (ICS)", AUC, the profile or BEAC) and "My
   calendar alerts". MKT's calendar panel shows the same events; the latest auctions panel stays on
   YCRV. ALRT's new type, `calendar`. See [step 67](steps/step-67-event-calendar.md).
+- **Seventh version**: the client's note of 7 December lists "Screen 32 - CAL (without the auction
+  part)" as not a priority for production. CAL stays as built, the note a question for the spec
+  author (decision 71).
 
 ## ALRT · Alerts (no mockup): done
 
@@ -176,6 +181,8 @@ what is still to do. The Data admin's and the Admin's screens are in
   (B63).
 - **Built in step 54 (fifth version)**: the description panel reads the latest version on the
   spec's route, with its source and date (decision 40). The Download button in step 57.
+- **To do in step 75 (seventh version)**: its "Financial statements" panel links to the profile's
+  FA tab, screen 36 (decision 72).
 
 ## YCRV / YAS · Yield curves and bond calculator (screen 4): done
 
@@ -258,6 +265,9 @@ what is still to do. The Data admin's and the Admin's screens are in
   and a redemption repays at most the principal held (B57, decision 28); the tabs show their number
   (B15), the lines end their names in an ellipsis (B16), the outperformance keeps its unit (B24),
   the sectors read in French (B17); a portfolio unknown or no longer shared is said (B11).
+- **To do in step 73 (seventh version)**: a line priced in another currency shows its price in XAF,
+  the currency's amount in brackets (decision 70). "Backtest" opens BT in step 78, "My portfolio
+  liquidity" is LIQ's in step 77.
 
 ## PUB · Research library (screen 8): done
 
@@ -473,6 +483,9 @@ what is still to do. The Data admin's and the Admin's screens are in
   ([the spec author's answers](third-version.md#the-spec-authors-answers)).
 - **Fixed in step 50** ([step 50](steps/step-50-page-bug-sweep.md)): AUM sorts in francs whatever
   the currency (B64); the saved screens say when they could not be read (B63).
+- **To do in step 73 (seventh version)**: the redrawn mockup's "Price in XAF (currency)" column,
+  "73,734 XAF ($121.40)" at the ECB's rate of the price's day; block C's market price and NAV the
+  same way (decision 70).
 
 ## BP · Bond pricing (screen 16): done
 
@@ -533,6 +546,9 @@ what is still to do. The Data admin's and the Admin's screens are in
 - **After step 49's release**: on a phone HLD cut its names to their first letters; under 36rem
   its table scrolls sideways in its panel instead. See
   [step 49](steps/step-49-rfq-curve-feed.md#after-the-release).
+- **To do in step 73 (seventh version)**: the redrawn header, the price in XAF with the currency's
+  amount below it and the NAV the same way, AUM in the trading currency; the chart's XAF toggle
+  (decision 70).
 
 ## DES on a bond · Bond profile (screen 20): done
 
@@ -592,6 +608,22 @@ what is still to do. The Data admin's and the Admin's screens are in
   in the answers, the trader's in the blotter; a minimum responder completion on a request, the
   answer form locked below it; the ratio's detail and its disputes (decisions 51 to 55). See
   [step 62](steps/step-62-rfq-completion-ratio.md).
+- **To do in step 70 (seventh version)**: every Trader opens it, an organisation or not, the switch
+  on or off: the board read only, "Add an SVT to publish or answer" without a confirmed SVT
+  (decisions 62, 64 and 65). See [step 70](steps/step-70-trader-full-menu.md).
+- **To do in step 71 (seventh version)**: New request kept as a draft; window ① when the trader
+  leaves during an entry (stay, keep as draft, discard), window ② before publishing, confirming a
+  selection and answering; Enter in a field publishes nothing; the server refuses a publication
+  without the window's token (decisions 66 to 68). See
+  [step 71](steps/step-71-rfq-drafts-and-confirmations.md).
+
+## RFQ ORG · Company requests (screen 22c): to do
+
+- **To do in step 72 (seventh version)**: the RFQ's fourth tab, between Trading and Agreements:
+  every request of the organisation's traders with "My RFQs only", the indicators, the filters
+  and XLSX, the list live, each request's tracking from its entry to its SVTs' approvals with
+  Open in RFQ Trading, Duplicate and Agreements PDF, the table by trader; other traders' requests
+  and the CEO's view read only (decision 69). See [step 72](steps/step-72-rfq-company-requests.md).
 
 ## RFQ AGR · Agreements (screen 23): done
 
@@ -696,6 +728,7 @@ what is still to do. The Data admin's and the Admin's screens are in
   once (B59); OPT RES keeps its saved scenario in its address (B60); an unknown list or id is said
   (B61), a capital that buys nothing too (B62). The demo's prices move independently, their
   correlations near zero (B12, left as is).
+- **To do in step 78 (seventh version)**: OPT RES opens BT with its allocation (decision 75).
 
 ## DES on an index · Index profile (screen 31): done
 
@@ -755,3 +788,27 @@ what is still to do. The Data admin's and the Admin's screens are in
   Download; computed from the auctions and the master (decision 60). The ratings show behind
   ADMCFG's switch, "(example)" in the demo. ECO's rates and a state's bond profile open it. See
   [step 66](steps/step-66-sovereign-debt.md).
+
+## FA · Financial analysis (screens 36 and 37): to do
+
+- **To do in steps 75 and 76 (seventh version)**: the FA tab of a share's profile (`SEMC FA`) from
+  the audited statements: the header and its ratios, the statements over five years (annual or
+  half-yearly, XLSX), the key ratios and their trends, revenue and net margin, the cash flow, the
+  data's source and the report; the bank model for an issuer of the Bank sector (prudential ratios,
+  loan quality, the earnings build-up, the balance sheet summary, the listed banks compared). The
+  Data admin's audited reports and statements on IMP, approved by a second Data admin (decisions
+  72 and 73). See [step 75](steps/step-75-company-financial-analysis.md) and
+  [step 76](steps/step-76-bank-financial-analysis.md).
+
+## LIQ · Security liquidity (screen 38): to do
+
+- **To do in step 77 (seventh version)**: BVMAC's shares and the government securities ranked by
+  section 14.8's score, the exit calculator, the value traded over 60 sessions, the portfolio's
+  liquidity; computed each evening after the fixing; the code `LIQ` and a tab of the profiles
+  (decision 74). See [step 77](steps/step-77-security-liquidity.md).
+
+## BT · Backtesting (screen 39): to do
+
+- **To do in step 78 (seventh version)**: an allocation of ETFs and CEMAC securities tested on
+  history by section 14.9, five strategies, in XAF, run as a job; from PORT, OPT RES and the code
+  `BT` (decision 75). See [step 78](steps/step-78-backtesting.md).
