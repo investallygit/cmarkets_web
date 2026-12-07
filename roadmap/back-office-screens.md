@@ -110,6 +110,10 @@ by which step, and what is still to do. The terminal's screens are in
 - **Built in step 67**: `CORPORATE_EVENTS` (an issuer's general meeting or release: the day, the
   time in Douala, the security, the type, the title and a detail), confirmed, on CAL and MKT's
   calendar. See [step 67](steps/step-67-event-calendar.md).
+- **To do in steps 75 to 78 (seventh version)**: `AUDITED_REPORT` and `FIN_STATEMENTS` (the
+  company template; the PDF's page of each line; the three checks, then a second Data admin's
+  approval), `BANK_PRUDENTIAL` and the bank template, the free float LIQ reads, and
+  `CEMAC_BOND_INDEX` for BT (decisions 72 to 75).
 
 ## CORR · Data corrections (no mockup): done
 
@@ -207,6 +211,9 @@ by which step, and what is still to do. The terminal's screens are in
   (B81), Change type offers the account's family only (B92); ANLY's columns keep their text (B34).
 - **Built in step 57 (fifth version)**: the download log, by period and dataset, for the data
   licences (`GET /admin/exports/log`).
+- **To do in step 70 (seventh version)**: a client account created here starts the trial a sign-up
+  starts, unless its organisation's plan covers it, and the form says so; the accounts created
+  before get it once (decision 63). See [step 70](steps/step-70-trader-full-menu.md).
 
 ## ADMCFG · Platform settings (no mockup): done
 
@@ -269,6 +276,10 @@ by which step, and what is still to do. The terminal's screens are in
   the demo logins always kept, and two actions after a confirmation, run on the server for a few
   minutes while the panel follows them: remove the demo, restore it. SQL Server only; refused
   once the Data admin has loaded real files.
+- **To do in step 70 (seventh version)**: the permission table shows the Trader's keys of its 11
+  entries locked; the RFQ's switch no longer hides the RFQ, it stops trading (decisions 62 and
+  64). Later the COBAC thresholds (step 76) and the liquidity horizon of a portfolio's government
+  securities and ETFs (step 77).
 
 ## AUDT · Audit log (no mockup): done
 
@@ -305,6 +316,8 @@ by which step, and what is still to do. The terminal's screens are in
 - **After step 50's release**: the French of a plan change and of a price says "la formule
   Analyse", no longer "de Analyse", and puts the amount before XAF. See
   [step 50](steps/step-50-page-bug-sweep.md#after-the-release).
+- **To do in step 70 (seventh version)**: the trials of the accounts created in USER show here and
+  are extended or changed as any other (decision 63).
 
 ## MPAY · Media payments (screen 18): done
 

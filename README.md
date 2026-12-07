@@ -1,6 +1,6 @@
 # CMarket web
 
-Front end of CMarket, built from `CMarket-developer-spec-EN.pdf` (sixth version, 26 November
+Front end of CMarket, built from `CMarket-developer-spec-EN.pdf` (seventh version, 7 December
 2026): the client terminal with its professional directory and messaging, the news of partner
 newspapers, the bond and ETF screens, the commodities, the macroeconomic and FX dashboards, the
 portfolio optimiser and the requests for quotes on government securities with their SVTs'
@@ -107,6 +107,13 @@ before upload.
 | 34 · BEAC monetary policy and liquidity (BEAC)                            | Done; corridor since 2019, MPC releases, four BEAC files       |
 | 35 · Sovereign debt (DEBT)                                                | Done; outstanding, schedule, comparison, ratings behind ADMCFG |
 | 32 · Event calendar (CAL), calendar alerts                                | Done; nine types, agenda by day, ICS, calendar alerts, CORR    |
+| Every Trader's full menu (seventh version), plans of the Admin's accounts | To do (step 70)                                                |
+| 22c · RFQ drafts and the two confirmation windows                         | To do (step 71)                                                |
+| 22c · Company RFQ requests (RFQ ORG)                                      | To do (step 72)                                                |
+| 15, 19 · The ETFs' prices in XAF, the currency in brackets                | To do (step 73)                                                |
+| 36, 37 · Financial analysis of a company and of a bank (FA)               | To do (steps 75 and 76)                                        |
+| 38 · Security liquidity (LIQ)                                             | To do (step 77)                                                |
+| 39 · Backtesting (BT)                                                     | To do (step 78)                                                |
 
 How the screens were built, step by step, what the second version of the spec added (the
 Journalist and CEO account types, screens 10 to 12 and what they change on screen 9), what the
@@ -114,13 +121,14 @@ third added (the News provider, the news rebuilt, screens 13 to 20 and what they
 screens 1, 3, 9, 10 and 12), what the fourth added (the SVT account type, requests for quotes on
 government securities, screens 21 to 29), what the fifth changes (the BVMAC equities at their
 fixing, screen 2 redrawn, bonds priced from a yield curve, screens 30 and 31), what the sixth adds
-(a request by criteria and a completion ratio on the RFQ, BP's entry panel, screens 32 to 35) and
-the open
-questions for the spec author are in the roadmap: [ROADMAP.md](ROADMAP.md) gives the order of
-the steps and their status, and leads to the files of [`roadmap/`](roadmap): one per version of
-the spec, one per step, the state of each screen and the open questions. The screens follow WCAG
-2.2 AA: axe finds nothing on any of them for any account type, and each works from the keyboard
-and in a window down to 320 px wide.
+(a request by criteria and a completion ratio on the RFQ, BP's entry panel, screens 32 to 35),
+what the seventh adds (every Trader's full menu, the RFQ's drafts and confirmation windows, the
+company's requests, the ETFs' prices in XAF, screens 36 to 39) and the open questions for the
+spec author are in the roadmap: [ROADMAP.md](ROADMAP.md) gives the order of the steps and their
+status, and leads to the files of [`roadmap/`](roadmap): one per version of the spec, one per
+step, the state of each screen and the open questions. The screens follow WCAG 2.2 AA: axe finds
+nothing on any of them for any account type, and each works from the keyboard and in a window
+down to 320 px wide.
 
 ## Installation
 
