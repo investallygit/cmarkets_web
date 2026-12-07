@@ -7,13 +7,19 @@ import {
   quoteDecimals,
   quotedValue,
   RESPONSE_TONES,
+  tradingClosedNote,
   useImproveRfqAnswer,
   useRfqPricing,
   useSendRfqAnswer,
   useServerNow,
 } from '@/entities/rfq'
 import { isApiError } from '@/shared/api'
-import type { LicensedSvtDto, RfqBoardItemDto, RfqQuoteType } from '@/shared/api/contracts'
+import type {
+  LicensedSvtDto,
+  RfqBoardItemDto,
+  RfqQuoteType,
+  RfqTradingClosed,
+} from '@/shared/api/contracts'
 import { useFormat, useLocale } from '@/shared/i18n'
 import { useDebouncedValue } from '@/shared/lib/useDebouncedValue'
 import { Badge } from '@/shared/ui/Badge'
@@ -41,6 +47,8 @@ interface RfqAnswerFormProps {
   svts: LicensedSvtDto[]
   /** With a confirmed SVT: a trader without one reads the board only. */
   canAnswer: boolean
+  /** Why it may not answer (ROADMAP decisions 64 and 65), said in place of the form's note. */
+  closedReason: RfqTradingClosed | null
   minimumTradingAmount: number
 }
 
@@ -65,6 +73,7 @@ function SecurityAnswerForm({
   request,
   svts,
   canAnswer,
+  closedReason,
   minimumTradingAmount,
 }: RfqAnswerFormProps) {
   const { t } = useTranslation()
@@ -272,7 +281,7 @@ function SecurityAnswerForm({
                 })
               : t('rfqCompletion.answer.noNewcomers')
             : !canAnswer
-              ? t('rfqTrading.board.readOnly')
+              ? t(tradingClosedNote(closedReason) ?? 'rfqTrading.closed.noSvt')
               : !open && !live
                 ? t('rfqTrading.answer.closed')
                 : t('rfqTrading.answer.note')}

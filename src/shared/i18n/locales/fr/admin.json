@@ -66,6 +66,7 @@
       "chooseBank": "Choisir sa banque",
       "svtNote": "Un SVT travaille pour une banque des SVT agréés (ADMCFG, RFQ) : choisissez sa banque. Son code arrive à chaque connexion.",
       "employeeNote": "Les comptes Admin données et Admin appartiennent à CMarket et se connectent chaque fois avec un code envoyé par e-mail.",
+      "trialNote": "Un compte client démarre l'essai d'une inscription, sauf si la formule de son organisation le couvre ; SUBS le prolonge ou change sa formule.",
       "verifiedNote": "Créé par un Admin, le statut {{type}} n'a pas besoin d'une autre approbation.",
       "invitationNote": "Un e-mail invite l'utilisateur à choisir un mot de passe. Dans le prototype, le mot de passe de démonstration fonctionne.",
       "errors": {
@@ -399,6 +400,7 @@
       "rfqReport": "Export de conformité et reporting du RFQ"
     },
     "locked": "L'Admin garde les paramètres : sans eux, personne ne pourrait rendre une permission.",
+    "traderMenu": "Chaque Trader ouvre les 11 entrées du menu : leurs clés restent.",
     "hint": "Coché : le type de compte a la permission. Les utilisateurs reçoivent un changement au prochain chargement de page.",
     "changes_one": "{{count}} modification non enregistrée",
     "changes_other": "{{count}} modifications non enregistrées",

@@ -169,6 +169,8 @@ function CreateAccountForm({ onClose, onCreated }: Omit<CreateAccountDialogProps
         <ul className="flex list-disc flex-col gap-1 pl-4 font-sans text-data text-secondary">
           {employee && <li>{t('accounts.create.employeeNote')}</li>}
           {svt && <li>{t('accounts.create.svtNote')}</li>}
+          {/* A client account's plan, as a sign-up's (ROADMAP decision 63). */}
+          {!employee && !svt && <li>{t('accounts.create.trialNote')}</li>}
           {isVerifiedType(accountType) && (
             <li>{t('accounts.create.verifiedNote', { type: t(`accountTypes.${accountType}`) })}</li>
           )}

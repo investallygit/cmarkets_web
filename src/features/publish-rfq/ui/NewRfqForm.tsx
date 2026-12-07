@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import {
   criteriaQuery,
   formatQuote,
+  tradingClosedNote,
   usePublishRfq,
   useRfqEligiblePreview,
   useRfqPricing,
@@ -54,9 +55,10 @@ const NO_CRITERIA: CriteriaDraft = {
  * sell, the face amount, how the answers quote (a BTA in rate, an OTA in clean price or yield), the
  * agreed delivery-versus-payment date among the BEAC's business days, 1 to 30 minutes, one of the
  * trader's confirmed SVTs, anonymous or not; the CMarket curve's reference for the security at
- * that date. Without a confirmed SVT the trader reads the board only. By criteria (sixth version,
- * ROADMAP decision 49): a purchase of the amount alone, its criteria optional, the securities they
- * accept counted as they change; none, and the request is not published.
+ * that date. Without a confirmed SVT, outside an organisation or while the RFQ is off, the trader
+ * reads the board only, New request saying why (ROADMAP decisions 64 and 65). By criteria (sixth
+ * version, ROADMAP decision 49): a purchase of the amount alone, its criteria optional, the
+ * securities they accept counted as they change; none, and the request is not published.
  */
 export function NewRfqForm({
   setup,
@@ -324,7 +326,7 @@ export function NewRfqForm({
         </p>
       )}
       <p className="font-sans text-label text-secondary">
-        {setup.canTrade ? t('rfqTrading.newRequest.note') : t('rfqTrading.newRequest.noSvt')}
+        {t(tradingClosedNote(setup.closedReason) ?? 'rfqTrading.newRequest.note')}
       </p>
       {otherError && (
         <p role="alert" className="font-sans text-data text-down">

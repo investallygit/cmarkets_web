@@ -141,7 +141,7 @@ in the order below, the screens it touched and the README's status are brought u
 | 67   | [CAL: the event calendar (screen 32)](roadmap/steps/step-67-event-calendar.md)                                       | Done   |
 | 68   | [Sixth version done: README, accessibility, every flow](roadmap/steps/step-68-sixth-version-done.md)                 | Done   |
 | 69   | [Seventh version of the spec: the plan, its decisions, questions](roadmap/steps/step-69-seventh-version-plan.md)     | Done   |
-| 70   | [Every Trader's menu, a plan for the accounts the Admin creates](roadmap/steps/step-70-trader-full-menu.md)          | To do  |
+| 70   | [Every Trader's menu, a plan for the accounts the Admin creates](roadmap/steps/step-70-trader-full-menu.md)          | Done   |
 | 71   | [RFQ: drafts and the two confirmation windows (screen 22c)](roadmap/steps/step-71-rfq-drafts-and-confirmations.md)   | To do  |
 | 72   | [RFQ ORG: the company's requests (screen 22c)](roadmap/steps/step-72-rfq-company-requests.md)                        | To do  |
 | 73   | [The ETFs' prices in XAF (screens 15, 19 and 5)](roadmap/steps/step-73-etf-prices-in-xaf.md)                         | To do  |

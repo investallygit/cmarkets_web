@@ -56,6 +56,7 @@ export {
   type CriteriaChecks,
   type CriteriaDraft,
 } from './lib/criteria'
+export { mayAskForSvt, tradingClosedNote } from './lib/tradingClosed'
 export { useServerNow } from './model/useServerNow'
 export {
   AGREEMENT_TONES,

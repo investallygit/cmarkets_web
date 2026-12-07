@@ -49,12 +49,20 @@ export interface RfqSecurityDto {
  * GET /rfq/setup: the securities, the settlement dates offered (T+1 on the BEAC's days first), the
  * minimum trading amount and the trader's confirmed SVTs; `canTrade` false without one.
  */
+/**
+ * Why the user may not trade at the RFQ (ROADMAP decisions 64 and 65, seventh version): its switch
+ * is off, the account belongs to no organisation, or no SVT confirmed its link.
+ */
+export type RfqTradingClosed = 'off' | 'noOrganization' | 'noSvt'
+
 export interface RfqSetupDto {
   securities: RfqSecurityDto[]
   settlementDates: IsoDate[]
   minimumTradingAmount: number
   svts: LicensedSvtDto[]
   canTrade: boolean
+  /** Why `canTrade` is false; null when it is true. */
+  closedReason: RfqTradingClosed | null
 }
 
 /** A clean price per 100 and its rate (a BTA's) or yield (an OTA's), in percent. */

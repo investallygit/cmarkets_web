@@ -608,9 +608,10 @@ what is still to do. The Data admin's and the Admin's screens are in
   in the answers, the trader's in the blotter; a minimum responder completion on a request, the
   answer form locked below it; the ratio's detail and its disputes (decisions 51 to 55). See
   [step 62](steps/step-62-rfq-completion-ratio.md).
-- **To do in step 70 (seventh version)**: every Trader opens it, an organisation or not, the switch
-  on or off: the board read only, "Add an SVT to publish or answer" without a confirmed SVT
-  (decisions 62, 64 and 65). See [step 70](steps/step-70-trader-full-menu.md).
+- **Built in step 70 (seventh version)**: every Trader opens it, an organisation or not, the switch
+  on or off: the board read only, New request, the answer form and My SVTs saying why ("Add an SVT
+  to publish or answer", no organisation, the RFQ off); what trades answers 409 (decisions 62, 64
+  and 65). See [step 70](steps/step-70-trader-full-menu.md).
 - **To do in step 71 (seventh version)**: New request kept as a draft; window ① when the trader
   leaves during an entry (stay, keep as draft, discard), window ② before publishing, confirming a
   selection and answering; Enter in a field publishes nothing; the server refuses a publication

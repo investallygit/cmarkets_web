@@ -1,6 +1,7 @@
 import { Plus } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { mayAskForSvt, tradingClosedNote, useRfqSetup } from '@/entities/rfq'
 import { formatDailyLimit, isLinkInForce, LINK_TONES, useMySvts } from '@/entities/svt-link'
 import { AddSvtDialog, RemoveSvtButton } from '@/features/manage-svt-links'
 import type { SvtLinkDto } from '@/shared/api/contracts'
@@ -14,11 +15,14 @@ import { QueryView } from '@/shared/ui/QueryView'
  * Screen 22's "My SVTs" (spec section 9; API /me/svt): the SVTs the trader asked, each with its
  * status and its date, as the mockup ("Confirmed …", "Request sent 28/10 · expires 04/11", "Link
  * withdrawn by the SVT on 15/10"); a link in force is removed here; "Add an SVT" asks another. Only
- * a confirmed SVT is chosen for a request or an answer (ROADMAP step 44).
+ * a confirmed SVT is chosen for a request or an answer (ROADMAP step 44). Outside an organisation
+ * or while the RFQ is off, no link is asked, the panel saying why (ROADMAP decisions 64 and 65).
  */
 export function MySvtsPanel() {
   const { t } = useTranslation()
   const mine = useMySvts()
+  const closed = useRfqSetup().data?.closedReason
+  const mayAsk = mayAskForSvt(closed)
   const [adding, setAdding] = useState(false)
   const inForce = new Set(
     (mine.data?.links ?? []).filter((link) => isLinkInForce(link.status)).map((link) => link.svtId),
@@ -30,7 +34,13 @@ export function MySvtsPanel() {
       title={t('panels.mySvts')}
       code="RFQ"
       options={
-        <Button size="sm" variant="info" icon={Plus} onClick={() => setAdding(true)}>
+        <Button
+          size="sm"
+          variant="info"
+          icon={Plus}
+          onClick={() => setAdding(true)}
+          disabled={!mayAsk}
+        >
           {t('rfq.mySvts.addShort')}
         </Button>
       }
@@ -47,10 +57,12 @@ export function MySvtsPanel() {
                 ))}
               </ul>
             )}
-            <Button variant="info" icon={Plus} onClick={() => setAdding(true)}>
+            <Button variant="info" icon={Plus} onClick={() => setAdding(true)} disabled={!mayAsk}>
               {t('rfq.mySvts.add')}
             </Button>
-            <p className="px-1 font-sans text-label text-secondary">{t('rfq.mySvts.note')}</p>
+            <p className="px-1 font-sans text-label text-secondary">
+              {t((mayAsk ? null : tradingClosedNote(closed)) ?? 'rfq.mySvts.note')}
+            </p>
           </div>
         )}
       </QueryView>
