@@ -14,6 +14,7 @@ export {
   useCurrentUser,
   useHasPermission,
   useMe,
+  useUpdatePreferences,
   useUpdateProfile,
   useUpdateProfileFields,
 } from './api/queries'

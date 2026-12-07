@@ -37,6 +37,7 @@ test('T. Bekale publishes, B. Ngoma answers on the board and improves, T. Bekale
   await openRfq(page)
   await expect(page.getByRole('navigation', { name: 'RFQ screens' }).getByRole('link')).toHaveText([
     /RFQ\s*Trading/,
+    /RFQ ORG\s*Company requests/,
     /RFQ AGR\s*Agreements/,
   ])
 

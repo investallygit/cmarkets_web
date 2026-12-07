@@ -25,6 +25,10 @@ import type {
   RfqEligibleQuery,
   RfqEligibleSecurityDto,
   RfqMyResponseDto,
+  RfqOrgByTraderDto,
+  RfqOrgCriteria,
+  RfqOrgPageDto,
+  RfqOrgSummaryDto,
   RfqPricingDto,
   RfqPublicationDto,
   RfqPublishInput,
@@ -34,6 +38,7 @@ import type {
   RfqSetupDto,
   RfqSide,
   RfqTicketResendDto,
+  RfqTimelineDto,
   RejectAgreementInput,
   SvtApprovalDetailDto,
   SvtApprovalItemDto,
@@ -57,6 +62,13 @@ export interface RfqBoardQuery {
 
 /** GET /rfq/agreements: the filters, the order ('-' for descending) and the page. */
 export interface RfqAgreementQuery extends RfqAgreementCriteria {
+  sort?: string
+  page?: number
+  pageSize?: number
+}
+
+/** GET /rfq/org: the filters, the order ('-' for descending) and the page (seventh version). */
+export interface RfqOrgQuery extends RfqOrgCriteria {
   sort?: string
   page?: number
   pageSize?: number
@@ -141,6 +153,14 @@ export const rfqRoutes = {
     answer<Blob>(),
   ),
   sendDailyReport: route('POST', '/rfq/daily-reports/{date}/send', answer<DailyReportDto>()),
+  // RFQ ORG, the organisation's requests (screen 22c, ROADMAP step 72).
+  orgSummary: route('GET', '/rfq/org/summary', answer<RfqOrgSummaryDto>()),
+  org: route('GET', '/rfq/org', answer<RfqOrgPageDto>()),
+  exportOrg: route('GET', '/rfq/org/export', answer<Blob>()),
+  orgByTrader: route('GET', '/rfq/org/by-trader', answer<RfqOrgByTraderDto>()),
+  timeline: route('GET', '/rfq/{id}/timeline', answer<RfqTimelineDto>()),
+  agreementsPdf: route('GET', '/rfq/{id}/agreements.pdf', answer<Blob>()),
+  duplicate: route('POST', '/rfq/{id}/duplicate', answer<RfqDraftDto>()),
   // RFQ AGR, the agreements (screen 23, ROADMAP step 46): a party's, an SVT's, the Admin's.
   agreements: route('GET', '/rfq/agreements', answer<RfqAgreementPageDto>()),
   agreementOptions: route('GET', '/rfq/agreements/options', answer<RfqAgreementOptionsDto>()),
@@ -254,6 +274,24 @@ export const rfqApi = {
     sendBlob(rfqRoutes.dailyReportTransactions, { params: { date }, signal }),
   /** Send now (a day not made yet, up to now) or Resend (the same files). */
   sendDailyReport: (date: string) => send(rfqRoutes.sendDailyReport, { params: { date } }),
+  /** RFQ ORG's indicators of the period, the user's own with `mine`. */
+  orgSummary: (criteria: RfqOrgCriteria, signal?: AbortSignal) =>
+    send(rfqRoutes.orgSummary, { query: { ...criteria }, signal }),
+  /** The organisation's requests and the user's drafts the filters keep, sorted and paged. */
+  org: (query: RfqOrgQuery, signal?: AbortSignal) =>
+    send(rfqRoutes.org, { query: { ...query }, signal }),
+  /** Every row the filters keep, as XLSX. */
+  exportOrg: (query: RfqOrgQuery) => sendBlob(rfqRoutes.exportOrg, { query: { ...query } }),
+  /** Each trader's requests, concluded, face concluded and completion over the period. */
+  orgByTrader: (period: Pick<RfqOrgCriteria, 'from' | 'to'>, signal?: AbortSignal) =>
+    send(rfqRoutes.orgByTrader, { query: { ...period }, signal }),
+  /** A request's tracking and its agreements; a draft's entry. */
+  timeline: (id: string, signal?: AbortSignal) =>
+    send(rfqRoutes.timeline, { params: { id }, signal }),
+  /** One PDF of the request's agreements' tickets. */
+  agreementsPdf: (id: string) => sendBlob(rfqRoutes.agreementsPdf, { params: { id } }),
+  /** A draft of the author's request or draft, which RFQ Trading opens. */
+  duplicate: (id: string) => send(rfqRoutes.duplicate, { params: { id } }),
   /** The agreements the reader reads (its organisation's, its bank's, all), filtered and paged. */
   agreements: (query: RfqAgreementQuery, signal?: AbortSignal) =>
     send(rfqRoutes.agreements, { query: { ...query }, signal }),

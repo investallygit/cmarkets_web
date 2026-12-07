@@ -298,6 +298,7 @@ GET /me/layouts/{screen}
 PUT /me/layouts/{screen}
 PUT /me/password
 GET /me/payouts
+PUT /me/preferences
 GET /me/profile
 PUT /me/profile
 POST /me/profile/experiences
@@ -407,15 +408,18 @@ POST /rfq
 DELETE /rfq/{id}
 GET /rfq/{id}
 PUT /rfq/{id}
+GET /rfq/{id}/agreements.pdf
 GET /rfq/{id}/allocation
 POST /rfq/{id}/cancel
 POST /rfq/{id}/confirm
 POST /rfq/{id}/confirmation
+POST /rfq/{id}/duplicate
 GET /rfq/{id}/eligible-securities
 POST /rfq/{id}/publish
 POST /rfq/{id}/responses
 DELETE /rfq/{id}/responses/{responseId}
 PUT /rfq/{id}/responses/{responseId}
+GET /rfq/{id}/timeline
 GET /rfq/agreement-filters
 POST /rfq/agreement-filters
 DELETE /rfq/agreement-filters/{id}
@@ -437,6 +441,10 @@ GET /rfq/daily-reports/{date}/transactions.xlsx
 GET /rfq/drafts
 GET /rfq/eligible-securities
 GET /rfq/mine
+GET /rfq/org
+GET /rfq/org/by-trader
+GET /rfq/org/export
+GET /rfq/org/summary
 GET /rfq/participants/{orgId}/completion
 GET /rfq/pricing
 GET /rfq/setup

@@ -24,6 +24,7 @@ const analyst: MeDto = {
   verificationStatus: 'approved',
   modules: ['monitoring', 'analysis', 'portfolio'],
   trialEndsAt: null,
+  preferences: { rfqMineOnly: false },
 }
 
 const list = (id: string, code: string, name: string, securityIds: string[]): WatchlistDto => ({

@@ -61,7 +61,7 @@ describe('the left menu (spec section 9)', () => {
 
   it('keeps the screens opened from another one out of it', () => {
     const outside = SCREENS.filter((screen) => !screen.inMenu).map((screen) => screen.id)
-    // RFQ AGR under RFQ's tabs, which RFQ's entry lights (ROADMAP step 46); RFQ REP under the
+    // RFQ ORG and RFQ AGR under RFQ's tabs, which RFQ's entry lights (ROADMAP steps 72 and 46); RFQ REP under the
     // Admin's, beside every agreement (step 47).
     // ME, an employee's settings, from the user menu (B72 of ROADMAP step 50). AUC, AUC NEXT and
     // APE from YCRV, ECO and the bond profile, which light YCRV (decision 61).
@@ -71,6 +71,7 @@ describe('the left menu (spec section 9)', () => {
       'APE',
       'BEAC',
       'DEBT',
+      'RFQORG',
       'RFQAGR',
       'DES',
       'IDX',

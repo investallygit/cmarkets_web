@@ -109,7 +109,7 @@ before upload.
 | 32 · Event calendar (CAL), calendar alerts                                | Done; nine types, agenda by day, ICS, calendar alerts, CORR    |
 | Every Trader's full menu (seventh version), plans of the Admin's accounts | Done; the RFQ read only without an SVT, no 403                 |
 | 22c · RFQ drafts and the two confirmation windows                         | Done                                                           |
-| 22c · Company RFQ requests (RFQ ORG)                                      | To do (step 72)                                                |
+| 22c · Company RFQ requests (RFQ ORG)                                      | Done                                                           |
 | 15, 19 · The ETFs' prices in XAF, the currency in brackets                | To do (step 73)                                                |
 | 36, 37 · Financial analysis of a company and of a bank (FA)               | To do (steps 75 and 76)                                        |
 | 38 · Security liquidity (LIQ)                                             | To do (step 77)                                                |
@@ -204,7 +204,8 @@ src/
               calendar-panels (CAL's filters, agenda, event and alerts), calendar-editor-panel (CORR),
               debt-panels,
               rfq-tabs, rfq-report-panels, svt-approval-panels, rfq-agreement-filters,
-              rfq-agreement-list, rfq-agreement-detail, opt-setup-panels, opt-result-panels...),
+              rfq-agreement-list, rfq-agreement-detail, rfq-org-indicators, rfq-org-list,
+              rfq-org-detail, rfq-org-by-trader, opt-setup-panels, opt-result-panels...),
               the security header and the shell bars (top-bar, side-menu, status-bar, ticker-tape)
   features/   user actions: log-in, sign-up, reset-password, log-out, command-bar, download-data,
               security-actions, manage-watchlists, manage-alerts, edit-calendar-event (CORR's
@@ -212,7 +213,7 @@ src/
               screen-etfs, price-bond, manage-svt-links, decide-trader-link, publish-rfq, answer-rfq,
               confirm-rfq, dispute-rfq-case, decide-rfq-case, export-rfq-audit, send-daily-report,
               download-daily-report, edit-daily-report-settings, decide-svt-approval,
-              edit-svt-settings, cancel-rfq-agreement, resend-rfq-ticket,
+              edit-svt-settings, cancel-rfq-agreement, resend-rfq-ticket, duplicate-rfq,
               manage-portfolios, record-transaction, generate-portfolio-report, import-opt-universe,
               run-optimization, save-opt-scenario, create-portfolio-from-allocation,
               rebalance-portfolio, export-opt-scenario, buy-publication,

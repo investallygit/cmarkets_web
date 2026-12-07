@@ -78,6 +78,7 @@ export {
   rfqRoutes,
   type RfqAgreementQuery,
   type RfqBoardQuery,
+  type RfqOrgQuery,
   type RfqScope,
   type SvtApprovalsQuery,
 } from './rfq'

@@ -86,6 +86,7 @@
     "SVT": { "title": "SVT approval", "menu": "Approval" },
     "TRD": { "title": "Trader links", "menu": "Traders" },
     "RFQAGR": { "title": "RFQ agreements", "menu": "Agreements" },
+    "RFQORG": { "title": "RFQ — company requests", "menu": "Company" },
     "AGR": { "title": "Agreements naming the bank", "menu": "Agreements" },
     "ETFS": { "title": "ETF screener", "menu": "ETFs" },
     "PORT": { "title": "Portfolio", "menu": "Portf." },
@@ -385,7 +386,11 @@
     "rfqReportSend": "Send",
     "rfqAgreementFilters": "Filters",
     "rfqAgreements": "Agreements",
-    "rfqAgreement": "Agreement"
+    "rfqAgreement": "Agreement",
+    "rfqOrgIndicators": "Indicators",
+    "rfqOrgRequests": "Company requests",
+    "rfqOrgDetail": "Detail",
+    "rfqOrgByTrader": "By trader"
   },
   "columns": {
     "index": "Index",

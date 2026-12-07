@@ -129,6 +129,7 @@
     "tabs": {
       "label": "RFQ screens",
       "trading": "Trading",
+      "organization": "Company requests",
       "agreements": "Agreements",
       "reporting": "BEAC reporting",
       "completion": "Completion"

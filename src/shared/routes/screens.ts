@@ -11,6 +11,7 @@ import {
   ChartLine,
   ChartScatter,
   ChartSpline,
+  ClipboardList,
   CreditCard,
   Database,
   Download,
@@ -147,6 +148,9 @@ export const SCREENS: readonly ScreenDefinition[] = [
   screen('RFQ', 'RFQ', routes.rfq, 'client', Handshake, { permission: 'rfq:read', inMenu: true }),
   screen('SVT', 'SVT', routes.svt, 'client', BadgeCheck, { permission: 'svt:approve', inMenu: true }),
   screen('TRD', 'TRD', routes.svtTraders, 'client', Link2, { permission: 'svt:approve', inMenu: true }),
+  // RFQ ORG (screen 22c, ROADMAP step 72): the organisation's requests under RFQ's tabs, between Trading and Agreements, for
+  // every reader of the RFQ (decision 76); RFQ's entry lights it.
+  screen('RFQORG', 'RFQ ORG', routes.rfqOrg, 'client', ClipboardList, { permission: 'rfq:read', menuCode: 'RFQ' }),
   // RFQ AGR (screen 23, ROADMAP step 46): the organisation's agreements under RFQ's tabs, which RFQ's entry lights; AGR in
   // the SVT's menu, the agreements that name its bank (decision 16); the Admin's under its RFQ entry (decision 17).
   screen('RFQAGR', 'RFQ AGR', routes.rfqAgreements, 'client', FileCheck2, { permission: 'rfq:read', menuCode: 'RFQ' }),

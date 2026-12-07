@@ -235,9 +235,11 @@ Where the seventh is silent or contradicts itself, steps 70 to 79 follow these; 
     drafts among them. The statuses: Draft; Published (its time left); In selection (the answers'
     time over, not confirmed yet); Awaiting SVT (an agreement waiting for an approval); Concluded
     (every agreement concluded, for the whole amount); Partial (confirmed for part of the amount,
-    or some agreements concluded and others failed); Expired; Cancelled; SVT refused (none
-    concluded, one rejected by an SVT). "Nominal filled" is the face of the agreements concluded,
-    the average yield theirs weighted by it. "My RFQs only" is kept on the server with the user's
+    or some agreements concluded and others failed); Expired; Cancelled (its agreements too, after
+    their conclusion); SVT refused (none concluded, one rejected by an SVT). "Nominal filled" is the
+    face of the agreements concluded or awaiting their SVTs (amended in step 72, as the mockup's row
+    awaiting its SVTs shows it), the average yield theirs weighted by it; the indicators' "Nominal
+    concluded" counts the concluded alone. "My RFQs only" is kept on the server with the user's
     preferences. The XLSX takes the filters (`GET /rfq/org/export`, the plan's route). The
     tracking reads the RFQ's audit trail; "Open in RFQ Trading" opens the request there,
     "Duplicate" (its author) a draft, "Agreements PDF" one file of its agreements' tickets

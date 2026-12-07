@@ -2,6 +2,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { useRfqEvent } from '@/shared/realtime'
 import { toast } from '@/shared/ui/toast'
+import { rfqOrgKeys } from './org'
 import { rfqKeys } from './queries'
 import { svtApprovalKeys } from './svtApprovals'
 
@@ -9,7 +10,8 @@ import { svtApprovalKeys } from './svtApprovals'
  * The trading's events of /hubs/rfq (ROADMAP step 44) and the SVTs' approvals (step 45): each names
  * what changed and the screens read it again, the API deciding what each reader sees (a responder
  * never the others' answers). The connection is entities/svt-link's, opened while the user holds a
- * key of the RFQ; mounted once by the app shell.
+ * key of the RFQ; mounted once by the app shell. RFQ ORG's rows (step 72) follow the requests'
+ * and the agreements' events.
  */
 export function useRfqTradingSync() {
   const { t } = useTranslation()
@@ -18,20 +20,34 @@ export function useRfqTradingSync() {
     for (const queryKey of keys) void queryClient.invalidateQueries({ queryKey })
   }
 
-  useRfqEvent('RfqPublished', () => refresh(rfqKeys.boards(), rfqKeys.mines()))
+  useRfqEvent('RfqPublished', () => refresh(rfqKeys.boards(), rfqKeys.mines(), rfqOrgKeys.all))
   useRfqEvent('RfqClosed', ({ rfqId }) =>
-    refresh(rfqKeys.boards(), rfqKeys.mines(), rfqKeys.blotters(), rfqKeys.request(rfqId)),
+    refresh(
+      rfqKeys.boards(),
+      rfqKeys.mines(),
+      rfqKeys.blotters(),
+      rfqKeys.request(rfqId),
+      rfqOrgKeys.all,
+    ),
   )
-  useRfqEvent('ResponseReceived', ({ rfqId }) => refresh(rfqKeys.request(rfqId), rfqKeys.mines()))
+  useRfqEvent('ResponseReceived', ({ rfqId }) =>
+    refresh(rfqKeys.request(rfqId), rfqKeys.mines(), rfqOrgKeys.all),
+  )
   useRfqEvent('ResponseUpdated', ({ rfqId }) =>
     refresh(rfqKeys.request(rfqId), rfqKeys.mines(), rfqKeys.boards()),
   )
   useRfqEvent('AllocationChanged', ({ rfqId }) => refresh(rfqKeys.request(rfqId)))
   useRfqEvent('RfqConfirmed', ({ rfqId }) =>
-    refresh(rfqKeys.request(rfqId), rfqKeys.boards(), rfqKeys.mines(), rfqKeys.blotters()),
+    refresh(
+      rfqKeys.request(rfqId),
+      rfqKeys.boards(),
+      rfqKeys.mines(),
+      rfqKeys.blotters(),
+      rfqOrgKeys.all,
+    ),
   )
   useRfqEvent('AgreementCreated', ({ rfqId }) =>
-    refresh(rfqKeys.request(rfqId), rfqKeys.blotters()),
+    refresh(rfqKeys.request(rfqId), rfqKeys.blotters(), rfqOrgKeys.all),
   )
   // A link confirmed or removed changes the SVTs a trader may choose, and whether it answers.
   useRfqEvent('SvtLinkChanged', () => refresh(rfqKeys.setup(), rfqKeys.boards()))
@@ -47,6 +63,7 @@ export function useRfqTradingSync() {
       svtApprovalKeys.summary(),
       svtApprovalKeys.lists(),
       svtApprovalKeys.detail(agreementId),
+      rfqOrgKeys.all,
     ),
   )
   useRfqEvent('AgreementConcluded', ({ agreementId, rfqId }) =>
@@ -55,6 +72,7 @@ export function useRfqTradingSync() {
       rfqKeys.mines(),
       rfqKeys.blotters(),
       svtApprovalKeys.detail(agreementId),
+      rfqOrgKeys.all,
     ),
   )
   useRfqEvent('AgreementRejected', ({ agreementId, rfqId }) =>
@@ -65,6 +83,7 @@ export function useRfqTradingSync() {
       svtApprovalKeys.summary(),
       svtApprovalKeys.lists(),
       svtApprovalKeys.detail(agreementId),
+      rfqOrgKeys.all,
     ),
   )
   // A completion case written or neutralised (sixth version, ROADMAP step 62): the ratios beside
