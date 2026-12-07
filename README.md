@@ -107,7 +107,7 @@ before upload.
 | 34 · BEAC monetary policy and liquidity (BEAC)                            | Done; corridor since 2019, MPC releases, four BEAC files       |
 | 35 · Sovereign debt (DEBT)                                                | Done; outstanding, schedule, comparison, ratings behind ADMCFG |
 | 32 · Event calendar (CAL), calendar alerts                                | Done; nine types, agenda by day, ICS, calendar alerts, CORR    |
-| Every Trader's full menu (seventh version), plans of the Admin's accounts | To do (step 70)                                                |
+| Every Trader's full menu (seventh version), plans of the Admin's accounts | Done; the RFQ read only without an SVT, no 403                 |
 | 22c · RFQ drafts and the two confirmation windows                         | To do (step 71)                                                |
 | 22c · Company RFQ requests (RFQ ORG)                                      | To do (step 72)                                                |
 | 15, 19 · The ETFs' prices in XAF, the currency in brackets                | To do (step 73)                                                |

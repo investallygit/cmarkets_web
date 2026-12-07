@@ -66,6 +66,7 @@
       "chooseBank": "Choose its bank",
       "svtNote": "An SVT works for a bank of the licensed SVTs (ADMCFG, RFQ): choose its bank. Its code comes at every login.",
       "employeeNote": "Data admin and Admin accounts belong to CMarket and log in with a code sent by e-mail every time.",
+      "trialNote": "A client account starts the trial a sign-up starts, unless its organisation's plan covers it; SUBS extends it or changes its plan.",
       "verifiedNote": "Created by an Admin, the {{type}} status needs no other approval.",
       "invitationNote": "An e-mail invites the user to choose a password. In the prototype, the demo password works.",
       "errors": {
@@ -399,6 +400,7 @@
       "rfqReport": "The RFQ's compliance export and reporting"
     },
     "locked": "The Admin keeps the settings: without them, nobody could give a permission back.",
+    "traderMenu": "Every Trader opens the 11 entries of the menu: their keys stay.",
     "hint": "Ticked: the account type has the permission. Users get a change at their next page load.",
     "changes_one": "{{count}} change not saved",
     "changes_other": "{{count}} changes not saved",

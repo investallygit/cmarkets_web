@@ -106,6 +106,33 @@ export const PERMISSION_LABELS: Record<Permission, TranslationKey> = {
   'rfq:report': 'permissions.labels.rfqReport',
 }
 
-/** The Admin keeps the settings: without them, nobody could give a permission back. */
-export const isLockedPermission = (role: AccountType, permission: Permission) =>
-  role === 'admin' && permission === 'settings:manage'
+/**
+ * The keys of the 11 entries every Trader opens (spec section 12, seventh version: "Full menu for
+ * all traders"), locked on the Trader role as CMarket.Api locks them (ROADMAP decision 62).
+ */
+export const TRADER_MENU_PERMISSIONS: readonly Permission[] = [
+  'market:read',
+  'analysis:read',
+  'portfolios:read',
+  'portfolios:write',
+  'alerts:write',
+  'research:read',
+  'directory:list',
+  'messages:write',
+  'rfq:trade',
+  'rfq:read',
+]
+
+/**
+ * Why a role keeps a key whatever the Admin ticks, or null: the Admin keeps the settings, without
+ * which nobody could give a permission back; the Trader the keys of its menu.
+ */
+export function lockedPermissionReason(
+  role: AccountType,
+  permission: Permission,
+): TranslationKey | null {
+  if (role === 'admin' && permission === 'settings:manage') return 'permissions.locked'
+  if (role === 'trader' && TRADER_MENU_PERMISSIONS.includes(permission))
+    return 'permissions.traderMenu'
+  return null
+}

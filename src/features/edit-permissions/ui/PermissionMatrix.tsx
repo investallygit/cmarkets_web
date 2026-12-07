@@ -7,7 +7,7 @@ import { useSaveRolePermissions } from '@/entities/platform-settings'
 import { sessionKeys } from '@/entities/session'
 import { ACCOUNT_TYPES, type AccountType, type Permission } from '@/shared/api/contracts'
 import {
-  isLockedPermission,
+  lockedPermissionReason,
   PERMISSION_GROUPS,
   PERMISSION_LABELS,
 } from '@/shared/config/permissions'
@@ -111,7 +111,7 @@ export function PermissionMatrix({ permissions }: { permissions: Matrix }) {
                     </th>
                     {ACCOUNT_TYPES.map((role) => {
                       const checked = has(draft, role, permission)
-                      const locked = isLockedPermission(role, permission)
+                      const locked = lockedPermissionReason(role, permission)
                       return (
                         <td
                           key={role}
@@ -119,11 +119,11 @@ export function PermissionMatrix({ permissions }: { permissions: Matrix }) {
                             'text-center',
                             checked !== has(permissions, role, permission) && 'bg-accent-amber/15',
                           )}
-                          title={locked ? t('permissions.locked') : undefined}
+                          title={locked ? t(locked) : undefined}
                         >
                           <Checkbox
                             checked={checked}
-                            disabled={locked || saving}
+                            disabled={locked !== null || saving}
                             onChange={(value) => toggle(role, permission, value)}
                             aria-label={`${t(PERMISSION_LABELS[permission])}, ${t(`accountTypes.${role}`)}`}
                             className="justify-center"

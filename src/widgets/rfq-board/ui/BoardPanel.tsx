@@ -7,6 +7,7 @@ import {
   formatFace,
   RESPONSE_TONES,
   shortNumber,
+  tradingClosedNote,
   useDescribeCriteria,
   useRfqBoard,
   useRfqSetup,
@@ -177,12 +178,16 @@ export function BoardPanel({
                 request={selected}
                 svts={setup.data.svts}
                 canAnswer={data.canAnswer}
+                closedReason={setup.data.closedReason}
                 minimumTradingAmount={setup.data.minimumTradingAmount}
               />
             ) : (
               data.requests.length > 0 && (
                 <p className="p-2 font-sans text-label text-secondary">
-                  {data.canAnswer ? t('rfqTrading.board.hint') : t('rfqTrading.board.readOnly')}
+                  {t(
+                    (data.canAnswer ? null : tradingClosedNote(setup.data?.closedReason)) ??
+                      'rfqTrading.board.hint',
+                  )}
                 </p>
               )
             )}

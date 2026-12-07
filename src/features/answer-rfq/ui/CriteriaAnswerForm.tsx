@@ -8,6 +8,7 @@ import {
   formatQuote,
   quoteDecimals,
   RESPONSE_TONES,
+  tradingClosedNote,
   useDescribeCriteria,
   useImproveRfqAnswer,
   useRfqPricing,
@@ -16,7 +17,12 @@ import {
   useServerNow,
 } from '@/entities/rfq'
 import { isApiError } from '@/shared/api'
-import type { LicensedSvtDto, RfqBoardItemDto, RfqCriteriaDto } from '@/shared/api/contracts'
+import type {
+  LicensedSvtDto,
+  RfqBoardItemDto,
+  RfqCriteriaDto,
+  RfqTradingClosed,
+} from '@/shared/api/contracts'
 import { useFormat, useLocale } from '@/shared/i18n'
 import { useDebouncedValue } from '@/shared/lib/useDebouncedValue'
 import { Badge } from '@/shared/ui/Badge'
@@ -34,6 +40,7 @@ interface CriteriaAnswerFormProps {
   request: RfqBoardItemDto & { criteria: RfqCriteriaDto }
   svts: LicensedSvtDto[]
   canAnswer: boolean
+  closedReason: RfqTradingClosed | null
   minimumTradingAmount: number
 }
 
@@ -48,6 +55,7 @@ export function CriteriaAnswerForm({
   request,
   svts,
   canAnswer,
+  closedReason,
   minimumTradingAmount,
 }: CriteriaAnswerFormProps) {
   const { t } = useTranslation()
@@ -321,7 +329,7 @@ export function CriteriaAnswerForm({
                 })
               : t('rfqCompletion.answer.noNewcomers')
             : !canAnswer
-              ? t('rfqTrading.board.readOnly')
+              ? t(tradingClosedNote(closedReason) ?? 'rfqTrading.closed.noSvt')
               : !open && !live
                 ? t('rfqTrading.answer.closed')
                 : t('rfqTrading.answer.note')}

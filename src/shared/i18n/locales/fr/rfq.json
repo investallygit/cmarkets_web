@@ -188,7 +188,6 @@
       "reference": "Référence courbe CMarket",
       "noReference": "aucun point de courbe",
       "note": "La demande est visible de tous les traders de la plateforme ayant au moins un SVT confirmé.",
-      "noSvt": "Seul un SVT confirmé est choisi pour une opération : demandez un lien dans Mes SVT pour publier et répondre.",
       "publish": "Publier la demande",
       "published": "{{number}} publiée : sur le tableau pour {{minutes}} min.",
       "noSecurity": "Aucun BTA ni OTA n'est négocié aujourd'hui.",
@@ -264,8 +263,7 @@
       },
       "closed": "Close",
       "ownOrganization": "Votre organisation",
-      "hint": "Sélectionnez une demande pour y répondre.",
-      "readOnly": "Sans SVT confirmé, vous consultez le tableau seulement : demandez un lien dans Mes SVT."
+      "hint": "Sélectionnez une demande pour y répondre."
     },
     "answer": {
       "formLabel": "Ma réponse à {{number}}",
@@ -350,6 +348,11 @@
       "errors": {
         "period": "D'un jour à un jour suivant, un an au plus."
       }
+    },
+    "closed": {
+      "off": "CMarket n'a pas encore ouvert la négociation sur le RFQ : les demandes et les réponses sont en lecture seule.",
+      "noOrganization": "Votre compte n'appartient à aucune organisation : demandez à l'Admin de le rattacher à la vôtre pour publier ou répondre.",
+      "noSvt": "Ajoutez un SVT pour publier ou répondre."
     }
   },
   "svt": {

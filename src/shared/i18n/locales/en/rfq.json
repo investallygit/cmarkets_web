@@ -188,7 +188,6 @@
       "reference": "CMarket curve reference",
       "noReference": "no curve point",
       "note": "The request is visible to all traders on the platform with at least one confirmed SVT.",
-      "noSvt": "Only a confirmed SVT is chosen for a trade: ask one for a link in My SVTs to publish and answer.",
       "publish": "Publish request",
       "published": "{{number}} published: on the board for {{minutes}} min.",
       "noSecurity": "No BTA or OTA is traded today.",
@@ -264,8 +263,7 @@
       },
       "closed": "Closed",
       "ownOrganization": "Your organisation",
-      "hint": "Select a request to answer it.",
-      "readOnly": "Without a confirmed SVT you read the board only: ask one for a link in My SVTs."
+      "hint": "Select a request to answer it."
     },
     "answer": {
       "formLabel": "My answer to {{number}}",
@@ -350,6 +348,11 @@
       "errors": {
         "period": "From a day to a later one, a year at most."
       }
+    },
+    "closed": {
+      "off": "CMarket has not opened trading on the RFQ yet: requests and answers are read only.",
+      "noOrganization": "Your account belongs to no organisation: ask the Admin to attach it to yours to publish or answer.",
+      "noSvt": "Add an SVT to publish or answer."
     }
   },
   "svt": {
