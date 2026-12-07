@@ -19,11 +19,14 @@ import type {
   RfqCompletionQuery,
   RfqConfirmInput,
   RfqDisputeInput,
+  RfqDraftDto,
+  RfqDraftInput,
   RfqDisputeSummaryDto,
   RfqEligibleQuery,
   RfqEligibleSecurityDto,
   RfqMyResponseDto,
   RfqPricingDto,
+  RfqPublicationDto,
   RfqPublishInput,
   RfqQuoteType,
   RfqRequestDto,
@@ -100,7 +103,12 @@ export const rfqRoutes = {
   saveSvtSettings: route('PUT', '/svt/settings', answer<SvtSettingsDto>()),
   setup: route('GET', '/rfq/setup', answer<RfqSetupDto>()),
   pricing: route('GET', '/rfq/pricing', answer<RfqPricingDto>()),
-  publish: route('POST', '/rfq', answer<RfqRequestDto>()),
+  saveDraft: route('POST', '/rfq', answer<RfqDraftDto>()),
+  drafts: route('GET', '/rfq/drafts', answer<RfqDraftDto[]>()),
+  updateDraft: route('PUT', '/rfq/{id}', answer<RfqDraftDto>()),
+  discardDraft: route('DELETE', '/rfq/{id}'),
+  openConfirmation: route('POST', '/rfq/{id}/confirmation', answer<RfqPublicationDto>()),
+  publish: route('POST', '/rfq/{id}/publish', answer<RfqRequestDto>()),
   eligibleSecurities: route('GET', '/rfq/eligible-securities', answer<RfqEligibleSecurityDto[]>()),
   requestEligible: route(
     'GET',
@@ -184,7 +192,18 @@ export const rfqApi = {
     query: { securityId: string; settlementDate: string; quoteType?: RfqQuoteType; value?: number },
     signal?: AbortSignal,
   ) => send(rfqRoutes.pricing, { query: { ...query }, signal }),
-  publish: (input: RfqPublishInput) => send(rfqRoutes.publish, { body: input }),
+  /** The new request saved as a draft (seventh version): its author's alone, never on the board. */
+  saveDraft: (input: RfqDraftInput) => send(rfqRoutes.saveDraft, { body: input }),
+  /** The trader's drafts, the last changed first. */
+  drafts: (signal?: AbortSignal) => send(rfqRoutes.drafts, { signal }),
+  updateDraft: (id: string, input: RfqDraftInput) =>
+    send(rfqRoutes.updateDraft, { params: { id }, body: input }),
+  discardDraft: (id: string) => send(rfqRoutes.discardDraft, { params: { id } }),
+  /** Window ②: the draft checked as publishing would, its summary and the token that publishes it. */
+  openConfirmation: (id: string) => send(rfqRoutes.openConfirmation, { params: { id } }),
+  /** Publishes the draft confirmed in window ②; the key makes a double click publish once. */
+  publish: (id: string, input: RfqPublishInput, idempotencyKey: string) =>
+    send(rfqRoutes.publish, { params: { id }, body: input, idempotencyKey }),
   /** The securities a request by criteria would accept now, highest yield first. */
   eligibleSecurities: (query: RfqEligibleQuery, signal?: AbortSignal) =>
     send(rfqRoutes.eligibleSecurities, { query: { ...query }, signal }),
@@ -202,13 +221,13 @@ export const rfqApi = {
   allocation: (id: string, signal?: AbortSignal) =>
     send(rfqRoutes.allocation, { params: { id }, signal }),
   /** Confirms the selection at the version shown: 409 "Selection changed" when it moved. */
-  confirm: (id: string, input: RfqConfirmInput) =>
-    send(rfqRoutes.confirm, { params: { id }, body: input }),
+  confirm: (id: string, input: RfqConfirmInput, idempotencyKey: string) =>
+    send(rfqRoutes.confirm, { params: { id }, body: input, idempotencyKey }),
   cancel: (id: string) => send(rfqRoutes.cancel, { params: { id } }),
-  answer: (id: string, input: RfqAnswerInput) =>
-    send(rfqRoutes.answer, { params: { id }, body: input }),
-  improve: (id: string, responseId: string, input: RfqAnswerInput) =>
-    send(rfqRoutes.improve, { params: { id, responseId }, body: input }),
+  answer: (id: string, input: RfqAnswerInput, idempotencyKey: string) =>
+    send(rfqRoutes.answer, { params: { id }, body: input, idempotencyKey }),
+  improve: (id: string, responseId: string, input: RfqAnswerInput, idempotencyKey: string) =>
+    send(rfqRoutes.improve, { params: { id, responseId }, body: input, idempotencyKey }),
   withdraw: (id: string, responseId: string) =>
     send(rfqRoutes.withdraw, { params: { id, responseId } }),
   /** An organisation's completion ratios, or one of its traders'; its cases for its members. */

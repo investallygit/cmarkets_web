@@ -382,29 +382,77 @@ export interface RfqBlotterDto {
   myCompletion: RfqCompletionPairDto | null
 }
 
-interface RfqPublishCommon {
-  faceAmount: number
-  settlementDate: IsoDate
-  durationSeconds: number
-  svtId: string
+/**
+ * POST /rfq and PUT /rfq/{id}: the new request's fields as entered, each optional, those of a
+ * request by criteria beside those of a security (seventh version, ROADMAP decision 66).
+ * `entryStartedAt`: the first change of a field.
+ */
+export interface RfqDraftInput {
+  mode: RfqMode
+  securityId: string | null
+  side: RfqSide | null
+  faceAmount: number | null
+  quoteType: RfqQuoteType | null
+  settlementDate: IsoDate | null
+  durationSeconds: number | null
+  svtId: string | null
   anonymous: boolean
+  minYield: number | null
+  maxMaturityYears: number | null
+  countries: string[]
+  securityTypes: RfqInstrument[]
   /** The minimum responder completion, in percent (sixth version, decision 53). */
   minResponderCompletion: number | null
   excludeNewcomers: boolean
+  entryStartedAt?: IsoDateTime
 }
 
-/** POST /rfq: for a security, or by criteria (a purchase; an empty criterion imposes nothing). */
-export type RfqPublishInput = RfqPublishCommon &
-  (
-    | { mode: 'security'; securityId: string; side: RfqSide; quoteType: RfqQuoteType }
-    | {
-        mode: 'criteria'
-        minYield: number | null
-        maxMaturityYears: number | null
-        countries: string[]
-        securityTypes: RfqInstrument[]
-      }
-  )
+/** A draft as its author reads it: read by no one else, deleted 24 hours after its last change. */
+export interface RfqDraftDto extends Omit<RfqDraftInput, 'entryStartedAt'> {
+  id: string
+  entryStartedAt: IsoDateTime
+  updatedAt: IsoDateTime
+  /** When the job deletes it, unless it changes before. */
+  expiresAt: IsoDateTime
+  version: number
+}
+
+/** "Visible to 46 traders from 18 organisations": who may answer, the request's filter applied. */
+export interface RfqAudienceDto {
+  traders: number
+  organizations: number
+}
+
+/**
+ * POST /rfq/{id}/confirmation: window ②, the request as publishing would make it now, and the
+ * token that publishes it, good for 10 minutes and for the draft's `version`.
+ */
+export interface RfqPublicationDto {
+  draftId: string
+  confirmationId: string
+  expiresAt: IsoDateTime
+  version: number
+  side: RfqSide
+  mode: RfqMode
+  security: RfqSecurityRefDto | null
+  criteria: RfqCriteriaDto | null
+  faceAmount: number
+  quoteType: RfqQuoteType
+  settlementDate: IsoDate
+  durationSeconds: number
+  svt: LicensedSvtDto
+  anonymous: boolean
+  minResponderCompletion: number | null
+  excludeNewcomers: boolean
+  /** The CMarket curve's price and rate or yield at the settlement date; null by criteria. */
+  reference: RfqQuoteDto | null
+  audience: RfqAudienceDto
+}
+
+/** POST /rfq/{id}/publish: the token of the confirmation window. */
+export interface RfqPublishInput {
+  confirmationId: string
+}
 
 /** POST /rfq/{id}/responses and PUT /rfq/{id}/responses/{responseId}: `value` in the request's quote type. */
 export interface RfqAnswerInput {
