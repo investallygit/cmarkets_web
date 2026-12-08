@@ -6,8 +6,13 @@ import { usePlanName } from '@/entities/subscription'
 import { sessionKeys } from '@/entities/session'
 import {
   CHECKOUT_METHODS,
+  TransferInstructions,
+  offeredMethods,
+  transferEndKey,
+  useCancelPayment,
   useCheckout,
   useCheckoutProration,
+  usePaymentOptions,
   useSubscription,
   useSubscriptionPayment,
 } from '@/entities/subscription'
@@ -41,9 +46,11 @@ interface PlanCheckoutProps {
 /**
  * Checkout of a plan (POST /subscription/checkout). The days left of the plan in force buy days of
  * the new one, which applies at once with nothing to pay (ROADMAP decision 7, as SUBS prorates; B99
- * and B73 of ROADMAP step 50: a new period at full price, the days paid lost). Otherwise card or
- * mobile money, followed until the provider confirms, the dialog closed or not; or a bank transfer
- * against the invoice, the plan applying at once. The screens of the new modules then open.
+ * and B73 of ROADMAP step 50: a new period at full price, the days paid lost). Otherwise the methods
+ * the settings offer (GET /payments/options, ROADMAP step 81): card or mobile money, followed until
+ * confirmed, the dialog closed or not, mobile money paid by a transfer to CMarkets' number which the
+ * payer is shown; or a bank transfer against the invoice, the plan applying at once. The screens of
+ * the new modules then open.
  */
 export function PlanCheckout({ plan, billingCycle, seats, onClose }: PlanCheckoutProps) {
   const { t } = useTranslation()
@@ -132,7 +139,13 @@ function CheckoutForm({
   const proration = useCheckoutProration(plan.id, billingCycle)
   // The plan in force pays for the new one: no method, nothing charged.
   const prorated = proration.data?.chargeNow === 0 && Boolean(current) ? proration.data : null
-  const [method, setMethod] = useState<CheckoutMethod>('card')
+  const options = usePaymentOptions()
+  const methods = options.data ? offeredMethods(options.data, CHECKOUT_METHODS) : []
+  const byTransfer = options.data?.mobileMoney === 'transfer'
+  const [chosen, setChosen] = useState<CheckoutMethod | null>(null)
+  // The first method offered until the payer picks one.
+  const method: CheckoutMethod | null =
+    chosen && methods.includes(chosen) ? chosen : (methods[0] ?? null)
   const [phone, setPhone] = useState('')
   const [submitted, setSubmitted] = useState(false)
 
@@ -154,13 +167,14 @@ function CheckoutForm({
       onSubmit={(event) => {
         event.preventDefault()
         setSubmitted(true)
+        if (!prorated && method === null) return
         if (!prorated && method === 'mobileMoney' && !isMobileMoneyNumber(phone)) return
         checkout.mutate(
           {
             planId: plan.id,
             billingCycle,
             // Nothing is charged: the API keeps the plan's own method for the renewal.
-            method: prorated ? 'card' : method,
+            method: prorated ? 'card' : (method ?? 'card'),
             phone: !prorated && method === 'mobileMoney' ? phone.trim() : null,
           },
           {
@@ -195,23 +209,32 @@ function CheckoutForm({
         ) : (
           <FullPeriod plan={plan} billingCycle={billingCycle} seats={seats} />
         )}
-        {!prorated && !proration.isPending && (
+        {!prorated && !proration.isPending && !options.isPending && method === null && (
+          <p role="alert" className="font-sans text-label text-down">
+            {t('mobileMoney.noMethod')}
+          </p>
+        )}
+        {!prorated && !proration.isPending && method !== null && (
           <>
             <Field label={t('purchase.payment')} group>
               <SegmentedControl
                 value={method}
-                options={CHECKOUT_METHODS.map((value) => ({
+                options={methods.map((value) => ({
                   value,
                   label: t(`subscription.methods.${value}`),
                 }))}
                 onChange={(value) => {
                   checkout.reset()
-                  setMethod(value)
+                  setChosen(value)
                 }}
               />
             </Field>
             {method === 'mobileMoney' && (
-              <Field label={t('purchase.phone')} hint={t('purchase.phoneHint')} error={phoneError}>
+              <Field
+                label={t('purchase.phone')}
+                hint={byTransfer ? t('mobileMoney.phoneHint') : t('purchase.phoneHint')}
+                error={phoneError}
+              >
                 <TextInput
                   value={phone}
                   onChange={setPhone}
@@ -223,14 +246,19 @@ function CheckoutForm({
               </Field>
             )}
             <p className="font-sans text-data text-secondary">
-              {t(`subscription.checkout.hints.${method}`)}
+              {method === 'mobileMoney' && byTransfer
+                ? t('mobileMoney.checkoutHint')
+                : t(`subscription.checkout.hints.${method}`)}
             </p>
           </>
         )}
         {failed?.status === 'failed' && (
           <p role="alert" className="flex items-start gap-1.5 font-sans text-label text-down">
             <TriangleAlert aria-hidden className="mt-0.5 size-3.5 shrink-0" />
-            {failed.failureReason ?? t('purchase.failed')}
+            {(() => {
+              const ended = transferEndKey(failed)
+              return ended ? t(ended) : (failed.failureReason ?? t('purchase.failed'))
+            })()}
           </p>
         )}
         {failure && (
@@ -245,13 +273,15 @@ function CheckoutForm({
           type="submit"
           variant="primary"
           busy={checkout.isPending}
-          disabled={proration.isPending}
+          disabled={proration.isPending || (!prorated && method === null)}
         >
           {prorated
             ? t('subscription.checkout.proration.change')
             : method === 'transfer'
               ? t('subscription.checkout.getInvoice')
-              : t('subscription.checkout.pay', { amount: xaf(amounts.total) })}
+              : method === 'mobileMoney' && byTransfer
+                ? t('mobileMoney.continue', { amount: xaf(amounts.total) })
+                : t('subscription.checkout.pay', { amount: xaf(amounts.total) })}
         </Button>
       </DialogFooter>
     </form>
@@ -323,7 +353,31 @@ function Proration({ preview, current }: { preview: PlanChangeProrationDto; curr
 function PaymentStatus({ payment, onClose }: { payment: PaymentDto; onClose: () => void }) {
   const { t } = useTranslation()
   const format = useFormat()
+  const cancel = useCancelPayment()
   const confirmed = payment.status === 'confirmed'
+  // Mobile money paid by a transfer to CMarkets' number (ROADMAP step 81): where and how to send it.
+  if (payment.transfer && payment.status === 'pending') {
+    return (
+      <>
+        <DialogBody>
+          <TransferInstructions payment={payment} />
+          {cancel.error && (
+            <p role="alert" className="font-sans text-label text-down">
+              {cancel.error.message}
+            </p>
+          )}
+        </DialogBody>
+        <DialogFooter>
+          <Button onClick={() => cancel.mutate(payment.id)} busy={cancel.isPending}>
+            {t('mobileMoney.cancel')}
+          </Button>
+          <Button variant="primary" onClick={onClose}>
+            {t('subscription.checkout.closeAndWait')}
+          </Button>
+        </DialogFooter>
+      </>
+    )
+  }
   const Icon = confirmed ? CircleCheck : LoaderCircle
   const amount = t('subscription.xaf', { amount: format.number(payment.amount, 0) })
   return (

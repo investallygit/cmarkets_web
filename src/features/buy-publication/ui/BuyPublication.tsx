@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PAYMENT_METHODS, usePayment, usePendingPurchases } from '@/entities/publication'
+import { offeredMethods, usePaymentOptions } from '@/entities/subscription'
 import type { LibraryPublicationDto, PaymentDto, PaymentMethod } from '@/shared/api/contracts'
 import { useFormat } from '@/shared/i18n'
 import { Button } from '@/shared/ui/form/Button'
@@ -17,7 +18,11 @@ import { PaymentDialog } from './PaymentDialog'
 export function BuyPublication({ publication }: { publication: LibraryPublicationDto }) {
   const { t } = useTranslation()
   const format = useFormat()
-  const [method, setMethod] = useState<PaymentMethod>('mobileMoney')
+  const options = usePaymentOptions()
+  // The methods the settings offer, mobile money first (ROADMAP step 81).
+  const methods = options.data ? offeredMethods(options.data, PAYMENT_METHODS) : []
+  const [chosen, setMethod] = useState<PaymentMethod | null>(null)
+  const method = chosen && methods.includes(chosen) ? chosen : (methods[0] ?? null)
   const [paying, setPaying] = useState(false)
   const followed = usePendingPurchases((state) => state.purchases[publication.id]?.payment)
   const startPurchase = usePendingPurchases((state) => state.start)
@@ -41,12 +46,12 @@ export function BuyPublication({ publication }: { publication: LibraryPublicatio
             </span>
           )}
         </div>
-        {publication.canBuy && (
+        {publication.canBuy && method !== null && (
           <div className="flex flex-col gap-1">
             <span className="font-sans text-data text-secondary">{t('purchase.payment')}</span>
             <SegmentedControl
               value={method}
-              options={PAYMENT_METHODS.map((value) => ({
+              options={methods.map((value) => ({
                 value,
                 label: t(`purchase.methods.${value}`),
               }))}
@@ -56,11 +61,17 @@ export function BuyPublication({ publication }: { publication: LibraryPublicatio
           </div>
         )}
       </div>
+      {publication.canBuy && method === null && !options.isPending && (
+        <p role="alert" className="font-sans text-label text-down">
+          {t('mobileMoney.noMethod')}
+        </p>
+      )}
       {publication.canBuy ? (
         <Button
           variant="primary"
           size="lg"
           onClick={() => setPaying(true)}
+          disabled={method === null && !payment}
           className="w-full uppercase"
         >
           {t('purchase.buy', { price: format.number(amount, 0) })}
@@ -72,7 +83,7 @@ export function BuyPublication({ publication }: { publication: LibraryPublicatio
         open={paying}
         onClose={() => setPaying(false)}
         publication={publication}
-        method={payment?.method ?? method}
+        method={payment?.method ?? method ?? 'mobileMoney'}
         amount={payment?.amount ?? amount}
         payment={payment}
         onStarted={(next) => {

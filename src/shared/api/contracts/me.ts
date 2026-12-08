@@ -3,7 +3,7 @@ import type { IsoDate } from './common'
 /**
  * Spec section 12. The first seven are clients, the News provider added by the third version;
  * the SVT, added by the fourth, approves the RFQ's agreements for its bank, created by an Admin
- * (ROADMAP decision 16); Data admin and Admin are CMarket employees.
+ * (ROADMAP decision 16); Data admin, Payment admin (ROADMAP step 81) and Admin are CMarket employees.
  */
 export const ACCOUNT_TYPES = [
   'student',
@@ -15,6 +15,8 @@ export const ACCOUNT_TYPES = [
   'newsProvider',
   'svt',
   'dataAdmin',
+  // The payments team (ROADMAP step 81): an employee who works in the CMarkets Payments app.
+  'paymentAdmin',
   'admin',
 ] as const
 export type AccountType = (typeof ACCOUNT_TYPES)[number]
@@ -91,6 +93,9 @@ export const PERMISSIONS = [
   'svt:approve',
   'rfq:read',
   'rfq:report',
+  // The mobile money transfers read from the SMS of CMarket's phones, the rule, the numbers the
+  // clients pay to (ROADMAP step 81): the Payment admin and the Admin, in CMarkets Payments.
+  'payments:manage',
 ] as const
 export type Permission = (typeof PERMISSIONS)[number]
 

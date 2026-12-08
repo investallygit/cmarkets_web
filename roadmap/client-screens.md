@@ -296,8 +296,9 @@ what is still to do. The Data admin's and the Admin's screens are in
   withdrawn one stays readable by its buyers only.
 - **Mock**: 128 publications by five analysts, the first eight those of the mockup. K. Atangana's
   profile gives the mockup's 42 publications, 4.4 / 5, 412 followers and 68% of ratings
-  confirmed, worked out from the price history. Mobile money confirms after about 3 seconds; a
-  number ending in 0000 is declined. Reads, sales and ratings are counted by month for screen 7.
+  confirmed, worked out from the price history. Mobile money waits for its transfer's SMS, which
+  the flows post as CMarkets Payments does (step 81); the card confirms after about 2 seconds.
+  Reads, sales and ratings are counted by month for screen 7.
 - **Built in step 15**: "Publications of M. Ndong" (`?analyst=`), opened from a profile in NET.
 - **Still to do**: the country page (open question); notifying the followers of an analyst or a
   subject (the hub sends `PublicationPublished`, alerts of type "publication" are not set off
@@ -307,6 +308,12 @@ what is still to do. The Data admin's and the Admin's screens are in
   end, the note opened elsewhere (B65); mobile money takes the CEMAC's numbers only (B71, decision
   31); a page past the last goes to the last (B66), an unknown analyst is said (B67), a buyer's list
   reads "Updated" and a notice tells each buyer of a new version (B78).
+- **Built in step 81** ([step 81](steps/step-81-mobile-money-payments.md)): mobile money is a
+  transfer to CMarkets' number (decisions 79 to 81). After "Continue", the dialog gives CMarkets'
+  numbers, the amount, the number to send from and the deadline, and "Cancel this payment"; the
+  content opens once CMarkets Payments has forwarded the SMS and the rule or a Payment admin has
+  confirmed it. The methods are those the server offers: mobile money only on the pre-production
+  site; the demo site confirms mobile money by itself, as before (decision 79).
 
 ## PUB NEW · Publishing studio (screen 7): done
 
@@ -407,6 +414,10 @@ what is still to do. The Data admin's and the Admin's screens are in
 - **After step 50's release**: the French of a plan change says "la formule Analyse", no longer
   "de Analyse", and puts the amount before XAF. See
   [step 50](steps/step-50-page-bug-sweep.md#after-the-release).
+- **Built in step 81** ([step 81](steps/step-81-mobile-money-payments.md)): the checkout offers the
+  methods the server offers, mobile money only on the pre-production site; mobile money says where
+  to send the transfer, follows the payment until it is confirmed and can cancel it, and a new
+  choice replaces the payment waiting (decision 79).
 
 ## Home page (no mockup): done
 

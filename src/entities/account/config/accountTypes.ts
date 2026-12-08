@@ -9,7 +9,7 @@ import {
 export { ACCOUNT_TYPE_COLORS } from '@/shared/config/accountTypes'
 
 /** CMarket employees: created by an Admin only, with mandatory two-factor (spec section 12). */
-export const EMPLOYEE_TYPES: readonly AccountType[] = ['dataAdmin', 'admin']
+export const EMPLOYEE_TYPES: readonly AccountType[] = ['dataAdmin', 'paymentAdmin', 'admin']
 
 export const isEmployeeType = (type: AccountType) => EMPLOYEE_TYPES.includes(type)
 

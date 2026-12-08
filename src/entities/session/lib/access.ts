@@ -51,6 +51,8 @@ const HOME_SCREEN: Record<AccountType, string> = {
   // Screen 27, its approvals (ROADMAP step 45).
   svt: 'SVT',
   dataAdmin: 'IMP',
+  // Its work is in the CMarkets Payments app (ROADMAP step 81): CFG, its profile and its security.
+  paymentAdmin: 'CFG',
   admin: 'USER',
 }
 

@@ -4,6 +4,7 @@ import type {
   CheckoutRequestDto,
   InvoiceDto,
   PaymentDto,
+  PaymentOptionsDto,
   PlanChangeProrationDto,
   PlanDto,
   SubscriptionDto,
@@ -17,6 +18,8 @@ export const subscriptionsRoutes = {
   proration: route('GET', '/subscription/proration', answer<PlanChangeProrationDto>()),
   checkout: route('POST', '/subscription/checkout', answer<CheckoutDto>()),
   payment: route('GET', '/payments/{id}', answer<PaymentDto>()),
+  paymentOptions: route('GET', '/payments/options', answer<PaymentOptionsDto>()),
+  cancelPayment: route('POST', '/payments/{id}/cancel', answer<PaymentDto>()),
   invoices: route('GET', '/invoices', answer<InvoiceDto[]>()),
   invoicePdf: route('GET', '/invoices/{id}/pdf', answer<Blob>()),
 }
@@ -43,6 +46,13 @@ export const subscriptionsApi = {
   /** A payment's status, asked again while pending (a plan's, a publication's). */
   payment: (id: string, signal?: AbortSignal) =>
     send(subscriptionsRoutes.payment, { params: { id }, signal }),
+  /**
+   * The methods a checkout and a purchase offer, and how mobile money is paid: approved on the
+   * phone, or sent to one of CMarket's numbers (ROADMAP step 81).
+   */
+  paymentOptions: (signal?: AbortSignal) => send(subscriptionsRoutes.paymentOptions, { signal }),
+  /** Gives up a payment by mobile money transfer still waiting, before the money is sent. */
+  cancelPayment: (id: string) => send(subscriptionsRoutes.cancelPayment, { params: { id } }),
   /** Newest first. */
   invoices: (signal?: AbortSignal) => send(subscriptionsRoutes.invoices, { signal }),
   invoicePdf: (id: string) => sendBlob(subscriptionsRoutes.invoicePdf, { params: { id } }),

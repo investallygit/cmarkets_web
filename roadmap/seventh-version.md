@@ -321,3 +321,30 @@ Where the seventh is silent or contradicts itself, steps 70 to 79 follow these; 
     entry of its own in the client's left menu, CAL after FX, LIQ after EQS, BT after OPT,
     amending decision 76 ("none gets an entry of its own") and the lighting of EQS by LIQ and of
     PORT by BT (decisions 74 and 75). Each entry follows the screen's permission and module.
+79. **Mobile money paid by a transfer** (the user's request of 8 December, step 81): a plan or a
+    research note is paid by sending the amount by Orange Money to CMarkets' number. The payer
+    gives the number they pay from; the payment waits 23 hours for a transfer from that number of
+    that amount, and the checkout, the payment's page and an e-mail say where to send it and
+    until when. Choosing again replaces the payment waiting; the payer may cancel it. On the
+    pre-production site mobile money is the only method offered (the user: "for now only this
+    method"); the card stays in the code, offered locally to the demo, and comes back with a
+    payment provider. The demo site of `main` keeps mobile money confirmed by itself, as the
+    prototype did: anyone may use its demo logins, and could then change the number CMarkets is
+    paid to (the user's choice of 9 December).
+80. **The phone of CMarkets' number forwards the operator's SMS**: CMarkets Payments, an Android
+    app, sends CMarket.Api each Orange Money SMS of a transfer to CMarkets' numbers, signed with
+    the key CMarket gives the phone when a Payment admin registers it. A transfer pays the payment
+    waiting for the same number (its national digits, any CEMAC country code) and the same amount;
+    one sent before the client chose, up to 7 days earlier, pays the payment chosen after it. The
+    Orange Money SMS read by default are those of a transfer received; other formats are read with
+    templates the Payment admin enters in the app.
+81. **The automatic rule**, as Investally's: a transfer paired with its payment confirms it at once
+    when the active rule allows it, its amount within the maximum per transfer and the rule's
+    confirmations over its window within the maximum per window (1,000,000 and 5,000,000 francs a
+    day in the demo). Without an active rule, beyond it, or without one payment of that number and
+    amount, the transfer waits for a Payment admin, who confirms it against a payment waiting (a
+    transfer at least its amount) or rejects it with a reason.
+82. **The Payment admin**, an account type of the back office between the Data admin and the
+    Admin: no plan, no quota, the permission `payments:manage`, which the Admin holds too. It
+    manages the payments in the app only (the transfers, the rule, CMarkets' numbers, the phones);
+    on the web its home is CFG. An Admin creates it in USER; AUDT lists its decisions.

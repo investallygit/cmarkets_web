@@ -9,6 +9,7 @@ export const subscriptionKeys = {
   plans: () => [...subscriptionKeys.all, 'plans'] as const,
   publicPlans: () => [...subscriptionKeys.all, 'plans', 'public'] as const,
   payment: (id: string) => [...subscriptionKeys.all, 'payment', id] as const,
+  paymentOptions: ['payments', 'options'] as const,
   proration: (planId: string, billingCycle: BillingCycle) =>
     [...subscriptionKeys.all, 'proration', planId, billingCycle] as const,
   invoices: ['invoices'] as const,
@@ -99,6 +100,27 @@ export function useSubscriptionPayment(payment: PaymentDto | null) {
     refetchInterval: (current) =>
       current.state.data?.status === 'pending' ? PAYMENT_POLL_MS : false,
     staleTime: 0,
+  })
+}
+
+/**
+ * GET /payments/options: the methods offered and how mobile money is paid (ROADMAP step 81). The
+ * Payment admin changes CMarket's numbers rarely: read again every five minutes at most.
+ */
+export function usePaymentOptions() {
+  return useQuery({
+    queryKey: subscriptionKeys.paymentOptions,
+    queryFn: ({ signal }) => subscriptionsApi.paymentOptions(signal),
+    staleTime: 5 * 60_000,
+  })
+}
+
+/** POST /payments/{id}/cancel: the payer gives up a payment that waits for its transfer. */
+export function useCancelPayment() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: subscriptionsApi.cancelPayment,
+    onSuccess: (payment) => queryClient.setQueryData(subscriptionKeys.payment(payment.id), payment),
   })
 }
 

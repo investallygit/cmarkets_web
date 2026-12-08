@@ -1,7 +1,13 @@
 import { CircleCheck, LoaderCircle, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { usePurchase } from '@/entities/publication'
+import { usePendingPurchases, usePurchase } from '@/entities/publication'
+import {
+  TransferInstructions,
+  transferEndKey,
+  useCancelPayment,
+  usePaymentOptions,
+} from '@/entities/subscription'
 import { isApiError } from '@/shared/api'
 import type { LibraryPublicationDto, PaymentDto, PaymentMethod } from '@/shared/api/contracts'
 import { useFormat } from '@/shared/i18n'
@@ -24,7 +30,8 @@ interface PaymentDialogProps {
 
 /**
  * Payment of a publication (spec section 10): POST /library/{id}/purchase creates the payment,
- * then the operator or the card network confirms it.
+ * then the operator or the card network confirms it; mobile money paid by a transfer to CMarkets'
+ * number shows where to send it, and may be cancelled before (ROADMAP step 81).
  */
 export function PaymentDialog({ open, onClose, ...payment }: PaymentDialogProps) {
   const { t } = useTranslation()
@@ -46,6 +53,9 @@ function PaymentSteps({
   const { t } = useTranslation()
   const format = useFormat()
   const purchase = usePurchase(publication.id)
+  const cancel = useCancelPayment()
+  const finishFollowUp = usePendingPurchases((state) => state.finish)
+  const byTransfer = usePaymentOptions().data?.mobileMoney === 'transfer'
   const [phone, setPhone] = useState('')
   const [submitted, setSubmitted] = useState(false)
   const price = t('purchase.amount', { price: format.number(amount, 0) })
@@ -58,6 +68,40 @@ function PaymentSteps({
     (isApiError(purchase.error, 400) && purchase.error.problem.errors?.phone?.[0]) ||
     null
   const failure = purchase.error && !isApiError(purchase.error, 400) ? purchase.error.message : null
+
+  if (payment?.transfer && payment.status === 'pending') {
+    return (
+      <>
+        <DialogBody>
+          <TransferInstructions payment={payment} />
+          {cancel.error && (
+            <p role="alert" className="font-sans text-label text-down">
+              {cancel.error.message}
+            </p>
+          )}
+        </DialogBody>
+        <DialogFooter>
+          <Button
+            onClick={() =>
+              cancel.mutate(payment.id, {
+                onSuccess: (cancelled) => {
+                  // A cancelled payment is no failure to announce: its follow-up stops here.
+                  finishFollowUp(publication.id)
+                  onStarted(cancelled)
+                },
+              })
+            }
+            busy={cancel.isPending}
+          >
+            {t('mobileMoney.cancel')}
+          </Button>
+          <Button variant="primary" onClick={onClose}>
+            {t('purchase.continueReading')}
+          </Button>
+        </DialogFooter>
+      </>
+    )
+  }
 
   if (payment?.status === 'pending' || payment?.status === 'confirmed') {
     const confirmed = payment.status === 'confirmed'
@@ -106,7 +150,11 @@ function PaymentSteps({
           {t('purchase.summary', { title: publication.title, price })}
         </p>
         {method === 'mobileMoney' ? (
-          <Field label={t('purchase.phone')} hint={t('purchase.phoneHint')} error={phoneError}>
+          <Field
+            label={t('purchase.phone')}
+            hint={byTransfer ? t('mobileMoney.phoneHint') : t('purchase.phoneHint')}
+            error={phoneError}
+          >
             <TextInput
               value={phone}
               onChange={setPhone}
@@ -119,10 +167,16 @@ function PaymentSteps({
         ) : (
           <p className="font-sans text-data text-secondary">{t('purchase.cardHint')}</p>
         )}
+        {method === 'mobileMoney' && byTransfer && (
+          <p className="font-sans text-data text-secondary">{t('mobileMoney.purchaseHint')}</p>
+        )}
         {payment?.status === 'failed' && (
           <p role="alert" className="flex items-start gap-1.5 font-sans text-label text-down">
             <TriangleAlert aria-hidden className="mt-0.5 size-3.5 shrink-0" />
-            {payment.failureReason ?? t('purchase.failed')}
+            {(() => {
+              const ended = transferEndKey(payment)
+              return ended ? t(ended) : (payment.failureReason ?? t('purchase.failed'))
+            })()}
           </p>
         )}
         {failure && (
@@ -134,7 +188,11 @@ function PaymentSteps({
       <DialogFooter>
         <Button onClick={onClose}>{t('common.cancel')}</Button>
         <Button type="submit" variant="primary" busy={purchase.isPending}>
-          {payment?.status === 'failed' ? t('purchase.retry') : t('purchase.pay', { price })}
+          {payment?.status === 'failed'
+            ? t('purchase.retry')
+            : method === 'mobileMoney' && byTransfer
+              ? t('mobileMoney.continue', { amount: price })
+              : t('purchase.pay', { price })}
         </Button>
       </DialogFooter>
     </form>

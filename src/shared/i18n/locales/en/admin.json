@@ -405,7 +405,8 @@
       "rfqTrade": "Ask SVTs for links, then trade on the RFQ",
       "svtApprove": "An SVT's trader links and approvals",
       "rfqRead": "Read the organisation's RFQ requests and agreements",
-      "rfqReport": "The RFQ's compliance export and reporting"
+      "rfqReport": "The RFQ's compliance export and reporting",
+      "paymentsManage": "Mobile money transfers, the rule, the numbers and the phones (CMarkets Payments)"
     },
     "locked": "The Admin keeps the settings: without them, nobody could give a permission back.",
     "traderMenu": "Every Trader opens the 11 entries of the menu: their keys stay.",
@@ -424,7 +425,8 @@
       "settings": "Settings and payouts",
       "data": "Data",
       "content": "News and documents",
-      "payments": "Media payments"
+      "payments": "Media payments",
+      "mobileMoney": "Mobile money (CMarkets Payments)"
     },
     "actions": {
       "user-create": "Account created",
@@ -484,7 +486,13 @@
       "bank-prudential-save": "Prudential ratios entered",
       "statements-publish": "Accounts published",
       "statements-return": "Accounts sent back",
-      "free-float-save": "Free float entered"
+      "free-float-save": "Free float entered",
+      "mobile-money-confirm": "Transfer confirmed",
+      "mobile-money-reject": "Transfer rejected",
+      "mobile-money-rule-save": "Automatic rule saved",
+      "mobile-money-numbers": "Payment numbers changed",
+      "payment-device-create": "Payments phone registered",
+      "payment-device-revoke": "Payments phone revoked"
     },
     "fields": {
       "accountType": "Type",
@@ -570,7 +578,13 @@
       "sovereignRatings": "Sovereign ratings on DEBT",
       "internationalEvents": "International events on CAL",
       "liquidWithinSessions": "LIQ horizon (sessions)",
-      "freeFloatPct": "Free float (%)"
+      "freeFloatPct": "Free float (%)",
+      "amountThreshold": "Maximum per transfer",
+      "rollingCapAmount": "Maximum per window",
+      "rollingWindowMinutes": "Window (minutes)",
+      "active": "Active",
+      "receivingNumbers": "Payment numbers",
+      "payment": "Payment"
     },
     "targetTypes": {
       "user": "Account",
@@ -594,7 +608,10 @@
       "invoice": "Invoice",
       "security": "Security",
       "index": "Index",
-      "rfqCase": "RFQ completion case"
+      "rfqCase": "RFQ completion case",
+      "mobileMoneyDeposit": "Mobile money transfer",
+      "mobileMoneyRule": "Automatic rule",
+      "paymentDevice": "Payments phone"
     },
     "quotaOf": "{{quota}}, {{type}}",
     "fieldOf": "{{field}}, {{type}}",

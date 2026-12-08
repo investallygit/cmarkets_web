@@ -55,6 +55,7 @@
     "newsProvider": "Éditeur de presse",
     "svt": "SVT",
     "dataAdmin": "Admin données",
+    "paymentAdmin": "Admin paiements",
     "admin": "Admin"
   },
   "accountBadge": {
@@ -67,6 +68,7 @@
     "newsProvider": "Éditeur de presse",
     "svt": "SVT",
     "dataAdmin": "Admin données",
+    "paymentAdmin": "Admin paiements",
     "admin": "Admin"
   },
   "verifiedBadge": "Vérifié",

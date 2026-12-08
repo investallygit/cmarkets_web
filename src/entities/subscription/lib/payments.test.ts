@@ -1,0 +1,56 @@
+import { describe, expect, it } from 'vitest'
+import type { PaymentDto, PaymentOptionsDto } from '@/shared/api/contracts'
+import { offeredMethods, transferEndKey } from './payments'
+
+const orange = { operator: 'orange' as const, number: '+237699000000', holderName: 'CMarkets SA' }
+const options = (overrides: Partial<PaymentOptionsDto> = {}): PaymentOptionsDto => ({
+  methods: ['card', 'mobileMoney', 'transfer'],
+  mobileMoney: 'transfer',
+  numbers: [orange],
+  transferWindowHours: 23,
+  ...overrides,
+})
+
+describe('offeredMethods (ROADMAP step 81)', () => {
+  it('keeps the methods of the settings, in the order the screen asks', () => {
+    expect(
+      offeredMethods(options({ methods: ['mobileMoney'] }), ['card', 'mobileMoney', 'transfer']),
+    ).toEqual(['mobileMoney'])
+    expect(offeredMethods(options(), ['mobileMoney', 'card'])).toEqual(['mobileMoney', 'card'])
+  })
+
+  it('leaves mobile money by transfer out until CMarkets has given its number', () => {
+    expect(offeredMethods(options({ numbers: [] }), ['card', 'mobileMoney'])).toEqual(['card'])
+    expect(
+      offeredMethods(options({ numbers: [], mobileMoney: 'prompt' }), ['mobileMoney']),
+    ).toEqual(['mobileMoney'])
+  })
+})
+
+describe('transferEndKey', () => {
+  const failed = (ended: 'expired' | 'cancelled' | 'replaced' | null): PaymentDto => ({
+    id: 'p1',
+    purpose: 'subscription',
+    publicationId: null,
+    planId: 'analysis',
+    amount: 53_663,
+    currency: 'XAF',
+    method: 'mobileMoney',
+    status: 'failed',
+    createdAt: '2026-12-08T09:00:00Z',
+    confirmedAt: null,
+    failureReason: 'No mobile money transfer arrived in time.',
+    transfer: { to: [orange], from: '+237 6 77 41 20 18', deadline: '2026-12-09T08:00:00Z', ended },
+  })
+
+  it('says why a payment by transfer ended, in the reader’s language', () => {
+    expect(transferEndKey(failed('expired'))).toBe('mobileMoney.ended.expired')
+    expect(transferEndKey(failed('cancelled'))).toBe('mobileMoney.ended.cancelled')
+    expect(transferEndKey(failed('replaced'))).toBe('mobileMoney.ended.replaced')
+  })
+
+  it('leaves any other failure to the provider’s own words', () => {
+    expect(transferEndKey(failed(null))).toBeNull()
+    expect(transferEndKey({ ...failed(null), transfer: null })).toBeNull()
+  })
+})
