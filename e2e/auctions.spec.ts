@@ -157,7 +157,11 @@ test('A Treasury calendar plans an auction that its result completes on AUC @fre
 
   await switchAccount(page, /data admin/i, 'Analyst', /analyst/i)
   await page.goto('/auc/next')
-  await expect(panel(page, 'Upcoming auctions')).not.toContainText(new RegExp(`${day}.*BTA 52 wk`))
+  // Row by row: the panel's text runs on from one row to the next, where another auction of the
+  // day and a BTA 52 wk of a later day would match together.
+  await expect(
+    panel(page, 'Upcoming auctions').getByRole('row', { name: new RegExp(`${day}.*BTA 52 wk`) }),
+  ).toHaveCount(0)
   await page.goto('/auc?country=CM')
   const row = panel(page, 'Latest results')
     .getByRole('row', { name: /BTA 52 wk/ })

@@ -18,6 +18,8 @@ interface Draft {
 test('RFQ ORG: the drafts their author alone reads, the colleagues read only, Duplicate', async ({
   person,
 }) => {
+  // Two people, five panels, a download and two screens: past the default 30 s on a busy machine.
+  test.setTimeout(60_000)
   const bekale = await person(BEKALE)
   const asBekale = await apiAs(bekale)
   const setup = await asBekale<{ securities: { id: string; instrument: string }[] }>(

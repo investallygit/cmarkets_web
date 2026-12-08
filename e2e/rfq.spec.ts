@@ -178,14 +178,22 @@ test(
     )
     await expect(rfq.getByRole('checkbox', { name: 'On the list · Bank H' })).not.toBeChecked()
 
-    // Closed: the trader's menu loses RFQ; opened again after.
+    // Closed: the trader keeps RFQ in the menu, read only with its reason (ROADMAP step 70);
+    // opened again after.
     await open.uncheck({ force: true })
     await rfq.getByRole('button', { name: 'Save the RFQ settings' }).click()
     await expect(page.getByText('RFQ settings saved.')).toBeVisible()
     await switchAccount(page, /^admin$/i, 'Trader', /trader/i)
     const menu = page.getByRole('navigation', { name: 'Main menu' })
     await expect(menu.getByRole('link', { name: /^BS/ })).toBeVisible()
-    await expect(menu.getByRole('link', { name: /^RFQ/ })).toHaveCount(0)
+    await menu.getByRole('link', { name: /^RFQ/ }).click()
+    await expect(
+      page
+        .getByText(
+          'CMarket has not opened trading on the RFQ yet: requests and answers are read only.',
+        )
+        .first(),
+    ).toBeVisible()
     await switchAccount(page, /trader/i, 'Admin', /^admin$/i)
     await page.goto('/admin/settings')
     await open.check({ force: true })
