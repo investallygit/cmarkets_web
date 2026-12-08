@@ -80,6 +80,7 @@
       "holdings": "De 1 à 20 lignes.",
       "weights": "Chaque poids supérieur à 0 %, 100 % au total.",
       "period": "Une période de 12 mois au moins, jusqu'à {{to}}.",
+      "unavailable": "OTA CEMAC, l'indice de référence, ou une ligne n'a pas encore d'historique : le Data admin charge le fichier CEMAC_BOND_INDEX sur IMP.",
       "history": "L'historique des lignes commence plus tard : une période à partir de {{from}} au plus tôt.",
       "test": "Le test commence dans la période, après son premier mois.",
       "cost": "Des frais de transaction de 0 à 5 %.",

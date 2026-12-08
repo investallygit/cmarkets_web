@@ -109,7 +109,7 @@ export function defaultTestFrom(from: BacktestMonth, to: BacktestMonth): Backtes
 }
 
 export type BacktestFormIssue =
-  'holdings' | 'weights' | 'period' | 'history' | 'test' | 'cost' | 'riskFree'
+  'holdings' | 'weights' | 'period' | 'unavailable' | 'history' | 'test' | 'cost' | 'riskFree'
 
 export interface BacktestForm {
   holdings: readonly BacktestHoldingInputDto[]
@@ -133,7 +133,10 @@ export function backtestIssues(
     issues.push('weights')
   if (form.to > lastTo || monthsBetween(form.from, form.to) < MIN_BACKTEST_MONTHS)
     issues.push('period')
-  else if (!earliest || form.from < earliest) issues.push('history')
+  // Without a first month, a holding or the benchmark has no history at all: OTA CEMAC before
+  // its CEMAC_BOND_INDEX file is uploaded (the live site of 8 December), not a date to wait for.
+  else if (!earliest) issues.push('unavailable')
+  else if (form.from < earliest) issues.push('history')
   if (form.testFrom && (form.testFrom <= form.from || form.testFrom > form.to)) issues.push('test')
   if (!(form.costPct >= 0 && form.costPct <= MAX_COST_PCT)) issues.push('cost')
   if (!(form.riskFreePct >= 0 && form.riskFreePct <= MAX_RISK_FREE_PCT)) issues.push('riskFree')
