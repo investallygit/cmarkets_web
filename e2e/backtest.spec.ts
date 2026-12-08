@@ -64,7 +64,8 @@ test("BT's settings say what stops them from running", async ({ page }) => {
 
 test("PORT's Backtest brings the portfolio's lines to BT", async ({ page }) => {
   await page.goto('/port')
-  await page.getByRole('link', { name: 'Backtest' }).click()
+  // PORT's own link, not the menu's BT entry.
+  await page.getByRole('link', { name: 'Backtest', exact: true }).click()
   await expect(page).toHaveURL(/\/backtest\?portfolio=/)
   const settings = panel(page, 'Test settings')
   await expect(settings.getByRole('list', { name: 'Universe and target weights' })).toBeVisible()

@@ -56,7 +56,11 @@ test('LIQ ranks the shares and the bonds; the calculator and the sessions follow
 
 test("SEMC LIQ opens a share's liquidity tab", async ({ page }) => {
   await page.goto('/securities/SEMC/des')
-  await page.getByRole('link', { name: /Liquidity/ }).click()
+  // The profile's tab, not the menu's LIQ entry.
+  await page
+    .getByRole('navigation', { name: 'Security functions' })
+    .getByRole('link', { name: /Liquidity/ })
+    .click()
   await expect(page).toHaveURL(/\/securities\/SEMC\/liq$/)
   await expect(page.getByRole('heading', { name: 'SEMC · Value traded per session' })).toBeVisible()
   await expect(panel(page, 'Position exit calculator')).toContainText('4,762 shares')
