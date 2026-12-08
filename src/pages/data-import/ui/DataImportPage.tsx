@@ -1,7 +1,9 @@
 import { useCallback, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
 import { useCoverage, useImports } from '@/entities/data-import'
 import { ScreenWorkspace } from '@/features/workspace-layout'
+import { routes } from '@/shared/routes/paths'
 import { useSearchParamsUpdate, withParams } from '@/shared/routes/useSearchParamsUpdate'
 import { Panel } from '@/shared/ui/Panel'
 import { QueryView } from '@/shared/ui/QueryView'
@@ -63,5 +65,18 @@ export function DataImportPage() {
       />
     ),
   }
-  return <ScreenWorkspace screenId="IMP" defaultLayout={DATA_IMPORT_LAYOUT} panels={panels} />
+  return (
+    <div className="flex h-full flex-col">
+      {/* The audited accounts of screen 36 (seventh version) have a view of their own: a PDF, then
+          an entry approved by a second Data admin, not a file's checks. */}
+      <p className="shrink-0 px-2 pt-2 font-sans text-data">
+        <Link to={routes.dataFinancials} className="text-info hover:underline">
+          {t('finEntry.impLink')}
+        </Link>
+      </p>
+      <div className="min-h-0 flex-1">
+        <ScreenWorkspace screenId="IMP" defaultLayout={DATA_IMPORT_LAYOUT} panels={panels} />
+      </div>
+    </div>
+  )
 }

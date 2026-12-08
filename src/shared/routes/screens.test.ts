@@ -63,6 +63,7 @@ describe('the left menu (spec section 9)', () => {
     const outside = SCREENS.filter((screen) => !screen.inMenu).map((screen) => screen.id)
     // RFQ ORG and RFQ AGR under RFQ's tabs, which RFQ's entry lights (ROADMAP steps 72 and 46); RFQ REP under the
     // Admin's, beside every agreement (step 47).
+    // IMP FIN, the audited accounts, from IMP, whose entry it lights (step 75).
     // ME, an employee's settings, from the user menu (B72 of ROADMAP step 50). AUC, AUC NEXT and
     // APE from YCRV, ECO and the bond profile, which light YCRV (decision 61).
     expect(outside).toEqual([
@@ -80,6 +81,7 @@ describe('the left menu (spec section 9)', () => {
       'CAL',
       'NETME',
       'OPTRES',
+      'IMPFIN',
       'RFQREP',
       'RFQCPL',
       'MYCFG',

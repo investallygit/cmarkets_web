@@ -8,6 +8,7 @@ import {
   priceDecimals,
   useQuote,
 } from '@/entities/quote'
+import { useSecuritySummary } from '@/entities/fundamentals'
 import { useSectorName } from '@/entities/market'
 import { tradesAtFixing } from '@/entities/security'
 import type { SecurityProfileDto } from '@/shared/api/contracts'
@@ -23,14 +24,23 @@ interface Figure {
  * Screen 2 header (spec section 9, fifth version): code, name, type and "fixing auction" for a
  * BVMAC security, the last fixing at 26 px with its date and its change from the previous fixing in
  * real time, then the previous price, the volume, the value traded, the market cap, the P/E and the
- * yield. A European or US security says its close and shows the session's open, high and low. A
- * bond's and an ETF's profiles have their own (screens 20 and 19).
+ * yield. A European or US security says its close and shows the session's open, high and low. On
+ * the FA tab (screen 36), the figures are the accounts' at the last fixing: P/E of the latest
+ * year, price / book, EV / EBITDA, the yield, ROE and net debt / EBITDA, and the standards read
+ * SYSCOHADA. A bond's and an ETF's profiles have their own (screens 20 and 19).
  */
-export function SecurityHeader({ profile }: { profile: SecurityProfileDto }) {
+export function SecurityHeader({
+  profile,
+  analysis = false,
+}: {
+  profile: SecurityProfileDto
+  analysis?: boolean
+}) {
   const { t } = useTranslation()
   const format = useFormat()
   const sectorName = useSectorName()
   const quote = useQuote(profile.id).data
+  const summary = useSecuritySummary(analysis ? profile.id : undefined).data
   const decimals = priceDecimals(profile.type, profile.currency)
   const missing = '—'
   const price = (value: number | undefined) =>
@@ -71,6 +81,23 @@ export function SecurityHeader({ profile }: { profile: SecurityProfileDto }) {
       value: profile.yieldPct === null ? missing : format.percent(profile.yieldPct, 1, false),
     },
   ]
+  const multiple = (value: number | null | undefined) =>
+    value === null || value === undefined ? missing : `${format.number(value, 1)}x`
+  const pct = (value: number | null | undefined) =>
+    value === null || value === undefined ? missing : format.percent(value, 1, false)
+  const analysisFigures: Figure[] = [
+    {
+      label: summary?.fiscalYear
+        ? t('fa.header.pe', { year: summary.fiscalYear })
+        : t('fa.header.peNoYear'),
+      value: multiple(summary?.pe),
+    },
+    { label: t('fa.header.priceToBook'), value: multiple(summary?.priceToBook) },
+    { label: t('fa.header.evToEbitda'), value: multiple(summary?.evToEbitda) },
+    { label: t('fa.header.yield'), value: pct(summary?.yieldPct) },
+    { label: t('fa.header.roe'), value: pct(summary?.roePct) },
+    { label: t('fa.header.netDebtToEbitda'), value: multiple(summary?.netDebtToEbitda) },
+  ]
   const details = [
     t(`security.types.${profile.type}`),
     profile.exchange,
@@ -78,6 +105,7 @@ export function SecurityHeader({ profile }: { profile: SecurityProfileDto }) {
     sectorName(profile.sector),
     profile.currency,
     ...(fixing ? [t('security.fixingAuction')] : []),
+    ...(analysis ? [t('fa.header.standards')] : []),
   ]
 
   return (
@@ -118,7 +146,7 @@ export function SecurityHeader({ profile }: { profile: SecurityProfileDto }) {
         </div>
       )}
       <dl className="ml-auto flex flex-wrap gap-x-8 gap-y-1">
-        {figures.map((figure) => (
+        {(analysis ? analysisFigures : figures).map((figure) => (
           <div key={figure.label} className="flex flex-col gap-0.5">
             <dt className="font-sans text-title text-secondary">{figure.label}</dt>
             <dd className="font-mono text-data font-semibold">{figure.value}</dd>

@@ -80,6 +80,8 @@ export const routes = {
   messages: '/msg',
   dataSession: '/data/session',
   dataImport: '/imp',
+  /** IMP FIN: the audited reports and the entries of accounts (seventh version, screen 36). */
+  dataFinancials: '/imp/financials',
   dataCorrections: '/data/corrections',
   dataContent: '/data/content',
   dataEodhd: '/data/eodhd',

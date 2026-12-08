@@ -13,8 +13,10 @@ type Layouts = Partial<Record<SecurityFunction, readonly ScreenPanel[]>>
  *   description          | sessions
  *   keydata | income     | documents
  *
- * "income" holds the dividends. FA shows the comparison and the statements of the screen 3
- * mockup, with the ratios and the price chart.
+ * "income" holds the dividends. FA follows the screen 36 mockup (seventh version):
+ *
+ *   statements statements | key ratios
+ *   revenue | cash flow   | source
  */
 // prettier-ignore
 const PROFILE_LAYOUTS: Layouts = {
@@ -28,11 +30,11 @@ const PROFILE_LAYOUTS: Layouts = {
   ],
   gp: [{ i: 'chart', name: 'priceChart', x: 0, y: 0, w: 12, h: 26, minW: 6, minH: 10 }],
   fa: [
-    { i: 'comparison', name: 'comparison', x: 0, y: 0, w: 4, h: 15, minW: 3, minH: 8 },
-    { i: 'ratios', name: 'ratios', x: 0, y: 15, w: 4, h: 11, minW: 3, minH: 6 },
-    { i: 'statements', name: 'statements', x: 4, y: 0, w: 8, h: 10, minW: 4, minH: 6 },
-    { i: 'summary', name: 'financialSummary', x: 4, y: 10, w: 8, h: 6, minW: 4, minH: 4 },
-    { i: 'chart', name: 'priceChart', x: 4, y: 16, w: 8, h: 10, minW: 4, minH: 8 },
+    { i: 'statements', name: 'statements', x: 0, y: 0, w: 8, h: 14, minW: 5, minH: 8 },
+    { i: 'keyRatios', name: 'keyRatios', x: 8, y: 0, w: 4, h: 14, minW: 3, minH: 8 },
+    { i: 'revenue', name: 'revenueMargin', x: 0, y: 14, w: 4, h: 12, minW: 3, minH: 8 },
+    { i: 'cashFlow', name: 'cashFlow', x: 4, y: 14, w: 4, h: 12, minW: 3, minH: 6 },
+    { i: 'source', name: 'dataSource', x: 8, y: 14, w: 4, h: 12, minW: 3, minH: 8 },
   ],
   dvd: [
     { i: 'dividends', name: 'dividends', x: 0, y: 0, w: 8, h: 11, minW: 4, minH: 4 },

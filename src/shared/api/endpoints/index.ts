@@ -11,7 +11,7 @@ import { authRoutes } from './auth'
 import { bondsRoutes } from './bonds'
 import { chartsRoutes } from './charts'
 import { contentRoutes } from './content'
-import { dataAdminRoutes } from './dataAdmin'
+import { dataAdminRoutes, financialEntryRoutes } from './dataAdmin'
 import type { RouteTable } from './define'
 import { devToolsRoutes } from './devTools'
 import { etfsRoutes } from './etfs'
@@ -40,7 +40,7 @@ export {
   type StatementItemsSort,
 } from './admin'
 export { alertsApi, alertsRoutes } from './alerts'
-export { analysisApi, analysisRoutes } from './analysis'
+export { analysisApi, analysisRoutes, type FinancialsQuery } from './analysis'
 export { authApi, authRoutes } from './auth'
 export {
   bondsApi,
@@ -60,7 +60,14 @@ export {
   type NewsFilters,
   type Page,
 } from './content'
-export { dataAdminApi, dataAdminRoutes, type ImportQuery, type UploadInput } from './dataAdmin'
+export {
+  dataAdminApi,
+  dataAdminRoutes,
+  financialEntryApi,
+  financialEntryRoutes,
+  type ImportQuery,
+  type UploadInput,
+} from './dataAdmin'
 export { devToolsApi, devToolsRoutes, type DemoAccountsDto, type SentCodeQuery } from './devTools'
 export { etfsApi, etfsRoutes, type EtfHistoryQuery } from './etfs'
 export { exportsApi, exportsRoutes } from './exports'
@@ -108,7 +115,7 @@ export const ROUTE_TABLES: Readonly<Record<string, RouteTable>> = {
   Bonds: bondsRoutes,
   Charts: chartsRoutes,
   Content: contentRoutes,
-  DataAdmin: dataAdminRoutes,
+  DataAdmin: { ...dataAdminRoutes, ...financialEntryRoutes },
   DevTools: devToolsRoutes,
   Etfs: etfsRoutes,
   Exports: exportsRoutes,

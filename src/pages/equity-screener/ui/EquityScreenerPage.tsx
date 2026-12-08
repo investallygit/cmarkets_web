@@ -3,10 +3,7 @@ import { useScreener } from '@/entities/screener'
 import { CriteriaPanel, useAppliedCriteria } from '@/features/screen-equities'
 import { ScreenWorkspace } from '@/features/workspace-layout'
 import type { ScreenerRowDto } from '@/shared/api/contracts'
-import {
-  FinancialStatementsPanel,
-  FinancialSummaryPanel,
-} from '@/widgets/financial-statements-panel'
+import { StatementsLinkPanel } from '@/widgets/financial-analysis-panels'
 import { PeerComparisonPanel } from '@/widgets/peer-comparison-panel'
 import { ScreenerResultsPanel } from '@/widgets/screener-results-panel'
 import { SecurityDescriptionPanel } from '@/widgets/security-description-panel'
@@ -53,12 +50,7 @@ function ScreenerComparison() {
 
 function ScreenerStatements() {
   const { selected } = useSelectedRow()
-  return <FinancialStatementsPanel securityId={selected?.securityId} code={selected?.code} />
-}
-
-function ScreenerSummary() {
-  const { selected } = useSelectedRow()
-  return <FinancialSummaryPanel securityId={selected?.securityId} code={selected?.code} />
+  return <StatementsLinkPanel securityId={selected?.securityId} code={selected?.code} />
 }
 
 const PANELS = {
@@ -67,12 +59,11 @@ const PANELS = {
   description: <ScreenerDescription />,
   comparison: <ScreenerComparison />,
   statements: <ScreenerStatements />,
-  summary: <ScreenerSummary />,
 }
 
 /**
  * Screen 3, equity screener and fundamental analysis (EQS): criteria, results, the description of
- * the selected row, then its comparison and statements.
+ * the selected row, then its comparison and a link to its FA tab (screen 36).
  */
 export function EquityScreenerPage() {
   return <ScreenWorkspace screenId="EQS" defaultLayout={EQUITY_SCREENER_LAYOUT} panels={PANELS} />

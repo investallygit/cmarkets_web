@@ -10,6 +10,7 @@ import core from './en/core.json'
 import dataAdmin from './en/dataAdmin.json'
 import debt from './en/debt.json'
 import etfs from './en/etfs.json'
+import fa from './en/fa.json'
 import home from './en/home.json'
 import indices from './en/indices.json'
 import downloads from './en/downloads.json'
@@ -51,6 +52,7 @@ const en = {
   ...analysis,
   ...bonds,
   ...etfs,
+  ...fa,
   ...macro,
   ...commodities,
   ...portfolio,

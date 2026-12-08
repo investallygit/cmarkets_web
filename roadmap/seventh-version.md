@@ -273,6 +273,8 @@ Where the seventh is silent or contradicts itself, steps 70 to 79 follow these; 
     header's tabs are DES, GP, FA, LIQ (step 77), DVD, N and DOC: VAL is defined nowhere, so it
     waits for the spec; "Compare with peers (RV)" opens FA's peer comparison of today (step 4).
     EQS's "Financial statements" panel links to the tab.
+    (Step 75: the accounts state their shares outstanding, which the per-share ratios rest on; the
+    entry is IMP FIN, `/imp/financials`, from IMP; the old "Financial statements" file is retired.)
 73. **FA for a bank** (screen 37): an issuer of the Bank sector reads the bank template (the COBAC
     chart of accounts) and the bank ratios; the prudential ratios are `BANK_PRUDENTIAL`'s, as
     published; the COBAC thresholds (10.5% capital, 100% one-month liquidity) are ADMCFG settings,

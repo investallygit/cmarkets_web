@@ -471,7 +471,10 @@
       "commodity-describe": "Description d'une matière première",
       "index-describe": "Description d'un indice",
       "rfq-case-neutralize": "Cas de complétion RFQ neutralisé",
-      "rfq-dispute-reject": "Contestation de complétion RFQ rejetée"
+      "rfq-dispute-reject": "Contestation de complétion RFQ rejetée",
+      "audit-report-upload": "Rapport audité chargé",
+      "statements-publish": "Comptes publiés",
+      "statements-return": "Comptes renvoyés"
     },
     "fields": {
       "accountType": "Type",

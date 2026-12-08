@@ -76,6 +76,9 @@ const NetworkProfilePage = lazyPage(() =>
   import('@/pages/network-profile').then((module) => ({ default: module.NetworkProfilePage })),
 )
 // The back-office of the Data admin (screen 6).
+const FinancialEntryPage = lazyPage(() =>
+  import('@/pages/financial-entry').then((module) => ({ default: module.FinancialEntryPage })),
+)
 const DataImportPage = lazyPage(() =>
   import('@/pages/data-import').then((module) => ({ default: module.DataImportPage })),
 )
@@ -210,6 +213,7 @@ const PAGES: Record<ScreenTextKey, Page> = {
   MSG: MessagesPage,
   NETME: NetworkProfilePage,
   IMP: DataImportPage,
+  IMPFIN: FinancialEntryPage,
   DATA: DataSessionPage,
   HIST: UploadHistoryPage,
   EODH: EodhdPage,
