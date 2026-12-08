@@ -152,6 +152,7 @@ in the order below, the screens it touched and the README's status are brought u
 | 78   | [BT: backtesting (screen 39)](roadmap/steps/step-78-backtesting.md)                                                  | Done   |
 | 79   | [Seventh version done: README, accessibility, every flow](roadmap/steps/step-79-seventh-version-done.md)             | Done   |
 | 80   | [The client's note of 8 December: CMarkets, FS, home page](roadmap/steps/step-80-client-changes.md)                  | Done   |
+| 81   | [Mobile money by transfer: CMarkets Payments, the Payment admin](roadmap/steps/step-81-mobile-money-payments.md)     | Done   |
 
 Steps 41 to 48 run in three lanes at once, each with its own steps: see [Lanes](roadmap/lanes.md),
 which also says what waits for what. Step 49 came after them, on a rule step 48 had left open.
@@ -166,7 +167,9 @@ the client's report of errors on opening screens, after the fifth version's rele
 of both repositories: the four points the client's note of 7 December asks for production first
 (steps 70 to 73), checked and brought to the pre-production site in step 74, then the screens it
 leaves for later (steps 75 to 78). Step 80 makes the changes the client's note of 8 December asks
-once the seventh version was on the pre-production site.
+once the seventh version was on the pre-production site. Step 81, the user's request of the same
+day, pays mobile money by a transfer to CMarkets' number, which CMarkets Payments, the Payment
+admin's Android app, reads from the operator's SMS.
 
 Steps 1 to 10 built the first version, screen by screen, and have no file of their own: their
 record is under each screen in [Client screens](roadmap/client-screens.md) and

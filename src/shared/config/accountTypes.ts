@@ -14,5 +14,6 @@ export const ACCOUNT_TYPE_COLORS: Record<AccountType, string> = {
   newsProvider: 'var(--type-news-provider)',
   svt: 'var(--type-svt)',
   dataAdmin: 'var(--type-employee)',
+  paymentAdmin: 'var(--type-employee)',
   admin: 'var(--type-employee)',
 }

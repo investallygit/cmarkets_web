@@ -13,6 +13,6 @@ describe('typesFor (B92)', () => {
       'newsProvider',
     ])
     expect(typesFor('svt')).toEqual(['svt'])
-    expect(typesFor('admin')).toEqual(['dataAdmin', 'admin'])
+    expect(typesFor('admin')).toEqual(['dataAdmin', 'paymentAdmin', 'admin'])
   })
 })

@@ -64,6 +64,7 @@ export const PERMISSION_GROUPS: readonly {
       'settings:manage',
       'payouts:manage',
       'audit:read',
+      'payments:manage',
     ],
   },
 ]
@@ -104,6 +105,7 @@ export const PERMISSION_LABELS: Record<Permission, TranslationKey> = {
   'svt:approve': 'permissions.labels.svtApprove',
   'rfq:read': 'permissions.labels.rfqRead',
   'rfq:report': 'permissions.labels.rfqReport',
+  'payments:manage': 'permissions.labels.paymentsManage',
 }
 
 /**

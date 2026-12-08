@@ -1,0 +1,30 @@
+{
+  "mobileMoney": {
+    "send": "Envoyez {{amount}} par mobile money au numéro de CMarkets :",
+    "numbers": "Numéros mobile money de CMarkets",
+    "operators": {
+      "orange": "Orange Money",
+      "mtn": "MTN Mobile Money",
+      "airtel": "Airtel Money",
+      "moov": "Moov Money",
+      "other": "Mobile money"
+    },
+    "from": "Depuis votre numéro",
+    "amountLabel": "Montant",
+    "amount": "{{amount}} XAF",
+    "before": "Avant le",
+    "hint": "Votre accès s'ouvre dès que le transfert nous parvient, en général en moins d'une minute ; vous pouvez fermer cette fenêtre. Un transfert depuis un autre numéro, ou d'un autre montant, attend la vérification de notre service des paiements.",
+    "phoneHint": "Le numéro mobile money de la CEMAC depuis lequel vous enverrez l'argent.",
+    "checkoutHint": "Vous enverrez ensuite le montant par Orange Money depuis ce numéro au numéro de CMarkets : la formule démarre dès que le transfert nous parvient.",
+    "purchaseHint": "Vous enverrez ensuite le montant par Orange Money depuis ce numéro au numéro de CMarkets : la publication s'ouvre dès que le transfert nous parvient.",
+    "continue": "Continuer — {{amount}}",
+    "cancel": "Annuler ce paiement",
+    "unavailable": "Le mobile money ouvre dès que CMarkets a indiqué son numéro : choisissez un autre moyen, ou réessayez plus tard.",
+    "noMethod": "Aucun moyen de paiement n'est encore ouvert : réessayez plus tard.",
+    "ended": {
+      "expired": "Aucun transfert ne nous est parvenu à temps : le paiement a expiré. Choisissez de nouveau pour obtenir de nouvelles indications ; un transfert envoyé attend notre service des paiements.",
+      "cancelled": "Vous avez annulé ce paiement.",
+      "replaced": "Ce paiement a été remplacé par votre nouveau choix."
+    }
+  }
+}

@@ -64,6 +64,17 @@ export const AUDIT_ACTION_GROUPS: readonly {
       'news-payment-settings-update',
     ],
   },
+  {
+    label: 'audit.groups.mobileMoney',
+    actions: [
+      'mobile-money-confirm',
+      'mobile-money-reject',
+      'mobile-money-rule-save',
+      'mobile-money-numbers',
+      'payment-device-create',
+      'payment-device-revoke',
+    ],
+  },
 ]
 
 export const isAuditAction = (value: unknown): value is AuditAction =>

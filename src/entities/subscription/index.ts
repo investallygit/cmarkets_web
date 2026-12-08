@@ -16,16 +16,20 @@ export {
 } from './api/adminQueries'
 export {
   subscriptionKeys,
+  useCancelPayment,
   useCheckout,
   useCheckoutProration,
   useInvoicePdf,
   useInvoices,
+  usePaymentOptions,
   usePlans,
   usePublicPlans,
   useSubscription,
   useSubscriptionPayment,
 } from './api/queries'
 export { BILLING_CYCLES, CHECKOUT_METHODS } from './config/subscription'
+export { offeredMethods, transferEndKey } from './lib/payments'
+export { TransferInstructions } from './ui/TransferInstructions'
 export { planNameOf, planNameOfLabel, usePlanName } from './lib/planName'
 export {
   PAYMENT_LINE_COLORS,

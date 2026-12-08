@@ -55,6 +55,7 @@
     "newsProvider": "News provider",
     "svt": "SVT",
     "dataAdmin": "Data admin",
+    "paymentAdmin": "Payment admin",
     "admin": "Admin"
   },
   "accountBadge": {
@@ -67,6 +68,7 @@
     "newsProvider": "News provider",
     "svt": "SVT",
     "dataAdmin": "Data admin",
+    "paymentAdmin": "Payment admin",
     "admin": "Admin"
   },
   "verifiedBadge": "Verified",

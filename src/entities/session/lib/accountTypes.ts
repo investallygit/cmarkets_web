@@ -12,10 +12,12 @@ const AUDIENCE: Record<AccountType, Audience> = {
   // The SVT works in the terminal, on a menu of its own (ROADMAP decision 16).
   svt: 'client',
   dataAdmin: 'backoffice',
+  // The Payment admin works in the CMarkets Payments app (ROADMAP step 81).
+  paymentAdmin: 'backoffice',
   admin: 'backoffice',
 }
 
-/** Data admin and Admin are CMarket employees who only use the back-office (spec section 12). */
+/** Data admin, Payment admin and Admin are CMarket employees who only use the back-office (spec section 12). */
 export function audienceOf(accountType: AccountType): Audience {
   return AUDIENCE[accountType]
 }

@@ -1,0 +1,30 @@
+{
+  "mobileMoney": {
+    "send": "Send {{amount}} by mobile money to CMarkets' number:",
+    "numbers": "CMarkets' mobile money numbers",
+    "operators": {
+      "orange": "Orange Money",
+      "mtn": "MTN Mobile Money",
+      "airtel": "Airtel Money",
+      "moov": "Moov Money",
+      "other": "Mobile money"
+    },
+    "from": "From your number",
+    "amountLabel": "Amount",
+    "amount": "XAF {{amount}}",
+    "before": "Before",
+    "hint": "Your access opens as soon as the transfer reaches us, usually within a minute; you can close this window. A transfer from another number, or of another amount, waits for our payments team to check it.",
+    "phoneHint": "The CEMAC mobile money number you will send the money from.",
+    "checkoutHint": "Next you send the amount by Orange Money from this number to CMarkets' number: the plan starts as soon as the transfer reaches us.",
+    "purchaseHint": "Next you send the amount by Orange Money from this number to CMarkets' number: the publication opens as soon as the transfer reaches us.",
+    "continue": "Continue — {{amount}}",
+    "cancel": "Cancel this payment",
+    "unavailable": "Mobile money opens once CMarkets has given its number: choose another method, or try again later.",
+    "noMethod": "No payment method is open yet: please try again later.",
+    "ended": {
+      "expired": "No transfer reached us in time: the payment expired. Choose again to get new details; a transfer you sent waits for our payments team.",
+      "cancelled": "You cancelled this payment.",
+      "replaced": "This payment was replaced by your new choice."
+    }
+  }
+}

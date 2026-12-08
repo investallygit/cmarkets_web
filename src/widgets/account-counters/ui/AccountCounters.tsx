@@ -24,7 +24,7 @@ export function AccountCounters({ selected, onSelect }: AccountCountersProps) {
       role="group"
       aria-label={t('accounts.counters')}
       // Two tiles a line on a phone, three from 640 px: a type's name and "active" whole (B29).
-      className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-10"
+      className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-11"
     >
       {ACCOUNT_TYPES.map((type) => (
         <button

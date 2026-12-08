@@ -26,6 +26,7 @@ const PENDING: PaymentDto = {
   createdAt: '2026-11-17T10:00:00Z',
   confirmedAt: null,
   failureReason: null,
+  transfer: null,
 }
 
 afterEach(() => usePendingPurchases.setState({ purchases: {} }))

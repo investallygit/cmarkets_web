@@ -220,6 +220,10 @@ by which step, and what is still to do. The terminal's screens are in
   sign-up starts, unless its organisation has a plan, written in AUDT, and the form says so; on a
   database without the demo, the accounts created before get it once (decision 63). See
   [step 70](steps/step-70-trader-full-menu.md).
+- **Built in step 81** ([step 81](steps/step-81-mobile-money-payments.md)): the Payment admin, an
+  eleventh counter and a type "+ Create account" creates, CMarket's like the Data admin: it manages
+  the mobile money transfers in CMarkets Payments, the Android app, and its home on the web is CFG
+  (decision 82).
 
 ## ADMCFG · Platform settings (no mockup): done
 
@@ -291,6 +295,9 @@ by which step, and what is still to do. The terminal's screens are in
 - **Fixed in step 79**: "Demo data"'s restore gives the demo's accounts their first versions on FA
   and LIQ its scores at once, as a start-up does, where FA lacked 20 of its 37 years and LIQ waited
   for the evening's job. See [step 79](steps/step-79-seventh-version-done.md).
+- **Built in step 81** ([step 81](steps/step-81-mobile-money-payments.md)): the Payment admin's
+  column and the row "Mobile money transfers, the rule, the numbers and the phones",
+  `payments:manage`, the Payment admin's and the Admin's (decision 82).
 
 ## AUDT · Audit log (no mockup): done
 
@@ -305,6 +312,9 @@ by which step, and what is still to do. The terminal's screens are in
   RFQ between two days, to the millisecond, as CSV.
 - **Fixed in step 50** ([step 50](steps/step-50-page-bug-sweep.md)): the columns keep their text
   (B34), an inverted period is said (B90).
+- **Built in step 81** ([step 81](steps/step-81-mobile-money-payments.md)): the mobile money
+  actions, grouped: a transfer confirmed or rejected, the automatic rule saved, the payment numbers
+  changed, a payments phone registered or revoked.
 
 ## PAY · Analyst payouts (no mockup): done
 

@@ -35,6 +35,11 @@ answers to a request for quotes and allocates them, keeps each SVT's approval wi
 deadline, makes and sends the agreements' tickets, and reports each business day to the BEAC.
 The front end only knows the API contract.
 
+Mobile money is paid by a transfer: the payer sends the amount by Orange Money to CMarkets'
+number, and the phone of that number runs CMarkets Payments, the Payment admin's Android app
+(outside this repository), which forwards the operator's SMS to the API. The API confirms the
+payment by its rule, or leaves the transfer to the Payment admin, who decides in the app.
+
 ### Stack (spec section 7)
 
 React 18, strict TypeScript, Vite · TanStack Query (server data) · Zustand (layout, preferences,
@@ -59,7 +64,7 @@ before upload.
 | 4 · Yield curves and bond calculator (YCRV)                               | Done; the API computes spec section 14.1                       |
 | 5 · Portfolio (PORT)                                                      | Done; sections 14.2 and 14.3, other currencies at the ECB's    |
 | 7 · Publishing studio (PUB NEW)                                           | Done, autosave, versions, frozen charts                        |
-| 8 · Research library (PUB)                                                | Done; mobile money and card payments                           |
+| 8 · Research library (PUB)                                                | Done; mobile money by a transfer to CMarkets' number, card     |
 | News (N), market calendar (CAL), alerts (ALRT): no mockup                 | Done; each news item has a link to share                       |
 | Settings (CFG): profile, security, subscription, organisation, invoices   | Done; a change of plan prorated by the day, as in SUBS         |
 | Login, OTP, sign-up, password reset, token refresh, logout                | Done; logout after 30 minutes without activity                 |
@@ -114,6 +119,7 @@ before upload.
 | 36, 37 · Financial analysis of a company and of a bank (FA)               | Done; versions approved twice, COBAC ratios, IMP FIN           |
 | 38 · Security liquidity (LIQ)                                             | Done; scores each evening, exit calculator, portfolio's        |
 | 39 · Backtesting (BT)                                                     | Done; five strategies, run by a job, OTA CEMAC benchmark       |
+| Mobile money by transfer; the Payment admin's app (CMarkets Payments)     | Done; the phone forwards the SMS, a rule confirms (step 81)    |
 
 How the screens were built, step by step, what the second version of the spec added (the
 Journalist and CEO account types, screens 10 to 12 and what they change on screen 9), what the
@@ -238,7 +244,7 @@ src/
               edit-platform-settings, manage-demo-data (ADMCFG's demo in one click),
               edit-permissions, switch-language, switch-account, workspace-layout
   entities/   business data: session, data-export (DL), subscription (CFG's plan and
-              checkout, SUBS's
+              checkout, the methods offered and a mobile money transfer's instructions, SUBS's
               subscriptions, payments and actions), organization, security (with its
               description in French and English), quote (live
               prices), market, bond (with BS's screener and labels, BP's pricing, the bond
@@ -461,7 +467,7 @@ the settings, `monitoring`, `analysis`, `bonds`, `etfs`, `macro` (ECO, FX and th
 `rfqCompletion` (RFQ's completion ratio, its disputes and RFQ CPL),
 `rfqReports` (RFQ REP), `rfqAgreements` (RFQ AGR),
 `portfolio`, `optimizer` (OPT and OPT RES), `research`, `network`, `messaging`, `newsStudio`,
-`newsAdmin`, `payments`,
+`newsAdmin`, `payments`, `mobileMoney` (where to send a mobile money transfer),
 `dataAdmin`, `admin`), which `en.ts` and `fr.ts` merge. Add a key to the same area file in both languages. Keys are typed:
 `t('panels.indices')` is checked at compile time. A top-level key lives in one area file only, and
 `locales.test.ts` checks it as well as that both languages have the same keys. A new area file

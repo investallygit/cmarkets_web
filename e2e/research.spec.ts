@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { demoId } from './demoIds.js'
+import { PaymentsPhone } from './mobileMoney.js'
 
 // Research library and publishing studio of step 6 (ROADMAP.md): PUB and PUB NEW.
 
@@ -54,25 +55,31 @@ test(
 test(
   'a manager buys a note by mobile money and reads it watermarked',
   { tag: '@fresh-db' },
-  async ({ page }) => {
+  async ({ page, baseURL }) => {
     await switchAccount(page, 'Portfolio manager', /manager/i)
     await page.goto('/pub')
     const preview = panel(page, 'Preview')
     await preview.getByRole('button', { name: 'Buy this report — XAF 15,000' }).click()
     const dialog = page.getByRole('dialog')
-    await dialog.getByRole('button', { name: 'Pay XAF 15,000' }).click()
+    await dialog.getByRole('button', { name: 'Continue — XAF 15,000' }).click()
     const invalid = 'A CEMAC mobile money number with its country code, e.g. +237 6 70 12 34 56.'
     await expect(dialog.getByText(invalid)).toBeVisible()
     // A number of another country pays nothing (B71): the operators are the CEMAC's.
     const number = dialog.getByRole('textbox', { name: 'Mobile money number' })
     await number.fill('+33 6 12 34 56 78')
-    await dialog.getByRole('button', { name: 'Pay XAF 15,000' }).click()
+    await dialog.getByRole('button', { name: 'Continue — XAF 15,000' }).click()
     await expect(dialog.getByText(invalid)).toBeVisible()
     await number.fill('+237 6 70 12 34 56')
-    await dialog.getByRole('button', { name: 'Pay XAF 15,000' }).click()
-    await expect(dialog.getByText(/^Approve the payment of XAF 15,000 on your phone/)).toBeVisible()
-    // The payment is followed with the dialog closed; once confirmed, the content opens.
+    await dialog.getByRole('button', { name: 'Continue — XAF 15,000' }).click()
+    // Mobile money is a transfer to CMarkets' number (ROADMAP step 81): the dialog says where.
+    await expect(
+      dialog.getByText("Send XAF 15,000 by mobile money to CMarkets' number:"),
+    ).toBeVisible()
+    await expect(dialog).toContainText('+237 6 99 00 00 00')
+    // The payment is followed with the dialog closed; once its SMS is forwarded, the content opens.
     await dialog.getByRole('button', { name: 'Close and wait' }).click()
+    const phone = await PaymentsPhone.register(baseURL ?? 'http://localhost:5173')
+    expect((await phone.receive(15_000, '670123456')).status).toBe('autoConfirmed')
     await expect(page.getByText(/^Payment confirmed: SEMC: volume growth/)).toBeVisible({
       timeout: 10_000,
     })
@@ -83,14 +90,16 @@ test(
     await preview.getByRole('button', { name: 'Download the PDF' }).click()
     expect((await download).suggestedFilename()).toBe(`${demoId('pub-semc-volumes')}.pdf`)
 
-    // A number with no money left: the operator declines the payment.
+    // A payment by transfer is cancelled before the money is sent: nothing is bought.
     await panel(page, 'Publications: 128 results')
       .getByRole('button', { name: /Cameroon: debt trajectory/ })
       .click()
     await preview.getByRole('button', { name: 'Buy this report — XAF 25,000' }).click()
     await dialog.getByRole('textbox', { name: 'Mobile money number' }).fill('+237 6 99 99 00 00')
-    await dialog.getByRole('button', { name: 'Pay XAF 25,000' }).click()
-    await expect(dialog.getByText(/declined the payment/)).toBeVisible({ timeout: 10_000 })
+    await dialog.getByRole('button', { name: 'Continue — XAF 25,000' }).click()
+    await dialog.getByRole('button', { name: 'Cancel this payment' }).click()
+    await expect(dialog.getByText('You cancelled this payment.')).toBeVisible()
+    await phone.dispose()
   },
 )
 
@@ -98,20 +107,23 @@ test(
 test(
   'a payment is followed while the reader opens another note (B65)',
   { tag: '@fresh-db' },
-  async ({ page }) => {
+  async ({ page, baseURL }) => {
     await switchAccount(page, 'Portfolio manager', /manager/i)
     await page.goto('/pub')
     const list = panel(page, 'Publications: 128 results')
     const preview = panel(page, 'Preview')
-    // Not bought by the flow before, whose payment of it was declined.
+    // Not bought by the flow before, whose payment of it was cancelled.
     await list.getByRole('button', { name: /Cameroon: debt trajectory/ }).click()
     await preview.getByRole('button', { name: 'Buy this report — XAF 25,000' }).click()
     const dialog = page.getByRole('dialog')
     await dialog.getByRole('textbox', { name: 'Mobile money number' }).fill('+237 6 70 12 34 56')
-    await dialog.getByRole('button', { name: 'Pay XAF 25,000' }).click()
+    await dialog.getByRole('button', { name: 'Continue — XAF 25,000' }).click()
     await dialog.getByRole('button', { name: 'Close and wait' }).click()
     // Another note at once: the first one's purchase form is gone, its payment still followed.
     await list.getByRole('button', { name: /SEMC: volume growth/ }).click()
+    const phone = await PaymentsPhone.register(baseURL ?? 'http://localhost:5173')
+    expect((await phone.receive(25_000, '670123456')).status).toBe('autoConfirmed')
+    await phone.dispose()
     await expect(page.getByText(/^Payment confirmed: Cameroon: debt trajectory/)).toBeVisible({
       timeout: 10_000,
     })

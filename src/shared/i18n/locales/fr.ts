@@ -18,6 +18,7 @@ import liquidity from './fr/liquidity.json'
 import backtest from './fr/backtest.json'
 import macro from './fr/macro.json'
 import messaging from './fr/messaging.json'
+import mobileMoney from './fr/mobileMoney.json'
 import monitoring from './fr/monitoring.json'
 import network from './fr/network.json'
 import optimizer from './fr/optimizer.json'
@@ -70,6 +71,7 @@ const fr = {
   ...newsAdmin,
   ...payments,
   ...messaging,
+  ...mobileMoney,
   ...dataAdmin,
   ...admin,
   ...subscriptions,

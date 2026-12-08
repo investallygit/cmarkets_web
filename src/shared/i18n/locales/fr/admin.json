@@ -405,7 +405,8 @@
       "rfqTrade": "Demander des liens aux SVT, puis traiter sur le RFQ",
       "svtApprove": "Liens des traders et approbations d'un SVT",
       "rfqRead": "Consulter les demandes et accords RFQ de l'organisation",
-      "rfqReport": "Export de conformité et reporting du RFQ"
+      "rfqReport": "Export de conformité et reporting du RFQ",
+      "paymentsManage": "Transferts mobile money, règle, numéros et téléphones (CMarkets Payments)"
     },
     "locked": "L'Admin garde les paramètres : sans eux, personne ne pourrait rendre une permission.",
     "traderMenu": "Chaque Trader ouvre les 11 entrées du menu : leurs clés restent.",
@@ -424,7 +425,8 @@
       "settings": "Paramètres et versements",
       "data": "Données",
       "content": "Actualités et documents",
-      "payments": "Paiements aux médias"
+      "payments": "Paiements aux médias",
+      "mobileMoney": "Mobile money (CMarkets Payments)"
     },
     "actions": {
       "user-create": "Compte créé",
@@ -484,7 +486,13 @@
       "bank-prudential-save": "Ratios prudentiels saisis",
       "statements-publish": "Comptes publiés",
       "statements-return": "Comptes renvoyés",
-      "free-float-save": "Flottant saisi"
+      "free-float-save": "Flottant saisi",
+      "mobile-money-confirm": "Transfert confirmé",
+      "mobile-money-reject": "Transfert rejeté",
+      "mobile-money-rule-save": "Règle automatique enregistrée",
+      "mobile-money-numbers": "Numéros de paiement modifiés",
+      "payment-device-create": "Téléphone de paiement enregistré",
+      "payment-device-revoke": "Téléphone de paiement révoqué"
     },
     "fields": {
       "accountType": "Type",
@@ -570,7 +578,13 @@
       "sovereignRatings": "Notations souveraines sur DEBT",
       "internationalEvents": "Événements internationaux sur CAL",
       "liquidWithinSessions": "Horizon LIQ (séances)",
-      "freeFloatPct": "Flottant (%)"
+      "freeFloatPct": "Flottant (%)",
+      "amountThreshold": "Maximum par transfert",
+      "rollingCapAmount": "Maximum par fenêtre",
+      "rollingWindowMinutes": "Fenêtre (minutes)",
+      "active": "Active",
+      "receivingNumbers": "Numéros de paiement",
+      "payment": "Paiement"
     },
     "targetTypes": {
       "user": "Compte",
@@ -594,7 +608,10 @@
       "invoice": "Facture",
       "security": "Titre",
       "index": "Indice",
-      "rfqCase": "Cas de complétion RFQ"
+      "rfqCase": "Cas de complétion RFQ",
+      "mobileMoneyDeposit": "Transfert mobile money",
+      "mobileMoneyRule": "Règle automatique",
+      "paymentDevice": "Téléphone de paiement"
     },
     "quotaOf": "{{quota}}, {{type}}",
     "fieldOf": "{{field}}, {{type}}",

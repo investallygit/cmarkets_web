@@ -312,6 +312,33 @@ export interface PaymentDto {
   createdAt: IsoDateTime
   confirmedAt: IsoDateTime | null
   failureReason: string | null
+  /** Mobile money paid by a transfer to CMarket's number (ROADMAP step 81): what to send, where. */
+  transfer: PaymentTransferDto | null
+}
+
+/** The mobile money operators of the CEMAC whose SMS CMarkets Payments reads. */
+export type MobileMoneyOperator = 'orange' | 'mtn' | 'airtel' | 'moov' | 'other'
+
+/** A number of CMarket's the clients pay to by mobile money, with its country code. */
+export interface ReceivingNumberDto {
+  operator: MobileMoneyOperator
+  /** "+237699000000" */
+  number: string
+  /** The account's name, as the payer's operator shows it before the transfer. */
+  holderName: string
+}
+
+/**
+ * A payment by mobile money transfer (ROADMAP step 81): send its amount to one of `to`, from
+ * `from`, the number given at checkout, before `deadline`; CMarkets Payments reads the SMS of the
+ * transfer and the payment is confirmed.
+ */
+export interface PaymentTransferDto {
+  to: ReceivingNumberDto[]
+  from: string | null
+  deadline: IsoDateTime
+  /** Why a failed one ended: no transfer in time, cancelled by the payer, another choice made. */
+  ended: 'expired' | 'cancelled' | 'replaced' | null
 }
 
 /** POST /library/{id}/rating */

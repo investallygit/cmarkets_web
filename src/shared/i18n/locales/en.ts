@@ -18,6 +18,7 @@ import liquidity from './en/liquidity.json'
 import backtest from './en/backtest.json'
 import macro from './en/macro.json'
 import messaging from './en/messaging.json'
+import mobileMoney from './en/mobileMoney.json'
 import monitoring from './en/monitoring.json'
 import network from './en/network.json'
 import optimizer from './en/optimizer.json'
@@ -74,6 +75,7 @@ const en = {
   ...newsAdmin,
   ...payments,
   ...messaging,
+  ...mobileMoney,
   ...dataAdmin,
   ...admin,
   ...subscriptions,

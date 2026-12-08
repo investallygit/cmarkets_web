@@ -421,6 +421,16 @@ export const AUDIT_ACTIONS = [
   'bank-prudential-save',
   /** A share's free float entered on IMP FIN (LIQ's turnover, screen 38). */
   'free-float-save',
+  /**
+   * CMarkets Payments (ROADMAP step 81): a transfer confirmed or rejected by the Payment admin, the
+   * automatic rule saved, the numbers the clients pay to, a phone registered or revoked.
+   */
+  'mobile-money-confirm',
+  'mobile-money-reject',
+  'mobile-money-rule-save',
+  'mobile-money-numbers',
+  'payment-device-create',
+  'payment-device-revoke',
 ] as const
 export type AuditAction = (typeof AUDIT_ACTIONS)[number]
 
@@ -451,6 +461,10 @@ export type AuditTargetType =
   | 'index'
   /** An RFQ completion case, by its id, labelled by its agreement's or request's number. */
   | 'rfqCase'
+  /** CMarkets Payments (ROADMAP step 81): a transfer, the automatic rule, a phone. */
+  | 'mobileMoneyDeposit'
+  | 'mobileMoneyRule'
+  | 'paymentDevice'
 
 /** What a change is about; `scope` says which account type, permission or security. */
 export const AUDIT_FIELDS = [
@@ -553,6 +567,15 @@ export const AUDIT_FIELDS = [
   'completionWindow',
   'sovereignRatings',
   'internationalEvents',
+  /** CMarkets Payments' rule (ROADMAP step 81): its threshold, its total over its window, active. */
+  'amountThreshold',
+  'rollingCapAmount',
+  'rollingWindowMinutes',
+  'active',
+  /** The numbers the clients pay to, as "Orange +237699000000 (CMarkets SA)". */
+  'receivingNumbers',
+  /** The payment a transfer paid, by its id. */
+  'payment',
 ] as const
 export type AuditField = (typeof AUDIT_FIELDS)[number]
 

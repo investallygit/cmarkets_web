@@ -1,6 +1,6 @@
 import type { CurrencyCode, IsoDate, IsoDateTime } from './common'
 import type { ClientAccountType, ModuleCode } from './me'
-import type { PaymentDto } from './research'
+import type { PaymentDto, ReceivingNumberDto } from './research'
 
 export type BillingCycle = 'monthly' | 'yearly'
 
@@ -44,6 +44,18 @@ export interface SubscriptionDto {
 }
 
 export type CheckoutMethod = 'card' | 'mobileMoney' | 'transfer'
+
+/**
+ * GET /payments/options (ROADMAP step 81): the methods a checkout and a purchase offer, and how
+ * mobile money is paid: approved on the phone ('prompt'), or sent by the payer to one of CMarket's
+ * `numbers` ('transfer'), which a payment waits for `transferWindowHours` at most.
+ */
+export interface PaymentOptionsDto {
+  methods: CheckoutMethod[]
+  mobileMoney: 'prompt' | 'transfer'
+  numbers: ReceivingNumberDto[]
+  transferWindowHours: number
+}
 
 /** A plan's method: the checkout's, or an agreement (a media's free plan, given by an Admin). */
 export type PlanPaymentMethod = CheckoutMethod | 'agreement'

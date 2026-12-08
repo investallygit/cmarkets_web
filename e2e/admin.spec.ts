@@ -50,6 +50,8 @@ test('USER counts the accounts by type, filters them and opens the audit log of 
     ['News provider', '14'],
     ['SVT', '3'],
     ['Data admin', '4'],
+    // The payments team (ROADMAP step 81): none in the demo, the Admin creates them.
+    ['Payment admin', '0'],
     ['Admin', '2'],
   ]) {
     await expect(
