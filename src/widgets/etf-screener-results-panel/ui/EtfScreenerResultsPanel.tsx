@@ -18,7 +18,9 @@ import { TableExportContext } from '@/shared/ui/tableExport'
 import { aumInFrancs } from '../lib/aumInFrancs'
 import { DownloadDataLink } from '@/features/download-data'
 
-const helper = createDataColumnHelper<EtfScreenerRowDto>()
+type Row = EtfScreenerRowDto
+
+const helper = createDataColumnHelper<Row>()
 const getEtfId = (row: EtfScreenerRowDto) => row.etfId
 
 function buildColumns(
@@ -71,6 +73,27 @@ function buildColumns(
       header: t('etfScreener.columns.listing'),
       meta: { width: '1.4fr' },
       cell: ({ getValue }) => <span className="text-secondary">{getValue()}</span>,
+    }),
+    // Shown and sorted in XAF at the rate of its session, the trading currency in brackets;
+    // exported as two columns (ROADMAP decision 70).
+    helper.accessor((row) => row.priceXaf ?? undefined, {
+      id: 'price',
+      header: t('etfScreener.columns.price'),
+      meta: {
+        align: 'right',
+        width: '1.6fr',
+        exportParts: [
+          { header: t('etfScreener.columns.priceXaf'), value: (row) => (row as Row).priceXaf },
+          { header: t('etfScreener.columns.priceCurrency'), value: (row) => (row as Row).price },
+        ],
+      },
+      sortUndefined: 'last',
+      cell: ({ row, getValue }) => {
+        const xaf = getValue()
+        return xaf === undefined
+          ? '—'
+          : format.xafPrice(xaf, row.original.price, row.original.currency)
+      },
     }),
     helper.accessor('terPct', {
       header: t('etfScreener.columns.ter'),

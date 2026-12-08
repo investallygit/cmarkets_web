@@ -137,6 +137,9 @@
       "class": "Classe",
       "issuer": "Émetteur",
       "listing": "Place · devise",
+      "price": "Cours en XAF (devise)",
+      "priceXaf": "Cours (XAF)",
+      "priceCurrency": "Cours (devise de cotation)",
       "ter": "TER",
       "aum": "Encours",
       "ytd": "YTD",
@@ -219,6 +222,7 @@
         "volume": "Volume"
       },
       "seriesLabel": "Courbes affichées",
+      "currencyLabel": "Cours en",
       "premium": "Prime/décote {{value}}",
       "summary": "{{what}} du {{from}} au {{to}} : de {{first}} à {{last}}, plus bas {{low}}, plus haut {{high}}.",
       "empty": "Aucune séance sur cette période."

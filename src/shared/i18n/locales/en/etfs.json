@@ -137,6 +137,9 @@
       "class": "Class",
       "issuer": "Issuer",
       "listing": "Exchange · currency",
+      "price": "Price in XAF (currency)",
+      "priceXaf": "Price (XAF)",
+      "priceCurrency": "Price (trading currency)",
       "ter": "TER",
       "aum": "AUM",
       "ytd": "YTD",
@@ -219,6 +222,7 @@
         "volume": "Volume"
       },
       "seriesLabel": "Lines shown",
+      "currencyLabel": "Prices in",
       "premium": "Prem./disc. {{value}}",
       "summary": "{{what}} from {{from}} to {{to}}: {{first}} to {{last}}, low {{low}}, high {{high}}.",
       "empty": "No session in this period."

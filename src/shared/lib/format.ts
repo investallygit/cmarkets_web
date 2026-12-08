@@ -45,6 +45,49 @@ export function formatPercent(value: number, locale: Locale, decimals = 2, signe
   return locale === 'fr' ? `${text}${NBSP}%` : `${text}%`
 }
 
+/** The symbols of the trading currencies; another currency writes its code. */
+const CURRENCY_SYMBOLS: Readonly<Record<string, string>> = { USD: '$', EUR: '€', GBP: '£' }
+
+export const currencySymbol = (currency: string) => CURRENCY_SYMBOLS[currency] ?? currency
+
+/** "$121.40", "€1.01", "CHF 12.30" in English; "121,40 $", "12,30 CHF" in French. */
+export function formatCurrencyAmount(
+  value: number,
+  currency: string,
+  locale: Locale,
+  decimals = 2,
+): string {
+  const text = formatNumber(value, locale, decimals)
+  const symbol = currencySymbol(currency)
+  if (locale === 'fr') return `${text}${NBSP}${symbol}`
+  return symbol === currency ? `${symbol}${NBSP}${text}` : `${symbol}${text}`
+}
+
+/**
+ * A price in francs at a rate, rounded to the franc (spec, screen 15: "Rounded to the unit in
+ * XAF"): `perUnit` francs a unit of the price's currency.
+ */
+export function xafAt(amount: number, perUnit: number): number {
+  return Math.round(amount * perUnit)
+}
+
+/**
+ * A price in XAF followed by its amount in the trading currency (ROADMAP decision 70):
+ * "73,734 XAF ($121.40)" in English, "73 734 XAF (121,40 $)" in French; a price in francs, or
+ * one without its amount, "52,500 XAF".
+ */
+export function formatXafPrice(
+  xaf: number,
+  amount: number | null,
+  currency: string,
+  locale: Locale,
+): string {
+  const francs = `${formatNumber(xaf, locale, 0)}${NBSP}XAF`
+  return currency === 'XAF' || amount === null
+    ? francs
+    : `${francs} (${formatCurrencyAmount(amount, currency, locale)})`
+}
+
 const COMPACT_UNITS: Record<Locale, readonly (readonly [number, string])[]> = {
   en: [
     [1e9, 'Bn'],

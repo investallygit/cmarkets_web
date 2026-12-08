@@ -63,15 +63,21 @@ function buildColumns(
       cell: ({ row, getValue }) =>
         format.number(getValue(), priceDecimals(row.original.type, row.original.currency)),
     }),
+    // A line in another currency in XAF at today's rate, its currency in brackets (decision 70).
     helper.accessor('price', {
       header: t('columns.price'),
-      meta: { align: 'right' },
+      meta: { align: 'right', width: '1.6fr' },
       cell: ({ row }) => (
         <LivePrice
           symbol={row.original.securityId}
           value={row.original.price}
           decimals={priceDecimals(row.original.type, row.original.currency)}
           isDelayed={row.original.isDelayed}
+          xaf={
+            row.original.xafRate === null
+              ? undefined
+              : { rate: row.original.xafRate, currency: row.original.currency }
+          }
         />
       ),
     }),

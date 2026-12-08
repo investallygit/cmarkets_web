@@ -8,6 +8,7 @@ import {
   type ColumnDef,
   type RowData,
 } from '@tanstack/react-table'
+import type { CsvCell } from '@/shared/lib/csv'
 
 export interface DataColumnMeta {
   /** Figures are right-aligned (spec section 8). */
@@ -19,6 +20,11 @@ export interface DataColumnMeta {
   width?: string
   /** false keeps the column out of CSV exports (sparklines, buttons). */
   exportable?: boolean
+  /**
+   * The columns the export writes in its place, each with its header and its value of a row (the
+   * row as the table has it): ETFS's price, in XAF and in the trading currency (decision 70).
+   */
+  exportParts?: ReadonlyArray<{ header: string; value: (row: unknown) => CsvCell }>
 }
 
 /**

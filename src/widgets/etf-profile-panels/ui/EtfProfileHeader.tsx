@@ -4,6 +4,7 @@ import { useEtf, useEtfLabels, useEtfPerformance } from '@/entities/etf'
 import { useLiveQuote, useQuote } from '@/entities/quote'
 import type { SecurityProfileDto } from '@/shared/api/contracts'
 import { useFormat } from '@/shared/i18n'
+import { xafAt } from '@/shared/lib/format'
 import { Badge } from '@/shared/ui/Badge'
 import { ChangeText } from '@/shared/ui/ChangeText'
 import { CountryFlag } from '@/shared/ui/CountryFlag'
@@ -17,9 +18,9 @@ interface Figure {
 /**
  * Screen 19 header: the flag and code of the fund's domicile, the ticker, the full name, the line
  * of its description (class, provider, exchange, currency, UCITS, accumulating or distributing),
- * the price and its change, then the key figures: NAV, premium or discount, TER, AUM, 30-day
- * average volume, YTD and 1Y volatility. API /etfs/{id}, /etfs/{id}/performance and
- * /securities/{id}/quote.
+ * the price in XAF (the trading currency's below it) and its change, then the key figures: NAV,
+ * premium or discount, TER, AUM, 30-day average volume, YTD and 1Y volatility. API /etfs/{id},
+ * /etfs/{id}/performance and /securities/{id}/quote.
  */
 export function EtfProfileHeader({ profile }: { profile: SecurityProfileDto }) {
   const { t } = useTranslation()
@@ -34,6 +35,9 @@ export function EtfProfileHeader({ profile }: { profile: SecurityProfileDto }) {
   const currency = etf?.identification.currency ?? profile.currency
   const domicile = etf?.structure.domicile ?? profile.country
   const size = etf?.size
+  // The live price in XAF at today's rate, the trading currency below it (ROADMAP decision 70).
+  const xafRate = etf?.xafRate?.perUnit
+  const lastXaf = last === undefined || xafRate === undefined ? undefined : xafAt(last, xafRate)
   const ytd = performance?.returns.find((row) => row.period === 'YTD')?.etfPct ?? null
   const percent = (value: number | null | undefined, decimals: number) =>
     value === null || value === undefined ? DASH : format.percent(value, decimals, false)
@@ -41,7 +45,7 @@ export function EtfProfileHeader({ profile }: { profile: SecurityProfileDto }) {
   const figures: Figure[] = [
     {
       label: t('etfProfile.figures.nav'),
-      value: size?.nav == null ? DASH : labels.price(size.nav, currency),
+      value: size?.nav == null ? DASH : labels.xafPrice(size.navXaf, size.nav, currency),
     },
     {
       label: t('etfProfile.figures.premium'),
@@ -110,15 +114,22 @@ export function EtfProfileHeader({ profile }: { profile: SecurityProfileDto }) {
         </div>
       </div>
       <div className="flex items-baseline gap-4">
-        <span className="font-mono text-price font-semibold">
+        <span className="flex flex-col font-mono">
           {last === undefined ? (
-            <span className="text-secondary">{DASH}</span>
+            <span className="text-price font-semibold text-secondary">{DASH}</span>
           ) : (
             <>
-              <span className="sr-only">{t('etfProfile.price')} </span>
-              <span className={quote?.isDelayed ? 'text-warning' : undefined}>
-                {labels.price(last, currency)}
+              <span className="text-price font-semibold">
+                <span className="sr-only">{t('etfProfile.price')} </span>
+                <span className={quote?.isDelayed ? 'text-warning' : undefined}>
+                  {lastXaf === undefined
+                    ? labels.price(last, currency)
+                    : format.xafPrice(lastXaf, null, currency)}
+                </span>
               </span>
+              {lastXaf !== undefined && (
+                <span className="text-data text-secondary">({labels.price(last, currency)})</span>
+              )}
             </>
           )}
         </span>

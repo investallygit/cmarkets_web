@@ -11,11 +11,9 @@ import type {
   HoldingSector,
 } from '@/shared/api/contracts'
 import { useFormat } from '@/shared/i18n'
+import { currencySymbol } from '@/shared/lib/format'
 
-/** The symbols of the trading currencies; another currency writes its code. */
-const SYMBOLS: Readonly<Record<string, string>> = { USD: '$', EUR: '€', GBP: '£' }
-
-export const currencySymbol = (currency: string) => SYMBOLS[currency] ?? currency
+export { currencySymbol }
 
 /** The exchanges' names as the screen 15 mockup writes them: LSE, Xetra, Euronext Paris. */
 const EXCHANGES = ['LSE', 'XETRA', 'PA', 'AS', 'MI', 'US'] as const
@@ -59,6 +57,12 @@ export function useEtfLabels() {
             }),
       /** "$121.80" in English, "121,80 $" in French. */
       price: (value: number, currency: string) => amount(value, currency, 2),
+      /**
+       * "73,734 XAF ($121.40)" in English, "73 734 XAF (121,40 $)" in French (ROADMAP decision
+       * 70); in the trading currency alone without a rate.
+       */
+      xafPrice: (xaf: number | null, value: number, currency: string) =>
+        xaf === null ? amount(value, currency, 2) : format.xafPrice(xaf, value, currency),
       /** "1.4 M shares", "38,000 shares". */
       shares: (value: number) =>
         value >= 1e6

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   formatCompact,
+  formatCurrencyAmount,
   formatDate,
   formatFileSize,
   formatIsoDate,
@@ -14,7 +15,9 @@ import {
   formatUtcOffset,
   formatWeekday,
   isTimeZone,
+  formatXafPrice,
   toMarketDay,
+  xafAt,
 } from './format'
 
 const NBSP = '\u00a0'
@@ -48,6 +51,34 @@ describe('number formats (spec section 8)', () => {
     expect(formatFileSize(512, 'en')).toBe(`512${NBSP}B`)
     expect(formatFileSize(1_258_291, 'en')).toBe(`1.2${NBSP}MB`)
     expect(formatFileSize(1_258_291, 'fr')).toBe(`1,2${NBSP}Mo`)
+  })
+})
+
+describe('prices in XAF (ROADMAP decision 70)', () => {
+  it('writes the francs, then the trading currency in brackets', () => {
+    // The spec's examples (screen 15, "ETF price display").
+    expect(formatXafPrice(665, 1.01, 'EUR', 'en')).toBe(`665${NBSP}XAF (€1.01)`)
+    expect(formatXafPrice(73734, 121.4, 'USD', 'en')).toBe(`73,734${NBSP}XAF ($121.40)`)
+    expect(formatXafPrice(73734, 121.4, 'USD', 'fr')).toBe(
+      `73${NBSP}734${NBSP}XAF (121,40${NBSP}$)`,
+    )
+    expect(formatXafPrice(665, 1.01, 'EUR', 'fr')).toBe(`665${NBSP}XAF (1,01${NBSP}€)`)
+    // A price in francs, or without its amount, alone.
+    expect(formatXafPrice(52500, 52500, 'XAF', 'en')).toBe(`52,500${NBSP}XAF`)
+    expect(formatXafPrice(52500, null, 'USD', 'fr')).toBe(`52${NBSP}500${NBSP}XAF`)
+  })
+
+  it('writes a currency without a symbol by its code', () => {
+    expect(formatCurrencyAmount(12.3, 'CHF', 'en')).toBe(`CHF${NBSP}12.30`)
+    expect(formatCurrencyAmount(12.3, 'CHF', 'fr')).toBe(`12,30${NBSP}CHF`)
+    expect(formatCurrencyAmount(1234.5, 'GBP', 'en')).toBe('£1,234.50')
+  })
+
+  it('rounds the francs to the unit at the rate of the price', () => {
+    // €1 = 655.957 XAF; a dollar at 655.957 / 1.08, the ECB's EUR-USD of the day.
+    expect(xafAt(1.01, 655.957)).toBe(663)
+    expect(xafAt(121.4, 655.957 / 1.08)).toBe(73734)
+    expect(xafAt(100, 655.957)).toBe(65596)
   })
 })
 

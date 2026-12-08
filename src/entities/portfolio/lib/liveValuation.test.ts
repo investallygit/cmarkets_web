@@ -24,6 +24,7 @@ const line = (fields: Partial<PositionDto>): PositionDto => ({
   unrealizedPct: 4,
   weightPct: 52,
   modifiedDuration: null,
+  xafRate: null,
   ...fields,
 })
 
