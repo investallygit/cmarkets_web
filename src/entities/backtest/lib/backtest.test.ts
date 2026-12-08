@@ -85,6 +85,8 @@ describe('the settings of a backtest', () => {
       'holdings',
       'period',
     ])
+    // No first month: OTA CEMAC, the benchmark, without its CEMAC_BOND_INDEX file.
+    expect(backtestIssues(form, null, '2026-11')).toEqual(['unavailable'])
   })
 })
 

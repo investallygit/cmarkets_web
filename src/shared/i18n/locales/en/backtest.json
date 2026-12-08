@@ -80,6 +80,7 @@
       "holdings": "From 1 to 20 holdings.",
       "weights": "Each weight above 0%, 100% in all.",
       "period": "A period of 12 months at least, up to {{to}}.",
+      "unavailable": "OTA CEMAC, the benchmark, or a holding has no history yet: the Data admin uploads the CEMAC_BOND_INDEX file on IMP.",
       "history": "The holdings' history starts later: a period from {{from}} at the earliest.",
       "test": "The test starts within the period, after its first month.",
       "cost": "Transaction costs from 0 to 5%.",

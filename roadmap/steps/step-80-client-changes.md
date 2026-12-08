@@ -71,3 +71,6 @@ script error, no raw key; the API's jobs all succeeded since the deploy. Fixed o
   (axe): the alert is now around the list. The demo never showed them; `main`'s data does at once,
   OTA CEMAC missing until its `CEMAC_BOND_INDEX` file is uploaded, the mockup's allocation then
   only 55%.
+- **BT's second problem** read "a period from at the earliest", the date empty: without OTA CEMAC,
+  BT's benchmark, no first month exists. It now says so: OTA CEMAC, the benchmark, or a holding
+  has no history yet, and the Data admin uploads the `CEMAC_BOND_INDEX` file on IMP.
