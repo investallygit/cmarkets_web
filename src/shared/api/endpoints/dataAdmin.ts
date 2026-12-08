@@ -1,10 +1,13 @@
 import type {
   AuditReportDto,
   AuditReportInput,
+  BankPrudentialDto,
+  BankPrudentialInput,
   StatementEntryCreateInput,
   StatementEntryDto,
   StatementEntryInput,
   StatementEntrySummaryDto,
+  StatementModel,
   StatementState,
   StatementTemplateDto,
   CalendarEntryDto,
@@ -136,11 +139,14 @@ export const financialEntryRoutes = {
     answer<StatementEntryDto>(),
   ),
   discardStatementEntry: route('DELETE', '/data/financials/entries/{id}'),
+  bankPrudential: route('GET', '/data/financials/prudential', answer<BankPrudentialDto[]>()),
+  saveBankPrudential: route('PUT', '/data/financials/prudential', answer<BankPrudentialDto>()),
 }
 
 /** The calls of the audited accounts. */
 export const financialEntryApi = {
-  template: (signal?: AbortSignal) => send(financialEntryRoutes.financialTemplate, { signal }),
+  template: (model: StatementModel, signal?: AbortSignal) =>
+    send(financialEntryRoutes.financialTemplate, { query: { model }, signal }),
   auditReports: (securityId: string | null, signal?: AbortSignal) =>
     send(financialEntryRoutes.auditReports, {
       query: { securityId: securityId ?? undefined },
@@ -180,6 +186,10 @@ export const financialEntryApi = {
   sendBack: (id: string, reason: string) =>
     send(financialEntryRoutes.returnStatementEntry, { params: { id }, body: { reason } }),
   discard: (id: string) => send(financialEntryRoutes.discardStatementEntry, { params: { id } }),
+  /** BANK_PRUDENTIAL: the disclosures entered, the latest year first. */
+  prudential: (signal?: AbortSignal) => send(financialEntryRoutes.bankPrudential, { signal }),
+  savePrudential: (input: BankPrudentialInput) =>
+    send(financialEntryRoutes.saveBankPrudential, { body: input }),
 }
 
 export const dataAdminApi = {

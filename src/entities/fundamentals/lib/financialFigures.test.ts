@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { formatNumber, formatPercent } from '@/shared/lib/format'
-import { formatFigure, RATIO_DIRECTIONS, trendTone } from './financialFigures'
+import {
+  BANK_RATIO_DIRECTIONS,
+  FIGURE_DECIMALS,
+  formatFigure,
+  median,
+  RATIO_DIRECTIONS,
+  trendTone,
+} from './financialFigures'
 
 const en = {
   number: (value: number, decimals = 2) => formatNumber(value, 'en', decimals),
@@ -28,5 +35,27 @@ describe('the FA figures (screen 36)', () => {
     // Within 1%: stable; a year missing: stable too.
     expect(trendTone([1.6, 1.6], RATIO_DIRECTIONS.currentRatio)).toBe('flat')
     expect(trendTone([null, 36], RATIO_DIRECTIONS.workingCapitalDays)).toBe('flat')
+  })
+})
+
+describe('the bank figures (screen 37)', () => {
+  it('writes the ROA and the cost of risk to two decimals, the liquidity to the unit', () => {
+    expect(formatFigure(1.09, 'percent', en, 'd', FIGURE_DECIMALS.roaPct)).toBe('1.09%')
+    expect(formatFigure(1.33, 'percent', en, 'd', FIGURE_DECIMALS.costOfRiskPct)).toBe('1.33%')
+    expect(formatFigure(148, 'percent', en, 'd', FIGURE_DECIMALS.liquidityPct)).toBe('148%')
+  })
+
+  it('greens a falling cost / income and NPL ratio, a rising capital ratio', () => {
+    expect(trendTone([56.5, 55.9], BANK_RATIO_DIRECTIONS.costToIncomePct)).toBe('up')
+    expect(trendTone([12.4, 11.8], BANK_RATIO_DIRECTIONS.nplRatioPct)).toBe('up')
+    expect(trendTone([14.9, 15.4], BANK_RATIO_DIRECTIONS.capitalAdequacyPct)).toBe('up')
+    expect(trendTone([1.51, 1.33], BANK_RATIO_DIRECTIONS.costOfRiskPct)).toBe('up')
+  })
+
+  it('takes the median of the banks known', () => {
+    // The mockup's CEMAC median of cost / income over three banks.
+    expect(median([55.9, 61.2, 52.3])).toBe(55.9)
+    expect(median([55.9, 61.2, null])).toBeCloseTo(58.55)
+    expect(median([null])).toBeNull()
   })
 })

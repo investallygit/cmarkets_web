@@ -15,6 +15,7 @@ import type {
   ScreenerRequestDto,
   ScreenerResultDto,
   SecuritySummaryDto,
+  StatementModel,
   StatementPeriod,
 } from '../contracts'
 import { answer, route, send, sendBlob } from './define'
@@ -27,6 +28,8 @@ export interface FinancialsQuery {
   years: number
   published?: boolean
   version?: string | null
+  /** The template asked; the issuer's when left out (a bank's for the Bank sector). */
+  model?: StatementModel
 }
 
 /**
@@ -67,6 +70,7 @@ export const analysisApi = {
         years: query.years,
         published: query.published || undefined,
         version: query.version ?? undefined,
+        model: query.model,
       },
       signal,
     }),
@@ -79,12 +83,15 @@ export const analysisApi = {
   /** The FA header at the last fixing price. */
   summary: (id: string, signal?: AbortSignal) =>
     send(analysisRoutes.summary, { params: { id }, signal }),
-  /** An equity's ratios and its sector's averages. */
-  ratios: (id: string, signal?: AbortSignal) =>
-    send(analysisRoutes.ratios, { params: { id }, signal }),
+  /** An equity's ratios and its sector's averages; a bank's with its bank ratios and thresholds. */
+  ratios: (id: string, signal?: AbortSignal, model?: StatementModel) =>
+    send(analysisRoutes.ratios, { params: { id }, query: { model }, signal }),
   /** The ratios of a peer group. */
   compare: (ids: readonly string[], signal?: AbortSignal) =>
     send(analysisRoutes.compare, { query: { ids: ids.join(',') }, signal }),
+  /** Every listed bank's latest year of the bank model (screen 37's comparison). */
+  listedBanks: (signal?: AbortSignal) =>
+    send(analysisRoutes.compare, { query: { model: 'bank' }, signal }),
   /** Runs a screen: reads data, changes nothing. */
   screener: (request: ScreenerRequestDto, signal?: AbortSignal) =>
     send(analysisRoutes.screener, { body: request, signal }),

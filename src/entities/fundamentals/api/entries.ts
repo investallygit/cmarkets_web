@@ -1,6 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type {
   AuditReportInput,
+  BankPrudentialInput,
+  StatementModel,
   StatementEntryCreateInput,
   StatementEntryDto,
   StatementEntryInput,
@@ -12,18 +14,41 @@ import { fundamentalsKeys } from './queries'
 /** The Data admin's entries of audited accounts (screen 36's steps 1 to 5, on IMP). */
 export const financialEntryKeys = {
   all: ['financial-entries'] as const,
-  template: () => [...financialEntryKeys.all, 'template'] as const,
+  template: (model: StatementModel) => [...financialEntryKeys.all, 'template', model] as const,
+  prudential: () => [...financialEntryKeys.all, 'prudential'] as const,
   reports: (securityId: string | null) =>
     [...financialEntryKeys.all, 'reports', securityId] as const,
   list: (state: StatementState | null) => [...financialEntryKeys.all, 'list', state] as const,
   entry: (id: string) => [...financialEntryKeys.all, 'entry', id] as const,
 }
 
-export function useStatementTemplate() {
+/** A template's lines: the company's (SYSCOHADA) or the bank's (COBAC). */
+export function useStatementTemplate(model: StatementModel = 'company') {
   return useQuery({
-    queryKey: financialEntryKeys.template(),
-    queryFn: ({ signal }) => financialEntryApi.template(signal),
+    queryKey: financialEntryKeys.template(model),
+    queryFn: ({ signal }) => financialEntryApi.template(model, signal),
     staleTime: Infinity,
+  })
+}
+
+/** The banks' prudential disclosures entered (BANK_PRUDENTIAL), the latest year first. */
+export function useBankPrudential() {
+  return useQuery({
+    queryKey: financialEntryKeys.prudential(),
+    queryFn: ({ signal }) => financialEntryApi.prudential(signal),
+  })
+}
+
+/** A disclosure entered: the list and the FA tab's figures read again. */
+export function useSaveBankPrudential() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (input: BankPrudentialInput) => financialEntryApi.savePrudential(input),
+    onSuccess: () =>
+      Promise.all([
+        client.invalidateQueries({ queryKey: financialEntryKeys.prudential() }),
+        client.invalidateQueries({ queryKey: fundamentalsKeys.all }),
+      ]),
   })
 }
 

@@ -1,4 +1,10 @@
-import type { CompanyRatiosDto, FinancialLineUnit, RatioRowCode } from '@/shared/api/contracts'
+import type {
+  BankRatioRowCode,
+  BankRatiosDto,
+  CompanyRatiosDto,
+  FinancialLineUnit,
+  RatioRowCode,
+} from '@/shared/api/contracts'
 
 export const MISSING = '—'
 
@@ -9,18 +15,20 @@ interface NumberFormat {
 
 /**
  * A figure of the FA statements as its unit writes it: millions and per-share amounts to the
- * unit ("24,000", "-12,140"), percentages "70.7%", multiples "0.4 x", days "36 d".
+ * unit ("24,000", "-12,140"), percentages "70.7%" (or to `decimals`, a bank's ROA "1.09%"),
+ * multiples "0.4 x", days "36 d".
  */
 export function formatFigure(
   value: number | null | undefined,
   unit: FinancialLineUnit,
   format: NumberFormat,
   days = 'd',
+  decimals = 1,
 ): string {
   if (value === null || value === undefined) return MISSING
   switch (unit) {
     case 'percent':
-      return format.percent(value, 1, false)
+      return format.percent(value, decimals, false)
     case 'multiple':
       return `${format.number(value, 1)} x`
     case 'days':
@@ -86,3 +94,40 @@ export function trendTone(
 /** A ratio over the years of GET /ratios, oldest first. */
 export const ratioSeries = (years: readonly CompanyRatiosDto[], code: RatioRowCode) =>
   years.map((year) => year[code])
+
+/** Whether a bank ratio is better higher or lower (screen 37's trends). */
+export const BANK_RATIO_DIRECTIONS: Readonly<Record<BankRatioRowCode, 'higher' | 'lower'>> = {
+  costToIncomePct: 'lower',
+  roePct: 'higher',
+  roaPct: 'higher',
+  netInterestIncomeToNbiPct: 'higher',
+  nplRatioPct: 'lower',
+  coveragePct: 'higher',
+  costOfRiskPct: 'lower',
+  capitalAdequacyPct: 'higher',
+  liquidityPct: 'higher',
+  loansToDepositsPct: 'lower',
+}
+
+/**
+ * The decimals of a percentage the mockups print otherwise than to one: a bank's ROA and cost of
+ * risk to two ("1.09%", "1.33%"), its one-month liquidity and coverage to the unit ("148%", "72%").
+ */
+export const FIGURE_DECIMALS: Readonly<Partial<Record<string, number>>> = {
+  roaPct: 2,
+  costOfRiskPct: 2,
+  liquidityPct: 0,
+  coveragePct: 0,
+}
+
+/** A bank ratio over the years of GET /ratios?model=bank, oldest first. */
+export const bankRatioSeries = (years: readonly BankRatiosDto[], code: BankRatioRowCode) =>
+  years.map((year) => year[code])
+
+/** The median of the values known (screen 37's CEMAC median); null without any. */
+export function median(values: readonly (number | null)[]): number | null {
+  const known = values.filter((value): value is number => value !== null).sort((a, b) => a - b)
+  if (known.length === 0) return null
+  const middle = Math.floor(known.length / 2)
+  return known.length % 2 === 1 ? known[middle] : (known[middle - 1] + known[middle]) / 2
+}

@@ -281,6 +281,9 @@ Where the seventh is silent or contradicts itself, steps 70 to 79 follow these; 
     shown "for guidance" as the mockup does until the spec author confirms them. The comparison
     takes BVMAC's listed banks and their median; the mockup's sub-Saharan banks from EODHD wait
     for its fundamentals in the licence (refused to the key on 25 November).
+    (Step 76: the prudential figures are entered on IMP FIN and replaced, not approved, as the
+    bank publishes them; the demo's listed banks are BANGE and REGIONALE; a charge's change over a
+    year is its size's on both screens, as their mockups print it.)
 74. **LIQ** (screen 38): section 14.8's score each evening after the fixing (a job), for 1, 3 and
     12 months, kept in `mkt.LiquidityDaily`: the shares from BVMAC's sessions (the Data admin's
     prices and volumes), the government securities from the RFQ agreements concluded (approved by

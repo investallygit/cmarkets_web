@@ -111,7 +111,7 @@ before upload.
 | 22c · RFQ drafts and the two confirmation windows                         | Done                                                           |
 | 22c · Company RFQ requests (RFQ ORG)                                      | Done                                                           |
 | 15, 19 · The ETFs' prices in XAF, the currency in brackets                | To do (step 73)                                                |
-| 36, 37 · Financial analysis of a company and of a bank (FA)               | Company done (step 75); the bank model to do (step 76)         |
+| 36, 37 · Financial analysis of a company and of a bank (FA)               | Done (steps 75 and 76)                                         |
 | 38 · Security liquidity (LIQ)                                             | To do (step 77)                                                |
 | 39 · Backtesting (BT)                                                     | To do (step 78)                                                |
 
@@ -197,7 +197,7 @@ src/
               bond-screener-results-panel, bond-analytics-panel, bond-pricing-panels,
               bond-profile-panels, etf-screener-results-panel, etf-blocks-panel,
               etf-profile-panels, index-profile-panels, data-download-panels,
-              financial-analysis-panels (FA, screen 36), financial-entry-panels (IMP FIN),
+              financial-analysis-panels (FA, screens 36 and 37), financial-entry-panels (IMP FIN),
               export-admin-panels, security-description-panel,
               description-editor-panel,
               macro-dashboard-panels, fx-dashboard-panels, commodity-profile-panels, my-svts-panel,

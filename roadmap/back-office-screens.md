@@ -110,10 +110,13 @@ by which step, and what is still to do. The terminal's screens are in
 - **Built in step 67**: `CORPORATE_EVENTS` (an issuer's general meeting or release: the day, the
   time in Douala, the security, the type, the title and a detail), confirmed, on CAL and MKT's
   calendar. See [step 67](steps/step-67-event-calendar.md).
-- **To do in steps 75 to 78 (seventh version)**: `AUDITED_REPORT` and `FIN_STATEMENTS` (the
-  company template; the PDF's page of each line; the three checks, then a second Data admin's
-  approval), `BANK_PRUDENTIAL` and the bank template, the free float LIQ reads, and
-  `CEMAC_BOND_INDEX` for BT (decisions 72 to 75).
+- **Built in steps 75 and 76 (seventh version)**: IMP FIN (`/imp/financials`, from IMP's link),
+  the audited accounts: AUDITED_REPORT, FIN_STATEMENTS in the company or the bank template, on
+  screen or as a CSV, checked, approved by a second Data admin; a bank's BANK_PRUDENTIAL (decisions
+  72 and 73). See [step 75](steps/step-75-company-financial-analysis.md) and
+  [step 76](steps/step-76-bank-financial-analysis.md).
+- **To do in steps 77 and 78**: the free float LIQ reads and `CEMAC_BOND_INDEX` for BT
+  (decisions 74 and 75).
 
 ## CORR · Data corrections (no mockup): done
 
@@ -257,6 +260,8 @@ by which step, and what is still to do. The terminal's screens are in
   the curve" (off) and the face from which they do (XAF 250,000,000, from 1 million to 10
   billion), audited as "RFQ agreements feed the curve: No → Yes" and "Curve feed from a face of"
   (decision 27). The approval window's audit line gets its label, which step 45 had left out.
+- **Built in step 76 (seventh version)**: under Bonds, the COBAC capital and one-month liquidity
+  thresholds FA shows beside a bank's ratios (10.5% and 100%, for guidance; decision 73), audited.
 - **Fourth version (steps 42 to 47)**: the key of OPT in the matrix (step 42).
 - **Fixed in step 50** ([step 50](steps/step-50-page-bug-sweep.md)): the quotas fit their panel
   (B35) and a quota refused is said (B91).

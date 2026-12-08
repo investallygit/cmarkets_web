@@ -4,7 +4,9 @@
       "income": "Income statement",
       "balance": "Balance sheet",
       "cashflow": "Cash flow",
-      "ratios": "Ratios"
+      "ratios": "Ratios",
+      "prudential": "Prudential ratios",
+      "loans": "Loan quality"
     },
     "periods": {
       "annual": "Annual",
@@ -66,7 +68,29 @@
       "dividendsPaid": "Dividends paid",
       "otherFlows": "Other flows",
       "changeInNetDebt": "Change in net debt",
-      "closingCash": "Closing cash"
+      "closingCash": "Closing cash",
+      "interestIncome": "Interest income",
+      "interestExpense": "Interest expense",
+      "netInterestIncome": "Net interest income",
+      "netFees": "Net fees and commissions",
+      "otherNetIncome": "Other net income",
+      "nbi": "Net banking income (NBI)",
+      "operatingExpenses": "Operating expenses and depreciation",
+      "grossOperatingIncome": "Gross operating income",
+      "costOfRisk": "Cost of risk",
+      "cashAndCentralBank": "Cash and central bank (BEAC)",
+      "interbankLoans": "Loans to banks",
+      "governmentSecurities": "Government securities (BTA, OTA)",
+      "grossLoans": "Gross customer loans",
+      "loanProvisions": "Loan loss provisions",
+      "netLoans": "Net customer loans",
+      "otherAssets": "Other assets",
+      "interbankBorrowings": "Due to banks",
+      "customerDeposits": "Customer deposits",
+      "otherLiabilities": "Other liabilities",
+      "regulatoryCapital": "Regulatory capital",
+      "riskWeightedAssets": "Risk-weighted assets",
+      "nonPerformingLoans": "Non-performing loans"
     },
     "ratios": {
       "ebitdaMarginPct": "EBITDA margin",
@@ -156,13 +180,76 @@
       "yield": "Yield",
       "roe": "ROE",
       "netDebtToEbitda": "Net debt / EBITDA",
-      "standards": "SYSCOHADA standards"
+      "standards": "SYSCOHADA standards",
+      "capitalRatio": "Capital ratio",
+      "costToIncome": "Cost / income",
+      "standardsBank": "COBAC chart of accounts"
     },
     "link": {
       "title": "Financial statements",
       "text": "The audited statements, the key ratios and the data's source are on the FA tab of {{code}}.",
       "open": "Open {{code}} FA",
       "noSecurity": "Select a security in the results."
+    },
+    "statementsTitleBank": "Financial statements — bank model",
+    "sourceBank": "Source: audited financial statements and prudential disclosures · presented under the credit institutions chart of accounts (COBAC)",
+    "bankRatios": {
+      "costToIncomePct": "Cost / income ratio",
+      "roePct": "ROE",
+      "roaPct": "ROA",
+      "netInterestIncomeToNbiPct": "Net interest income / NBI",
+      "nplRatioPct": "Non-performing loans / gross loans",
+      "coveragePct": "NPL coverage ratio",
+      "costOfRiskPct": "Cost of risk / average loans",
+      "capitalAdequacyPct": "Capital adequacy ratio",
+      "liquidityPct": "One-month liquidity ratio",
+      "loansToDepositsPct": "Loans / deposits"
+    },
+    "bankPanel": {
+      "title": "Bank ratios",
+      "threshold": "COBAC threshold",
+      "profitability": "Profitability and efficiency",
+      "loanQuality": "Loan quality",
+      "solvency": "Solvency and liquidity",
+      "atLeast": "≥ {{value}}",
+      "below": "Below the COBAC threshold of {{value}}",
+      "note": "COBAC thresholds shown for guidance only: to be confirmed against current regulations before go-live.",
+      "empty": "No bank ratios without published accounts."
+    },
+    "earnings": {
+      "title": "{{year}} earnings build-up",
+      "titleEmpty": "Earnings build-up",
+      "nbi": "NBI",
+      "opex": "Opex",
+      "goi": "GOI",
+      "costOfRisk": "Cost of risk",
+      "tax": "Tax",
+      "netIncome": "Net income",
+      "label": "From net banking income to net income in {{year}}, {{currency}} billions: {{steps}}.",
+      "bn": "{{value}} bn"
+    },
+    "balanceSummary": {
+      "title": "Balance sheet summary {{date}}",
+      "titleEmpty": "Balance sheet summary",
+      "totalAssets": "Total assets",
+      "netLoans": "Net customer loans",
+      "deposits": "Customer deposits",
+      "governmentSecurities": "Government securities (BTA, OTA)",
+      "equity": "Book equity",
+      "regulatoryCapital": "Regulatory capital",
+      "riskWeightedAssets": "Risk-weighted assets",
+      "sovereign": "Government securities: {{pct}} of assets (sovereign exposure)."
+    },
+    "listedBanks": {
+      "title": "Listed banks comparison",
+      "bank": "Bank",
+      "costToIncome": "C/I %",
+      "npl": "NPL %",
+      "car": "CAR %",
+      "roe": "ROE %",
+      "median": "CEMAC median",
+      "note": "Peers: the BVMAC-listed banks. The sub-Saharan African banks of EODHD wait for its fundamentals in the licence.",
+      "empty": "No listed bank publishes accounts in the bank model yet."
     }
   },
   "finEntry": {
@@ -172,7 +259,7 @@
     },
     "impLink": "Audited accounts: AUDITED_REPORT and FIN_STATEMENTS →",
     "panel": "Audited accounts",
-    "intro": "The audited report first (its PDF), then its accounts in the company template, checked, then approved by another Data admin.",
+    "intro": "The audited report first (its PDF), then its accounts in the company template (the bank template for a bank), checked, then approved by another Data admin.",
     "report": {
       "title": "Upload an audited report",
       "security": "Issuer",
@@ -250,6 +337,25 @@
       "lines": "Lines",
       "empty": "No entry yet.",
       "open": "Open"
+    },
+    "prudential": {
+      "title": "Prudential ratios (BANK_PRUDENTIAL)",
+      "intro": "A bank's capital, liquidity and non-performing loans, as it published them: entered again, they replace the figures.",
+      "security": "Bank",
+      "fiscalYear": "Fiscal year",
+      "period": "Period",
+      "capitalAdequacyPct": "Capital adequacy ratio (%)",
+      "oneMonthLiquidityPct": "One-month liquidity ratio (%)",
+      "regulatoryCapital": "Regulatory capital ({{currency}} m)",
+      "riskWeightedAssets": "Risk-weighted assets ({{currency}} m)",
+      "nonPerformingLoans": "Non-performing loans ({{currency}} m)",
+      "source": "Source",
+      "sourcePlaceholder": "2025 annual report, p. 46",
+      "save": "Save the ratios",
+      "saved": "{{code}} {{year}}: prudential ratios saved.",
+      "list": "Entered",
+      "none": "No prudential ratios entered yet.",
+      "noBank": "No bank among the listed equities."
     }
   }
 }

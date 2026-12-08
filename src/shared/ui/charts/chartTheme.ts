@@ -38,6 +38,8 @@ export function useChartTheme() {
       amber: cssVar('--accent-amber'),
       info: cssVar('--info'),
       warning: cssVar('--warning'),
+      up: cssVar('--up'),
+      down: cssVar('--down'),
       /** Categorical series, assigned in this order. */
       series: SERIES_TOKENS.map((token) => cssVar(token)),
       /** Ordered classes, first to last. */
