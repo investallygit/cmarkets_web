@@ -84,10 +84,6 @@ test('the CEMAC sovereign yields replace a point once confirmed, reach YCRV and 
   await page.goto('/imp')
   const coverage = panel(page, 'Session coverage')
   await expect(coverage).toContainText('CEMAC sovereign yields')
-  // The session's weekly file is published at 17:30 (the demo's once that time has passed).
-  const weeklyPublished = /CEMAC sovereign yields\s*\d+ files? published/.test(
-    await coverage.innerText(),
-  )
   const uploadYields = async (name: string, rows: (date: string) => string[]) => {
     await page.goto('/imp?import=new')
     const form = panel(page, 'New upload')
@@ -106,16 +102,22 @@ test('the CEMAC sovereign yields replace a point once confirmed, reach YCRV and 
     })
     await form.getByRole('button', { name: 'Upload and check' }).click()
   }
-  // Cameroon's 7 years: the session's point of the weekly file is 6.90%. Before 17:30 the flow
-  // publishes it first, so that it runs at any hour.
-  if (!weeklyPublished) {
-    await uploadYields('taux_souverains_hebdo_e2e.csv', (date) => [
-      `${date};CMR;7Y;6.9;MODEL;;CMARKET;Weekly file`,
-    ])
-    const weekly = panel(page, 'Current upload: taux_souverains_hebdo_e2e.csv')
-    await weekly.getByRole('button', { name: /^Publish 1 row/ }).click()
-    await expect(weekly.getByText(/^Published .* 1 row\.$/)).toBeVisible()
+  // The session's point first, 6.90%, whatever the hour: the demo publishes the session's weekly
+  // file at 17:30 only, and its point may already stand (an alert to tick then).
+  await uploadYields('taux_souverains_hebdo_e2e.csv', (date) => [
+    `${date};CMR;7Y;6.9;MODEL;;CMARKET;Weekly file`,
+  ])
+  const weekly = panel(page, 'Current upload: taux_souverains_hebdo_e2e.csv')
+  const publishWeekly = weekly.getByRole('button', { name: /^Publish 1 row/ })
+  // Its checks done: the button shows.
+  await expect(publishWeekly).toBeVisible()
+  const point = weekly.getByRole('row', { name: /Cameroon 7Y/ })
+  if (/Replaces the stored yield/.test(await point.innerText())) {
+    await point.click()
+    await weekly.getByText('Alert checked', { exact: true }).click()
   }
+  await publishWeekly.click()
+  await expect(weekly.getByText(/^Published .* 1 row\.$/)).toBeVisible()
   // Traded on the BVMAC at 7.10%. No auction stands at 7 years, which would come first on the
   // curve (the auctions flow adds a 3-year OTA).
   await uploadYields('taux_souverains_e2e.csv', (date) => [

@@ -97,45 +97,6 @@
     "sectorAverage": "Moyenne du secteur {{value}}",
     "noSecurity": "Choisissez une valeur dans les résultats."
   },
-  "financials": {
-    "tabs": {
-      "income": "Résultat",
-      "balance": "Bilan",
-      "cashflow": "Flux"
-    },
-    "statements": {
-      "income": "Compte de résultat",
-      "balance": "Bilan",
-      "cashflow": "Tableau des flux de trésorerie"
-    },
-    "title": "{{code}} — {{statement}} ({{unit}})",
-    "unit": "M {{currency}}",
-    "summary": "Bilan et flux de trésorerie",
-    "summaryTitle": "Bilan et flux de trésorerie ({{unit}})",
-    "lineItem": "Poste",
-    "cagr": "TCAM",
-    "points": "pt",
-    "noSecurity": "Choisissez une valeur dans les résultats.",
-    "lines": {
-      "revenue": "Chiffre d'affaires",
-      "ebitda": "EBITDA",
-      "operatingIncome": "Résultat opérationnel",
-      "netIncome": "Résultat net",
-      "eps": "BPA ({{currency}})",
-      "netMargin": "Marge nette",
-      "roe": "ROE",
-      "totalAssets": "Total du bilan",
-      "shareholdersEquity": "Capitaux propres",
-      "financialDebt": "Dettes financières",
-      "cash": "Trésorerie",
-      "netFinancialDebt": "Endettement net",
-      "bookValuePerShare": "Actif net par action ({{currency}})",
-      "operatingCashFlow": "Flux d'exploitation",
-      "capitalExpenditure": "Investissements",
-      "freeCashFlow": "Flux de trésorerie disponible",
-      "dividendsPaid": "Dividendes versés"
-    }
-  },
   "description": {
     "title": "{{code}} — Description",
     "source": "Source : {{source}}",

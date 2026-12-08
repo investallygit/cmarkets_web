@@ -1,4 +1,12 @@
 import type {
+  AuditReportDto,
+  AuditReportInput,
+  StatementEntryCreateInput,
+  StatementEntryDto,
+  StatementEntryInput,
+  StatementEntrySummaryDto,
+  StatementState,
+  StatementTemplateDto,
   CalendarEntryDto,
   CalendarEntryInputDto,
   CommodityProfileDto,
@@ -100,6 +108,79 @@ function documentForm(document: DocumentWriteDto, file: File | null): FormData {
 }
 
 const of = (id: string, signal?: AbortSignal) => ({ params: { id }, signal })
+
+/** The Data admin's audited accounts (screen 36, AUDITED_REPORT and FIN_STATEMENTS). */
+export const financialEntryRoutes = {
+  financialTemplate: route('GET', '/data/financials/template', answer<StatementTemplateDto>()),
+  auditReports: route('GET', '/data/financials/reports', answer<AuditReportDto[]>()),
+  uploadAuditReport: route('POST', '/data/financials/reports', answer<AuditReportDto>()),
+  auditReportFile: route('GET', '/data/financials/reports/{id}/{securityId}', answer<Blob>()),
+  statementEntries: route('GET', '/data/financials/entries', answer<StatementEntrySummaryDto[]>()),
+  statementEntry: route('GET', '/data/financials/entries/{id}', answer<StatementEntryDto>()),
+  createStatementEntry: route('POST', '/data/financials/entries', answer<StatementEntryDto>()),
+  importStatementFile: route('POST', '/data/financials/entries/file', answer<StatementEntryDto>()),
+  updateStatementEntry: route('PUT', '/data/financials/entries/{id}', answer<StatementEntryDto>()),
+  submitStatementEntry: route(
+    'POST',
+    '/data/financials/entries/{id}/submit',
+    answer<StatementEntryDto>(),
+  ),
+  approveStatementEntry: route(
+    'POST',
+    '/data/financials/entries/{id}/approve',
+    answer<StatementEntryDto>(),
+  ),
+  returnStatementEntry: route(
+    'POST',
+    '/data/financials/entries/{id}/return',
+    answer<StatementEntryDto>(),
+  ),
+  discardStatementEntry: route('DELETE', '/data/financials/entries/{id}'),
+}
+
+/** The calls of the audited accounts. */
+export const financialEntryApi = {
+  template: (signal?: AbortSignal) => send(financialEntryRoutes.financialTemplate, { signal }),
+  auditReports: (securityId: string | null, signal?: AbortSignal) =>
+    send(financialEntryRoutes.auditReports, {
+      query: { securityId: securityId ?? undefined },
+      signal,
+    }),
+  /** AUDITED_REPORT: the PDF with its fields. */
+  uploadAuditReport: (input: AuditReportInput) => {
+    const form = new FormData()
+    form.set('securityId', input.securityId)
+    form.set('fiscalYear', String(input.fiscalYear))
+    form.set('publishedOn', input.publishedOn)
+    form.set('auditor', input.auditor)
+    form.set('opinion', input.opinion)
+    if (input.standard) form.set('standard', input.standard)
+    form.set('file', input.file)
+    return sendForm(financialEntryRoutes.uploadAuditReport, form)
+  },
+  reportFile: (id: string, securityId: string) =>
+    sendBlob(financialEntryRoutes.auditReportFile, { params: { id, securityId } }),
+  entries: (state: StatementState | null, signal?: AbortSignal) =>
+    send(financialEntryRoutes.statementEntries, { query: { state: state ?? undefined }, signal }),
+  entry: (id: string, signal?: AbortSignal) =>
+    send(financialEntryRoutes.statementEntry, { params: { id }, signal }),
+  create: (input: StatementEntryCreateInput) =>
+    send(financialEntryRoutes.createStatementEntry, { body: input }),
+  /** FIN_STATEMENTS as a CSV: a new draft, or the lines of the draft named. */
+  importFile: (file: File, entryId: string | null) => {
+    const form = new FormData()
+    form.set('file', file)
+    if (entryId) form.set('entryId', entryId)
+    return sendForm(financialEntryRoutes.importStatementFile, form)
+  },
+  update: (id: string, input: StatementEntryInput) =>
+    send(financialEntryRoutes.updateStatementEntry, { params: { id }, body: input }),
+  submit: (id: string) => send(financialEntryRoutes.submitStatementEntry, { params: { id } }),
+  approve: (id: string) => send(financialEntryRoutes.approveStatementEntry, { params: { id } }),
+  sendBack: (id: string, reason: string) =>
+    send(financialEntryRoutes.returnStatementEntry, { params: { id }, body: { reason } }),
+  discard: (id: string) => send(financialEntryRoutes.discardStatementEntry, { params: { id } }),
+}
 
 export const dataAdminApi = {
   importTypes: (signal?: AbortSignal) => send(dataAdminRoutes.importTypes, { signal }),

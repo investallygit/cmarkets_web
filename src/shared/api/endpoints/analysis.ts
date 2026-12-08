@@ -1,7 +1,8 @@
 import type {
   ComparisonItemDto,
-  FinancialStatement,
-  FinancialStatementDto,
+  FinancialSourceDto,
+  FinancialsDto,
+  FinancialsStatement,
   IndicatorDto,
   IndicatorType,
   RatiosDto,
@@ -13,16 +14,30 @@ import type {
   SavedScreenInputDto,
   ScreenerRequestDto,
   ScreenerResultDto,
+  SecuritySummaryDto,
+  StatementPeriod,
 } from '../contracts'
-import { answer, route, send } from './define'
+import { answer, route, send, sendBlob } from './define'
 import type { HistoryRange } from './market'
+
+/** GET /securities/{id}/financials: what the FA statements panel asks. */
+export interface FinancialsQuery {
+  statement: FinancialsStatement
+  period: StatementPeriod
+  years: number
+  published?: boolean
+  version?: string | null
+}
 
 /**
  * CMarket.Api/Controllers/Analysis: the fundamentals of a security, the peer comparison, the
  * screener and its saved screens, the technical indicators.
  */
 export const analysisRoutes = {
-  financials: route('GET', '/securities/{id}/financials', answer<FinancialStatementDto>()),
+  financials: route('GET', '/securities/{id}/financials', answer<FinancialsDto>()),
+  financialSource: route('GET', '/securities/{id}/financials/source', answer<FinancialSourceDto>()),
+  financialReport: route('GET', '/securities/{id}/financials/reports/{reportId}', answer<Blob>()),
+  summary: route('GET', '/securities/{id}/summary', answer<SecuritySummaryDto>()),
   ratios: route('GET', '/securities/{id}/ratios', answer<RatiosDto>()),
   compare: route('GET', '/analysis/compare', answer<ComparisonItemDto[]>()),
   screener: route('POST', '/analysis/screener', answer<ScreenerResultDto>()),
@@ -39,12 +54,31 @@ export const analysisRoutes = {
 }
 
 export const analysisApi = {
-  /** A statement over the last `years` fiscal years. */
-  financials: (
-    id: string,
-    query: { statement: FinancialStatement; years: number },
-    signal?: AbortSignal,
-  ) => send(analysisRoutes.financials, { params: { id }, query, signal }),
+  /**
+   * A statement or the ratios over the last years or half-years (screen 36): adjusted ◆ unless
+   * `published`; `version` puts an earlier version of a year in its column.
+   */
+  financials: (id: string, query: FinancialsQuery, signal?: AbortSignal) =>
+    send(analysisRoutes.financials, {
+      params: { id },
+      query: {
+        statement: query.statement,
+        period: query.period === 'halfYear' ? 'half' : 'annual',
+        years: query.years,
+        published: query.published || undefined,
+        version: query.version ?? undefined,
+      },
+      signal,
+    }),
+  /** Where the figures come from: the latest year's audit, its report, the next accounts. */
+  financialSource: (id: string, signal?: AbortSignal) =>
+    send(analysisRoutes.financialSource, { params: { id }, signal }),
+  /** The audited report's PDF (the Data source's link). */
+  financialReport: (id: string, reportId: string) =>
+    sendBlob(analysisRoutes.financialReport, { params: { id, reportId } }),
+  /** The FA header at the last fixing price. */
+  summary: (id: string, signal?: AbortSignal) =>
+    send(analysisRoutes.summary, { params: { id }, signal }),
   /** An equity's ratios and its sector's averages. */
   ratios: (id: string, signal?: AbortSignal) =>
     send(analysisRoutes.ratios, { params: { id }, signal }),

@@ -59,7 +59,7 @@ export function SecurityProfilePage() {
         ) : security.type === 'etf' ? (
           <EtfProfileHeader profile={security} />
         ) : (
-          <SecurityHeader profile={security} />
+          <SecurityHeader profile={security} analysis={fn === 'fa'} />
         )}
         <SecurityTabs security={security} />
       </div>

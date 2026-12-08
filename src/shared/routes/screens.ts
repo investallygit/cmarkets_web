@@ -12,6 +12,7 @@ import {
   ChartScatter,
   ChartSpline,
   ClipboardList,
+  FileCheck,
   CreditCard,
   Database,
   Download,
@@ -180,6 +181,8 @@ export const SCREENS: readonly ScreenDefinition[] = [
   // Back-office, Data admin (screen 6).
   screen('DATA', 'DATA', routes.dataSession, 'backoffice', Database, { permission: 'data:import', inMenu: true }),
   screen('IMP', 'IMP', routes.dataImport, 'backoffice', Upload, { permission: 'data:import', inMenu: true }),
+  // IMP FIN, the audited accounts (seventh version, screen 36; ROADMAP decision 72): from IMP, whose entry it lights.
+  screen('IMPFIN', 'IMP FIN', routes.dataFinancials, 'backoffice', FileCheck, { permission: 'data:import', menuCode: 'IMP' }),
   screen('CORR', 'CORR', routes.dataCorrections, 'backoffice', Wrench, { permission: 'data:import', inMenu: true }),
   screen('NEWS', 'NEWS', routes.dataContent, 'backoffice', Newspaper, { permission: 'content:publish', inMenu: true }),
   screen('EODH', 'EODH', routes.dataEodhd, 'backoffice', Server, { permission: 'data:import', inMenu: true }),

@@ -35,6 +35,12 @@ Step 74 of the [roadmap](../../ROADMAP.md#order), for the
   - `auctions.spec.ts`: "no BTA 52 wk on the day" read the panel's text, which runs on from row to
     row and matched another auction of the day with a later BTA 52 wk: checked row by row.
 - No answer of the API was a 5xx in any of these runs.
+- Found with step 75's runs, the morning after:
+  - RFQ ORG's flow did not time out from a busy machine: `admin.spec.ts`, before it, suspends L.
+    Ella, whom it logs in as. That flow now reactivates her at its end (with the reason the window
+    asks); both pass on one database.
+  - The CEMAC flow's weekly point may already stand in the morning too: it is now always
+    uploaded, its "Replaces" alert ticked when it shows.
 - Still to run: the page sweep as every account type in both languages (started, stopped after
   the Analyst's English pages: some 2,600 page visits in all, two to three hours), and the SQL
   Server suite, which needs Colima (stopped on this machine).

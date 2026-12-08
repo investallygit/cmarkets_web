@@ -471,7 +471,10 @@
       "commodity-describe": "Commodity description",
       "index-describe": "Index description",
       "rfq-case-neutralize": "RFQ completion case neutralised",
-      "rfq-dispute-reject": "RFQ completion dispute turned down"
+      "rfq-dispute-reject": "RFQ completion dispute turned down",
+      "audit-report-upload": "Audited report uploaded",
+      "statements-publish": "Accounts published",
+      "statements-return": "Accounts sent back"
     },
     "fields": {
       "accountType": "Type",

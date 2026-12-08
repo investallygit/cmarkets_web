@@ -21,12 +21,10 @@ test(
     await expect(results.getByRole('row', { name: /SIAT/ })).toHaveCount(0)
 
     await results.getByRole('row', { name: /SEMC/ }).click()
-    await expect(panel(page, /Income statement/).getByRole('heading')).toHaveText(
-      /SEMC — Income statement/i,
+    // The statements are on the FA tab now (seventh version, screen 36): the panel links there.
+    await expect(panel(page, 'Financial statements')).toContainText(
+      "The audited statements, the key ratios and the data's source are on the FA tab of SEMC.",
     )
-    await expect(
-      panel(page, /Income statement/).getByRole('row', { name: /Revenue/ }),
-    ).toContainText('+8.4%')
     // The values of the bars, as screen readers get them. The ratios follow the live prices, and
     // so does the sector average, over the equities CMarket covers in the sector.
     await expect(panel(page, /^Comparison/).getByRole('listitem')).toHaveText([
@@ -137,19 +135,12 @@ test('the yield curves hide a country and compare with a past date', async ({ pa
   await expect(panel(page, 'Bond calculator').getByText('Spread vs Gabon curve')).toBeVisible()
 })
 
-// @fresh-db: the accounts of the demo data as seeded.
-test(
-  'the FA tab shows the ratios and the statements of the security',
-  { tag: '@fresh-db' },
-  async ({ page }) => {
-    await page.goto('/securities/SEMC/fa')
-    // The P/E moves with the price. SEMC is the only Beverages equity CMarket covers, so its
-    // sector's average is its own P/E, from the same answer.
-    await expect(panel(page, /^Ratios 2025/).getByRole('row', { name: /P\/E/ })).toHaveText(
-      /P\/E\s*(\d+\.\d)x\s*\1x/,
-    )
-    await expect(
-      panel(page, /Balance sheet & cash flow/).getByRole('row', { name: /Total assets/ }),
-    ).toContainText('+5.2%')
-  },
-)
+test("EQS's statements panel opens the FA tab of the row selected", async ({ page }) => {
+  await page.goto('/eqs')
+  await panel(page, /^Results/)
+    .getByRole('row', { name: /SEMC/ })
+    .click()
+  await panel(page, 'Financial statements').getByRole('link', { name: 'Open SEMC FA' }).click()
+  await expect(page).toHaveURL(/\/securities\/SEMC\/fa$/)
+  await expect(panel(page, 'Key ratios')).toContainText('EBITDA margin')
+})

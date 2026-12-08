@@ -64,8 +64,10 @@ what is still to do. The Data admin's and the Admin's screens are in
   data; the description under the chart (FR · EN, its source and date, edited by CMarket's
   analyst, decision 40); GP without 1D, 5D, candles or bars for a BVMAC security (decision 38); ANA
   stays (decision 39). The Download button in step 57.
-- **To do in steps 75 to 77 (seventh version)**: the FA tab becomes screen 36 for a company and 37
-  for a bank, a LIQ tab joins it (decisions 72 to 74).
+- **Built in step 75 (seventh version)**: the FA tab is screen 36 for a company, the header's
+  figures those of the accounts on FA (decision 72). See
+  [step 75](steps/step-75-company-financial-analysis.md).
+- **To do in steps 76 and 77**: the bank model of screen 37, a LIQ tab (decisions 73 and 74).
 
 ## N · News (no mockup): done
 
@@ -181,8 +183,8 @@ what is still to do. The Data admin's and the Admin's screens are in
   (B63).
 - **Built in step 54 (fifth version)**: the description panel reads the latest version on the
   spec's route, with its source and date (decision 40). The Download button in step 57.
-- **To do in step 75 (seventh version)**: its "Financial statements" panel links to the profile's
-  FA tab, screen 36 (decision 72).
+- **Built in step 75 (seventh version)**: its "Financial statements" panel links to the profile's
+  FA tab, screen 36; the balance sheet & cash flow panel is gone with it (decision 72).
 
 ## YCRV / YAS · Yield curves and bond calculator (screen 4): done
 
@@ -795,16 +797,18 @@ what is still to do. The Data admin's and the Admin's screens are in
   ADMCFG's switch, "(example)" in the demo. ECO's rates and a state's bond profile open it. See
   [step 66](steps/step-66-sovereign-debt.md).
 
-## FA · Financial analysis (screens 36 and 37): to do
+## FA · Financial analysis (screens 36 and 37): company done
 
-- **To do in steps 75 and 76 (seventh version)**: the FA tab of a share's profile (`SEMC FA`) from
-  the audited statements: the header and its ratios, the statements over five years (annual or
-  half-yearly, XLSX), the key ratios and their trends, revenue and net margin, the cash flow, the
-  data's source and the report; the bank model for an issuer of the Bank sector (prudential ratios,
-  loan quality, the earnings build-up, the balance sheet summary, the listed banks compared). The
-  Data admin's audited reports and statements on IMP, approved by a second Data admin (decisions
-  72 and 73). See [step 75](steps/step-75-company-financial-analysis.md) and
-  [step 76](steps/step-76-bank-financial-analysis.md).
+- **Built in step 75 (seventh version)**: the FA tab of a share's profile (`SEMC FA`) from the
+  audited statements: the header and its ratios, the statements over five years (Income
+  statement, Balance sheet, Cash flow, Ratios; annual or half-yearly; ◆ adjustments and the
+  figures as published; XLSX), the key ratios and their trends, revenue and net margin, the cash
+  flow, the data's source with the report's PDF, the versions and "Compare with peers (RV)". The
+  Data admin's audited reports and entries on IMP FIN, on screen or as a CSV, checked, approved by
+  a second Data admin (decision 72). See [step 75](steps/step-75-company-financial-analysis.md).
+- **To do in step 76**: the bank model for an issuer of the Bank sector (prudential ratios, loan
+  quality, the earnings build-up, the balance sheet summary, the listed banks compared; decision
+  73). See [step 76](steps/step-76-bank-financial-analysis.md).
 
 ## LIQ · Security liquidity (screen 38): to do
 

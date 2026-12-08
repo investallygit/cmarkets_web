@@ -1,24 +1,28 @@
-import { lazy, Suspense, type ReactNode } from 'react'
+import { lazy, Suspense, useState, type ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import { tradesAtFixing } from '@/entities/security'
 import { ScreenWorkspace } from '@/features/workspace-layout'
 import type { SecurityProfileDto } from '@/shared/api/contracts'
 import type { SecurityFunction } from '@/shared/routes/paths'
 import { PanelLoading } from '@/shared/ui/StatusViews'
 import { DividendsPanel } from '@/widgets/dividends-panel'
+import { Dialog } from '@/shared/ui/Dialog'
 import {
-  FinancialStatementsPanel,
-  FinancialSummaryPanel,
-} from '@/widgets/financial-statements-panel'
+  CashFlowPanel,
+  DataSourcePanel,
+  KeyRatiosPanel,
+  RevenueMarginPanel,
+  StatementsPanel,
+} from '@/widgets/financial-analysis-panels'
 import { KeyDataPanel } from '@/widgets/key-data-panel'
 import { PriceChartPanel } from '@/widgets/price-chart-panel'
-import { RatiosPanel } from '@/widgets/ratios-panel'
 import { RecentSessionsPanel } from '@/widgets/recent-sessions-panel'
 import { SecurityDescriptionPanel } from '@/widgets/security-description-panel'
 import { SecurityDocumentsPanel } from '@/widgets/security-documents-panel'
 import { ShareholdersPanel } from '@/widgets/shareholders-panel'
 import { defaultLayout, layoutKey } from '../config/layouts'
 
-// The chart library of the comparison loads with the FA tab, not with every profile.
+// The comparison's chart library loads when FA's "Compare with peers (RV)" opens it.
 const FundamentalsComparison = lazy(() =>
   import('./FundamentalsComparison').then((module) => ({
     default: module.FundamentalsComparison,
@@ -29,11 +33,14 @@ export type EquityFunction = Extract<SecurityFunction, 'des' | 'gp' | 'fa' | 'dv
 
 /**
  * Screen 2, an equity's own tabs: DES as its mockup of the fifth version (the closing prices, the
- * description, the prices of recent sessions, key data, dividends, documents and news), GP, FA with
- * the panels of EQS, DVD and HDS.
+ * description, the prices of recent sessions, key data, dividends, documents and news), GP, FA as
+ * screen 36 (the statements, the key ratios, revenue and net margin, the cash flow and the data's
+ * source, "Compare with peers (RV)" opening EQS's comparison), DVD and HDS.
  */
 export function EquityTab({ fn, security }: { fn: EquityFunction; security: SecurityProfileDto }) {
+  const { t } = useTranslation()
   const { id, type, currency, code } = security
+  const [comparing, setComparing] = useState(false)
   const chart = (variant: 'compact' | 'full') => (
     <PriceChartPanel
       securityId={id}
@@ -56,15 +63,11 @@ export function EquityTab({ fn, security }: { fn: EquityFunction; security: Secu
     },
     gp: { chart: chart('full') },
     fa: {
-      comparison: (
-        <Suspense fallback={<PanelLoading />}>
-          <FundamentalsComparison security={security} />
-        </Suspense>
-      ),
-      ratios: <RatiosPanel securityId={id} code={code} />,
-      statements: <FinancialStatementsPanel securityId={id} code={code} />,
-      summary: <FinancialSummaryPanel securityId={id} code={code} />,
-      chart: chart('compact'),
+      statements: <StatementsPanel securityId={id} code={code} />,
+      keyRatios: <KeyRatiosPanel securityId={id} />,
+      revenue: <RevenueMarginPanel securityId={id} code={code} />,
+      cashFlow: <CashFlowPanel securityId={id} />,
+      source: <DataSourcePanel securityId={id} onCompare={() => setComparing(true)} />,
     },
     dvd: {
       dividends: <DividendsPanel securityId={id} variant="full" />,
@@ -78,10 +81,26 @@ export function EquityTab({ fn, security }: { fn: EquityFunction; security: Secu
     },
   }
   return (
-    <ScreenWorkspace
-      screenId={layoutKey(fn, type)}
-      defaultLayout={defaultLayout(fn, type)}
-      panels={panels[fn]}
-    />
+    <>
+      <ScreenWorkspace
+        screenId={layoutKey(fn, type)}
+        defaultLayout={defaultLayout(fn, type)}
+        panels={panels[fn]}
+      />
+      {fn === 'fa' && (
+        <Dialog
+          open={comparing}
+          onClose={() => setComparing(false)}
+          title={t('fa.dataSource.compareTitle', { code })}
+          width={960}
+        >
+          <div className="h-[32rem]">
+            <Suspense fallback={<PanelLoading />}>
+              {comparing && <FundamentalsComparison security={security} />}
+            </Suspense>
+          </div>
+        </Dialog>
+      )}
+    </>
   )
 }

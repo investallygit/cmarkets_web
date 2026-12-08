@@ -97,45 +97,6 @@
     "sectorAverage": "Sector average {{value}}",
     "noSecurity": "Select a security in the results."
   },
-  "financials": {
-    "tabs": {
-      "income": "Income",
-      "balance": "Balance",
-      "cashflow": "Cash"
-    },
-    "statements": {
-      "income": "Income statement",
-      "balance": "Balance sheet",
-      "cashflow": "Cash flow statement"
-    },
-    "title": "{{code}} — {{statement}} ({{unit}})",
-    "unit": "{{currency}} M",
-    "summary": "Balance sheet & cash flow",
-    "summaryTitle": "Balance sheet & cash flow ({{unit}})",
-    "lineItem": "Line item",
-    "cagr": "CAGR",
-    "points": "pt",
-    "noSecurity": "Select a security in the results.",
-    "lines": {
-      "revenue": "Revenue",
-      "ebitda": "EBITDA",
-      "operatingIncome": "Operating income",
-      "netIncome": "Net income",
-      "eps": "Earnings per share ({{currency}})",
-      "netMargin": "Net margin",
-      "roe": "ROE",
-      "totalAssets": "Total assets",
-      "shareholdersEquity": "Shareholders' equity",
-      "financialDebt": "Financial debt",
-      "cash": "Cash",
-      "netFinancialDebt": "Net financial debt",
-      "bookValuePerShare": "Book value per share ({{currency}})",
-      "operatingCashFlow": "Operating cash flow",
-      "capitalExpenditure": "Capital expenditure",
-      "freeCashFlow": "Free cash flow",
-      "dividendsPaid": "Dividends paid"
-    }
-  },
   "description": {
     "title": "{{code}} — Description",
     "source": "Source: {{source}}",

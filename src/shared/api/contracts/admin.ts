@@ -402,6 +402,10 @@ export const AUDIT_ACTIONS = [
   /** An RFQ completion case neutralised, a dispute of one turned down (sixth version, step 62). */
   'rfq-case-neutralize',
   'rfq-dispute-reject',
+  /** An audited report uploaded, accounts published or sent back (seventh version, screen 36). */
+  'audit-report-upload',
+  'statements-publish',
+  'statements-return',
 ] as const
 export type AuditAction = (typeof AUDIT_ACTIONS)[number]
 

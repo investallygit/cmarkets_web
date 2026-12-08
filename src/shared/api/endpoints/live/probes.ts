@@ -179,7 +179,8 @@ export const PROBES: Probe[] = [
     name: 'Analysis: financials',
     permission: 'analysis:read',
     module: 'analysis',
-    call: (c) => analysisApi.financials(c.equityId, { statement: 'income', years: 5 }),
+    call: (c) =>
+      analysisApi.financials(c.equityId, { statement: 'income', period: 'annual', years: 5 }),
   },
   {
     name: 'Analysis: compare',

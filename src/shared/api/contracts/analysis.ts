@@ -1,4 +1,5 @@
 import type { CurrencyCode } from './common'
+import type { CompanyRatiosDto } from './financials'
 
 /** Ratios computed by the server on the last annual accounts and the last price (spec section 3). */
 export type RatioKey =
@@ -16,6 +17,8 @@ export interface RatiosDto {
   ratios: Ratios
   /** Averages over the equities of the same sector that CMarket covers. */
   sectorAverages: Ratios
+  /** Section 14.7's ratios of the last five years published, oldest first (screen 36). */
+  years: CompanyRatiosDto[]
 }
 
 /** GET /analysis/compare?ids=SEMC,BANGE: one item per security, in the order asked. */
@@ -25,51 +28,6 @@ export interface ComparisonItemDto {
   name: string
   sector: string
   ratios: Ratios
-}
-
-export type FinancialStatement = 'income' | 'balance' | 'cashflow'
-
-export type IncomeLineKey =
-  'revenue' | 'ebitda' | 'operatingIncome' | 'netIncome' | 'eps' | 'netMargin' | 'roe'
-
-export type BalanceLineKey =
-  | 'totalAssets'
-  | 'shareholdersEquity'
-  | 'financialDebt'
-  | 'cash'
-  | 'netFinancialDebt'
-  | 'bookValuePerShare'
-
-export type CashFlowLineKey =
-  'operatingCashFlow' | 'capitalExpenditure' | 'freeCashFlow' | 'dividendsPaid'
-
-/** Line items of the "Financial statements" file of spec section 11 (line_item column). */
-export type FinancialLineKey = IncomeLineKey | BalanceLineKey | CashFlowLineKey
-
-/** Millions of the statement's currency, currency units per share, or percent. */
-export type FinancialLineUnit = 'amount' | 'perShare' | 'percent'
-
-export interface FinancialLineDto {
-  key: FinancialLineKey
-  unit: FinancialLineUnit
-  /** One value per fiscal year of the statement, oldest first; null when not reported. */
-  values: (number | null)[]
-  /**
-   * Over the years shown: compound annual growth rate in percent for amounts and per-share
-   * figures, change in percentage points for percentages. Null when a value is missing, or
-   * negative at either end.
-   */
-  growth: number | null
-}
-
-/** GET /securities/{id}/financials?statement=income|balance|cashflow&years=5 */
-export interface FinancialStatementDto {
-  securityId: string
-  statement: FinancialStatement
-  currency: CurrencyCode
-  /** Oldest first. */
-  fiscalYears: number[]
-  lines: FinancialLineDto[]
 }
 
 /** Criteria on a list of values: the security's value is one of them. */

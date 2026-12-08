@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { demoId } from './demoIds.js'
-import { DEMO_PASSWORD } from './session.js'
+import { DEMO_PASSWORD, logIn } from './session.js'
 
 // The Admin's screens, step 9 (ROADMAP.md): USER with ANLY and MOD, then ADMCFG, AUDT and PAY.
 // Step 18: the reports of the directory and the messaging in MOD, their settings in ADMCFG.
@@ -81,6 +81,8 @@ test('USER counts the accounts by type, filters them and opens the audit log of 
 test('an Admin creates a Data admin, then suspends a trader, who can no longer log in', async ({
   page,
 }) => {
+  // Three logins: the Admin, the trader refused, the Admin again to reactivate her.
+  test.setTimeout(60_000)
   await asAdmin(page)
   await panel(page, 'Accounts').getByRole('button', { name: 'Create account' }).click()
   const dialog = page.getByRole('dialog', { name: 'Create an account' })
@@ -117,6 +119,16 @@ test('an Admin creates a Data admin, then suspends a trader, who can no longer l
   await page.getByLabel('Password', { exact: true }).fill(DEMO_PASSWORD)
   await page.getByRole('button', { name: 'Log in' }).click()
   await expect(page.getByText('This account is suspended. Contact CMarket.')).toBeVisible()
+
+  // Reactivated: the flows after this one (RFQ ORG) log in as L. Ella.
+  await logIn(page, 'l.mvogo@cmarket.example')
+  await page.goto('/admin/users')
+  const back = await openAccount(page, 'l.ella@bank.example')
+  await back.getByRole('button', { name: 'Reactivate account' }).click()
+  const reactivate = page.getByRole('dialog', { name: 'Reactivate L. Ella' })
+  await reactivate.getByRole('textbox', { name: 'Reason' }).fill('Payment settled.')
+  await reactivate.getByRole('button', { name: 'Reactivate account' }).click()
+  await expect(page.getByText('L. Ella: account reactivated.')).toBeVisible()
 })
 
 test('status requests are approved or rejected with a reason, ANLY keeps them', async ({
