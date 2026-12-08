@@ -1,13 +1,14 @@
 // What the sweep opens: every screen of shared/routes/screens.ts with what gives access to it, the
 // demo accounts, and each account's pages beyond its menu (tabs, addresses that name an item).
 
-/** The 54 screens: [path, audience, permission, module], as `SCREENS` declares them. */
+/** The 58 screens: [path, audience, permission, module], as `SCREENS` declares them. */
 export const SCREENS = [
   ['/mkt', 'client', 'market:read', 'monitoring'],
   ['/cmdty', 'client', 'market:read', 'monitoring'],
   ['/eco', 'client', 'market:read', 'monitoring'],
   ['/fx', 'client', 'market:read', 'monitoring'],
   ['/eqs', 'client', 'analysis:read', 'analysis'],
+  ['/liquidity', 'client', 'analysis:read', 'analysis'],
   ['/etfs', 'client', 'analysis:read', 'analysis'],
   ['/ycrv', 'client', 'analysis:read', 'analysis'],
   ['/bp', 'client', 'analysis:read', 'analysis'],
@@ -20,11 +21,13 @@ export const SCREENS = [
   ['/rfq', 'client', 'rfq:read'],
   ['/svt', 'client', 'svt:approve'],
   ['/svt/traders', 'client', 'svt:approve'],
+  ['/rfq/org', 'client', 'rfq:read'],
   ['/rfq/agreements', 'client', 'rfq:read'],
   ['/svt/agreements', 'client', 'svt:approve'],
   ['/port', 'client', 'portfolios:read', 'portfolio'],
   ['/opt', 'client', 'portfolios:optimize', 'portfolio'],
   ['/opt/result', 'client', 'portfolios:optimize', 'portfolio'],
+  ['/backtest', 'client', 'portfolios:write', 'portfolio'],
   ['/pub', 'client', 'research:read'],
   ['/pub/new', 'client', 'publications:write'],
   ['/net', 'client', 'directory:list'],
@@ -40,6 +43,7 @@ export const SCREENS = [
   ['/dl', 'client'],
   ['/data/session', 'backoffice', 'data:import'],
   ['/imp', 'backoffice', 'data:import'],
+  ['/imp/financials', 'backoffice', 'data:import'],
   ['/data/corrections', 'backoffice', 'data:import'],
   ['/data/content', 'backoffice', 'content:publish'],
   ['/data/eodhd', 'backoffice', 'data:import'],
@@ -103,8 +107,9 @@ const tabs = (id, fns) => fns.map((fn) => ({ path: `/securities/${id}/${fn}` }))
 const missing = (path) => ({ path, expect: 'missing' })
 
 const PROFILES = [
-  ...tabs('SEMC', ['des', 'gp', 'fa', 'dvd', 'n', 'doc', 'hds', 'ana']),
-  ...tabs('ECMR-6.25-2029', ['des', 'gp', 'bp', 'cf', 'rat', 'doc', 'n', 'ana']),
+  ...tabs('SEMC', ['des', 'gp', 'fa', 'liq', 'dvd', 'n', 'doc', 'hds', 'ana']),
+  ...tabs('ECMR-6.25-2029', ['des', 'gp', 'bp', 'cf', 'rat', 'liq', 'doc', 'n', 'ana']),
+  ...tabs('BANGE', ['des', 'fa', 'liq']),
   ...tabs('IWDA.LSE', ['des', 'gp', 'hld', 'perf', 'dist', 'doc', 'n', 'ana']),
   ...tabs('BRENT', ['des', 'gp', 'cmp', 'n']),
   ...tabs('COMPANY-X-7.00-2028', ['des', 'cf']),
@@ -199,10 +204,18 @@ export function extrasFor(key, ids) {
         ...named('/opt?scenario=', ids.scenario),
         missing(`/opt?scenario=${NONE}`),
         ...named('/opt?portfolio=', ids.portfolio),
+        ...named('/backtest?portfolio=', ids.portfolio),
+        ...named('/backtest?scenario=', ids.scenario),
+        { path: '/backtest?scenario=current' },
+        missing(`/backtest?id=${NONE}`),
+        { path: '/liquidity?period=12' },
+        { path: '/liquidity?security=SEMC' },
         { path: '/no-such-screen', expect: 'notFound' },
       ]
     case 'manager':
       return [
+        { path: '/rfq/org?status=concluded' },
+        missing(`/rfq/org?request=${NONE}`),
         ...portfolioTabs(ids.portfolio),
         ...named('/rfq/agreements?id=', ids.agreement),
         { path: '/securities/ECMR-6.25-2029/des' },
@@ -222,6 +235,7 @@ export function extrasFor(key, ids) {
       return [
         ...named('/imp?import=', ids.import),
         missing(`/imp?import=${NONE}`),
+        missing(`/imp/financials?entry=${NONE}`),
         { path: '/data/corrections?security=SEMC' },
         { path: '/data/corrections?security=BRENT' },
       ]
@@ -246,14 +260,16 @@ export const ROUTES = [
   '/p/[^/]+',
   '/app',
   '/_kit',
-  '/securities/[^/]+/(des|gp|fa|dvd|n|doc|hds|ana|bp|cf|rat|hld|perf|dist|cmp)',
+  '/securities/[^/]+/(des|gp|fa|liq|dvd|n|doc|hds|ana|bp|cf|rat|hld|perf|dist|cmp)',
   '/indices/[^/]+/(des|gp|memb|perf|doc)',
   '/(ycrv|bp|yas)(/[^/]+)?',
   '/port(/[^/]+(/(transactions|performance|risk|income|reports))?)?',
   '/n(/(documents|new))?',
-  '/(mkt|cmdty|eco|fx|eqs|bs|etfs|rfq|svt|opt|pub|cal|alrt|cfg|net|msg|imp|dl|auc|ape|beac|debt)',
+  '/(mkt|cmdty|eco|fx|eqs|bs|etfs|rfq|svt|opt|pub|cal|alrt|cfg|net|msg|imp|dl|auc|ape|beac|debt|liquidity|backtest)',
   '/auc/next',
   '/(rfq|svt)/agreements',
+  '/rfq/org',
+  '/imp/financials',
   '/svt/traders',
   '/opt/result',
   '/pub/new',

@@ -639,6 +639,8 @@ what is still to do. The Data admin's and the Admin's screens are in
   RFQ Trading, Duplicate (a draft) and Agreements PDF, the table by trader with each completion;
   other traders' requests and the CEO's view read only (decision 69). See
   [step 72](steps/step-72-rfq-company-requests.md).
+- **Checked in step 79**: from the keyboard (the tab, the status, a request by the arrows); the
+  period's two dates no longer cut on a phone. See [step 79](steps/step-79-seventh-version-done.md).
 
 ## RFQ AGR · Agreements (screen 23): done
 
@@ -819,6 +821,9 @@ what is still to do. The Data admin's and the Admin's screens are in
   ratios against ADMCFG's COBAC thresholds, the earnings build-up, the balance sheet summary, the
   listed banks and their median; BANK_PRUDENTIAL on IMP FIN (decision 73). See
   [step 76](steps/step-76-bank-financial-analysis.md).
+- **Checked in step 79**: from the keyboard (the statement's tabs, the published figures, the ◆
+  details); the page sweep on SEMC's and BANGE's FA. See
+  [step 79](steps/step-79-seventh-version-done.md).
 
 ## LIQ · Security liquidity (screen 38): done
 
@@ -828,6 +833,8 @@ what is still to do. The Data admin's and the Admin's screens are in
   security shown (a row's code), the user's portfolio's liquidity; worked out each evening after
   the fixing. The LIQ tab of a share's and a bond's profile (`SEMC LIQ`) (decision 74). See
   [step 77](steps/step-77-security-liquidity.md).
+- **Checked in step 79**: from the keyboard (a share shown, its share of volume typed); RFQ ORG
+  and LIQ under k6. See [step 79](steps/step-79-seventh-version-done.md).
 
 ## BT · Backtesting (screen 39): done
 
@@ -838,3 +845,5 @@ what is still to do. The Data admin's and the Admin's screens are in
   contribution by holding, the realism checks; the user's backtests kept within the account type's
   number of portfolios; from PORT and OPT RES with their allocation (decision 75). See
   [step 78](steps/step-78-backtesting.md).
+- **Checked in step 79**: from the keyboard (the strategy by the arrows, a weight typed, a
+  backtest run and deleted). See [step 79](steps/step-79-seventh-version-done.md).

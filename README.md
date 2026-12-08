@@ -108,12 +108,12 @@ before upload.
 | 35 · Sovereign debt (DEBT)                                                | Done; outstanding, schedule, comparison, ratings behind ADMCFG |
 | 32 · Event calendar (CAL), calendar alerts                                | Done; nine types, agenda by day, ICS, calendar alerts, CORR    |
 | Every Trader's full menu (seventh version), plans of the Admin's accounts | Done; the RFQ read only without an SVT, no 403                 |
-| 22c · RFQ drafts and the two confirmation windows                         | Done                                                           |
-| 22c · Company RFQ requests (RFQ ORG)                                      | Done                                                           |
-| 15, 19 · The ETFs' prices in XAF, the currency in brackets                | To do (step 73)                                                |
-| 36, 37 · Financial analysis of a company and of a bank (FA)               | Done (steps 75 and 76)                                         |
-| 38 · Security liquidity (LIQ)                                             | Done (step 77)                                                 |
-| 39 · Backtesting (BT)                                                     | Done (step 78)                                                 |
+| 22c · RFQ drafts and the two confirmation windows                         | Done; kept 24 h, nothing published without window ②            |
+| 22c · Company RFQ requests (RFQ ORG)                                      | Done; colleagues' requests read only, by trader, XLSX          |
+| 15, 19 · The ETFs' prices in XAF, the currency in brackets                | Done; ETFS's column, the profile's header and chart, PORT      |
+| 36, 37 · Financial analysis of a company and of a bank (FA)               | Done; versions approved twice, COBAC ratios, IMP FIN           |
+| 38 · Security liquidity (LIQ)                                             | Done; scores each evening, exit calculator, portfolio's        |
+| 39 · Backtesting (BT)                                                     | Done; five strategies, run by a job, OTA CEMAC benchmark       |
 
 How the screens were built, step by step, what the second version of the spec added (the
 Journalist and CEO account types, screens 10 to 12 and what they change on screen 9), what the
