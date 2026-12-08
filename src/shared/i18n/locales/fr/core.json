@@ -96,6 +96,10 @@
     "PORT": { "title": "Portefeuille", "menu": "Portef." },
     "OPT": { "title": "Optimisation de portefeuille — paramétrage", "menu": "Optim." },
     "OPTRES": { "title": "Optimisation de portefeuille — résultat", "menu": "Optim." },
+    "BT": {
+      "title": "Backtest — allocation multi-actifs (ETF et titres CEMAC)",
+      "menu": "Backtest"
+    },
     "PUB": { "title": "Bibliothèque de recherche", "menu": "Recherche" },
     "PUBNEW": { "title": "Studio de publication", "menu": "Studio" },
     "N": { "title": "Actualités", "menu": "Actus" },
@@ -369,6 +373,11 @@
     "liqExit": "Calculateur de sortie de position",
     "liqSessions": "Valeur échangée par séance",
     "liqPortfolio": "Liquidité de mon portefeuille",
+    "btSettings": "Paramètres du test",
+    "btValue": "Valeur du portefeuille",
+    "btAnnual": "Rendements annuels",
+    "btContributions": "Contribution par ligne",
+    "btRealism": "Contrôles de réalisme",
     "freeFloat": "Flottant",
     "bankPrudential": "Ratios prudentiels",
     "auditReports": "Rapports audités",

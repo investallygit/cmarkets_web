@@ -1,6 +1,13 @@
 import type {
   AllocationBy,
   AllocationDto,
+  BacktestAnnualDto,
+  BacktestContributionsDto,
+  BacktestDto,
+  BacktestListDto,
+  BacktestRunDto,
+  BacktestSeriesDto,
+  BacktestUniverseDto,
   IncomeDto,
   PerformanceDto,
   PortfolioCreateDto,
@@ -58,6 +65,18 @@ export const portfoliosRoutes = {
   requestReport: route('POST', '/portfolios/{id}/reports', answer<ReportJobDto>()),
   reportJob: route('GET', '/reports/{jobId}', answer<ReportJobDto>()),
   reportFile: route('GET', '/reports/{jobId}/file', answer<Blob>()),
+  backtests: route('GET', '/backtests', answer<BacktestListDto>()),
+  backtestUniverse: route('GET', '/backtests/universe', answer<BacktestUniverseDto>()),
+  runBacktest: route('POST', '/backtests', answer<BacktestDto>()),
+  backtest: route('GET', '/backtests/{id}', answer<BacktestDto>()),
+  backtestSeries: route('GET', '/backtests/{id}/series', answer<BacktestSeriesDto>()),
+  backtestAnnual: route('GET', '/backtests/{id}/annual', answer<BacktestAnnualDto>()),
+  backtestContributions: route(
+    'GET',
+    '/backtests/{id}/contributions',
+    answer<BacktestContributionsDto>(),
+  ),
+  deleteBacktest: route('DELETE', '/backtests/{id}'),
 }
 
 const of = (id: string, signal?: AbortSignal) => ({ params: { id }, signal })
@@ -109,4 +128,25 @@ export const portfoliosApi = {
   /** The PDF of a finished report (the job's downloadPath). */
   reportFile: (jobId: string, signal?: AbortSignal) =>
     sendBlob(portfoliosRoutes.reportFile, { params: { jobId }, signal }),
+}
+
+/**
+ * BT (screen 39): the backtests of CMarket.Api's BacktestsController, beside the portfolios as its
+ * controller is. A backtest is queued, a job runs it and BacktestCompleted tells its author.
+ */
+export const backtestsApi = {
+  /** The user's backtests, the latest first, and the account type's limit. */
+  list: (signal?: AbortSignal) => send(portfoliosRoutes.backtests, { signal }),
+  /** What a backtest may hold, with the first month each allows, and the last month complete. */
+  universe: (signal?: AbortSignal) => send(portfoliosRoutes.backtestUniverse, { signal }),
+  /** Queues a backtest (202). */
+  run: (input: BacktestRunDto) => send(portfoliosRoutes.runBacktest, { body: input }),
+  backtest: (id: string, signal?: AbortSignal) => send(portfoliosRoutes.backtest, of(id, signal)),
+  series: (id: string, signal?: AbortSignal) =>
+    send(portfoliosRoutes.backtestSeries, of(id, signal)),
+  annual: (id: string, signal?: AbortSignal) =>
+    send(portfoliosRoutes.backtestAnnual, of(id, signal)),
+  contributions: (id: string, signal?: AbortSignal) =>
+    send(portfoliosRoutes.backtestContributions, of(id, signal)),
+  remove: (id: string) => send(portfoliosRoutes.deleteBacktest, { params: { id } }),
 }

@@ -16,3 +16,12 @@ export function screenAtPath(pathname: string): ScreenDefinition | null {
     ) ?? null
   )
 }
+
+/**
+ * The menu entry a screen outside the menu lights, as its mockup draws it: AUC, BEAC and DEBT
+ * light YCRV (decision 61), LIQ EQS (decision 74), BT PORT (decision 75); null for any other path.
+ */
+export function menuParentOf(pathname: string): string | null {
+  const screen = screenAtPath(pathname)
+  return screen && !screen.inMenu && screen.menuCode ? screen.menuCode : null
+}

@@ -19,6 +19,7 @@ import {
   Download,
   FileCheck2,
   FileText,
+  FlaskConical,
   Globe,
   Gavel,
   HandCoins,
@@ -180,6 +181,9 @@ export const SCREENS: readonly ScreenDefinition[] = [
   screen('CAL', 'CAL', routes.calendar, 'client', CalendarDays, { permission: 'market:read', module: 'monitoring' }),
   screen('NETME', 'NET ME', routes.networkProfile, 'client', IdCard, { permission: 'directory:profile' }),
   screen('OPTRES', 'OPT RES', routes.optimizerResult, 'client', ChartScatter, { permission: 'portfolios:optimize', module: 'portfolio', menuCode: 'OPT' }),
+  // BT (screen 39, ROADMAP step 78): from PORT, OPT RES and the command bar, lighting PORT (decision 75); who runs portfolios
+  // runs backtests, a CEO who only reads them none (decision 76).
+  screen('BT', 'BT', routes.backtest, 'client', FlaskConical, { permission: 'portfolios:write', module: 'portfolio', menuCode: 'PORT' }),
 
   // Back-office, Data admin (screen 6).
   screen('DATA', 'DATA', routes.dataSession, 'backoffice', Database, { permission: 'data:import', inMenu: true }),

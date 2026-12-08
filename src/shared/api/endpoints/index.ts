@@ -77,7 +77,7 @@ export { messagingApi, messagingRoutes } from './messaging'
 export { networkApi, networkRoutes } from './network'
 export { optimizerApi, optimizerRoutes } from './optimizer'
 export { organizationApi, organizationRoutes } from './organization'
-export { portfoliosApi, portfoliosRoutes, type PerformanceQuery } from './portfolios'
+export { backtestsApi, portfoliosApi, portfoliosRoutes, type PerformanceQuery } from './portfolios'
 export { providerApi, providerRoutes, type ProviderNewsQuery } from './provider'
 export { researchApi, researchRoutes, type LibraryFilters, type PublicationStep } from './research'
 export {

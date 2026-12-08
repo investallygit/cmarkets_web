@@ -26,7 +26,8 @@
       "interbank-rates": "Interbank rates",
       "monetary-aggregates": "Monetary aggregates",
       "sovereign-ratings": "Sovereign ratings",
-      "corporate-events": "Corporate events"
+      "corporate-events": "Corporate events",
+      "cemac-bond-index": "OTA CEMAC bond index"
     },
     "frequencies": {
       "session": "Every session",
@@ -269,7 +270,8 @@
       "interbank-rates": "the BEAC's interbank market bulletin",
       "monetary-aggregates": "the BEAC's bulletins and monetary policy reports",
       "sovereign-ratings": "the agencies' rating actions (S&P, Moody's, Fitch), on each change",
-      "corporate-events": "the issuers' notices of general meetings and release dates, as they occur"
+      "corporate-events": "the issuers' notices of general meetings and release dates, as they occur",
+      "cemac-bond-index": "CMarket's OTA bond index at each month's end, rebuilt before 2019, for backtesting"
     },
     "selected": {
       "alert": "Row {{row}} selected: check the {{field}} against {{source}}, fix it if needed, then tick “Alert checked”.",
@@ -322,7 +324,8 @@
       "interbank-rates": "On publish: the weeks are added or updated on BEAC's interbank market, with their changes from the week before; a DataPublished event is sent to open screens.",
       "monetary-aggregates": "On publish: the figures are added or updated on BEAC's monetary aggregates, the latest inflation in its indicators; a DataPublished event is sent to open screens.",
       "sovereign-ratings": "On publish: the ratings are added or updated on DEBT, behind ADMCFG's switch; a DataPublished event is sent to open screens.",
-      "corporate-events": "On publish: the meetings and releases are added or updated on CAL and MKT's calendar, confirmed; a CalendarEventChanged event is sent to open screens."
+      "corporate-events": "On publish: the meetings and releases are added or updated on CAL and MKT's calendar, confirmed; a CalendarEventChanged event is sent to open screens.",
+      "cemac-bond-index": "On publish: the months are added or updated in OTA CEMAC's history, which BT tests on; a value rebuilt after the fact is flagged in BT's realism checks."
     },
     "fix": {
       "title": "Fix row {{row}}",

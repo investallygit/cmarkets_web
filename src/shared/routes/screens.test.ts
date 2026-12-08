@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { menuParentOf } from './screenAtPath'
 import { SCREENS } from './screens'
 
 /** The codes of the left menu, in order, before the account's permissions hide some. */
@@ -66,7 +67,8 @@ describe('the left menu (spec section 9)', () => {
     // IMP FIN, the audited accounts, from IMP, whose entry it lights (step 75).
     // ME, an employee's settings, from the user menu (B72 of ROADMAP step 50). AUC, AUC NEXT and
     // APE from YCRV, ECO and the bond profile, which light YCRV (decision 61). LIQ under EQS, as
-    // its mockup, and a tab of a share's or a bond's profile (step 77).
+    // its mockup, and a tab of a share's or a bond's profile (step 77). BT from PORT, OPT RES and
+    // the command bar, lighting PORT (step 78).
     expect(outside).toEqual([
       'LIQ',
       'AUC',
@@ -83,11 +85,23 @@ describe('the left menu (spec section 9)', () => {
       'CAL',
       'NETME',
       'OPTRES',
+      'BT',
       'IMPFIN',
       'RFQREP',
       'RFQCPL',
       'MYCFG',
       'ADMDL',
     ])
+  })
+})
+
+describe('the entry a screen outside the menu lights', () => {
+  it("is its mockup's: YCRV for AUC, EQS for LIQ, PORT for BT", () => {
+    expect(menuParentOf('/auc')).toBe('YCRV')
+    expect(menuParentOf('/liquidity')).toBe('EQS')
+    expect(menuParentOf('/backtest')).toBe('PORT')
+    expect(menuParentOf('/opt/result')).toBe('OPT')
+    expect(menuParentOf('/port')).toBeNull()
+    expect(menuParentOf('/nowhere')).toBeNull()
   })
 })

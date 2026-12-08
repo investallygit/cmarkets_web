@@ -1,0 +1,161 @@
+{
+  "bt": {
+    "toast": {
+      "done": "Backtest terminé : ses résultats sont sur BT.",
+      "failed": "Le backtest n'a pas pu être exécuté."
+    },
+    "indicators": {
+      "label": "Indicateurs du backtest",
+      "return": "Rendement annualisé",
+      "volatility": "Volatilité",
+      "sharpe": "Ratio de Sharpe",
+      "drawdown": "Perte maximale",
+      "recovery": "Temps de récupération",
+      "final": "Valeur finale (base 100)",
+      "benchmark": "réf. {{value}}",
+      "months_one": "{{count}} mois",
+      "months_other": "{{count}} mois",
+      "notRecovered": "non récupérée"
+    },
+    "status": {
+      "none": "Paramétrez le test et lancez-le : ses résultats s’affichent ici.",
+      "queued": "En file d'attente : le backtest s'exécute en arrière-plan et ses résultats s'affichent ici une fois terminé.",
+      "running": "En cours : les résultats s'affichent ici une fois le backtest terminé.",
+      "failed": "Le backtest a échoué : {{error}}"
+    },
+    "settings": {
+      "title": "Paramètres du test",
+      "saved": "Mes backtests",
+      "new": "Nouveau backtest",
+      "scenario": "Scénario {{number}}",
+      "delete": "Supprimer ce backtest",
+      "deleteTitle": "Supprimer ce backtest ?",
+      "deleteMessage": "« {{name}} » et ses résultats seront supprimés.",
+      "importing": "Lecture de l'allocation…",
+      "strategy": "Stratégie",
+      "run": "Lancer le backtest",
+      "full": "Votre compte conserve {{count}} backtests : supprimez-en un pour en lancer un autre."
+    },
+    "strategies": {
+      "fixed": "Allocation fixe, rééquilibrée",
+      "riskParity": "Parité de risque",
+      "momentum": "Momentum ETF (top 3 sur 6 mois)",
+      "trend": "Tendance (sortie si cours < moyenne 200 jours)",
+      "coreSatellite": "Cœur CEMAC + satellites ETF"
+    },
+    "holdings": {
+      "title": "Univers et poids cibles",
+      "index": "Indice CMarket",
+      "weight": "Poids de {{code}}",
+      "remove": "Retirer {{code}}",
+      "add": "+ Ajouter un ETF ou un titre",
+      "total": "Total {{value}}",
+      "import": "↳ Importer une allocation optimisée (OPT)",
+      "skipped": "Écartés, BT ne peut pas les tester : {{codes}}."
+    },
+    "rules": {
+      "title": "Règles",
+      "from": "Du",
+      "to": "Au",
+      "month": "{{field}} : mois",
+      "year": "{{field}} : année",
+      "rebalancing": "Rééquilibrage",
+      "currency": "Devise de calcul",
+      "costs": "Frais de transaction",
+      "dividends": "Dividendes",
+      "reinvested": "réinvestis",
+      "benchmark": "Référence",
+      "benchmarkOption": "100 % {{code}}",
+      "riskFree": "Taux sans risque",
+      "split": "Séparer apprentissage et test",
+      "testFrom": "Test à partir de",
+      "splitHint": "{{training}} pour régler · {{test}} pour tester"
+    },
+    "rebalancing": {
+      "monthly": "mensuel",
+      "quarterly": "trimestriel",
+      "annual": "annuel"
+    },
+    "issues": {
+      "holdings": "De 1 à 20 lignes.",
+      "weights": "Chaque poids supérieur à 0 %, 100 % au total.",
+      "period": "Une période de 12 mois au moins, jusqu'à {{to}}.",
+      "history": "L'historique des lignes commence plus tard : une période à partir de {{from}} au plus tôt.",
+      "test": "Le test commence dans la période, après son premier mois.",
+      "cost": "Des frais de transaction de 0 à 5 %.",
+      "riskFree": "Un taux sans risque de 0 à 20 %."
+    },
+    "value": {
+      "title": "Valeur du portefeuille",
+      "options": "Base 100 · {{currency}} · mensuel",
+      "strategy": "Stratégie",
+      "benchmark": "Référence {{name}}",
+      "waiting": "Les résultats s'affichent une fois le backtest terminé.",
+      "none": "Aucun backtest pour le moment : paramétrez le test et lancez-le.",
+      "label": "Valeur du portefeuille de {{from}} à {{to}}, base 100 : stratégie {{value}}, référence {{benchmark}}.",
+      "drawdown": "Baisse depuis le plus haut",
+      "drawdownLabel": "Baisse depuis le plus haut chaque mois : la plus forte {{depth}}.",
+      "note": "Zone rouge : plus forte perte ({{from}} → {{to}}, creux {{trough}}, {{depth}}).",
+      "noteOpen": "Zone rouge : plus forte perte depuis {{from}}, creux {{trough}} ({{depth}}), pas encore récupérée.",
+      "noLoss": "Aucune perte depuis un plus haut sur la période.",
+      "testNote": "Zone grise : période de test à partir de {{from}}."
+    },
+    "annual": {
+      "title": "Rendements annuels",
+      "options": "Stratégie · référence",
+      "year": "Année",
+      "strategy": "Stratégie",
+      "benchmark": "Référence",
+      "difference": "Écart",
+      "part": "{{year}} ({{count}} m.)",
+      "points": "{{value}} pt",
+      "note": "Années positives : {{count}} sur {{total}} · meilleur mois {{best}} · pire {{worst}}"
+    },
+    "contributions": {
+      "title": "Contribution par ligne",
+      "options": "Sur la période",
+      "holding": "Ligne",
+      "weight": "Poids cible",
+      "return": "Rendement annualisé",
+      "volatility": "Volatilité",
+      "contribution": "Contribution",
+      "cash": "Liquidités (taux sans risque)",
+      "fx": "Les lignes dans une autre devise sont converties en {{currency}} au cours de chaque fin de mois : l'effet de change est inclus.",
+      "turnover": "Rotation moyenne par rééquilibrage : {{turnover}} · frais de transaction : {{costs}} par an.",
+      "source": "Historique : EODHD (ETF), BVMAC (actions), les indices de CMarket et son indice obligataire OTA CEMAC."
+    },
+    "realism": {
+      "title": "Contrôles de réalisme",
+      "met": "Respecté :",
+      "warning": "À noter :",
+      "lookAhead": {
+        "met": "Pas d'anticipation : ordres au cours suivant le signal",
+        "unmet": "Pas d'anticipation : ordres au cours suivant le signal"
+      },
+      "costs": {
+        "met": "Frais de courtage et de garde déduits",
+        "unmet": "Aucun frais de transaction déduit"
+      },
+      "etfFees": {
+        "met": "Frais de gestion des ETF déjà dans leurs cours",
+        "unmet": "Frais de gestion des ETF déjà dans leurs cours"
+      },
+      "survivorship": {
+        "met": "Pas de biais du survivant (titres radiés conservés)",
+        "unmet": "Pas de biais du survivant (titres radiés conservés)"
+      },
+      "dates": {
+        "met": "VL et dividendes datés au jour",
+        "unmet": "Dividendes non réinvestis : rendements de cours seulement"
+      },
+      "rebuiltIndex": {
+        "met": "Indice OTA CEMAC reconstitué avant 2019 (jusqu'à {{until}})",
+        "unmet": "Indice OTA CEMAC reconstitué avant 2019 (jusqu'à {{until}})"
+      },
+      "pastResults": {
+        "met": "Résultats passés : aucune garantie",
+        "unmet": "Résultats passés : aucune garantie"
+      }
+    }
+  }
+}

@@ -302,7 +302,13 @@ Where the seventh is silent or contradicts itself, steps 70 to 79 follow these; 
     indices, CMarket's OTA bond index read from `CEMAC_BOND_INDEX` before 2019; the mockup's five
     strategies; "Import an optimised allocation" reads an OPT result. PORT ("Backtest") and OPT RES
     open it; BT lights PORT. A user keeps as many backtests as its type may have portfolios in the
-    matrix (3, 5 or unlimited), counted apart from them.
+    matrix (3, 5 or unlimited), counted apart from them. (Step 78: the closes are the sessions'
+    own, the dividends added in the month they are paid when the run reinvests them, so that
+    "dividends reinvested" can be left out; OTA CEMAC is the CEMAC_BOND_INDEX file's months
+    throughout, those before 2019 marked rebuilt, CMarket computing no OTA index of its own; the
+    strategies' rules where the mockup only names them, the first allocation free, the
+    contributions scaled to add up to the annualised return; a period starts once every holding
+    has a price, and the currency a rate, the month before.)
 76. **Who reads the new screens**: the matrix's rows. FA and LIQ follow `analysis:read` (every
     client type; not the SVT, decision 16), BT `portfolios:write` with the portfolio module (a CEO,
     who only reads portfolios, runs none), RFQ ORG `rfq:read`. FA and LIQ are tabs of a profile

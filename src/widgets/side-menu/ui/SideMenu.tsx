@@ -8,6 +8,7 @@ import { useSecurityProfile } from '@/entities/security'
 import { isInMenuOf, lockedModule, mayWriteMessages, useCurrentUser } from '@/entities/session'
 import { routes } from '@/shared/routes/paths'
 import { SECURITY_PROFILES } from '@/shared/routes/profiles'
+import { menuParentOf } from '@/shared/routes/screenAtPath'
 import { SCREENS } from '@/shared/routes/screens'
 import { useUiPreferences } from '../model/uiPreferences'
 
@@ -30,9 +31,12 @@ export function SideMenu() {
   const profileType = useSecurityProfile(matchPath(routes.security, pathname)?.params.securityId)
     .data?.type
   // An index profile lights MKT, as the screen 31 mockup draws it (ROADMAP decision 44).
+  // A screen outside the menu lights its parent's entry (AUC YCRV, LIQ EQS, BT PORT).
+  const parent = menuParentOf(pathname)
   const litParent = matchPath(routes.indexProfile, pathname)
     ? 'MKT'
-    : profileType && SECURITY_PROFILES[profileType].menuParent
+    : (profileType && SECURITY_PROFILES[profileType].menuParent) ||
+      items.find((screen) => parent !== null && (screen.menuCode ?? screen.code) === parent)?.id
   const listRef = useRef<HTMLUListElement>(null)
   // The open screen's entry stays in view when the menu scrolls, without moving the page.
   useEffect(() => {

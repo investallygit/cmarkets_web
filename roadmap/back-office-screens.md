@@ -117,7 +117,8 @@ by which step, and what is still to do. The terminal's screens are in
   [step 76](steps/step-76-bank-financial-analysis.md).
 - **Built in step 77**: IMP FIN's "Free float (LIQ)": each BVMAC share's free float, which LIQ's
   turnover reads, audited (decision 74). See [step 77](steps/step-77-security-liquidity.md).
-- **To do in step 78**: `CEMAC_BOND_INDEX` for BT (decision 75).
+- **Built in step 78**: `CEMAC_BOND_INDEX` (a month, OTA CEMAC's value at its end, rebuilt or
+  not), the history BT tests on (decision 75). See [step 78](steps/step-78-backtesting.md).
 
 ## CORR · Data corrections (no mockup): done
 

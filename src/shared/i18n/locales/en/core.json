@@ -96,6 +96,10 @@
     "PORT": { "title": "Portfolio", "menu": "Portf." },
     "OPT": { "title": "Portfolio optimisation — setup", "menu": "Optim." },
     "OPTRES": { "title": "Portfolio optimisation — result", "menu": "Optim." },
+    "BT": {
+      "title": "Backtesting — multi-asset allocation (ETFs and CEMAC securities)",
+      "menu": "Backtest"
+    },
     "PUB": { "title": "Research library", "menu": "Research" },
     "PUBNEW": { "title": "Publishing studio", "menu": "Studio" },
     "N": { "title": "News", "menu": "News" },
@@ -369,6 +373,11 @@
     "liqExit": "Position exit calculator",
     "liqSessions": "Value traded per session",
     "liqPortfolio": "My portfolio liquidity",
+    "btSettings": "Test settings",
+    "btValue": "Portfolio value",
+    "btAnnual": "Annual returns",
+    "btContributions": "Contribution by holding",
+    "btRealism": "Realism checks",
     "freeFloat": "Free float",
     "bankPrudential": "Prudential ratios",
     "auditReports": "Audited reports",

@@ -64,6 +64,8 @@ export const routes = {
   optimizer: '/opt',
   /** OPT RES (screen 29): the optimisation's result. */
   optimizerResult: '/opt/result',
+  /** BT (screen 39, seventh version): a backtest; ?id= one run, ?portfolio= or ?scenario= fill it. */
+  backtest: '/backtest',
   library: '/pub',
   publishingStudio: '/pub/new',
   news: '/n',
@@ -385,4 +387,19 @@ export function optimizerPath(source: OptimizerSource = {}): string {
   if (source.scenario) params.set('scenario', source.scenario)
   const query = params.toString()
   return query ? `${routes.optimizer}?${query}` : routes.optimizer
+}
+
+/**
+ * BT (screen 39): a backtest (?id=), or new settings with a portfolio's lines (?portfolio=, PORT's
+ * "Backtest") or an optimised allocation (?scenario=, OPT RES's: a saved scenario, or "current").
+ */
+export function backtestPath(
+  source: { id?: string; portfolio?: string; scenario?: string } = {},
+): string {
+  const params = new URLSearchParams()
+  if (source.id) params.set('id', source.id)
+  if (source.portfolio) params.set('portfolio', source.portfolio)
+  if (source.scenario) params.set('scenario', source.scenario)
+  const query = params.toString()
+  return query ? `${routes.backtest}?${query}` : routes.backtest
 }

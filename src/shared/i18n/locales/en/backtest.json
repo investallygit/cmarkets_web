@@ -1,0 +1,161 @@
+{
+  "bt": {
+    "toast": {
+      "done": "Backtest done: its results are on BT.",
+      "failed": "The backtest could not be run."
+    },
+    "indicators": {
+      "label": "Backtest indicators",
+      "return": "Annualised return",
+      "volatility": "Volatility",
+      "sharpe": "Sharpe ratio",
+      "drawdown": "Max drawdown",
+      "recovery": "Recovery time",
+      "final": "Final value (base 100)",
+      "benchmark": "bmk {{value}}",
+      "months_one": "{{count}} month",
+      "months_other": "{{count}} months",
+      "notRecovered": "not recovered"
+    },
+    "status": {
+      "none": "Set the test and run it: its results show here.",
+      "queued": "Queued: the backtest runs in the background and its results show here when it is done.",
+      "running": "Running: the results show here when the backtest is done.",
+      "failed": "The backtest failed: {{error}}"
+    },
+    "settings": {
+      "title": "Test settings",
+      "saved": "My backtests",
+      "new": "New backtest",
+      "scenario": "Scenario {{number}}",
+      "delete": "Delete this backtest",
+      "deleteTitle": "Delete this backtest?",
+      "deleteMessage": "“{{name}}” and its results will be deleted.",
+      "importing": "Reading the allocation…",
+      "strategy": "Strategy",
+      "run": "Run backtest",
+      "full": "Your account keeps {{count}} backtests: delete one to run another."
+    },
+    "strategies": {
+      "fixed": "Fixed allocation, rebalanced",
+      "riskParity": "Risk parity",
+      "momentum": "ETF momentum (top 3 over 6 months)",
+      "trend": "Trend (exit if price < 200-day average)",
+      "coreSatellite": "CEMAC core + ETF satellite"
+    },
+    "holdings": {
+      "title": "Universe and target weights",
+      "index": "CMarket index",
+      "weight": "Weight of {{code}}",
+      "remove": "Remove {{code}}",
+      "add": "+ Add an ETF or security",
+      "total": "Total {{value}}",
+      "import": "↳ Import an optimised allocation (OPT)",
+      "skipped": "Left out, BT cannot test them: {{codes}}."
+    },
+    "rules": {
+      "title": "Rules",
+      "from": "From",
+      "to": "To",
+      "month": "{{field}}: month",
+      "year": "{{field}}: year",
+      "rebalancing": "Rebalancing",
+      "currency": "Calculation currency",
+      "costs": "Transaction costs",
+      "dividends": "Dividends",
+      "reinvested": "reinvested",
+      "benchmark": "Benchmark",
+      "benchmarkOption": "100% {{code}}",
+      "riskFree": "Risk-free rate",
+      "split": "Separate training and test",
+      "testFrom": "Test from",
+      "splitHint": "{{training}} to tune · {{test}} to test"
+    },
+    "rebalancing": {
+      "monthly": "monthly",
+      "quarterly": "quarterly",
+      "annual": "annual"
+    },
+    "issues": {
+      "holdings": "From 1 to 20 holdings.",
+      "weights": "Each weight above 0%, 100% in all.",
+      "period": "A period of 12 months at least, up to {{to}}.",
+      "history": "The holdings' history starts later: a period from {{from}} at the earliest.",
+      "test": "The test starts within the period, after its first month.",
+      "cost": "Transaction costs from 0 to 5%.",
+      "riskFree": "A risk-free rate from 0 to 20%."
+    },
+    "value": {
+      "title": "Portfolio value",
+      "options": "Base 100 · {{currency}} · monthly",
+      "strategy": "Strategy",
+      "benchmark": "Benchmark {{name}}",
+      "waiting": "The results show once the backtest is done.",
+      "none": "No backtest yet: set the test and run it.",
+      "label": "Portfolio value from {{from}} to {{to}}, base 100: strategy {{value}}, benchmark {{benchmark}}.",
+      "drawdown": "Drawdown from peak",
+      "drawdownLabel": "Drawdown from peak each month: deepest {{depth}}.",
+      "note": "Red area: largest loss ({{from}} → {{to}}, low {{trough}}, {{depth}}).",
+      "noteOpen": "Red area: largest loss from {{from}}, low {{trough}} ({{depth}}), not recovered yet.",
+      "noLoss": "No loss from a peak over the period.",
+      "testNote": "Grey area: test period from {{from}}."
+    },
+    "annual": {
+      "title": "Annual returns",
+      "options": "Strategy · benchmark",
+      "year": "Year",
+      "strategy": "Strategy",
+      "benchmark": "Benchmark",
+      "difference": "Diff.",
+      "part": "{{year}} ({{count}} m.)",
+      "points": "{{value}} pt",
+      "note": "Positive years: {{count}} of {{total}} · best month {{best}} · worst {{worst}}"
+    },
+    "contributions": {
+      "title": "Contribution by holding",
+      "options": "Over the period",
+      "holding": "Holding",
+      "weight": "Target weight",
+      "return": "Annualised return",
+      "volatility": "Volatility",
+      "contribution": "Contribution",
+      "cash": "Cash (risk-free rate)",
+      "fx": "Holdings in another currency are converted into {{currency}} at each month's rate: the currency effect is included.",
+      "turnover": "Average turnover per rebalancing: {{turnover}} · transaction costs: {{costs}} a year.",
+      "source": "History: EODHD (ETFs), BVMAC (shares), CMarket's indices and its OTA CEMAC bond index."
+    },
+    "realism": {
+      "title": "Realism checks",
+      "met": "Met:",
+      "warning": "Note:",
+      "lookAhead": {
+        "met": "No look-ahead: orders at the price after the signal",
+        "unmet": "No look-ahead: orders at the price after the signal"
+      },
+      "costs": {
+        "met": "Brokerage and custody fees deducted",
+        "unmet": "No transaction costs deducted"
+      },
+      "etfFees": {
+        "met": "ETF management fees already in their prices",
+        "unmet": "ETF management fees already in their prices"
+      },
+      "survivorship": {
+        "met": "No survivorship bias (delisted securities kept)",
+        "unmet": "No survivorship bias (delisted securities kept)"
+      },
+      "dates": {
+        "met": "NAVs and dividends dated to the day",
+        "unmet": "Dividends not reinvested: price returns only"
+      },
+      "rebuiltIndex": {
+        "met": "OTA CEMAC index rebuilt before 2019 (to {{until}})",
+        "unmet": "OTA CEMAC index rebuilt before 2019 (to {{until}})"
+      },
+      "pastResults": {
+        "met": "Past results: no guarantee",
+        "unmet": "Past results: no guarantee"
+      }
+    }
+  }
+}

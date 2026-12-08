@@ -142,6 +142,14 @@ POST /auth/otp/verify
 POST /auth/password/reset
 POST /auth/refresh
 POST /auth/register
+GET /backtests
+POST /backtests
+DELETE /backtests/{id}
+GET /backtests/{id}
+GET /backtests/{id}/annual
+GET /backtests/{id}/contributions
+GET /backtests/{id}/series
+GET /backtests/universe
 GET /beac/aggregates
 GET /beac/decisions
 GET /beac/interbank

@@ -52,6 +52,8 @@ export interface RealtimeEventMap {
   PublicationPublished: { publicationId: string; subjectId: string; analystId: string }
   /** A file of DL prepared in the background is ready, or failed (screen 30, fifth version). */
   ExportReady: { exportId: string; status: string; rows: number; fileName: string | null }
+  /** A backtest's job ran: done or failed (screen 39, seventh version); to its author. */
+  BacktestCompleted: { backtestId: string; status: string }
 }
 
 export type RealtimeEventName = keyof RealtimeEventMap

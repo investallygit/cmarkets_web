@@ -212,6 +212,7 @@
       "metExactly": "{{constraint}}: met exactly"
     },
     "result": {
+      "backtest": "Backtest this allocation",
       "empty": "No result yet: set up the optimisation, then press OPTIMISE.",
       "toSetup": "Open the setup",
       "summary": "Objective: {{objective}} · {{count}} securities · {{constraints}} constraints · computed in {{seconds}} s",
