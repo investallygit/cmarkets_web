@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-// ETFS, the ETF screener of ROADMAP step 32 (spec screen 15): the demo's twenty ETFs, the
+// FS (ETFS until ROADMAP step 80), the fund screener of ROADMAP step 32 (spec screen 15): the demo's twenty ETFs, the
 // mockup's six among them with its figures; its criteria, which leave CW8 out (its 0.38% is above
 // the 0.25% they ask: a slip of the mockup); IWDA's five blocks; the criteria narrowed, a screen
 // saved and loaded back, the export; a double-click to the ETF's profile (screen 19, step 33).
@@ -10,16 +10,16 @@ const panel = (page: Page, title: string | RegExp) =>
 
 const results = (page: Page) => panel(page, /^Results/)
 
-test('ETFS lists the mockup’s ETFs under its criteria and shows IWDA’s five blocks', async ({
+test('FS lists the mockup’s ETFs under its criteria and shows IWDA’s five blocks', async ({
   page,
 }) => {
   await page.goto('/mkt')
-  await page.getByRole('combobox', { name: 'Command bar' }).fill('ETFS')
+  await page.getByRole('combobox', { name: 'Command bar' }).fill('FS')
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\/etfs$/)
   // Its own entry in the menu, after EQS, which the mockup lights.
   await expect(
-    page.getByRole('navigation', { name: 'Main menu' }).getByRole('link', { name: /^ETFS/ }),
+    page.getByRole('navigation', { name: 'Main menu' }).getByRole('link', { name: /^FS/ }),
   ).toHaveClass(/border-accent-amber/)
 
   const criteria = panel(page, 'Criteria')
@@ -28,6 +28,8 @@ test('ETFS lists the mockup’s ETFs under its criteria and shows IWDA’s five 
   )
   await expect(criteria.getByRole('button', { name: 'Geography' })).toHaveText('Global, US')
   await expect(criteria.getByRole('checkbox', { name: 'UCITS only' })).toBeChecked()
+  // The "ETF" box below the currency hedging (ROADMAP step 80), off by default.
+  await expect(criteria.getByRole('checkbox', { name: 'ETF', exact: true })).not.toBeChecked()
 
   const list = results(page)
   await expect(list.getByRole('heading')).toHaveText(/Results: 5 ETFs/i)
@@ -77,7 +79,8 @@ test('ETFS lists the mockup’s ETFs under its criteria and shows IWDA’s five 
   await expect(performance).toContainText(
     /0\.12% · [-−]0\.15%\s*Volatility 1Y · 3Y\s*11\.9% · 15\.2%/,
   )
-  await expect(performance).toContainText(/Sharpe 1Y · max drawdown\s*\d\.\d{2} · [-−]8\.4%/)
+  // The year's drawdown moves by a tenth once the European session of the day has closed.
+  await expect(performance).toContainText(/Sharpe 1Y · max drawdown\s*\d\.\d{2} · [-−]8\.\d%/)
 
   // VUSA distributes every quarter.
   await list.getByRole('row', { name: /VUSA/ }).click()
@@ -168,7 +171,7 @@ test('a double-click opens an ETF’s profile, screen 19, under EQS', async ({ p
   await expect(tabs.getByRole('link', { name: /^FA/ })).toHaveCount(0)
   await expect(panel(page, 'Structure and costs')).toContainText('Physical (full)')
   await expect(
-    page.getByRole('navigation', { name: 'Main menu' }).getByRole('link', { name: /^ETFS/ }),
+    page.getByRole('navigation', { name: 'Main menu' }).getByRole('link', { name: /^FS/ }),
   ).toHaveClass(/border-accent-amber/)
   // An equity's tab is not an ETF's.
   await page.goto('/securities/CSPX.LSE/dvd')

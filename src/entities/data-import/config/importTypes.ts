@@ -76,7 +76,7 @@ export const IMPORT_COLUMNS = [
   'maturity_date', 'redemption', 'amortization_schedule', 'call_schedule', 'put_schedule', 'face_value',
   'amount_outstanding', 'status', 'agency', 'rating', 'rating_date', 'exchange', 'short_name', 'provider', 'brand',
   'asset_class', 'sub_category', 'geography', 'replication', 'distribution', 'distribution_frequency', 'ucits',
-  'hedged', 'fund_currency', 'domicile', 'ter', 'aum', 'benchmark', 'benchmark_symbol', 'inception_date', 'nav',
+  'hedged', 'etf', 'fund_currency', 'domicile', 'ter', 'aum', 'benchmark', 'benchmark_symbol', 'inception_date', 'nav',
   'bid', 'ask', 'holdings_count', 'holdings_date', 'top_holdings', 'sector_weights', 'region_weights',
   'tenor', 'yield', 'point_type', 'reference_security', 'source', 'comment', 'indicator', 'year',
 ] as const

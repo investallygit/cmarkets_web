@@ -86,7 +86,7 @@ describe('the SVT and the RFQ (ROADMAP decisions 15, 16 and 18)', () => {
       'ECO',
       'FX',
       'EQS',
-      'ETFS',
+      'FS',
       'YCRV',
       'BP',
       'BS',

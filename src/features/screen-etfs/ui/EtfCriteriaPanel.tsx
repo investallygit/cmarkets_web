@@ -99,7 +99,7 @@ export function EtfCriteriaPanel() {
   return (
     <Panel
       title={t('etfScreener.criteria')}
-      code="ETFS"
+      code="FS"
       options={
         canSave && (
           <button
@@ -227,6 +227,11 @@ export function EtfCriteriaPanel() {
               checked={draft.hedgedOnly}
               onChange={(hedgedOnly) => update({ hedgedOnly })}
               label={t('etfScreener.fields.hedgedOnly')}
+            />
+            <Checkbox
+              checked={draft.etfOnly}
+              onChange={(etfOnly) => update({ etfOnly })}
+              label={t('etfScreener.fields.etfOnly')}
             />
           </div>
         </div>

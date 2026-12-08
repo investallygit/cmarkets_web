@@ -74,7 +74,7 @@ export type EtfSortKey =
 
 /**
  * GET /etfs: lists separated by commas; ytdMin and sharpeMin keep the figures above them, terMax
- * the fees below it; ucits, hedged and distribution keep the funds of that kind only.
+ * the fees below it; ucits, hedged, distribution and etf keep the funds of that kind only.
  */
 export interface EtfScreenerQuery {
   assetClass?: string
@@ -88,6 +88,8 @@ export interface EtfScreenerQuery {
   ucits?: boolean
   distribution?: EtfDistribution
   hedged?: boolean
+  /** True: the ETFs only, without the other funds the "ETF profiles" file lists (ROADMAP step 80). */
+  etf?: boolean
   terMax?: number
   ytdMin?: number
   sharpeMin?: number
@@ -313,6 +315,8 @@ export interface EtfScreenCriteriaDto {
   ucitsOnly: boolean
   accumulatingOnly: boolean
   hedgedOnly: boolean
+  /** FS's "ETF" box (ROADMAP step 80); left out, false, as a screen saved before it. */
+  etfOnly?: boolean
 }
 
 /** GET /analysis/etf-screens: a saved ETF screen. */

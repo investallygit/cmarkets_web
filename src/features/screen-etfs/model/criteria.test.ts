@@ -14,9 +14,10 @@ const none: EtfCriteria = {
   ucitsOnly: false,
   accumulatingOnly: false,
   hedgedOnly: false,
+  etfOnly: false,
 }
 
-describe('ETFS criteria (screen 15)', () => {
+describe('FS criteria (screen 15)', () => {
   it('asks for the mockup screen on every ETF of one page', () => {
     expect(toQuery(defaultCriteria())).toEqual({
       pageSize: 200,
@@ -36,6 +37,7 @@ describe('ETFS criteria (screen 15)', () => {
         ...none,
         accumulatingOnly: true,
         hedgedOnly: true,
+        etfOnly: true,
         exchange: 'XETRA',
         provider: 'BlackRock',
       }),
@@ -43,6 +45,7 @@ describe('ETFS criteria (screen 15)', () => {
       pageSize: 200,
       distribution: 'accumulating',
       hedged: true,
+      etf: true,
       exchange: 'XETRA',
       provider: 'BlackRock',
     })
@@ -67,6 +70,7 @@ describe('ETFS criteria (screen 15)', () => {
       ucitsOnly: true,
       accumulatingOnly: false,
       hedgedOnly: false,
+      etfOnly: false,
     })
     expect(fromSaved(saved)).toEqual({
       ...defaultCriteria(),
@@ -76,5 +80,8 @@ describe('ETFS criteria (screen 15)', () => {
     expect(
       fromSaved({ ...saved, assetClasses: ['fixedIncome', 'equity'], sectors: [] }).assetClass,
     ).toBe('fixedIncome')
+    // A screen saved before the "ETF" box (ROADMAP step 80) comes back without it.
+    expect(fromSaved({ ...saved, etfOnly: undefined }).etfOnly).toBe(false)
+    expect(fromSaved({ ...saved, etfOnly: true }).etfOnly).toBe(true)
   })
 })

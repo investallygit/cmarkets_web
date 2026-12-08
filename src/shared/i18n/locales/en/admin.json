@@ -285,7 +285,7 @@
     "riskFreeRate": "Risk-free rate",
     "riskFreeRateHint": "Used by the Sharpe ratio of every portfolio and shown under it.",
     "riskFreeRates": "Risk-free rates of the ETFs' currencies",
-    "riskFreeRatesHint": "The XAF rate above is a portfolio's; these give the Sharpe ratio of an ETF trading in each currency (ETFS). The ETFs' figures are computed again.",
+    "riskFreeRatesHint": "The XAF rate above is a portfolio's; these give the Sharpe ratio of an ETF trading in each currency (FS). The ETFs' figures are computed again.",
     "riskFreeRateOf": "{{currency}} rate",
     "bonds": "Bonds",
     "xafReferenceCurve": "XAF reference curve",
