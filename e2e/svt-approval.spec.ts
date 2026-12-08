@@ -41,7 +41,8 @@ test('B. Sima approves one agreement and rejects the other, A. Okala concludes t
   const bekale = await person(BEKALE)
   const asBekale = await apiAs(bekale)
   const setup = await asBekale<Setup>('GET', '/rfq/setup')
-  const request = await asBekale<{ id: string; number: string }>('POST', '/rfq', {
+  // A draft, published through window ② (the seventh version: POST /rfq no longer publishes).
+  const draft = await asBekale<{ id: string }>('POST', '/rfq', {
     // The demo's OTA CMR 3 yr: the BEAC's other OTAs of the sixth version come before it.
     securityId: setup.securities.find((security) => security.code.startsWith('OTA CMR 3 yr'))!.id,
     side: 'buy',
@@ -52,6 +53,15 @@ test('B. Sima approves one agreement and rejects the other, A. Okala concludes t
     svtId: setup.svts.find((svt) => svt.name === 'Bank D')!.id,
     anonymous: false,
   })
+  const { confirmationId } = await asBekale<{ confirmationId: string }>(
+    'POST',
+    `/rfq/${draft.id}/confirmation`,
+  )
+  const request = await asBekale<{ id: string; number: string }>(
+    'POST',
+    `/rfq/${draft.id}/publish`,
+    { confirmationId },
+  )
   for (const [email, price, quantity] of [
     [NGOMA, 100.2, 300_000_000],
     [TCHAKOUNTE, 100.25, 200_000_000],

@@ -82,26 +82,46 @@ test('the CEMAC sovereign yields replace a point once confirmed, reach YCRV and 
   test.setTimeout(60_000)
   await asDataAdmin(page)
   await page.goto('/imp')
-  await expect(panel(page, 'Session coverage')).toContainText('CEMAC sovereign yields')
-  await page.goto('/imp?import=new')
-  const form = panel(page, 'New upload')
-  await form.getByRole('combobox', { name: 'File type' }).selectOption('cemac-sov-yields')
-  const sessionField = form.getByRole('textbox', { name: 'Session' })
-  await expect(sessionField).toHaveValue(/^\d{2}\/\d{2}\/\d{4}$/)
-  const [day, month, year] = (await sessionField.inputValue()).split('/')
-  // Cameroon's 7 years traded on the BVMAC: the session's point of the weekly file was 6.90%. No
-  // auction stands at 7 years, which would come first on the curve (the auctions flow adds a 3-year OTA).
-  const csv = [
-    'date;country;tenor;yield;point_type;reference_security;source;comment',
-    `${year}-${month}-${day};CMR;7Y;7.1;SECONDARY;CM0000035002;CRCT;BVMAC trade`,
-    `${year}-${month}-${day};NGA;5Y;17.9;MODEL;;CMARKET;`,
-  ].join('\r\n')
-  await form.locator('input[type=file]').setInputFiles({
-    name: 'taux_souverains_e2e.csv',
-    mimeType: 'text/csv',
-    buffer: Buffer.from(csv),
-  })
-  await form.getByRole('button', { name: 'Upload and check' }).click()
+  const coverage = panel(page, 'Session coverage')
+  await expect(coverage).toContainText('CEMAC sovereign yields')
+  // The session's weekly file is published at 17:30 (the demo's once that time has passed).
+  const weeklyPublished = /CEMAC sovereign yields\s*\d+ files? published/.test(
+    await coverage.innerText(),
+  )
+  const uploadYields = async (name: string, rows: (date: string) => string[]) => {
+    await page.goto('/imp?import=new')
+    const form = panel(page, 'New upload')
+    await form.getByRole('combobox', { name: 'File type' }).selectOption('cemac-sov-yields')
+    const sessionField = form.getByRole('textbox', { name: 'Session' })
+    await expect(sessionField).toHaveValue(/^\d{2}\/\d{2}\/\d{4}$/)
+    const [day, month, year] = (await sessionField.inputValue()).split('/')
+    const csv = [
+      'date;country;tenor;yield;point_type;reference_security;source;comment',
+      ...rows(`${year}-${month}-${day}`),
+    ].join('\r\n')
+    await form.locator('input[type=file]').setInputFiles({
+      name,
+      mimeType: 'text/csv',
+      buffer: Buffer.from(csv),
+    })
+    await form.getByRole('button', { name: 'Upload and check' }).click()
+  }
+  // Cameroon's 7 years: the session's point of the weekly file is 6.90%. Before 17:30 the flow
+  // publishes it first, so that it runs at any hour.
+  if (!weeklyPublished) {
+    await uploadYields('taux_souverains_hebdo_e2e.csv', (date) => [
+      `${date};CMR;7Y;6.9;MODEL;;CMARKET;Weekly file`,
+    ])
+    const weekly = panel(page, 'Current upload: taux_souverains_hebdo_e2e.csv')
+    await weekly.getByRole('button', { name: /^Publish 1 row/ }).click()
+    await expect(weekly.getByText(/^Published .* 1 row\.$/)).toBeVisible()
+  }
+  // Traded on the BVMAC at 7.10%. No auction stands at 7 years, which would come first on the
+  // curve (the auctions flow adds a 3-year OTA).
+  await uploadYields('taux_souverains_e2e.csv', (date) => [
+    `${date};CMR;7Y;7.1;SECONDARY;CM0000035002;CRCT;BVMAC trade`,
+    `${date};NGA;5Y;17.9;MODEL;;CMARKET;`,
+  ])
 
   const upload = panel(page, 'Current upload: taux_souverains_e2e.csv')
   await expect(upload.getByRole('row', { name: /NGA/ })).toContainText('Unknown country NGA')
