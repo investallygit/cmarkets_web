@@ -55,7 +55,7 @@ const SECURITY_TABS: readonly SecurityTab[] = [
 ]
 
 /** The screens whose code reads a security or a word beside it, listed apart below. */
-const SECURITY_SCREENS = new Set(['DES', 'IDX', 'BP', 'N', 'ECO', 'DEBT'])
+const SECURITY_SCREENS = new Set(['DES', 'IDX', 'BP', 'N', 'ECO', 'DEBT', 'LIQ'])
 
 /** Every function code of the command bar (spec section 8). */
 export const FUNCTION_CODES: readonly FunctionCode[] = [
@@ -85,6 +85,15 @@ export const FUNCTION_CODES: readonly FunctionCode[] = [
     appliesTo: ['bond'],
     resolve: (securityId) => bondPricingPath(securityId),
   })),
+  // LIQ, the securities' liquidity (screen 38): alone the screen, "SEMC LIQ" a share's or a bond's tab.
+  {
+    code: 'LIQ',
+    labelKey: 'screens.LIQ.title',
+    target: 'optional-security',
+    screen: screenById('LIQ'),
+    appliesTo: securityFunctionTypes('liq'),
+    resolve: (securityId) => (securityId ? securityPath(securityId, 'liq') : routes.liquidity),
+  },
   {
     code: 'N',
     labelKey: 'functions.N',

@@ -115,8 +115,9 @@ by which step, and what is still to do. The terminal's screens are in
   screen or as a CSV, checked, approved by a second Data admin; a bank's BANK_PRUDENTIAL (decisions
   72 and 73). See [step 75](steps/step-75-company-financial-analysis.md) and
   [step 76](steps/step-76-bank-financial-analysis.md).
-- **To do in steps 77 and 78**: the free float LIQ reads and `CEMAC_BOND_INDEX` for BT
-  (decisions 74 and 75).
+- **Built in step 77**: IMP FIN's "Free float (LIQ)": each BVMAC share's free float, which LIQ's
+  turnover reads, audited (decision 74). See [step 77](steps/step-77-security-liquidity.md).
+- **To do in step 78**: `CEMAC_BOND_INDEX` for BT (decision 75).
 
 ## CORR · Data corrections (no mockup): done
 
@@ -284,8 +285,8 @@ by which step, and what is still to do. The terminal's screens are in
   once the Data admin has loaded real files.
 - **Built in step 70 (seventh version)**: the permission table locks the Trader's ten keys of its
   11 entries, saying why; the RFQ's switch no longer hides the RFQ, it stops trading (decisions 62
-  and 64). To do: the COBAC thresholds (step 76) and the liquidity horizon of a portfolio's
-  government securities and ETFs (step 77).
+  and 64). The COBAC thresholds (step 76) and, under them, the sessions within which LIQ counts a
+  portfolio's government securities and ETFs as sold (5 by default; step 77), audited.
 
 ## AUDT · Audit log (no mockup): done
 

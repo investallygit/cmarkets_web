@@ -16,6 +16,7 @@ export const financialEntryKeys = {
   all: ['financial-entries'] as const,
   template: (model: StatementModel) => [...financialEntryKeys.all, 'template', model] as const,
   prudential: () => [...financialEntryKeys.all, 'prudential'] as const,
+  freeFloats: () => [...financialEntryKeys.all, 'free-floats'] as const,
   reports: (securityId: string | null) =>
     [...financialEntryKeys.all, 'reports', securityId] as const,
   list: (state: StatementState | null) => [...financialEntryKeys.all, 'list', state] as const,
@@ -49,6 +50,29 @@ export function useSaveBankPrudential() {
         client.invalidateQueries({ queryKey: financialEntryKeys.prudential() }),
         client.invalidateQueries({ queryKey: fundamentalsKeys.all }),
       ]),
+  })
+}
+
+/** BVMAC's shares and their free float, which LIQ's turnover reads (ROADMAP decision 74). */
+export function useFreeFloats() {
+  return useQuery({
+    queryKey: financialEntryKeys.freeFloats(),
+    queryFn: ({ signal }) => financialEntryApi.freeFloats(signal),
+  })
+}
+
+/** A share's free float entered, or cleared with null: the list read again. */
+export function useSaveFreeFloat() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: ({
+      securityId,
+      freeFloatPct,
+    }: {
+      securityId: string
+      freeFloatPct: number | null
+    }) => financialEntryApi.saveFreeFloat(securityId, freeFloatPct),
+    onSuccess: () => client.invalidateQueries({ queryKey: financialEntryKeys.freeFloats() }),
   })
 }
 

@@ -14,6 +14,7 @@ import fa from './en/fa.json'
 import home from './en/home.json'
 import indices from './en/indices.json'
 import downloads from './en/downloads.json'
+import liquidity from './en/liquidity.json'
 import macro from './en/macro.json'
 import messaging from './en/messaging.json'
 import monitoring from './en/monitoring.json'
@@ -53,6 +54,7 @@ const en = {
   ...bonds,
   ...etfs,
   ...fa,
+  ...liquidity,
   ...macro,
   ...commodities,
   ...portfolio,

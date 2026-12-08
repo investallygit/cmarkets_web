@@ -338,6 +338,19 @@
       "empty": "No entry yet.",
       "open": "Open"
     },
+    "freeFloat": {
+      "title": "Free float (LIQ)",
+      "intro": "A BVMAC share's free float in percent of its capital, as the issuer publishes it: LIQ's free-float turnover reads it, \"—\" without it.",
+      "code": "Share",
+      "shares": "Shares outstanding",
+      "pct": "Free float (%)",
+      "save": "Save",
+      "saveLabel": "Save {{code}}'s free float",
+      "saved": "{{code}}: free float saved.",
+      "cleared": "{{code}}: free float cleared.",
+      "invalid": "From 0 to 100%, or empty.",
+      "none": "No share listed on BVMAC."
+    },
     "prudential": {
       "title": "Prudential ratios (BANK_PRUDENTIAL)",
       "intro": "A bank's capital, liquidity and non-performing loans, as it published them: entered again, they replace the figures.",

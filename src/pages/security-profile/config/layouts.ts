@@ -213,3 +213,23 @@ export function layoutKey(fn: SecurityFunction, type: SecurityType): string {
   const prefix = ownLayouts(fn, type)?.prefix ?? 'DES'
   return fn === 'des' ? prefix : `${prefix}-${fn.toUpperCase()}`
 }
+
+/**
+ * LIQ, the tab of a share's or a bond's profile (screen 38): its sessions and its exit, the table it is ranked
+ * in with its row marked, the score's calculation with its components.
+ */
+export const LIQ_LAYOUT: readonly ScreenPanel[] = [
+  { i: 'sessions', name: 'liqSessions', x: 0, y: 0, w: 8, h: 11, minW: 4, minH: 6 },
+  { i: 'exit', name: 'liqExit', x: 8, y: 0, w: 4, h: 11, minW: 3, minH: 8 },
+  { i: 'table', name: 'liqEquities', x: 0, y: 11, w: 8, h: 12, minW: 5, minH: 6 },
+  { i: 'score', name: 'liqScore', x: 8, y: 11, w: 4, h: 12, minW: 3, minH: 5 },
+]
+
+/** A bond's LIQ tab: the government securities and bonds' table in the shares' place. */
+export const LIQ_BOND_LAYOUT: readonly ScreenPanel[] = LIQ_LAYOUT.map((panel) =>
+  panel.i === 'table' ? { ...panel, name: 'liqBonds' } : panel,
+)
+
+/** The layouts' keys of a share's and a bond's LIQ tab. */
+export const LIQ_LAYOUT_KEY = 'DES-LIQ'
+export const LIQ_BOND_LAYOUT_KEY = 'DES-LIQ-BOND'

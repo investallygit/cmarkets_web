@@ -65,8 +65,10 @@ describe('the left menu (spec section 9)', () => {
     // Admin's, beside every agreement (step 47).
     // IMP FIN, the audited accounts, from IMP, whose entry it lights (step 75).
     // ME, an employee's settings, from the user menu (B72 of ROADMAP step 50). AUC, AUC NEXT and
-    // APE from YCRV, ECO and the bond profile, which light YCRV (decision 61).
+    // APE from YCRV, ECO and the bond profile, which light YCRV (decision 61). LIQ under EQS, as
+    // its mockup, and a tab of a share's or a bond's profile (step 77).
     expect(outside).toEqual([
+      'LIQ',
       'AUC',
       'AUCNEXT',
       'APE',

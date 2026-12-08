@@ -69,7 +69,9 @@ what is still to do. The Data admin's and the Admin's screens are in
   [step 75](steps/step-75-company-financial-analysis.md).
 - **Built in step 76**: a bank's FA tab is screen 37, its header the bank's (decision 73). See
   [step 76](steps/step-76-bank-financial-analysis.md).
-- **To do in step 77**: a LIQ tab (decision 74).
+- **Built in step 77**: the LIQ tab (`SEMC LIQ`): the value traded over 60 sessions, the exit
+  calculator, the shares' table with its row marked, the score (decision 74). See
+  [step 77](steps/step-77-security-liquidity.md).
 
 ## N · News (no mockup): done
 
@@ -272,7 +274,8 @@ what is still to do. The Data admin's and the Admin's screens are in
 - **Built in step 73 (seventh version)**: a line priced in another currency shows its live price
   in XAF at today's rate, the currency's amount in brackets (decision 70). See
   [step 73](steps/step-73-etf-prices-in-xaf.md).
-- **To do**: "Backtest" opens BT in step 78, "My portfolio liquidity" is LIQ's in step 77.
+- **Built in step 77**: LIQ's "My portfolio liquidity" reads a portfolio's holdings (decision
+  74). **To do**: "Backtest" opens BT in step 78.
 
 ## PUB · Research library (screen 8): done
 
@@ -814,12 +817,14 @@ what is still to do. The Data admin's and the Admin's screens are in
   listed banks and their median; BANK_PRUDENTIAL on IMP FIN (decision 73). See
   [step 76](steps/step-76-bank-financial-analysis.md).
 
-## LIQ · Security liquidity (screen 38): to do
+## LIQ · Security liquidity (screen 38): done
 
-- **To do in step 77 (seventh version)**: BVMAC's shares and the government securities ranked by
-  section 14.8's score, the exit calculator, the value traded over 60 sessions, the portfolio's
-  liquidity; computed each evening after the fixing; the code `LIQ` and a tab of the profiles
-  (decision 74). See [step 77](steps/step-77-security-liquidity.md).
+- **Built in step 77 (seventh version)**: `LIQ` under EQS: the indicators and the period (1, 3 or
+  12 months), BVMAC's shares and the government securities and bonds ranked by section 14.8's
+  score, the score's calculation, the exit calculator and the value traded over 60 sessions of the
+  security shown (a row's code), the user's portfolio's liquidity; worked out each evening after
+  the fixing. The LIQ tab of a share's and a bond's profile (`SEMC LIQ`) (decision 74). See
+  [step 77](steps/step-77-security-liquidity.md).
 
 ## BT · Backtesting (screen 39): to do
 

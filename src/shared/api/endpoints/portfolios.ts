@@ -8,6 +8,7 @@ import type {
   PortfolioSummaryDto,
   PortfolioUpdateDto,
   PositionsDto,
+  PortfolioLiquidityDto,
   ReportJobDto,
   ReportRequestDto,
   RiskDto,
@@ -40,6 +41,7 @@ export const portfoliosRoutes = {
   allocation: route('GET', '/portfolios/{id}/allocation', answer<AllocationDto>()),
   risk: route('GET', '/portfolios/{id}/risk', answer<RiskDto>()),
   income: route('GET', '/portfolios/{id}/income', answer<IncomeDto>()),
+  liquidity: route('GET', '/portfolios/{id}/liquidity', answer<PortfolioLiquidityDto>()),
   transactions: route('GET', '/portfolios/{id}/transactions', answer<TransactionDto[]>()),
   recordTransaction: route('POST', '/portfolios/{id}/transactions', answer<TransactionDto>()),
   updateTransaction: route(
@@ -77,6 +79,8 @@ export const portfoliosApi = {
     send(portfoliosRoutes.allocation, { ...of(id, signal), query: { by } }),
   risk: (id: string, signal?: AbortSignal) => send(portfoliosRoutes.risk, of(id, signal)),
   income: (id: string, signal?: AbortSignal) => send(portfoliosRoutes.income, of(id, signal)),
+  /** LIQ's "My portfolio liquidity": the share sold within a day, a week, a month, 3 months. */
+  liquidity: (id: string, signal?: AbortSignal) => send(portfoliosRoutes.liquidity, of(id, signal)),
   /** Newest first. */
   transactions: (id: string, signal?: AbortSignal) =>
     send(portfoliosRoutes.transactions, of(id, signal)),

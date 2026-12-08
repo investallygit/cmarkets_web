@@ -112,7 +112,7 @@ before upload.
 | 22c · Company RFQ requests (RFQ ORG)                                      | Done                                                           |
 | 15, 19 · The ETFs' prices in XAF, the currency in brackets                | To do (step 73)                                                |
 | 36, 37 · Financial analysis of a company and of a bank (FA)               | Done (steps 75 and 76)                                         |
-| 38 · Security liquidity (LIQ)                                             | To do (step 77)                                                |
+| 38 · Security liquidity (LIQ)                                             | Done (step 77)                                                 |
 | 39 · Backtesting (BT)                                                     | To do (step 78)                                                |
 
 How the screens were built, step by step, what the second version of the spec added (the
@@ -188,6 +188,7 @@ src/
               analyst-requests (ANLY),
               moderation (MOD), payouts (PAY), rfq-reporting (RFQ REP), rfq-completion (RFQ CPL), platform-settings (ADMCFG),
               auction-market (AUC, AUC NEXT, APE), beac-monetary-policy (BEAC), sovereign-debt (DEBT),
+              security-liquidity (LIQ),
               audit-log (AUDT), account-settings (ME), home,
               auth (login, sign-up, password reset), status, ui-kit (/_kit)
   widgets/    self-contained blocks: the panels (indices-panel, recent-sessions-panel, news-panel,
@@ -198,6 +199,7 @@ src/
               bond-profile-panels, etf-screener-results-panel, etf-blocks-panel,
               etf-profile-panels, index-profile-panels, data-download-panels,
               financial-analysis-panels (FA, screens 36 and 37), financial-entry-panels (IMP FIN),
+              liquidity-panels (LIQ, screen 38),
               export-admin-panels, security-description-panel,
               description-editor-panel,
               macro-dashboard-panels, fx-dashboard-panels, commodity-profile-panels, my-svts-panel,

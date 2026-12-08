@@ -1,0 +1,111 @@
+{
+  "liq": {
+    "period": "Période",
+    "periods": {
+      "1": "1 mois",
+      "3": "3 mois",
+      "12": "12 mois"
+    },
+    "sessionsCount": "{{count}} séances",
+    "asOf": "Scores du {{date}}, calculés après le fixing",
+    "notYet": "Aucun score encore : LIQ est calculé chaque soir après le fixing.",
+    "millions": "{{value}} M XAF",
+    "indicators": {
+      "label": "Indicateurs de liquidité",
+      "averageValue": "Valeur moyenne / séance",
+      "traded": "Séances avec échanges",
+      "most": "Titre le plus liquide",
+      "least": "Titre le moins liquide",
+      "rfq": "Accords RFQ ({{period}})",
+      "leader": "{{code}} · {{score}}"
+    },
+    "rankedByScore": "Classé par score",
+    "scoreLabel": "Score {{score}} sur 100",
+    "selectRow": "Afficher {{code}} dans le calculateur et le graphique",
+    "equities": {
+      "title": "Actions BVMAC",
+      "security": "Titre",
+      "sector": "Secteur",
+      "sessions": "Séances avec échanges",
+      "volume": "Volume moyen",
+      "value": "Valeur moy. (M)",
+      "turnover": "Rotation du flottant",
+      "impact": "Impact prix (pb/M)",
+      "for100": "Séances pour 100 M",
+      "score": "Score",
+      "note": "Séances pour 100 M : nombre de séances nécessaires pour acheter ou vendre 100 M XAF sans dépasser 25 % du volume moyen. Impact prix : variation moyenne du cours par million échangé (ratio d'Amihud). Rotation du flottant : volume de la période rapporté aux actions du flottant, que saisit le Data admin."
+    },
+    "bonds": {
+      "title": "Titres publics et obligations",
+      "options": "RFQ CMarket · BVMAC",
+      "security": "Titre",
+      "market": "Marché",
+      "markets": {
+        "rfq": "RFQ",
+        "bvmac": "BVMAC"
+      },
+      "trades": "Accords / échanges",
+      "nominal": "Nominal échangé (Md)",
+      "days": "Jours avec échanges",
+      "gap": "Écart de prix moy. (pb)",
+      "score": "Score",
+      "note": "Titres publics : accords conclus sur le RFQ CMarket (approuvés par les deux SVT) ; l'activité hors CMarket n'est pas connue. Une obligation BVMAC se traite au fixing : une séance avec un volume est un échange.",
+      "empty": "Aucun titre public échangé sur le RFQ ni aucune obligation BVMAC sur la période."
+    },
+    "score": {
+      "title": "Calcul du score de liquidité",
+      "options": "0 à 100",
+      "frequency": "Fréquence",
+      "frequencyText": "part des séances avec au moins un échange (ou des jours avec un accord RFQ)",
+      "value": "Valeur échangée",
+      "valueText": "valeur moyenne par séance, sur une échelle logarithmique (100 M XAF = 100)",
+      "impact": "Impact prix",
+      "impactText": "variation moyenne du cours par million échangé ; écart de prix moyen pour les obligations",
+      "note": "Vert ≥ 75 · ambre 50 à 75 · rouge < 50. Recalculé chaque soir après le fixing ; période de 1, 3 ou 12 mois.",
+      "security": "{{code}} : {{score}} sur 100",
+      "parts": "fréquence {{frequency}} %, valeur {{value}}, impact {{impact}}"
+    },
+    "exit": {
+      "title": "Calculateur de sortie de position",
+      "security": "Titre",
+      "position": "Position (XAF)",
+      "participation": "Part max. du volume",
+      "sessions_one": "≈ {{count}} séance pour sortir entièrement",
+      "sessions_other": "≈ {{count}} séances pour sortir entièrement",
+      "detail_one": "environ {{count}} mois de cotation · {{quantity}} {{unit}} à {{perSession}} par séance",
+      "detail_other": "environ {{count}} mois de cotation · {{quantity}} {{unit}} à {{perSession}} par séance",
+      "units": { "shares": "actions", "bonds": "obligations", "face": "XAF de nominal" },
+      "never": "Aucun échange sur la période : les volumes observés ne permettent pas de vendre la position.",
+      "week": "Vendable en 1 semaine",
+      "month": "Vendable en 1 mois",
+      "quarter": "Vendable en 3 mois",
+      "choose": "Choisissez un titre dans les tableaux.",
+      "invalid": "Une position supérieure à 0 et une part du volume supérieure à 0 et jusqu'à 100 %.",
+      "notRanked": "LIQ ne classe pas ce titre : il mesure les actions et obligations de la BVMAC et les titres publics négociés sur le RFQ."
+    },
+    "sessions": {
+      "title": "{{code}} · Valeur échangée par séance",
+      "titleEmpty": "Valeur échangée par séance",
+      "options": "{{count}} séances · M XAF",
+      "average": "moyenne {{value}} M par séance",
+      "note_one": "Points rouges : séances sans échange ({{count}} sur {{total}}).",
+      "note_other": "Points rouges : séances sans échange ({{count}} sur {{total}}).",
+      "label": "Valeur échangée de {{code}} sur ses {{total}} dernières séances : en moyenne {{average}} M XAF par séance, {{untraded}} séances sans échange."
+    },
+    "portfolio": {
+      "title": "Liquidité de mon portefeuille",
+      "choose": "Portefeuille",
+      "horizons": {
+        "1": "1 jour",
+        "5": "1 semaine",
+        "21": "1 mois",
+        "63": "3 mois"
+      },
+      "note_one": "Part du portefeuille vendable dans chaque délai à 25 % du volume ; titres publics et ETF en {{count}} séance.",
+      "note_other": "Part du portefeuille vendable dans chaque délai à 25 % du volume ; titres publics et ETF en {{count}} séances.",
+      "none": "Aucun portefeuille encore : PORT en crée un.",
+      "empty": "Aucune ligne dans ce portefeuille.",
+      "locked": "Votre offre n'a pas le module portefeuille : PORT et ce panneau viennent avec lui."
+    }
+  }
+}
