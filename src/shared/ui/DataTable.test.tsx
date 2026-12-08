@@ -273,6 +273,14 @@ describe('DataTable', () => {
     expect(header().style.gridTemplateColumns).toBe('240px 200px')
   })
 
+  it('sorts nothing while empty, so that its headers shorten on a phone (FS, SVT at 390 px)', () => {
+    const { rerender } = render(<DataTable data={[]} columns={columns} getRowId={getRowId} />)
+    expect(screen.queryByRole('button', { name: 'Security' })).toBeNull()
+    expect(screen.getByRole('columnheader', { name: 'Security' })).not.toHaveAttribute('aria-sort')
+    rerender(<DataTable data={data} columns={columns} getRowId={getRowId} />)
+    expect(screen.getByRole('button', { name: 'Security' })).toBeInTheDocument()
+  })
+
   it('tells screen readers the column sorted and which way (B43)', async () => {
     const user = userEvent.setup()
     render(<DataTable data={data} columns={columns} getRowId={getRowId} />)

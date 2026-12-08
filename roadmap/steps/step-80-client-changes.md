@@ -55,3 +55,19 @@ all: neither the login nor the way to the terminal.
   [open questions](../open-questions.md#seventh-version)).
 - The pre-production API's Always On, WebSockets and HTTP/2, still off (the user's choice of 6
   December): the screens behind the login still wait for an API that wakes up.
+
+## Found on the live site (`main`, 8 December)
+
+The seventh version and this step went to `main` too, its demo site keeping the fixed login code.
+A read-only sweep of it (1,639 visits, every account type, 1600 to 320 px, axe) found no 5xx, no
+script error, no raw key; the API's jobs all succeeded since the deploy. Fixed on `main`:
+
+- **An empty table on a phone**: FS's results with no fund under the criteria, and the SVT's
+  agreements to approve where there are none, cut their last column at 390 and 320 px: each sort
+  button keeps 24 px, twelve of them wider than the panel. An empty table now sorts nothing, its
+  headers plain text that shortens (`DataTable`). It explains the SVT's 7 px of step 79, which the
+  demo's agreements never showed.
+- **BT's problems** were a list with the alert role, which takes the list's meaning from its items
+  (axe): the alert is now around the list. The demo never showed them; `main`'s data does at once,
+  OTA CEMAC missing until its `CEMAC_BOND_INDEX` file is uploaded, the mockup's allocation then
+  only 55%.

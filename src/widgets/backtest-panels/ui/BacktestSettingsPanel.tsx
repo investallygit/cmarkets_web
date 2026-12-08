@@ -313,13 +313,16 @@ function SettingsForm({
       </section>
 
       {issues.length > 0 && (
-        <ul role="alert" className="font-sans text-data text-down">
-          {issues.map((issue) => (
-            <li key={issue}>
-              {t(`bt.issues.${issue}`, { from: earliest ?? '', to: universe.lastTo })}
-            </li>
-          ))}
-        </ul>
+        // The alert around the list: on the list itself, the role would take its items' list away.
+        <div role="alert">
+          <ul className="font-sans text-data text-down">
+            {issues.map((issue) => (
+              <li key={issue}>
+                {t(`bt.issues.${issue}`, { from: earliest ?? '', to: universe.lastTo })}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
       {full && (
         <p role="alert" className="font-sans text-data text-warning">
