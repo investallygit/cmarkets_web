@@ -74,3 +74,14 @@ script error, no raw key; the API's jobs all succeeded since the deploy. Fixed o
 - **BT's second problem** read "a period from at the earliest", the date empty: without OTA CEMAC,
   BT's benchmark, no first month exists. It now says so: OTA CEMAC, the benchmark, or a holding
   has no history yet, and the Data admin uploads the `CEMAC_BOND_INDEX` file on IMP.
+
+## CAL, LIQ and BT in the menu (`main`, 8 December)
+
+The client looked for CAL and found no way to it but the command bar. At the user's request, CAL,
+LIQ and BT each get an entry of their own in the client's left menu (decision 78): CAL after FX,
+LIQ after EQS, BT after OPT. They no longer light EQS or PORT; who may not open them (BT without
+`portfolios:write`, LIQ without `analysis:read`) does not see the entry. The menu's unit tests
+(the screens', a trader's) and the smoke flow list and open the three; LIQ's and BT's flows now
+click the profile's LIQ tab and PORT's Backtest link rather than the menu's entries of the same
+name. Checked: typecheck, lint, Vitest (644), the whole Playwright suite on a fresh database (187,
+no 5xx).

@@ -9,16 +9,19 @@ const menu = (audience: 'client' | 'backoffice') =>
   )
 
 describe('the left menu (spec section 9)', () => {
-  it('gives FS, BP, BS, CMDTY, ECO, FX, RFQ and OPT entries of their own, after the screens their mockups light', () => {
+  it('gives FS, BP, BS, CMDTY, ECO, FX, RFQ, OPT, CAL, LIQ and BT entries of their own', () => {
     // CMDTY (screen 21), ECO (screen 25) and FX (screen 26) after MKT, RFQ (screen 22) after BS,
     // OPT (screens 28 and 29) after PORT, ROADMAP decision 15; TRD, the SVT's trader links, and AGR,
-    // the agreements that name its bank, in the SVT's own menu (decisions 16 and 26).
+    // the agreements that name its bank, in the SVT's own menu (decisions 16 and 26); CAL after FX,
+    // LIQ after EQS and BT after OPT at the client's request of 8 December (decision 78).
     expect(menu('client')).toEqual([
       'MKT',
       'CMDTY',
       'ECO',
       'FX',
+      'CAL',
       'EQS',
+      'LIQ',
       'FS',
       'YCRV',
       'BP',
@@ -29,6 +32,7 @@ describe('the left menu (spec section 9)', () => {
       'AGR',
       'PORT',
       'OPT',
+      'BT',
       'PUB',
       'NET',
       'MSG',
@@ -66,11 +70,8 @@ describe('the left menu (spec section 9)', () => {
     // Admin's, beside every agreement (step 47).
     // IMP FIN, the audited accounts, from IMP, whose entry it lights (step 75).
     // ME, an employee's settings, from the user menu (B72 of ROADMAP step 50). AUC, AUC NEXT and
-    // APE from YCRV, ECO and the bond profile, which light YCRV (decision 61). LIQ under EQS, as
-    // its mockup, and a tab of a share's or a bond's profile (step 77). BT from PORT, OPT RES and
-    // the command bar, lighting PORT (step 78).
+    // APE from YCRV, ECO and the bond profile, which light YCRV (decision 61).
     expect(outside).toEqual([
-      'LIQ',
       'AUC',
       'AUCNEXT',
       'APE',
@@ -82,10 +83,8 @@ describe('the left menu (spec section 9)', () => {
       'IDX',
       'DL',
       'PUBNEW',
-      'CAL',
       'NETME',
       'OPTRES',
-      'BT',
       'IMPFIN',
       'RFQREP',
       'RFQCPL',
@@ -96,10 +95,11 @@ describe('the left menu (spec section 9)', () => {
 })
 
 describe('the entry a screen outside the menu lights', () => {
-  it("is its mockup's: YCRV for AUC, EQS for LIQ, PORT for BT", () => {
+  it("is its mockup's: YCRV for AUC, OPT for OPT RES; none for a screen with its own entry", () => {
     expect(menuParentOf('/auc')).toBe('YCRV')
-    expect(menuParentOf('/liquidity')).toBe('EQS')
-    expect(menuParentOf('/backtest')).toBe('PORT')
+    expect(menuParentOf('/liquidity')).toBeNull()
+    expect(menuParentOf('/backtest')).toBeNull()
+    expect(menuParentOf('/cal')).toBeNull()
     expect(menuParentOf('/opt/result')).toBe('OPT')
     expect(menuParentOf('/port')).toBeNull()
     expect(menuParentOf('/nowhere')).toBeNull()

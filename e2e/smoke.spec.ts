@@ -105,25 +105,28 @@ test('a bond opens the bond profile, its characteristics and payments to come', 
   await expect(tabs.getByRole('link', { name: 'FA Fundamentals' })).toHaveCount(0)
 })
 
-test('the client menu gives FS, BP, BS, CMDTY, ECO, FX and OPT entries of their own, after the ones they light', async ({
+test('the client menu gives FS, BP, BS, CMDTY, ECO, FX, OPT, CAL, LIQ and BT entries of their own', async ({
   page,
 }) => {
   await page.goto('/mkt')
   const menu = page.getByRole('navigation', { name: 'Main menu' })
   // The mockups light EQS on FS, YCRV on BP and BS, MKT on CMDTY, ECO and FX, PORT on OPT: their
-  // entries come after those.
+  // entries come after those. CAL after FX, LIQ after EQS, BT after OPT (ROADMAP decision 78).
   await expect(menu.getByRole('link')).toHaveText([
     /^MKT/,
     /^CMDTY/,
     /^ECO/,
     /^FX/,
+    /^CAL/,
     /^EQS/,
+    /^LIQ/,
     /^FS/,
     /^YCRV/,
     /^BP/,
     /^BS/,
     /^PORT/,
     /^OPT/,
+    /^BT/,
     /^PUB/,
     /^NET/,
     /^MSG/,
@@ -136,6 +139,9 @@ test('the client menu gives FS, BP, BS, CMDTY, ECO, FX and OPT entries of their 
     ['BP', /\/bp$/],
     ['BS', /\/bs$/],
     ['OPT', /\/opt$/],
+    ['CAL', /\/cal(\?.*)?$/],
+    ['LIQ', /\/liquidity(\?.*)?$/],
+    ['BT', /\/backtest(\?.*)?$/],
   ] as const) {
     await menu.getByRole('link', { name: new RegExp(`^${code}`) }).click()
     await expect(page).toHaveURL(address)

@@ -132,9 +132,12 @@ export const SCREENS: readonly ScreenDefinition[] = [
   screen('CMDTY', 'CMDTY', routes.commodities, 'client', Wheat, { permission: 'market:read', module: 'monitoring', inMenu: true }),
   screen('ECO', 'ECO', routes.eco, 'client', Globe, { permission: 'market:read', module: 'monitoring', inMenu: true }),
   screen('FX', 'FX', routes.fx, 'client', ArrowRightLeft, { permission: 'market:read', module: 'monitoring', inMenu: true }),
+  // CAL (screen 32), LIQ (screen 38) and BT (screen 39): entries of their own since the client's request of 8 December
+  // (ROADMAP decision 78), CAL after FX, LIQ after EQS, BT after OPT.
+  screen('CAL', 'CAL', routes.calendar, 'client', CalendarDays, { permission: 'market:read', module: 'monitoring', inMenu: true }),
   screen('EQS', 'EQS', routes.screener, 'client', ScanSearch, { permission: 'analysis:read', module: 'analysis', inMenu: true }),
-  // LIQ (screen 38, ROADMAP step 77): under EQS, as its mockup; also the LIQ tab of a profile.
-  screen('LIQ', 'LIQ', routes.liquidity, 'client', Droplets, { permission: 'analysis:read', module: 'analysis', menuCode: 'EQS' }),
+  // LIQ (screen 38, ROADMAP step 77): also the LIQ tab of a profile.
+  screen('LIQ', 'LIQ', routes.liquidity, 'client', Droplets, { permission: 'analysis:read', module: 'analysis', inMenu: true }),
   screen('ETFS', 'FS', routes.etfScreener, 'client', Layers, { permission: 'analysis:read', module: 'analysis', inMenu: true }),
   screen('YCRV', 'YCRV', routes.yieldCurves, 'client', ChartSpline, { permission: 'analysis:read', module: 'analysis', inMenu: true, routePattern: routes.yieldCurvesBond }),
   screen('BP', 'BP', routes.bondPricing, 'client', Calculator, { permission: 'analysis:read', module: 'analysis', inMenu: true, routePattern: routes.bondPricingBond }),
@@ -163,6 +166,9 @@ export const SCREENS: readonly ScreenDefinition[] = [
   screen('PORT', 'PORT', routes.portfolio, 'client', Briefcase, { permission: 'portfolios:read', module: 'portfolio', inMenu: true, routePattern: routes.portfolioTabs }),
   // OPT (screens 28 and 29) after PORT, which its mockups light: an entry of its own (ROADMAP decision 15).
   screen('OPT', 'OPT', routes.optimizer, 'client', ChartScatter, { permission: 'portfolios:optimize', module: 'portfolio', inMenu: true }),
+  // BT (screen 39, ROADMAP step 78): also from PORT and OPT RES; who runs portfolios runs backtests, a CEO who only reads
+  // them none (decision 76).
+  screen('BT', 'BT', routes.backtest, 'client', FlaskConical, { permission: 'portfolios:write', module: 'portfolio', inMenu: true }),
   screen('PUB', 'PUB', routes.library, 'client', BookOpen, { permission: 'research:read', inMenu: true }),
   screen('NET', 'NET', routes.directory, 'client', BookUser, { permission: 'directory:list', inMenu: true }),
   screen('MSG', 'MSG', routes.messages, 'client', MessagesSquare, { permission: 'messages:write', inMenu: true }),
@@ -178,12 +184,8 @@ export const SCREENS: readonly ScreenDefinition[] = [
   // Screen 30, DL (fifth version): every account type, from the command bar and the user menu, not the left menu (ROADMAP decision 43).
   screen('DL', 'DL', routes.dataDownload, 'client', Download),
   screen('PUBNEW', 'PUB NEW', routes.publishingStudio, 'client', PenLine, { permission: 'publications:write' }),
-  screen('CAL', 'CAL', routes.calendar, 'client', CalendarDays, { permission: 'market:read', module: 'monitoring' }),
   screen('NETME', 'NET ME', routes.networkProfile, 'client', IdCard, { permission: 'directory:profile' }),
   screen('OPTRES', 'OPT RES', routes.optimizerResult, 'client', ChartScatter, { permission: 'portfolios:optimize', module: 'portfolio', menuCode: 'OPT' }),
-  // BT (screen 39, ROADMAP step 78): from PORT, OPT RES and the command bar, lighting PORT (decision 75); who runs portfolios
-  // runs backtests, a CEO who only reads them none (decision 76).
-  screen('BT', 'BT', routes.backtest, 'client', FlaskConical, { permission: 'portfolios:write', module: 'portfolio', menuCode: 'PORT' }),
 
   // Back-office, Data admin (screen 6).
   screen('DATA', 'DATA', routes.dataSession, 'backoffice', Database, { permission: 'data:import', inMenu: true }),

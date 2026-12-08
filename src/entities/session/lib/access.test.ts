@@ -80,12 +80,15 @@ describe('the SVT and the RFQ (ROADMAP decisions 15, 16 and 18)', () => {
   })
 
   it('puts RFQ after BS for a trader who holds its keys, and nowhere without them', () => {
+    // CAL and LIQ too (ROADMAP decision 78); not BT, which asks for portfolios:write.
     expect(menuOf(trader)).toEqual([
       'MKT',
       'CMDTY',
       'ECO',
       'FX',
+      'CAL',
       'EQS',
+      'LIQ',
       'FS',
       'YCRV',
       'BP',

@@ -317,3 +317,7 @@ Where the seventh is silent or contradicts itself, steps 70 to 79 follow these; 
     only, as the boxes above it keep the UCITS, accumulating or hedged funds only. A fund that is
     not an ETF comes from the "ETF profiles" file, its optional column `etf` set to NO; left
     empty, the fund is an ETF, as every fund listed before.
+78. **CAL, LIQ and BT in the menu** (the client's question of 8 December, step 80): each gets an
+    entry of its own in the client's left menu, CAL after FX, LIQ after EQS, BT after OPT,
+    amending decision 76 ("none gets an entry of its own") and the lighting of EQS by LIQ and of
+    PORT by BT (decisions 74 and 75). Each entry follows the screen's permission and module.
