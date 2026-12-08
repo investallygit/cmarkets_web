@@ -288,6 +288,9 @@ by which step, and what is still to do. The terminal's screens are in
   11 entries, saying why; the RFQ's switch no longer hides the RFQ, it stops trading (decisions 62
   and 64). The COBAC thresholds (step 76) and, under them, the sessions within which LIQ counts a
   portfolio's government securities and ETFs as sold (5 by default; step 77), audited.
+- **Fixed in step 79**: "Demo data"'s restore gives the demo's accounts their first versions on FA
+  and LIQ its scores at once, as a start-up does, where FA lacked 20 of its 37 years and LIQ waited
+  for the evening's job. See [step 79](steps/step-79-seventh-version-done.md).
 
 ## AUDT · Audit log (no mockup): done
 

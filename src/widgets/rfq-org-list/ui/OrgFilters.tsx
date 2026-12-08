@@ -25,12 +25,13 @@ export function OrgFilters({ criteria, onChange, onMineChange }: OrgFiltersProps
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-2 py-1.5">
       <Field label={t('rfqOrg.filters.period')} inline>
-        <span className="flex items-center gap-1">
+        {/* Each date keeps its width; on a phone the second goes below the first (ROADMAP step 79). */}
+        <span className="flex flex-wrap items-center gap-1">
           <DateInput
             aria-label={t('rfqOrg.filters.from')}
             value={criteria.from}
             onChange={(from) => from && set({ from })}
-            className="w-28"
+            className="w-28 shrink-0"
           />
           <span aria-hidden className="text-secondary">
             →
@@ -39,7 +40,7 @@ export function OrgFilters({ criteria, onChange, onMineChange }: OrgFiltersProps
             aria-label={t('rfqOrg.filters.to')}
             value={criteria.to}
             onChange={(to) => to && set({ to })}
-            className="w-28"
+            className="w-28 shrink-0"
           />
         </span>
       </Field>

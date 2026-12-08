@@ -313,3 +313,146 @@ test('CAL from the keyboard: a type and the view toggled, an event picked and op
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\/auc\?country=CM$/)
 })
+
+// The seventh version's keyboard walks (ROADMAP step 79): FA, LIQ, BT and RFQ ORG.
+
+test("FA from the keyboard: the statement's tabs, the published figures, the ◆ details", async ({
+  page,
+}) => {
+  await page.goto('/mkt')
+  await expect(page.getByRole('heading', { name: 'Indices' })).toBeVisible()
+  await page.keyboard.press('Control+K')
+  await page.keyboard.type('SEMC FA')
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/\/securities\/SEMC\/fa$/)
+
+  const statements = panel(page, 'Financial statements')
+  const ratios = statements.getByRole('tab', { name: 'Ratios' })
+  await tabTo(page, ratios, 120)
+  await page.keyboard.press('Enter')
+  await expect(ratios).toHaveAttribute('aria-selected', 'true')
+  await expect(statements.getByRole('row', { name: /^ROE/ })).toContainText('25.9%')
+  const half = statements.getByRole('tab', { name: 'Half-yearly' })
+  await tabTo(page, half)
+  await page.keyboard.press('Enter')
+  await expect(statements.getByRole('columnheader', { name: 'H1 2025*' })).toBeVisible()
+  const published = statements.getByRole('button', { name: 'Figures as published' })
+  await tabTo(page, published)
+  await page.keyboard.press('Space')
+  await expect(published).toHaveAttribute('aria-pressed', 'true')
+
+  // The ◆ details open in a dialog, which gives the focus back on Escape.
+  const details = panel(page, 'Data source').getByRole('button', { name: '2 (◆ details)' })
+  await tabTo(page, details, 120)
+  await page.keyboard.press('Enter')
+  const dialog = page.getByRole('dialog', { name: 'CMarket adjustments ◆' })
+  await expect(dialog).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
+  await expect(details).toBeFocused()
+})
+
+test('LIQ from the keyboard: a share shown in the calculator, its share of volume typed', async ({
+  page,
+}) => {
+  await page.goto('/mkt')
+  await expect(page.getByRole('heading', { name: 'Indices' })).toBeVisible()
+  await page.keyboard.press('Control+K')
+  await page.keyboard.type('LIQ')
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/\/liquidity$/)
+
+  const show = page.getByRole('button', { name: 'Show SEMC in the calculator and the chart' })
+  await tabTo(page, show, 120)
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/security=SEMC/)
+  await expect(page.getByRole('heading', { name: 'SEMC · Value traded per session' })).toBeVisible()
+
+  const exit = panel(page, 'Position exit calculator')
+  await expect(exit).toContainText('4,762 shares')
+  const sessions = async () =>
+    Number((await exit.getByText(/sessions? to exit fully/).textContent())!.replace(/\D/g, ''))
+  const atQuarter = await sessions()
+  await tabTo(page, exit.getByLabel('Max. share of volume'), 120)
+  await page.keyboard.press('ControlOrMeta+A')
+  await page.keyboard.type('50')
+  await page.keyboard.press('Tab')
+  await expect.poll(sessions).toBe(Math.ceil(atQuarter / 2))
+})
+
+test('BT from the keyboard: the strategy by the arrows, a weight typed, a backtest run and deleted', async ({
+  page,
+}) => {
+  test.setTimeout(150_000)
+  await page.goto('/mkt')
+  await expect(page.getByRole('heading', { name: 'Indices' })).toBeVisible()
+  await page.keyboard.press('Control+K')
+  await page.keyboard.type('BT')
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/\/backtest$/)
+
+  const settings = panel(page, 'Test settings')
+  await tabTo(page, settings.getByRole('radio', { name: 'Fixed allocation, rebalanced' }), 120)
+  await page.keyboard.press('ArrowDown')
+  await expect(settings.getByRole('radio', { name: 'Risk parity' })).toBeChecked()
+  await page.keyboard.press('ArrowUp')
+  await expect(settings.getByRole('radio', { name: 'Fixed allocation, rebalanced' })).toBeChecked()
+
+  // A weight past 100% in all stops the run; typed back, it runs.
+  const weight = settings.getByLabel('Weight of IWDA')
+  const kept = await weight.inputValue()
+  await tabTo(page, weight)
+  await page.keyboard.press('ControlOrMeta+A')
+  await page.keyboard.type('30')
+  await page.keyboard.press('Tab')
+  await expect(settings).toContainText('Total 105%')
+  const run = settings.getByRole('button', { name: 'Run backtest' })
+  await expect(run).toBeDisabled()
+  await tabTo(page, weight, 120)
+  await page.keyboard.press('ControlOrMeta+A')
+  await page.keyboard.type(kept)
+  await page.keyboard.press('Tab')
+  await expect(settings).toContainText('Total 100%')
+  await tabTo(page, run, 120)
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/\/backtest\?id=/)
+  const indicators = page.getByRole('region', { name: 'Backtest indicators' })
+  await expect(indicators.getByText(/^\d+(\.\d+)?%$/).first()).toBeVisible({ timeout: 120_000 })
+
+  // Deleted from the keyboard: the dialog's own button, reached by Tab.
+  await tabTo(page, settings.getByRole('button', { name: 'Delete this backtest' }), 160)
+  await page.keyboard.press('Enter')
+  const dialog = page.getByRole('dialog')
+  await tabTo(page, dialog.getByRole('button', { name: 'Delete this backtest' }), 10)
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/\/backtest$/)
+})
+
+test("RFQ ORG from the keyboard: the tab reached, the status filtered, a request's detail by the arrows", async ({
+  page,
+}) => {
+  await ownSession(page, 't.bekale@bank.example')
+  await page.goto('/rfq')
+  const tab = page
+    .getByRole('navigation', { name: 'RFQ screens' })
+    .getByRole('link', { name: /Company requests/ })
+  await tabTo(page, tab, 120)
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/\/rfq\/org/)
+
+  const list = panel(page, 'Bank C RFQ requests')
+  const status = list.getByRole('combobox', { name: 'Status' })
+  await tabTo(page, status, 120)
+  await status.selectOption('concluded')
+  await expect(page).toHaveURL(/status=concluded/)
+  // The arrows wait for the filtered list: the table before it would lose their row.
+  const rows = list.getByRole('rowgroup').nth(1).getByRole('row')
+  await expect(rows.first()).toContainText('Concluded')
+  await expect(rows.filter({ hasNotText: 'Concluded' })).toHaveCount(0)
+  await tabTo(page, list.locator('[tabindex="0"]').first(), 120)
+  await page.keyboard.press('ArrowDown')
+  await expect(list.locator('tr[aria-current="true"]')).toContainText('Concluded')
+  const detail = panel(page, /^Detail · RFQ-\d{6}-\d{4}$/)
+  await expect(detail).toContainText(/approved/)
+  await tabTo(page, detail.getByRole('button', { name: 'Agreements PDF' }), 120)
+})
