@@ -17,6 +17,7 @@ import {
   formatSigned,
   formatTime,
   formatWeekday,
+  formatXafPrice,
   toMarketDay,
   type Locale,
 } from '@/shared/lib/format'
@@ -44,6 +45,9 @@ export function useFormat() {
       percent: (value: number, decimals = 2, signed = true) =>
         formatPercent(value, locale, decimals, signed),
       compact: (value: number, decimals = 1) => formatCompact(value, locale, decimals),
+      /** "73,734 XAF ($121.40)", "73 734 XAF (121,40 $)" (ROADMAP decision 70). */
+      xafPrice: (xaf: number, amount: number | null, currency: string) =>
+        formatXafPrice(xaf, amount, currency, locale),
       // The CEMAC countries have the short names of the mockups ("Eq. Guinea"); others come from Intl.
       country: (code: string) =>
         isCemacCountry(code) ? t(`countries.${code}`) : formatCountry(code, locale),

@@ -144,7 +144,7 @@ in the order below, the screens it touched and the README's status are brought u
 | 70   | [Every Trader's menu, a plan for the accounts the Admin creates](roadmap/steps/step-70-trader-full-menu.md)          | Done   |
 | 71   | [RFQ: drafts and the two confirmation windows (screen 22c)](roadmap/steps/step-71-rfq-drafts-and-confirmations.md)   | Done   |
 | 72   | [RFQ ORG: the company's requests (screen 22c)](roadmap/steps/step-72-rfq-company-requests.md)                        | Done   |
-| 73   | [The ETFs' prices in XAF (screens 15, 19 and 5)](roadmap/steps/step-73-etf-prices-in-xaf.md)                         | To do  |
+| 73   | [The ETFs' prices in XAF (screens 15, 19 and 5)](roadmap/steps/step-73-etf-prices-in-xaf.md)                         | Done   |
 | 74   | [The first wave checked and brought to the pre-production site](roadmap/steps/step-74-first-wave-released.md)        | To do  |
 | 75   | [FA: a company's financial analysis (screen 36)](roadmap/steps/step-75-company-financial-analysis.md)                | To do  |
 | 76   | [FA: the bank model (screen 37)](roadmap/steps/step-76-bank-financial-analysis.md)                                   | To do  |

@@ -22,8 +22,9 @@ import { DownloadDataLink } from '@/features/download-data'
  * Screen 19, price history (the DES tab): the market price in amber over its filled area and the
  * NAV dotted in blue on one price axis, 1M to MAX (1Y by default, by week past three years); the
  * volume below; the price, the NAV and the premium or discount of the day under the cursor.
- * PRICE, NAV and VOLUME switch their line, one of the two prices kept. API
- * /etfs/{id}/history?with=nav.
+ * PRICE, NAV and VOLUME switch their line, one of the two prices kept; XAF shows the prices in
+ * francs, each session at its day's rate (ROADMAP decision 70). API
+ * /etfs/{id}/history?with=nav&in=XAF.
  */
 export function EtfPriceHistoryPanel({ etfId }: { etfId: string }) {
   const { t } = useTranslation()
@@ -32,14 +33,22 @@ export function EtfPriceHistoryPanel({ etfId }: { etfId: string }) {
   const etf = useEtf(etfId).data
   const [period, setPeriod] = useState<PricePeriod>('1Y')
   const [lines, setLines] = useState<PriceLines>({ price: true, nav: true, volume: true })
+  // The trading currency by default; XAF each session at its day's rate (ROADMAP decision 70).
+  const [inXaf, setInXaf] = useState(false)
+  const tradingCurrency = etf?.identification.currency
+  const showsXaf = inXaf && tradingCurrency !== undefined && tradingCurrency !== 'XAF'
   // MAX waits for the fund's inception; the other periods count back from today.
   const query =
     period === 'MAX' && !etf
       ? null
-      : historyQuery(period, today, etf?.inceptionDate ?? null, ['nav'])
+      : {
+          ...historyQuery(period, today, etf?.inceptionDate ?? null, ['nav']),
+          ...(showsXaf && { in: 'XAF' as const }),
+        }
   const history = useEtfHistory(etfId, query)
-  const currency = etf?.identification.currency
-  const decimals = 2
+  const currency = showsXaf ? 'XAF' : tradingCurrency
+  // The francs to the unit, as the screens round them.
+  const decimals = showsXaf ? 0 : 2
 
   const points = useMemo(() => pricePoints(history.data ?? [], lines), [history.data, lines])
   const premiums = useMemo(
@@ -66,7 +75,7 @@ export function EtfPriceHistoryPanel({ etfId }: { etfId: string }) {
       },
       secondary: lines.nav ? nav : undefined,
     }
-  }, [lines.price, lines.nav, t, format])
+  }, [lines.price, lines.nav, t, format, decimals])
 
   const summary = lineSummary(points)
   const label = summary
@@ -118,6 +127,16 @@ export function EtfPriceHistoryPanel({ etfId }: { etfId: string }) {
           {t('etfProfile.history.series.volume')}
         </PanelToggle>
       </div>
+      {tradingCurrency !== undefined && tradingCurrency !== 'XAF' && (
+        <>
+          <span aria-hidden>·</span>
+          <div role="group" aria-label={t('etfProfile.history.currencyLabel')}>
+            <PanelToggle active={inXaf} onChange={setInXaf}>
+              XAF
+            </PanelToggle>
+          </div>
+        </>
+      )}
     </>
   )
 

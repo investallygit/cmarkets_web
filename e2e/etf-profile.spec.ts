@@ -34,8 +34,9 @@ test('DES on IWDA shows the mockup’s header, history, performance, risk, holdi
   await expect(header).toContainText(
     'ETF · Equity · Global · BlackRock (iShares) · LSE · USD · UCITS · Accumulating',
   )
-  await expect(header).toContainText('$121.80')
-  await expect(figure(page, 'NAV')).toHaveText('$121.75')
+  // The live price in XAF, the dollars below it; the NAV the same way (ROADMAP decision 70).
+  await expect(header).toContainText(/[\d,]+\sXAF\s*\(\$121\.80\)/)
+  await expect(figure(page, 'NAV')).toHaveText(/^[\d,]+\sXAF \(\$121\.75\)$/)
   await expect(figure(page, 'Prem./disc.')).toHaveText('+0.04%')
   await expect(figure(page, 'TER')).toHaveText('0.20%')
   await expect(figure(page, 'AUM')).toHaveText('$98.4 bn')
@@ -59,6 +60,13 @@ test('DES on IWDA shows the mockup’s header, history, performance, risk, holdi
   )
   // The price cannot go too: one line stays.
   await expect(history.getByRole('button', { name: '[PRICE]' })).toBeDisabled()
+  // In francs, each session at its day's rate; back to dollars.
+  await history.getByRole('button', { name: 'XAF', exact: true }).click()
+  await expect(history.getByRole('figure')).toHaveAccessibleName(
+    /^Price from .* to .*: [\d,]+ to [\d,]+, .* \(XAF\)$/,
+  )
+  await history.getByRole('button', { name: '[XAF]' }).click()
+  await expect(history.getByRole('figure')).toHaveAccessibleName(/\(USD\)$/)
 
   const performance = panel(page, 'Performance')
   await expect(performance.getByRole('columnheader', { name: 'MSCI World index' })).toBeVisible()

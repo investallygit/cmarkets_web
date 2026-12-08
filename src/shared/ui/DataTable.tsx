@@ -239,11 +239,28 @@ export function DataTable<TRow extends RowData>({
   /** The rows as shown, sorting included. */
   const exportTable: TableExporter = (format) => {
     const exported = leafColumns.filter((column) => column.columnDef.meta?.exportable !== false)
-    const header = exported.map((column) =>
-      typeof column.columnDef.header === 'string' ? column.columnDef.header : column.id,
+    const header = exported.flatMap(
+      (column) =>
+        column.columnDef.meta?.exportParts?.map((part) => part.header) ?? [
+          typeof column.columnDef.header === 'string' ? column.columnDef.header : column.id,
+        ],
     )
-    const body = rows.map((row) => exported.map((column) => toCsvCell(row.getValue(column.id))))
-    if (footer?.values) body.push(exported.map((column) => footer.values?.[column.id] ?? ''))
+    const body = rows.map((row) =>
+      exported.flatMap(
+        (column) =>
+          column.columnDef.meta?.exportParts?.map((part) => part.value(row.original)) ?? [
+            toCsvCell(row.getValue(column.id)),
+          ],
+      ),
+    )
+    if (footer?.values)
+      body.push(
+        exported.flatMap((column) =>
+          (column.columnDef.meta?.exportParts ?? [null]).map(
+            (_, index) => (index === 0 ? footer.values?.[column.id] : undefined) ?? '',
+          ),
+        ),
+      )
     if (format === 'csv') return downloadCsv(exportName, [header, ...body])
     downloadXlsx(exportName, [header, ...body]).catch((error: unknown) => {
       toast.error(

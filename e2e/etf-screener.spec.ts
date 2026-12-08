@@ -36,11 +36,11 @@ test('ETFS lists the mockup’s ETFs under its criteria and shows IWDA’s five 
   const iwda = list.getByRole('row', { name: /IWDA/ })
   await expect(iwda.getByRole('img', { name: 'Domiciled in Ireland' })).toBeVisible()
   await expect(iwda).toContainText(
-    /iShares Core MSCI World\s*Equity · Global\s*BlackRock\s*LSE · USD\s*0\.20%\s*\$98\.4 bn\s*\+10\.40%\s*\+21\.80%/,
+    /iShares Core MSCI World\s*Equity · Global\s*BlackRock\s*LSE · USD\s*[\d,]+\sXAF \(\$121\.80\)\s*0\.20%\s*\$98\.4 bn\s*\+10\.40%\s*\+21\.80%/,
   )
   await expect(iwda).toContainText('11.9%')
   await expect(list.getByRole('row', { name: /XDWD/ })).toContainText(
-    /Xtrackers MSCI World\s*Equity · Global\s*DWS\s*Xetra · EUR\s*0\.19%\s*€9\.6 bn\s*\+9\.80%\s*\+20\.90%/,
+    /Xtrackers MSCI World\s*Equity · Global\s*DWS\s*Xetra · EUR\s*77,823\sXAF \(€118\.64\)\s*0\.19%\s*€9\.6 bn\s*\+9\.80%\s*\+20\.90%/,
   )
   await expect(list.getByRole('row', { name: /VUSA/ })).toContainText(/\+12\.10%\s*\+24\.60%/)
   await expect(list.getByRole('row', { name: /CW8/ })).toHaveCount(0)
@@ -58,7 +58,10 @@ test('ETFS lists the mockup’s ETFs under its criteria and shows IWDA’s five 
     /Physical \(sampled\)\s*Dividends\s*Accumulating \(Acc\)\s*Status\s*UCITS\s*Fund currency · hedging\s*USD · unhedged\s*Domicile\s*Ireland/,
   )
   const size = profile.getByRole('region', { name: 'C. Size and liquidity' })
-  await expect(size).toContainText(/\$98\.4 bn\s*Market price\s*\$121\.80\s*NAV\s*\$121\.75/)
+  // The price and the NAV in XAF at the rate of their session, the dollars in brackets (decision 70).
+  await expect(size).toContainText(
+    /\$98\.4 bn\s*Market price\s*[\d,]+\sXAF \(\$121\.80\)\s*NAV\s*[\d,]+\sXAF \(\$121\.75\)/,
+  )
   await expect(size).toContainText(
     /\+0\.04%\s*30-day avg volume\s*1\.4 M shares\s*Average bid-ask spread\s*0\.05% \(5 bp\)/,
   )
@@ -81,6 +84,15 @@ test('ETFS lists the mockup’s ETFs under its criteria and shows IWDA’s five 
   await expect(
     panel(page, /· VUSA$/).getByRole('region', { name: 'D. Costs and yield' }),
   ).toContainText(/12-month distribution yield\s*1\.\d{2}%\s*Distribution frequency\s*Quarterly/)
+
+  // Sorted on the francs, whatever the fund's currency: VUSA ($112.46) before EUNL (€104.92).
+  const priceHeader = list.getByRole('columnheader', { name: /Price in XAF/ })
+  await list.getByRole('button', { name: 'Price in XAF (currency)' }).click()
+  if ((await priceHeader.getAttribute('aria-sort')) !== 'ascending')
+    await list.getByRole('button', { name: 'Price in XAF (currency)' }).click()
+  await expect(priceHeader).toHaveAttribute('aria-sort', 'ascending')
+  await expect(list.getByRole('row').nth(1)).toContainText('VUSA')
+  await expect(list.getByRole('row').nth(2)).toContainText('EUNL')
 })
 
 test('the criteria narrow the ETFs, a screen is saved and loaded back, the results export', async ({

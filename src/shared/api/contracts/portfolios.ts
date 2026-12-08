@@ -204,6 +204,11 @@ export interface PositionDto {
   weightPct: number
   /** Modified duration of a bond at its last price, in years. */
   modifiedDuration: number | null
+  /**
+   * The francs a unit of the line's currency is worth today, which its price shows in XAF at
+   * (ROADMAP decision 70); null for a line in francs.
+   */
+  xafRate: number | null
 }
 
 /** GET /portfolios/{id}/positions: largest line first. */

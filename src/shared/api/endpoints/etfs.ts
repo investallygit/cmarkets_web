@@ -35,6 +35,8 @@ export interface EtfHistoryQuery {
   to?: IsoDate
   interval?: '1d' | '1w'
   with?: readonly EtfHistorySeries[]
+  /** XAF: the closes and the NAVs in francs, each session at its day's rate (decision 70). */
+  in?: 'XAF'
 }
 
 export const etfsApi = {
@@ -64,6 +66,7 @@ export const etfsApi = {
         to: query.to,
         interval: query.interval,
         with: query.with && query.with.length > 0 ? query.with.join(',') : undefined,
+        in: query.in,
       },
       signal,
     }),

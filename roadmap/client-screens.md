@@ -265,9 +265,10 @@ what is still to do. The Data admin's and the Admin's screens are in
   and a redemption repays at most the principal held (B57, decision 28); the tabs show their number
   (B15), the lines end their names in an ellipsis (B16), the outperformance keeps its unit (B24),
   the sectors read in French (B17); a portfolio unknown or no longer shared is said (B11).
-- **To do in step 73 (seventh version)**: a line priced in another currency shows its price in XAF,
-  the currency's amount in brackets (decision 70). "Backtest" opens BT in step 78, "My portfolio
-  liquidity" is LIQ's in step 77.
+- **Built in step 73 (seventh version)**: a line priced in another currency shows its live price
+  in XAF at today's rate, the currency's amount in brackets (decision 70). See
+  [step 73](steps/step-73-etf-prices-in-xaf.md).
+- **To do**: "Backtest" opens BT in step 78, "My portfolio liquidity" is LIQ's in step 77.
 
 ## PUB · Research library (screen 8): done
 
@@ -483,9 +484,10 @@ what is still to do. The Data admin's and the Admin's screens are in
   ([the spec author's answers](third-version.md#the-spec-authors-answers)).
 - **Fixed in step 50** ([step 50](steps/step-50-page-bug-sweep.md)): AUM sorts in francs whatever
   the currency (B64); the saved screens say when they could not be read (B63).
-- **To do in step 73 (seventh version)**: the redrawn mockup's "Price in XAF (currency)" column,
-  "73,734 XAF ($121.40)" at the ECB's rate of the price's day; block C's market price and NAV the
-  same way (decision 70).
+- **Built in step 73 (seventh version)**: the redrawn mockup's "Price in XAF (currency)" column,
+  "73,734 XAF ($121.40)" at the ECB's rate of the price's day, sorted on the francs and exported
+  as two columns; block C's market price and NAV the same way (decision 70). See
+  [step 73](steps/step-73-etf-prices-in-xaf.md).
 
 ## BP · Bond pricing (screen 16): done
 
@@ -546,9 +548,9 @@ what is still to do. The Data admin's and the Admin's screens are in
 - **After step 49's release**: on a phone HLD cut its names to their first letters; under 36rem
   its table scrolls sideways in its panel instead. See
   [step 49](steps/step-49-rfq-curve-feed.md#after-the-release).
-- **To do in step 73 (seventh version)**: the redrawn header, the price in XAF with the currency's
-  amount below it and the NAV the same way, AUM in the trading currency; the chart's XAF toggle
-  (decision 70).
+- **Built in step 73 (seventh version)**: the header's live price in XAF with the currency's
+  amount below it, the NAV the same way, AUM in the trading currency; the price chart's XAF toggle,
+  each session at its day's rate (decision 70). See [step 73](steps/step-73-etf-prices-in-xaf.md).
 
 ## DES on a bond · Bond profile (screen 20): done
 

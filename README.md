@@ -80,8 +80,8 @@ before upload.
 | 17 · Bond screener (BS)                                                   | Done; computed each evening, model prices, yield to worst      |
 | 16 · Bond pricing (BP), which YAS opens                                   | Done; a bond of the list or by hand, at the platform's yield   |
 | 20 · Bond profile (DES on a bond: DES, GP, BP, CF, RAT, DOC)              | Done; a year of daily figures, model prices drawn lighter      |
-| 15 · ETF screener (ETFS)                                                  | Done; figures computed each evening, saved screens, export     |
-| 19 · ETF profile (DES on an ETF)                                          | Done; history with NAV, holdings, allocation, PERF, DIST       |
+| 15 · ETF screener (ETFS)                                                  | Done; prices in XAF, figures each evening, saved screens       |
+| 19 · ETF profile (DES on an ETF)                                          | Done; prices in XAF, history with NAV, holdings, PERF, DIST    |
 | 14 · Subscription management (SUBS)                                       | Done; renewals charged, failures retried, plans prorated       |
 | Security descriptions on EQS (screen 3), written in CORR                  | Done; in French and English, EODHD's English standing in       |
 | Rate series, CEMAC sovereign yields file (IMP), stale points on YCRV      | Done; EODHD's yields each day, a replaced point confirmed      |

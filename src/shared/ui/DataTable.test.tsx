@@ -1,8 +1,9 @@
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
-import { DataTable } from './DataTable'
+import { downloadCsv } from '@/shared/lib/csv'
+import { DataTable, type TableExporter } from './DataTable'
 import { createDataColumnHelper } from './dataColumns'
 import { TableExportContext } from './tableExport'
 
@@ -22,6 +23,11 @@ const data: Quote[] = [
   { code: 'SIAT', last: 18500 },
 ]
 const getRowId = (row: Quote) => row.code
+
+vi.mock('@/shared/lib/csv', async (original) => ({
+  ...(await original<typeof import('@/shared/lib/csv')>()),
+  downloadCsv: vi.fn(),
+}))
 
 function bodyCodes(): string[] {
   const [, ...bodyRows] = screen.getAllByRole('row')
@@ -90,6 +96,49 @@ describe('DataTable', () => {
     render(<TableExportContext.Provider value={false}>{table}</TableExportContext.Provider>)
     await user.pointer({ keys: '[MouseRight]', target: screen.getByRole('cell', { name: 'SEMC' }) })
     expect(screen.queryByRole('menu')).not.toBeInTheDocument()
+  })
+
+  it('exports a column as the parts it names', async () => {
+    const user = userEvent.setup()
+    // ETFS's price: in XAF and in the trading currency, two columns (ROADMAP decision 70).
+    const parted = helper.columns([
+      helper.accessor('code', { header: 'Security' }),
+      helper.accessor('last', {
+        header: 'Price in XAF (currency)',
+        meta: {
+          exportParts: [
+            { header: 'Price (XAF)', value: (row) => (row as Quote).last },
+            { header: 'Price (USD)', value: (row) => (row as Quote).last / 600 },
+          ],
+        },
+      }),
+    ])
+    function Exported() {
+      const exportRef = useRef<TableExporter | null>(null)
+      return (
+        <>
+          <button type="button" onClick={() => exportRef.current?.('csv')}>
+            CSV
+          </button>
+          <DataTable
+            data={data.slice(0, 1)}
+            columns={parted}
+            getRowId={getRowId}
+            exportName="parts"
+            exportRef={exportRef}
+            footer={{ cells: {}, values: { code: 'Total', last: 52500 } }}
+          />
+        </>
+      )
+    }
+    render(<Exported />)
+
+    await user.click(screen.getByRole('button', { name: 'CSV' }))
+    expect(downloadCsv).toHaveBeenCalledWith('parts', [
+      ['Security', 'Price (XAF)', 'Price (USD)'],
+      ['SEMC', 52500, 87.5],
+      ['Total', 52500, ''],
+    ])
   })
 
   it('reports the clicked row', async () => {

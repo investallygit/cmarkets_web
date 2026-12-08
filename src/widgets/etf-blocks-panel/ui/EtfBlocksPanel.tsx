@@ -121,11 +121,11 @@ function Blocks({ data }: { data: EtfDto }) {
         />
         <Line
           label={t('etfScreener.lines.price')}
-          value={c.price === null ? DASH : labels.price(c.price, a.currency)}
+          value={c.price === null ? DASH : labels.xafPrice(c.priceXaf, c.price, a.currency)}
         />
         <Line
           label={t('etfScreener.lines.nav')}
-          value={c.nav === null ? DASH : labels.price(c.nav, a.currency)}
+          value={c.nav === null ? DASH : labels.xafPrice(c.navXaf, c.nav, a.currency)}
         />
         <Line
           label={t('etfScreener.lines.premium')}

@@ -122,6 +122,14 @@ export interface EtfScreenerRowDto {
   terPct: number
   /** Assets under management, in the trading currency. */
   aum: number | null
+  /** The calculation's price, in the trading currency, of the session `priceDate`. */
+  price: number
+  priceDate: IsoDate
+  /**
+   * That price in XAF at the rate of its session, rounded to the franc (ROADMAP decision 70); the
+   * price itself for a fund in francs; null without a rate.
+   */
+  priceXaf: number | null
   ytdPct: number | null
   oneYearPct: number | null
   /** Over one year, on the risk-free rate of the trading currency (spec section 14.3). */
@@ -194,6 +202,9 @@ export interface EtfSizeDto {
   aumDate: IsoDate | null
   price: number | null
   nav: number | null
+  /** The price and the NAV in XAF at the rate of the session, rounded to the franc (decision 70). */
+  priceXaf: number | null
+  navXaf: number | null
   /** (Price − NAV) / NAV × 100; null without a NAV that day. */
   premiumDiscountPct: number | null
   /** 30-day average daily volume, in shares and in value. */
@@ -224,6 +235,19 @@ export interface EtfDto {
   /** The benchmark index, e.g. "MSCI World". */
   benchmark: string | null
   inceptionDate: IsoDate | null
+  /**
+   * The francs a unit of the trading currency is worth today (the last rate published), for the
+   * header's live price in XAF; null for a fund in francs and without a rate.
+   */
+  xafRate: XafRateDto | null
+}
+
+/** The francs a unit of a currency was worth on a day (ROADMAP decision 70). */
+export interface XafRateDto {
+  /** 655.957 for the euro, 655.957 over the ECB's rate of the day for another currency. */
+  perUnit: number
+  /** The ECB's publication the rate comes from: on or before the price's day. */
+  date: IsoDate
 }
 
 /** A period of block E: the ETF's total return, its index's and the gap in points. */
