@@ -36,6 +36,7 @@
       "sharedBadge": "Shared"
     },
     "header": {
+      "backtest": "Backtest",
       "totalValue": "Total value",
       "dayChange": "Day chg.",
       "ytd": "YTD perf.",

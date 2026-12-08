@@ -25,6 +25,7 @@ export const IMPORT_TYPES: readonly ImportType[] = [
   'monetary-aggregates',
   'sovereign-ratings',
   'corporate-events',
+  'cemac-bond-index',
 ]
 
 /**

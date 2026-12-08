@@ -149,7 +149,7 @@ in the order below, the screens it touched and the README's status are brought u
 | 75   | [FA: a company's financial analysis (screen 36)](roadmap/steps/step-75-company-financial-analysis.md)                | Done   |
 | 76   | [FA: the bank model (screen 37)](roadmap/steps/step-76-bank-financial-analysis.md)                                   | Done   |
 | 77   | [LIQ: the securities' liquidity (screen 38)](roadmap/steps/step-77-security-liquidity.md)                            | Done   |
-| 78   | [BT: backtesting (screen 39)](roadmap/steps/step-78-backtesting.md)                                                  | To do  |
+| 78   | [BT: backtesting (screen 39)](roadmap/steps/step-78-backtesting.md)                                                  | Done   |
 | 79   | [Seventh version done: README, accessibility, every flow](roadmap/steps/step-79-seventh-version-done.md)             | To do  |
 
 Steps 41 to 48 run in three lanes at once, each with its own steps: see [Lanes](roadmap/lanes.md),

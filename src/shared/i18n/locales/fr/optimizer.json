@@ -212,6 +212,7 @@
       "metExactly": "{{constraint}} : atteint exactement"
     },
     "result": {
+      "backtest": "Backtester cette allocation",
       "empty": "Pas encore de résultat : paramétrez l'optimisation, puis appuyez sur OPTIMISER.",
       "toSetup": "Ouvrir le paramétrage",
       "summary": "Objectif : {{objective}} · {{count}} titres · {{constraints}} contraintes · calculé en {{seconds}} s",

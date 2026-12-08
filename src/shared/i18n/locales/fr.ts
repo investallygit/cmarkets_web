@@ -15,6 +15,7 @@ import home from './fr/home.json'
 import indices from './fr/indices.json'
 import downloads from './fr/downloads.json'
 import liquidity from './fr/liquidity.json'
+import backtest from './fr/backtest.json'
 import macro from './fr/macro.json'
 import messaging from './fr/messaging.json'
 import monitoring from './fr/monitoring.json'
@@ -51,6 +52,7 @@ const fr = {
   ...etfs,
   ...fa,
   ...liquidity,
+  ...backtest,
   ...macro,
   ...commodities,
   ...portfolio,

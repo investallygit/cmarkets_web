@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Outlet } from 'react-router'
 import { useAlertRealtimeSync } from '@/entities/alert'
 import { useAuctionRealtimeSync } from '@/entities/auction'
+import { useBacktestRealtimeSync } from '@/entities/backtest'
 import { useBeacRealtimeSync } from '@/entities/beac'
 import { useCalendarRealtimeSync } from '@/entities/calendar-event'
 import { useDebtRealtimeSync } from '@/entities/debt'
@@ -62,6 +63,7 @@ export function AppShell() {
   useEtfRealtimeSync()
   useDataImportRealtimeSync()
   useExportRealtimeSync()
+  useBacktestRealtimeSync()
   // The second hub, of the messaging, for the users who write to others.
   useChatRealtimeSync(me.data ? mayWriteMessages(me.data) : false, me.data?.id)
   useRfqRealtimeSync(me.data ? holdsRfqKey(me.data) : false)

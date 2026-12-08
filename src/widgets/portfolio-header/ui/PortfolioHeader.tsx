@@ -1,5 +1,5 @@
 import { clsx } from 'clsx'
-import { ChartScatter, ChevronDown, Plus, Settings, Trash2 } from 'lucide-react'
+import { ChartScatter, ChevronDown, FlaskConical, Plus, Settings, Trash2 } from 'lucide-react'
 import { useCallback, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -21,7 +21,7 @@ import {
 } from '@/features/manage-portfolios'
 import type { PortfolioSummaryDto } from '@/shared/api/contracts'
 import { useFormat } from '@/shared/i18n'
-import { optimizerPath } from '@/shared/routes/paths'
+import { backtestPath, optimizerPath } from '@/shared/routes/paths'
 import { ButtonLink } from '@/shared/ui/form/Button'
 import { useMarketDay } from '@/shared/lib/useMarketDay'
 import { useSymbolSubscription } from '@/shared/realtime'
@@ -83,6 +83,8 @@ export function PortfolioHeader({ portfolios, portfolioId, onSelect }: Portfolio
 
   // OPT on the portfolio's lines, compared with it (spec screen 28: "Optimise" button on screen 5).
   const canOptimize = useHasPermission('portfolios:optimize')
+  // BT on the portfolio's lines (screen 39: "from a portfolio"), for who runs portfolios.
+  const canBacktest = useHasPermission('portfolios:write')
   const figures: Figure[] = [
     {
       label: t('portfolio.header.totalValue'),
@@ -153,6 +155,16 @@ export function PortfolioHeader({ portfolios, portfolioId, onSelect }: Portfolio
           icon={ChartScatter}
         >
           {t('opt.optimiseFrom')}
+        </ButtonLink>
+      )}
+      {current && canBacktest && (
+        <ButtonLink
+          to={backtestPath({ portfolio: current.id })}
+          variant="outline"
+          size="sm"
+          icon={FlaskConical}
+        >
+          {t('portfolio.header.backtest')}
         </ButtonLink>
       )}
     </section>

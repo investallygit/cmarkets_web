@@ -1,4 +1,4 @@
-import { RefreshCw } from 'lucide-react'
+import { FlaskConical, RefreshCw } from 'lucide-react'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router'
@@ -13,9 +13,10 @@ import {
   useOptimizerTexts,
   useSaveScenario,
 } from '@/entities/optimizer'
+import { useHasPermission } from '@/entities/session'
 import { useFormat } from '@/shared/i18n'
-import { routes } from '@/shared/routes/paths'
-import { Button } from '@/shared/ui/form/Button'
+import { backtestPath, routes } from '@/shared/routes/paths'
+import { Button, ButtonLink } from '@/shared/ui/form/Button'
 import { toast } from '@/shared/ui/toast'
 import {
   AllocationPanel,
@@ -25,6 +26,7 @@ import {
   IndicatorTiles,
   NextStepsPanel,
 } from '@/widgets/opt-result-panels'
+import { CURRENT_OPT_RESULT } from '@/widgets/backtest-panels'
 import { OPT_RESULT_LAYOUT } from '../config/layout'
 import { useOptimizerSource } from '../model/useOptimizerSource'
 import { OptimisationTabs } from './OptimisationTabs'
@@ -47,6 +49,8 @@ export function OptimisationResultPage() {
   const stale = useOptimizer(isResultStale)
   const point = useFrontierPoint()
   const recompute = useSaveScenario()
+  // BT on the allocation (screen 39: "from an optimisation result"), for who runs portfolios.
+  const canBacktest = useHasPermission('portfolios:write')
   // A saved scenario's result keeps its id in the address: a reload opens it again (B60).
   const [params, setParams] = useSearchParams()
   const savedId = scenario && resultSaved ? scenario.id : null
@@ -112,6 +116,16 @@ export function OptimisationResultPage() {
           <p className="font-sans text-data text-secondary">
             {t('opt.result.dataOf', { date: format.isoDate(result.dataDate) })}
           </p>
+          {canBacktest && (
+            <ButtonLink
+              to={backtestPath({ scenario: savedId ?? CURRENT_OPT_RESULT })}
+              variant="info"
+              size="sm"
+              icon={FlaskConical}
+            >
+              {t('opt.result.backtest')}
+            </ButtonLink>
+          )}
           {scenario && resultSaved && (
             <Button
               variant="link"

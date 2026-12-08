@@ -176,6 +176,9 @@ const BeacPage = lazyPage(() =>
 const LiquidityPage = lazyPage(() =>
   import('@/pages/security-liquidity').then((module) => ({ default: module.LiquidityPage })),
 )
+const BacktestPage = lazyPage(() =>
+  import('@/pages/backtesting').then((module) => ({ default: module.BacktestPage })),
+)
 const DebtPage = lazyPage(() =>
   import('@/pages/sovereign-debt').then((module) => ({ default: module.DebtPage })),
 )
@@ -238,6 +241,7 @@ const PAGES: Record<ScreenTextKey, Page> = {
   BEAC: BeacPage,
   DEBT: DebtPage,
   LIQ: LiquidityPage,
+  BT: BacktestPage,
   APE: PublicOffersPage,
   AUDT: AuditLogPage,
 }

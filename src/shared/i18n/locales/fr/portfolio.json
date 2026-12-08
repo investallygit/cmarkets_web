@@ -36,6 +36,7 @@
       "sharedBadge": "Partagé"
     },
     "header": {
+      "backtest": "Backtester",
       "totalValue": "Valeur totale",
       "dayChange": "Var. jour",
       "ytd": "Perf. depuis le 1er janv.",

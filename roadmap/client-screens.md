@@ -275,7 +275,9 @@ what is still to do. The Data admin's and the Admin's screens are in
   in XAF at today's rate, the currency's amount in brackets (decision 70). See
   [step 73](steps/step-73-etf-prices-in-xaf.md).
 - **Built in step 77**: LIQ's "My portfolio liquidity" reads a portfolio's holdings (decision
-  74). **To do**: "Backtest" opens BT in step 78.
+  74).
+- **Built in step 78**: "Backtest" opens BT with the portfolio's lines (decision 75). See
+  [step 78](steps/step-78-backtesting.md).
 
 ## PUB · Research library (screen 8): done
 
@@ -741,7 +743,8 @@ what is still to do. The Data admin's and the Admin's screens are in
   once (B59); OPT RES keeps its saved scenario in its address (B60); an unknown list or id is said
   (B61), a capital that buys nothing too (B62). The demo's prices move independently, their
   correlations near zero (B12, left as is).
-- **To do in step 78 (seventh version)**: OPT RES opens BT with its allocation (decision 75).
+- **Built in step 78 (seventh version)**: OPT RES's "Backtest this allocation" opens BT with it;
+  BT's settings import a saved scenario (decision 75). See [step 78](steps/step-78-backtesting.md).
 
 ## DES on an index · Index profile (screen 31): done
 
@@ -826,8 +829,12 @@ what is still to do. The Data admin's and the Admin's screens are in
   the fixing. The LIQ tab of a share's and a bond's profile (`SEMC LIQ`) (decision 74). See
   [step 77](steps/step-77-security-liquidity.md).
 
-## BT · Backtesting (screen 39): to do
+## BT · Backtesting (screen 39): done
 
-- **To do in step 78 (seventh version)**: an allocation of ETFs and CEMAC securities tested on
-  history by section 14.9, five strategies, in XAF, run as a job; from PORT, OPT RES and the code
-  `BT` (decision 75). See [step 78](steps/step-78-backtesting.md).
+- **Built in step 78 (seventh version)**: `BT` under PORT: an allocation of ETFs, BVMAC shares
+  and CMarket indices (OTA CEMAC among them) tested month by month on history by section 14.9,
+  five strategies, in XAF by default, run as a job, `BacktestCompleted` refreshing the screen; the
+  indicators against the benchmark, the value and its drawdown, the annual returns, the
+  contribution by holding, the realism checks; the user's backtests kept within the account type's
+  number of portfolios; from PORT and OPT RES with their allocation (decision 75). See
+  [step 78](steps/step-78-backtesting.md).
