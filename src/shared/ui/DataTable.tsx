@@ -448,7 +448,10 @@ export function DataTable<TRow extends RowData>({
               {group.headers.map((header) => {
                 const align = header.column.columnDef.meta?.align
                 const sorted = header.column.getIsSorted()
-                const sortable = !header.isPlaceholder && header.column.getCanSort()
+                // An empty table has nothing to sort: its headers shorten as plain text, where
+                // the 24 px sort buttons of twelve columns would pass a phone's width (FS, SVT).
+                const sortable =
+                  rows.length > 0 && !header.isPlaceholder && header.column.getCanSort()
                 return (
                   <th
                     key={header.id}
