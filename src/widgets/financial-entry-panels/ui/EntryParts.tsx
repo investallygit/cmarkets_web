@@ -39,98 +39,101 @@ export function LineGrid({
   const format = useFormat()
   return (
     <>
-      {STATEMENTS.map((statement) => (
-        <table key={statement} className="mb-3 w-full font-sans text-data">
-          <caption className="py-1 text-left font-semibold uppercase text-accent-amber">
-            {t(`fa.tabs.${statement}`)}
-          </caption>
-          <thead className="text-secondary">
-            <tr>
-              <th scope="col" className="text-left font-normal">
-                {t('fa.lineItem')}
-              </th>
-              <th scope="col" className="w-32 text-right font-normal">
-                {t('finEntry.entry.value')}
-              </th>
-              <th scope="col" className="w-16 text-right font-normal">
-                {t('finEntry.entry.page')}
-              </th>
-              <th scope="col" className="w-32 text-right font-normal">
-                {t('finEntry.entry.priorYear')}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {template
-              .filter((line) => line.statement === statement)
-              .map((line) => {
-                const name = t(`fa.lines.${line.code}`, { currency })
-                const draft = lines[line.code] ?? { value: null, page: null, prior: null }
-                if (line.computed || !editable) {
-                  const value = line.computed ? (figures[line.code] ?? null) : draft.value
+      {/* A bank's template has no cash flow statement: only the statements it has. */}
+      {STATEMENTS.filter((statement) => template.some((line) => line.statement === statement)).map(
+        (statement) => (
+          <table key={statement} className="mb-3 w-full font-sans text-data">
+            <caption className="py-1 text-left font-semibold uppercase text-accent-amber">
+              {t(`fa.tabs.${statement}`)}
+            </caption>
+            <thead className="text-secondary">
+              <tr>
+                <th scope="col" className="text-left font-normal">
+                  {t('fa.lineItem')}
+                </th>
+                <th scope="col" className="w-32 text-right font-normal">
+                  {t('finEntry.entry.value')}
+                </th>
+                <th scope="col" className="w-16 text-right font-normal">
+                  {t('finEntry.entry.page')}
+                </th>
+                <th scope="col" className="w-32 text-right font-normal">
+                  {t('finEntry.entry.priorYear')}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {template
+                .filter((line) => line.statement === statement)
+                .map((line) => {
+                  const name = t(`fa.lines.${line.code}`, { currency })
+                  const draft = lines[line.code] ?? { value: null, page: null, prior: null }
+                  if (line.computed || !editable) {
+                    const value = line.computed ? (figures[line.code] ?? null) : draft.value
+                    return (
+                      <tr
+                        key={line.code}
+                        className={clsx(
+                          'border-b border-border/40',
+                          line.emphasis && 'text-accent-amber',
+                        )}
+                      >
+                        <th scope="row" className="py-1 text-left font-normal">
+                          {name}
+                          {line.computed && (
+                            <span className="ml-1 text-secondary">
+                              ({t('finEntry.entry.computed')})
+                            </span>
+                          )}
+                        </th>
+                        <td className="text-right font-mono">
+                          {formatFigure(value, line.unit, format)}
+                        </td>
+                        <td className="text-right font-mono text-secondary">
+                          {line.computed ? '' : (draft.page ?? '—')}
+                        </td>
+                        <td className="text-right font-mono text-secondary">
+                          {line.computed ? '' : formatFigure(draft.prior, line.unit, format)}
+                        </td>
+                      </tr>
+                    )
+                  }
                   return (
-                    <tr
-                      key={line.code}
-                      className={clsx(
-                        'border-b border-border/40',
-                        line.emphasis && 'text-accent-amber',
-                      )}
-                    >
+                    <tr key={line.code} className="border-b border-border/40">
                       <th scope="row" className="py-1 text-left font-normal">
                         {name}
-                        {line.computed && (
-                          <span className="ml-1 text-secondary">
-                            ({t('finEntry.entry.computed')})
-                          </span>
-                        )}
                       </th>
-                      <td className="text-right font-mono">
-                        {formatFigure(value, line.unit, format)}
+                      <td>
+                        <NumberInput
+                          aria-label={`${name}: ${t('finEntry.entry.value')}`}
+                          value={draft.value}
+                          decimals={line.unit === 'amount' || line.unit === 'count' ? 0 : 2}
+                          onChange={(value) => onChange(line.code, { ...draft, value })}
+                        />
                       </td>
-                      <td className="text-right font-mono text-secondary">
-                        {line.computed ? '' : (draft.page ?? '—')}
+                      <td>
+                        <NumberInput
+                          aria-label={`${name}: ${t('finEntry.entry.page')}`}
+                          value={draft.page}
+                          decimals={0}
+                          onChange={(page) => onChange(line.code, { ...draft, page })}
+                        />
                       </td>
-                      <td className="text-right font-mono text-secondary">
-                        {line.computed ? '' : formatFigure(draft.prior, line.unit, format)}
+                      <td>
+                        <NumberInput
+                          aria-label={`${name}: ${t('finEntry.entry.priorYear')}`}
+                          value={draft.prior}
+                          decimals={line.unit === 'amount' || line.unit === 'count' ? 0 : 2}
+                          onChange={(prior) => onChange(line.code, { ...draft, prior })}
+                        />
                       </td>
                     </tr>
                   )
-                }
-                return (
-                  <tr key={line.code} className="border-b border-border/40">
-                    <th scope="row" className="py-1 text-left font-normal">
-                      {name}
-                    </th>
-                    <td>
-                      <NumberInput
-                        aria-label={`${name}: ${t('finEntry.entry.value')}`}
-                        value={draft.value}
-                        decimals={line.unit === 'amount' || line.unit === 'count' ? 0 : 2}
-                        onChange={(value) => onChange(line.code, { ...draft, value })}
-                      />
-                    </td>
-                    <td>
-                      <NumberInput
-                        aria-label={`${name}: ${t('finEntry.entry.page')}`}
-                        value={draft.page}
-                        decimals={0}
-                        onChange={(page) => onChange(line.code, { ...draft, page })}
-                      />
-                    </td>
-                    <td>
-                      <NumberInput
-                        aria-label={`${name}: ${t('finEntry.entry.priorYear')}`}
-                        value={draft.prior}
-                        decimals={line.unit === 'amount' || line.unit === 'count' ? 0 : 2}
-                        onChange={(prior) => onChange(line.code, { ...draft, prior })}
-                      />
-                    </td>
-                  </tr>
-                )
-              })}
-          </tbody>
-        </table>
-      ))}
+                })}
+            </tbody>
+          </table>
+        ),
+      )}
     </>
   )
 }

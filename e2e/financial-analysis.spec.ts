@@ -4,17 +4,18 @@ import { expect, test } from './people.js'
 
 // FA of a company (seventh version, screen 36; ROADMAP step 75): SEMC's audited statements as the
 // mockup draws them, then a correction of its 2025 accounts entered as a CSV by A. Mbarga,
-// approved by J. Ekane and read on SEMC FA.
+// approved by J. Ekane and read on SEMC FA. FA of a bank (screen 37; step 76): BANGE in the bank
+// model, its ratios against the COBAC thresholds, the listed banks; its prudential ratios entered
+// on IMP FIN.
 
 const MBARGA = 'a.mbarga@cmarket.example'
 const EKANE = 'j.ekane@cmarket.example'
 
 /** A figure of the header: its label's term and its value. */
-const figure = (page: Page, label: string) =>
-  page
-    .getByRole('region', { name: 'Société des Eaux Minérales du Cameroun' })
-    .getByText(label, { exact: true })
-    .locator('..')
+const figure = (page: Page, label: string, name = 'Société des Eaux Minérales du Cameroun') =>
+  page.getByRole('region', { name }).getByText(label, { exact: true }).locator('..')
+
+const BANGE = 'Banque Nationale de Guinée Équatoriale'
 
 test('SEMC FA shows the mockup: header, statements with ◆, key ratios, cash flow and source', async ({
   page,
@@ -133,4 +134,69 @@ test('A Data admin enters a correction as a CSV, another approves it, SEMC FA re
   await source.getByText('Versions').click()
   await expect(source).toContainText('2025 v2 · Published')
   await expect(source).toContainText('2025 v1 · Superseded')
+})
+
+test('BANGE FA reads the bank model: header, statements, bank ratios, build-up, balance, banks', async ({
+  page,
+}) => {
+  test.setTimeout(60_000)
+  await page.goto('/securities/BANGE/fa')
+  // Section 14.7's BANGE case at 26,750: P/E 9.7, price / book 0.85; the mockup's header.
+  await expect(figure(page, 'P/E (2025)', BANGE)).toContainText('9.7x')
+  await expect(figure(page, 'Price / book', BANGE)).toContainText('0.85x')
+  await expect(figure(page, 'Capital ratio', BANGE)).toContainText('15.4%')
+  await expect(figure(page, 'Cost / income', BANGE)).toContainText('55.9%')
+  await expect(page.getByRole('region', { name: BANGE })).toContainText('COBAC chart of accounts')
+
+  const statements = panel(page, 'Financial statements — bank model')
+  await expect(statements.getByRole('row', { name: /^Net banking income/ })).toContainText(
+    /52,400\s*\+6\.5%/,
+  )
+  // A charge's change is its size's, as the mockup prints it.
+  await expect(statements.getByRole('row', { name: /^Interest expense/ })).toContainText('+7.4%')
+  await statements.getByRole('tab', { name: 'Prudential ratios' }).click()
+  await expect(statements.getByRole('row', { name: /^Capital adequacy ratio/ })).toContainText(
+    '15.4%',
+  )
+  await statements.getByRole('tab', { name: 'Loan quality' }).click()
+  await expect(
+    statements.getByRole('row', { name: /^Cost of risk \/ average loans/ }),
+  ).toContainText('1.33%')
+
+  const ratios = panel(page, 'Bank ratios')
+  await expect(ratios).toContainText(/Cost \/ income ratio\s*55\.9%/)
+  await expect(ratios).toContainText(/Loans \/ deposits\s*66\.7%/)
+  await expect(ratios).toContainText(/Capital adequacy ratio\s*15\.4%\s*≥ 10\.5%/)
+  await expect(ratios).toContainText('COBAC thresholds shown for guidance only')
+  await expect(
+    panel(page, '2025 earnings build-up').getByRole('img', { name: /NBI 52\.4, Opex -29\.3/ }),
+  ).toBeVisible()
+  const balance = panel(page, 'Balance sheet summary 31/12/2025')
+  await expect(balance).toContainText(/Total assets\s*1,012,000/)
+  await expect(balance).toContainText('Government securities: 19% of assets (sovereign exposure).')
+  const banks = panel(page, 'Listed banks comparison')
+  await expect(banks.getByRole('row', { name: /^BANGE/ })).toContainText(
+    /55\.9\s*11\.8\s*15\.4\s*8\.7/,
+  )
+  await expect(banks.getByRole('row', { name: /^REGIONALE/ })).toContainText('61.2')
+  await expect(banks.getByRole('row', { name: /^CEMAC median/ })).toBeVisible()
+})
+
+test("A Data admin enters a bank's prudential ratios on IMP FIN, BANGE FA reads them @fresh-db", async ({
+  page,
+  person,
+}) => {
+  test.setTimeout(60_000)
+  const mbarga = await person(MBARGA)
+  await mbarga.goto('/imp/financials')
+  const prudential = panel(mbarga, 'Prudential ratios (BANK_PRUDENTIAL)')
+  // The 2025 disclosure as entered, restated: capital 15.6%.
+  await prudential.getByRole('button', { name: /^BANGE 2025/ }).click()
+  await prudential.getByLabel('Capital adequacy ratio (%)').fill('15.6')
+  await prudential.getByLabel('Source').fill('2025 annual report, p. 46 (restated)')
+  await prudential.getByRole('button', { name: 'Save the ratios' }).click()
+  await expect(mbarga.getByText('BANGE 2025: prudential ratios saved.')).toBeVisible()
+
+  await page.goto('/securities/BANGE/fa')
+  await expect(figure(page, 'Capital ratio', BANGE)).toContainText('15.6%')
 })

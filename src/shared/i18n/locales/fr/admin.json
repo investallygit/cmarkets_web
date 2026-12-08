@@ -296,6 +296,9 @@
     "sovereignRatingsHint": "Les notations des États de la CEMAC par S&P, Moody's et Fitch, chargées par SOVEREIGN_RATINGS. Désactivé tant que les licences des agences ne sont pas confirmées (spec section 9, écran 35).",
     "internationalEvents": "Afficher les événements internationaux d'EODHD sur CAL",
     "internationalEventsHint": "Les événements économiques des États-Unis, de la zone euro, de la Chine et des partenaires de la CEMAC, chargés chaque matin depuis EODHD. Désactivé tant que la licence et le forfait de la clé ne sont pas vérifiés (spec section 9, écran 32).",
+    "cobacCapital": "Seuil COBAC de fonds propres",
+    "cobacLiquidity": "Seuil COBAC de liquidité à un mois",
+    "cobacHint": "FA montre le ratio de solvabilité et le ratio de liquidité à un mois d'une banque face à ces minimums, à titre indicatif jusqu'à confirmation par l'auteur de la spécification (spec section 9, écran 37).",
     "days": "jours",
     "countryCurve": "Courbe souveraine {{country}}",
     "otherCurrencies": "EUR et USD : les courbes d'État d'EODHD, n.d. tant que leurs codes ne sont pas confirmés.",
@@ -309,7 +312,9 @@
       "maxPrice": "Au-dessus du prix minimum.",
       "commission": "De 0 à 50 %.",
       "riskFreeRate": "De 0 à 30 %.",
-      "curveStaleDays": "De 1 à 3 650 jours."
+      "curveStaleDays": "De 1 à 3 650 jours.",
+      "cobacCapital": "Au-dessus de 0 et jusqu'à 50 %.",
+      "cobacLiquidity": "Au-dessus de 0 et jusqu'à 500 %."
     }
   },
   "directorySettings": {
@@ -473,6 +478,7 @@
       "rfq-case-neutralize": "Cas de complétion RFQ neutralisé",
       "rfq-dispute-reject": "Contestation de complétion RFQ rejetée",
       "audit-report-upload": "Rapport audité chargé",
+      "bank-prudential-save": "Ratios prudentiels saisis",
       "statements-publish": "Comptes publiés",
       "statements-return": "Comptes renvoyés"
     },
@@ -533,6 +539,8 @@
       "sharedAddressAccounts": "Comptes sur une adresse",
       "xafReferenceCurve": "Courbe de référence XAF",
       "curveStaleDays": "Point de courbe ancien après (jours)",
+      "cobacCapitalMinPct": "Seuil COBAC de fonds propres (%)",
+      "cobacLiquidityMinPct": "Seuil COBAC de liquidité (%)",
       "plan": "Formule",
       "billingCycle": "Périodicité",
       "periodEnd": "Échéance",

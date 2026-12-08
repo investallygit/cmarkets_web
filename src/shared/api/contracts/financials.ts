@@ -1,7 +1,8 @@
 import type { CurrencyCode, IsoDate, IsoDateTime } from './common'
 
-// Screen 36 (FA, seventh version; ROADMAP decision 72) and the Data admin's AUDITED_REPORT and
-// FIN_STATEMENTS. Amounts in millions of the accounts' currency, EPS and DPS in currency units.
+// Screens 36 and 37 (FA of a company and of a bank, seventh version; ROADMAP decisions 72 and 73)
+// and the Data admin's AUDITED_REPORT, FIN_STATEMENTS and BANK_PRUDENTIAL. Amounts in millions of
+// the accounts' currency, EPS and DPS in currency units.
 
 export type FinancialStatement = 'income' | 'balance' | 'cashflow'
 
@@ -12,6 +13,8 @@ export type FinancialStatement = 'income' | 'balance' | 'cashflow'
 export type FinancialLineUnit = 'amount' | 'perShare' | 'percent' | 'count' | 'multiple' | 'days'
 
 export type StatementPeriod = 'annual' | 'halfYear'
+/** The template an issuer's accounts follow: a bank's (COBAC) for the Bank sector. */
+export type StatementModel = 'company' | 'bank'
 export type AuditStatus = 'audited' | 'unaudited'
 export type StatementState = 'draft' | 'submitted' | 'published' | 'superseded'
 export type AuditOpinion = 'unqualified' | 'qualified' | 'adverse' | 'disclaimer'
@@ -62,7 +65,47 @@ export const TEMPLATE_LINES = {
   ],
 } as const satisfies Record<FinancialStatement, readonly string[]>
 
-export type TemplateLineCode = (typeof TEMPLATE_LINES)[FinancialStatement][number]
+/** The bank template's lines (COBAC, screen 37), in the statements' order. */
+export const BANK_TEMPLATE_LINES = {
+  income: [
+    'interestIncome',
+    'interestExpense',
+    'netInterestIncome',
+    'netFees',
+    'otherNetIncome',
+    'nbi',
+    'operatingExpenses',
+    'grossOperatingIncome',
+    'costOfRisk',
+    'incomeTax',
+    'netIncome',
+    'eps',
+    'dps',
+    'payout',
+  ],
+  balance: [
+    'cashAndCentralBank',
+    'interbankLoans',
+    'governmentSecurities',
+    'grossLoans',
+    'loanProvisions',
+    'netLoans',
+    'otherAssets',
+    'totalAssets',
+    'interbankBorrowings',
+    'customerDeposits',
+    'otherLiabilities',
+    'capitalAndReserves',
+    'netIncomeForYear',
+    'equity',
+    'totalLiabilities',
+    'shares',
+  ],
+} as const
+
+export type TemplateLineCode =
+  | (typeof TEMPLATE_LINES)[FinancialStatement][number]
+  | (typeof BANK_TEMPLATE_LINES)['income' | 'balance'][number]
 
 /** Section 14.7's ratios as the statements' Ratios tab lists them. */
 export const RATIO_ROWS = [
@@ -82,9 +125,31 @@ export const RATIO_ROWS = [
 
 export type RatioRowCode = (typeof RATIO_ROWS)[number]
 
+/** Section 14.7's bank ratios (screen 37), as the bank model's Ratios list them. */
+export const BANK_RATIO_ROWS = [
+  'costToIncomePct',
+  'roePct',
+  'roaPct',
+  'netInterestIncomeToNbiPct',
+  'nplRatioPct',
+  'coveragePct',
+  'costOfRiskPct',
+  'capitalAdequacyPct',
+  'liquidityPct',
+  'loansToDepositsPct',
+] as const
+
+export type BankRatioRowCode = (typeof BANK_RATIO_ROWS)[number]
+
+/** The rows of the bank's Prudential ratios and Loan quality tabs that are not template lines. */
+export type BankRowCode =
+  BankRatioRowCode | 'regulatoryCapital' | 'riskWeightedAssets' | 'nonPerformingLoans'
+
 /** GET /securities/{id}/summary: the FA header at the last fixing price. */
 export interface SecuritySummaryDto {
   securityId: string
+  /** The template of the issuer's accounts: FA shows the bank's panels for a bank. */
+  model: StatementModel
   price: number | null
   priceDate: IsoDate | null
   /** The latest year of annual accounts published. */
@@ -96,6 +161,10 @@ export interface SecuritySummaryDto {
   yieldPct: number | null
   roePct: number | null
   netDebtToEbitda: number | null
+  /** A bank's, as its prudential disclosure published it. */
+  capitalAdequacyPct: number | null
+  /** A bank's cost / income ratio. */
+  costToIncomePct: number | null
 }
 
 /** A column of the statements: a year or a half-year, its audit, the version shown. */
@@ -119,7 +188,7 @@ export interface FinancialAdjustmentDto {
 }
 
 export interface FinancialRowDto {
-  code: TemplateLineCode | RatioRowCode
+  code: TemplateLineCode | RatioRowCode | BankRowCode
   unit: FinancialLineUnit
   /** A subtotal shown in amber. */
   emphasis: boolean
@@ -131,11 +200,13 @@ export interface FinancialRowDto {
   adjusted: number[]
 }
 
-export type FinancialsStatement = FinancialStatement | 'ratios'
+/** A bank's own tabs: its prudential ratios as published, its loan quality. */
+export type FinancialsStatement = FinancialStatement | 'ratios' | 'prudential' | 'loans'
 
-/** GET /securities/{id}/financials?statement=&period=annual|half&years=&published=&version= */
+/** GET /securities/{id}/financials?statement=&period=annual|half&years=&published=&version=&model= */
 export interface FinancialsDto {
   securityId: string
+  model: StatementModel
   statement: FinancialsStatement
   period: StatementPeriod
   currency: CurrencyCode
@@ -202,6 +273,38 @@ export interface CompanyRatiosDto {
   dividendCover: number | null
 }
 
+/** A year of section 14.7's bank ratios (GET /securities/{id}/ratios?model=bank, bankYears). */
+export interface BankRatiosDto {
+  fiscalYear: number
+  costToIncomePct: number | null
+  roePct: number | null
+  /** To two decimals, as the cost of risk. */
+  roaPct: number | null
+  netInterestIncomeToNbiPct: number | null
+  nplRatioPct: number | null
+  coveragePct: number | null
+  costOfRiskPct: number | null
+  /** As the bank published it, not recalculated. */
+  capitalAdequacyPct: number | null
+  liquidityPct: number | null
+  loansToDepositsPct: number | null
+}
+
+/** The COBAC's minimums (ADMCFG), shown for guidance until the spec author confirms them. */
+export interface CobacThresholdsDto {
+  capitalMinPct: number
+  liquidityMinPct: number
+}
+
+/** GET /analysis/compare?model=bank: a bank's latest year (screen 37's listed banks). */
+export interface BankComparisonDto {
+  fiscalYear: number
+  costToIncomePct: number | null
+  nplRatioPct: number | null
+  capitalAdequacyPct: number | null
+  roePct: number | null
+}
+
 // --- The Data admin's entry (GET/POST /data/financials/...) -------------------------------
 
 export interface TemplateLineDto {
@@ -213,7 +316,7 @@ export interface TemplateLineDto {
 }
 
 export interface StatementTemplateDto {
-  model: 'company'
+  model: StatementModel
   lines: TemplateLineDto[]
 }
 
@@ -285,6 +388,7 @@ export interface StatementEntryDto {
   id: string
   securityId: string
   securityCode: string
+  model: StatementModel
   fiscalYear: number
   period: StatementPeriod
   auditStatus: AuditStatus
@@ -310,6 +414,7 @@ export interface StatementEntrySummaryDto {
   id: string
   securityId: string
   securityCode: string
+  model: StatementModel
   fiscalYear: number
   period: StatementPeriod
   auditStatus: AuditStatus
@@ -342,4 +447,35 @@ export interface StatementEntryInput {
     priorYear: number | null
   }[]
   adjustments: { lineItem: TemplateLineCode; amount: number; explanation: string }[]
+}
+
+/** A bank's prudential disclosure (BANK_PRUDENTIAL), as published; amounts in millions. */
+export interface BankPrudentialDto {
+  id: string
+  securityId: string
+  securityCode: string
+  fiscalYear: number
+  period: StatementPeriod
+  capitalAdequacyPct: number | null
+  oneMonthLiquidityPct: number | null
+  regulatoryCapital: number | null
+  riskWeightedAssets: number | null
+  nonPerformingLoans: number | null
+  /** The disclosure it comes from ("2025 annual report, p. 46"). */
+  source: string | null
+  enteredAt: IsoDateTime
+  enteredBy: string | null
+}
+
+/** PUT /data/financials/prudential: entered again, it replaces the figures. */
+export interface BankPrudentialInput {
+  securityId: string
+  fiscalYear: number
+  period: StatementPeriod
+  capitalAdequacyPct: number | null
+  oneMonthLiquidityPct: number | null
+  regulatoryCapital: number | null
+  riskWeightedAssets: number | null
+  nonPerformingLoans: number | null
+  source: string | null
 }

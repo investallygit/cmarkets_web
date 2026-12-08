@@ -17,6 +17,11 @@ type Layouts = Partial<Record<SecurityFunction, readonly ScreenPanel[]>>
  *
  *   statements statements | key ratios
  *   revenue | cash flow   | source
+ *
+ * and a bank's FA the screen 37 mockup (its own layout, DES-FA-BANK):
+ *
+ *   statements statements | bank ratios
+ *   earnings | balance    | listed banks
  */
 // prettier-ignore
 const PROFILE_LAYOUTS: Layouts = {
@@ -172,6 +177,19 @@ const COMMODITY_LAYOUTS: Layouts = {
 const SHARED_TABS: ReadonlySet<SecurityFunction> = new Set(['n', 'doc', 'ana'])
 
 /** The profiles with tabs of their own, each with its layouts and the prefix of their keys. */
+/** Screen 37: a bank's FA tab. */
+// prettier-ignore
+export const BANK_FA_LAYOUT: readonly ScreenPanel[] = [
+  { i: 'statements', name: 'statements', x: 0, y: 0, w: 8, h: 14, minW: 5, minH: 8 },
+  { i: 'bankRatios', name: 'bankRatios', x: 8, y: 0, w: 4, h: 14, minW: 3, minH: 8 },
+  { i: 'earnings', name: 'earningsBuildUp', x: 0, y: 14, w: 4, h: 12, minW: 3, minH: 8 },
+  { i: 'balance', name: 'balanceSummary', x: 4, y: 14, w: 4, h: 12, minW: 3, minH: 8 },
+  { i: 'banks', name: 'listedBanks', x: 8, y: 14, w: 4, h: 12, minW: 3, minH: 6 },
+]
+
+/** The layout key of a bank's FA tab, apart from a company's. */
+export const BANK_FA_LAYOUT_KEY = 'DES-FA-BANK'
+
 const OWN_LAYOUTS: Partial<Record<SecurityType, { prefix: string; layouts: Layouts }>> = {
   bond: { prefix: 'BOND', layouts: BOND_LAYOUTS },
   etf: { prefix: 'ETF', layouts: ETF_LAYOUTS },

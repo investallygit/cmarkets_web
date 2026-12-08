@@ -19,7 +19,8 @@ import { draftOf, inputOf, type DraftAdjustment, type DraftLines } from '../lib/
 import { AdjustmentsEditor, ChecksList, LineGrid } from './EntryParts'
 
 /**
- * An entry of FIN_STATEMENTS (screen 36, entry steps 2 to 5): the company template's lines, each
+ * An entry of FIN_STATEMENTS (screen 36, entry steps 2 to 5): the template's lines (the company's,
+ * a bank's COBAC template for an issuer of the Bank sector, screen 37), each
  * with its value, the report's page and the prior year as the report restates it; the CMarket
  * adjustments ◆; the three checks and the comparatives flagged; its author saves, submits or
  * discards it, another Data admin approves or sends it back with a reason.
@@ -33,7 +34,8 @@ export function StatementEntryPanel({
 }) {
   const { t } = useTranslation()
   const entry = useStatementEntry(entryId)
-  const template = useStatementTemplate()
+  // A bank's entry follows the bank template (COBAC, screen 37).
+  const template = useStatementTemplate(entry.data?.model ?? 'company')
   return (
     <Panel title={t('finEntry.panel')} code="IMP" bodyClassName="flex min-h-0 flex-col">
       {entryId === null ? (

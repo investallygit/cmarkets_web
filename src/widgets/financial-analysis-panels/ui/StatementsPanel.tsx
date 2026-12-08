@@ -1,10 +1,16 @@
 import { useMemo, useRef, useState, type MutableRefObject } from 'react'
 import { useTranslation } from 'react-i18next'
-import { formatFigure, useFinancials, type FinancialsView } from '@/entities/fundamentals'
+import {
+  FIGURE_DECIMALS,
+  formatFigure,
+  useFinancials,
+  type FinancialsView,
+} from '@/entities/fundamentals'
 import type {
   FinancialRowDto,
   FinancialsDto,
   FinancialsStatement,
+  StatementModel,
   StatementPeriod,
 } from '@/shared/api/contracts'
 import { useFormat } from '@/shared/i18n'
@@ -17,7 +23,10 @@ import { QueryView } from '@/shared/ui/QueryView'
 import { usePeriodLabel, useRowLabel } from '../lib/labels'
 import { TrendBars } from './TrendBars'
 
-const STATEMENTS: readonly FinancialsStatement[] = ['income', 'balance', 'cashflow', 'ratios']
+const STATEMENTS: Readonly<Record<StatementModel, readonly FinancialsStatement[]>> = {
+  company: ['income', 'balance', 'cashflow', 'ratios'],
+  bank: ['income', 'balance', 'prudential', 'loans'],
+}
 const PERIODS: readonly StatementPeriod[] = ['annual', 'halfYear']
 
 const helper = createDataColumnHelper<FinancialRowDto>()
@@ -27,9 +36,18 @@ const getCode = (row: FinancialRowDto) => row.code
  * Screen 36, financial statements: Income statement, Balance sheet, Cash flow and Ratios, annual
  * or half-yearly, five periods in millions, the change over one year and a trend; the CMarket
  * adjustments marked ◆ (their explanation on hover), "Figures as published" without them; XLSX.
- * API /securities/{id}/financials.
+ * Screen 37's bank model: Income statement and Balance sheet in the COBAC template, Prudential
+ * ratios as the bank published them, Loan quality. API /securities/{id}/financials?model=.
  */
-export function StatementsPanel({ securityId, code }: { securityId: string; code: string }) {
+export function StatementsPanel({
+  securityId,
+  code,
+  model = 'company',
+}: {
+  securityId: string
+  code: string
+  model?: StatementModel
+}) {
   const { t } = useTranslation()
   const exportRef = useRef<TableExporter | null>(null)
   const [view, setView] = useState<FinancialsView>({
@@ -37,13 +55,14 @@ export function StatementsPanel({ securityId, code }: { securityId: string; code
     period: 'annual',
     published: false,
     version: null,
+    model,
   })
   const financials = useFinancials(securityId, view)
   const currency = financials.data?.currency ?? 'XAF'
 
   return (
     <Panel
-      title={t('fa.statementsTitle')}
+      title={t(model === 'bank' ? 'fa.statementsTitleBank' : 'fa.statementsTitle')}
       code="FA"
       options={
         <span className="panel-no-drag">
@@ -55,7 +74,7 @@ export function StatementsPanel({ securityId, code }: { securityId: string; code
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b px-2 py-1">
         <PanelTabs
           value={view.statement}
-          options={STATEMENTS.map((value) => ({ value, label: t(`fa.tabs.${value}`) }))}
+          options={STATEMENTS[model].map((value) => ({ value, label: t(`fa.tabs.${value}`) }))}
           onChange={(statement) => setView((current) => ({ ...current, statement }))}
         />
         <div className="flex flex-wrap items-center gap-2">
@@ -99,11 +118,13 @@ export function StatementsPanel({ securityId, code }: { securityId: string; code
       </div>
       {financials.data && financials.data.periods.length > 0 && (
         <p className="shrink-0 border-t px-2 py-1 font-sans text-title text-secondary">
-          {financials.data.periods.some((period) => period.auditStatus === 'audited')
-            ? t('fa.source', {
-                years: `${financials.data.periods[0].fiscalYear}-${financials.data.periods[financials.data.periods.length - 1].fiscalYear}`,
-              })
-            : t('fa.sourceUnaudited')}
+          {model === 'bank'
+            ? t('fa.sourceBank')
+            : financials.data.periods.some((period) => period.auditStatus === 'audited')
+              ? t('fa.source', {
+                  years: `${financials.data.periods[0].fiscalYear}-${financials.data.periods[financials.data.periods.length - 1].fiscalYear}`,
+                })
+              : t('fa.sourceUnaudited')}
         </p>
       )}
     </Panel>
@@ -151,7 +172,13 @@ function StatementTable({
           header: periodLabel(period),
           meta: { align: 'right' },
           cell: ({ row, getValue }) => {
-            const text = formatFigure(getValue(), row.original.unit, format, t('fa.days'))
+            const text = formatFigure(
+              getValue(),
+              row.original.unit,
+              format,
+              t('fa.days'),
+              FIGURE_DECIMALS[row.original.code],
+            )
             if (!row.original.adjusted.includes(index)) return text
             return (
               <span title={explanation(row.original, index)}>

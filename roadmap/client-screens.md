@@ -67,7 +67,9 @@ what is still to do. The Data admin's and the Admin's screens are in
 - **Built in step 75 (seventh version)**: the FA tab is screen 36 for a company, the header's
   figures those of the accounts on FA (decision 72). See
   [step 75](steps/step-75-company-financial-analysis.md).
-- **To do in steps 76 and 77**: the bank model of screen 37, a LIQ tab (decisions 73 and 74).
+- **Built in step 76**: a bank's FA tab is screen 37, its header the bank's (decision 73). See
+  [step 76](steps/step-76-bank-financial-analysis.md).
+- **To do in step 77**: a LIQ tab (decision 74).
 
 ## N · News (no mockup): done
 
@@ -797,7 +799,7 @@ what is still to do. The Data admin's and the Admin's screens are in
   ADMCFG's switch, "(example)" in the demo. ECO's rates and a state's bond profile open it. See
   [step 66](steps/step-66-sovereign-debt.md).
 
-## FA · Financial analysis (screens 36 and 37): company done
+## FA · Financial analysis (screens 36 and 37): done
 
 - **Built in step 75 (seventh version)**: the FA tab of a share's profile (`SEMC FA`) from the
   audited statements: the header and its ratios, the statements over five years (Income
@@ -806,9 +808,11 @@ what is still to do. The Data admin's and the Admin's screens are in
   flow, the data's source with the report's PDF, the versions and "Compare with peers (RV)". The
   Data admin's audited reports and entries on IMP FIN, on screen or as a CSV, checked, approved by
   a second Data admin (decision 72). See [step 75](steps/step-75-company-financial-analysis.md).
-- **To do in step 76**: the bank model for an issuer of the Bank sector (prudential ratios, loan
-  quality, the earnings build-up, the balance sheet summary, the listed banks compared; decision
-  73). See [step 76](steps/step-76-bank-financial-analysis.md).
+- **Built in step 76**: the bank model for an issuer of the Bank sector (`BANGE FA`): the bank
+  header, the statements in the COBAC template with Prudential ratios and Loan quality, the bank
+  ratios against ADMCFG's COBAC thresholds, the earnings build-up, the balance sheet summary, the
+  listed banks and their median; BANK_PRUDENTIAL on IMP FIN (decision 73). See
+  [step 76](steps/step-76-bank-financial-analysis.md).
 
 ## LIQ · Security liquidity (screen 38): to do
 

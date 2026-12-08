@@ -4,7 +4,9 @@
       "income": "Compte de résultat",
       "balance": "Bilan",
       "cashflow": "Flux de trésorerie",
-      "ratios": "Ratios"
+      "ratios": "Ratios",
+      "prudential": "Ratios prudentiels",
+      "loans": "Qualité du crédit"
     },
     "periods": {
       "annual": "Annuel",
@@ -66,7 +68,29 @@
       "dividendsPaid": "Dividendes versés",
       "otherFlows": "Autres flux",
       "changeInNetDebt": "Variation de la dette nette",
-      "closingCash": "Trésorerie de clôture"
+      "closingCash": "Trésorerie de clôture",
+      "interestIncome": "Intérêts et produits assimilés",
+      "interestExpense": "Intérêts et charges assimilées",
+      "netInterestIncome": "Marge nette d'intérêts",
+      "netFees": "Commissions nettes",
+      "otherNetIncome": "Autres produits nets",
+      "nbi": "Produit net bancaire (PNB)",
+      "operatingExpenses": "Charges générales d'exploitation et amortissements",
+      "grossOperatingIncome": "Résultat brut d'exploitation",
+      "costOfRisk": "Coût du risque",
+      "cashAndCentralBank": "Caisse et banque centrale (BEAC)",
+      "interbankLoans": "Créances sur les établissements de crédit",
+      "governmentSecurities": "Titres publics (BTA, OTA)",
+      "grossLoans": "Crédits à la clientèle bruts",
+      "loanProvisions": "Provisions sur créances",
+      "netLoans": "Crédits à la clientèle nets",
+      "otherAssets": "Autres actifs",
+      "interbankBorrowings": "Dettes envers les établissements de crédit",
+      "customerDeposits": "Dépôts de la clientèle",
+      "otherLiabilities": "Autres passifs",
+      "regulatoryCapital": "Fonds propres réglementaires",
+      "riskWeightedAssets": "Actifs pondérés par les risques",
+      "nonPerformingLoans": "Créances en souffrance"
     },
     "ratios": {
       "ebitdaMarginPct": "Marge d'EBITDA",
@@ -156,13 +180,76 @@
       "yield": "Rendement",
       "roe": "ROE",
       "netDebtToEbitda": "Dette nette / EBITDA",
-      "standards": "normes SYSCOHADA"
+      "standards": "normes SYSCOHADA",
+      "capitalRatio": "Ratio de solvabilité",
+      "costToIncome": "Coef. d'exploitation",
+      "standardsBank": "plan comptable COBAC"
     },
     "link": {
       "title": "États financiers",
       "text": "Les états financiers audités, les ratios clés et la source des données sont dans l'onglet FA de {{code}}.",
       "open": "Ouvrir {{code}} FA",
       "noSecurity": "Choisissez un titre dans les résultats."
+    },
+    "statementsTitleBank": "États financiers — modèle bancaire",
+    "sourceBank": "Source : états financiers audités et publications prudentielles · présentés selon le plan comptable des établissements de crédit (COBAC)",
+    "bankRatios": {
+      "costToIncomePct": "Coefficient d'exploitation",
+      "roePct": "ROE",
+      "roaPct": "ROA",
+      "netInterestIncomeToNbiPct": "Marge d'intérêts / PNB",
+      "nplRatioPct": "Créances en souffrance / crédits bruts",
+      "coveragePct": "Taux de couverture des créances en souffrance",
+      "costOfRiskPct": "Coût du risque / encours moyen",
+      "capitalAdequacyPct": "Ratio de solvabilité",
+      "liquidityPct": "Ratio de liquidité à un mois",
+      "loansToDepositsPct": "Crédits / dépôts"
+    },
+    "bankPanel": {
+      "title": "Ratios bancaires",
+      "threshold": "Seuil COBAC",
+      "profitability": "Rentabilité et efficacité",
+      "loanQuality": "Qualité du crédit",
+      "solvency": "Solvabilité et liquidité",
+      "atLeast": "≥ {{value}}",
+      "below": "Sous le seuil COBAC de {{value}}",
+      "note": "Seuils COBAC indiqués à titre indicatif : à confirmer selon la réglementation en vigueur avant la mise en production.",
+      "empty": "Aucun ratio bancaire sans comptes publiés."
+    },
+    "earnings": {
+      "title": "Formation du résultat {{year}}",
+      "titleEmpty": "Formation du résultat",
+      "nbi": "PNB",
+      "opex": "Charges",
+      "goi": "RBE",
+      "costOfRisk": "Coût du risque",
+      "tax": "Impôt",
+      "netIncome": "Résultat net",
+      "label": "Du produit net bancaire au résultat net en {{year}}, en milliards {{currency}} : {{steps}}.",
+      "bn": "{{value}} Md"
+    },
+    "balanceSummary": {
+      "title": "Synthèse du bilan au {{date}}",
+      "titleEmpty": "Synthèse du bilan",
+      "totalAssets": "Total du bilan",
+      "netLoans": "Crédits à la clientèle nets",
+      "deposits": "Dépôts de la clientèle",
+      "governmentSecurities": "Titres publics (BTA, OTA)",
+      "equity": "Capitaux propres comptables",
+      "regulatoryCapital": "Fonds propres réglementaires",
+      "riskWeightedAssets": "Actifs pondérés par les risques",
+      "sovereign": "Titres publics : {{pct}} du bilan (exposition souveraine)."
+    },
+    "listedBanks": {
+      "title": "Comparaison des banques cotées",
+      "bank": "Banque",
+      "costToIncome": "C/E %",
+      "npl": "CES %",
+      "car": "Solv. %",
+      "roe": "ROE %",
+      "median": "Médiane CEMAC",
+      "note": "Pairs : les banques cotées à la BVMAC. Les banques d'Afrique subsaharienne d'EODHD attendent ses données fondamentales dans la licence.",
+      "empty": "Aucune banque cotée ne publie encore de comptes au modèle bancaire."
     }
   },
   "finEntry": {
@@ -172,7 +259,7 @@
     },
     "impLink": "Comptes audités : AUDITED_REPORT et FIN_STATEMENTS →",
     "panel": "Comptes audités",
-    "intro": "D'abord le rapport audité (son PDF), puis ses comptes dans le modèle des sociétés, contrôlés, puis approuvés par un autre Data admin.",
+    "intro": "D'abord le rapport audité (son PDF), puis ses comptes dans le modèle des sociétés (le modèle bancaire pour une banque), contrôlés, puis approuvés par un autre Data admin.",
     "report": {
       "title": "Charger un rapport audité",
       "security": "Émetteur",
@@ -250,6 +337,25 @@
       "lines": "Lignes",
       "empty": "Aucune saisie.",
       "open": "Ouvrir"
+    },
+    "prudential": {
+      "title": "Ratios prudentiels (BANK_PRUDENTIAL)",
+      "intro": "Les fonds propres, la liquidité et les créances en souffrance d'une banque, tels qu'elle les a publiés : saisis à nouveau, ils remplacent les chiffres.",
+      "security": "Banque",
+      "fiscalYear": "Exercice",
+      "period": "Période",
+      "capitalAdequacyPct": "Ratio de solvabilité (%)",
+      "oneMonthLiquidityPct": "Ratio de liquidité à un mois (%)",
+      "regulatoryCapital": "Fonds propres réglementaires (M {{currency}})",
+      "riskWeightedAssets": "Actifs pondérés (M {{currency}})",
+      "nonPerformingLoans": "Créances en souffrance (M {{currency}})",
+      "source": "Source",
+      "sourcePlaceholder": "Rapport annuel 2025, p. 46",
+      "save": "Enregistrer les ratios",
+      "saved": "{{code}} {{year}} : ratios prudentiels enregistrés.",
+      "list": "Saisis",
+      "none": "Aucun ratio prudentiel saisi.",
+      "noBank": "Aucune banque parmi les actions cotées."
     }
   }
 }

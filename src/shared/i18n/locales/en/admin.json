@@ -296,6 +296,9 @@
     "sovereignRatingsHint": "S&P's, Moody's and Fitch's ratings of the CEMAC states, uploaded as SOVEREIGN_RATINGS. Off until the agencies' licences are confirmed (spec section 9, screen 35).",
     "internationalEvents": "Show EODHD's international events on CAL",
     "internationalEventsHint": "The economic events of the US, the euro area, China and the CEMAC's partners, loaded each morning from EODHD. Off until the licence and the key's plan are checked (spec section 9, screen 32).",
+    "cobacCapital": "COBAC capital threshold",
+    "cobacLiquidity": "COBAC one-month liquidity threshold",
+    "cobacHint": "FA shows a bank's capital adequacy and one-month liquidity ratios against these minimums, for guidance until the spec author confirms them (spec section 9, screen 37).",
     "days": "days",
     "countryCurve": "{{country}} sovereign curve",
     "otherCurrencies": "EUR and USD: the government curves of EODHD, n/a until their codes are confirmed.",
@@ -309,7 +312,9 @@
       "maxPrice": "Above the minimum price.",
       "commission": "From 0 to 50%.",
       "riskFreeRate": "From 0 to 30%.",
-      "curveStaleDays": "From 1 to 3,650 days."
+      "curveStaleDays": "From 1 to 3,650 days.",
+      "cobacCapital": "Above 0 and up to 50%.",
+      "cobacLiquidity": "Above 0 and up to 500%."
     }
   },
   "directorySettings": {
@@ -473,6 +478,7 @@
       "rfq-case-neutralize": "RFQ completion case neutralised",
       "rfq-dispute-reject": "RFQ completion dispute turned down",
       "audit-report-upload": "Audited report uploaded",
+      "bank-prudential-save": "Prudential ratios entered",
       "statements-publish": "Accounts published",
       "statements-return": "Accounts sent back"
     },
@@ -533,6 +539,8 @@
       "sharedAddressAccounts": "Accounts on one address",
       "xafReferenceCurve": "XAF reference curve",
       "curveStaleDays": "Stale curve point after (days)",
+      "cobacCapitalMinPct": "COBAC capital threshold (%)",
+      "cobacLiquidityMinPct": "COBAC liquidity threshold (%)",
       "plan": "Plan",
       "billingCycle": "Billing cycle",
       "periodEnd": "Expiry",

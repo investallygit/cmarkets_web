@@ -1,5 +1,11 @@
 import type { CurrencyCode } from './common'
-import type { CompanyRatiosDto } from './financials'
+import type {
+  BankComparisonDto,
+  BankRatiosDto,
+  CobacThresholdsDto,
+  CompanyRatiosDto,
+  StatementModel,
+} from './financials'
 
 /** Ratios computed by the server on the last annual accounts and the last price (spec section 3). */
 export type RatioKey =
@@ -19,6 +25,12 @@ export interface RatiosDto {
   sectorAverages: Ratios
   /** Section 14.7's ratios of the last five years published, oldest first (screen 36). */
   years: CompanyRatiosDto[]
+  /** The template read: the issuer's unless asked. */
+  model: StatementModel
+  /** A bank's ratios of the last five years (screen 37); empty for a company. */
+  bankYears: BankRatiosDto[]
+  /** The COBAC thresholds a bank's ratios are read against; null for a company. */
+  thresholds: CobacThresholdsDto | null
 }
 
 /** GET /analysis/compare?ids=SEMC,BANGE: one item per security, in the order asked. */
@@ -28,6 +40,8 @@ export interface ComparisonItemDto {
   name: string
   sector: string
   ratios: Ratios
+  /** With model=bank, the bank's latest year (screen 37); null otherwise. */
+  bank: BankComparisonDto | null
 }
 
 /** Criteria on a list of values: the security's value is one of them. */

@@ -27,7 +27,9 @@ interface Figure {
  * yield. A European or US security says its close and shows the session's open, high and low. On
  * the FA tab (screen 36), the figures are the accounts' at the last fixing: P/E of the latest
  * year, price / book, EV / EBITDA, the yield, ROE and net debt / EBITDA, and the standards read
- * SYSCOHADA. A bond's and an ETF's profiles have their own (screens 20 and 19).
+ * SYSCOHADA; a bank's (screen 37) P/E, price / book, ROE, the yield, the capital ratio and cost /
+ * income, under the COBAC chart of accounts. A bond's and an ETF's profiles have their own
+ * (screens 20 and 19).
  */
 export function SecurityHeader({
   profile,
@@ -85,19 +87,36 @@ export function SecurityHeader({
     value === null || value === undefined ? missing : `${format.number(value, 1)}x`
   const pct = (value: number | null | undefined) =>
     value === null || value === undefined ? missing : format.percent(value, 1, false)
-  const analysisFigures: Figure[] = [
-    {
-      label: summary?.fiscalYear
-        ? t('fa.header.pe', { year: summary.fiscalYear })
-        : t('fa.header.peNoYear'),
-      value: multiple(summary?.pe),
-    },
-    { label: t('fa.header.priceToBook'), value: multiple(summary?.priceToBook) },
-    { label: t('fa.header.evToEbitda'), value: multiple(summary?.evToEbitda) },
-    { label: t('fa.header.yield'), value: pct(summary?.yieldPct) },
-    { label: t('fa.header.roe'), value: pct(summary?.roePct) },
-    { label: t('fa.header.netDebtToEbitda'), value: multiple(summary?.netDebtToEbitda) },
-  ]
+  const bank = summary?.model === 'bank'
+  const pe: Figure = {
+    label: summary?.fiscalYear
+      ? t('fa.header.pe', { year: summary.fiscalYear })
+      : t('fa.header.peNoYear'),
+    value: multiple(summary?.pe),
+  }
+  // Screen 37's bank header: price / book to two decimals (0.85x), the capital ratio as
+  // published, cost / income; screen 36's company header otherwise.
+  const analysisFigures: Figure[] = bank
+    ? [
+        pe,
+        {
+          label: t('fa.header.priceToBook'),
+          value:
+            summary.priceToBook === null ? missing : `${format.number(summary.priceToBook, 2)}x`,
+        },
+        { label: t('fa.header.roe'), value: pct(summary.roePct) },
+        { label: t('fa.header.yield'), value: pct(summary.yieldPct) },
+        { label: t('fa.header.capitalRatio'), value: pct(summary.capitalAdequacyPct) },
+        { label: t('fa.header.costToIncome'), value: pct(summary.costToIncomePct) },
+      ]
+    : [
+        pe,
+        { label: t('fa.header.priceToBook'), value: multiple(summary?.priceToBook) },
+        { label: t('fa.header.evToEbitda'), value: multiple(summary?.evToEbitda) },
+        { label: t('fa.header.yield'), value: pct(summary?.yieldPct) },
+        { label: t('fa.header.roe'), value: pct(summary?.roePct) },
+        { label: t('fa.header.netDebtToEbitda'), value: multiple(summary?.netDebtToEbitda) },
+      ]
   const details = [
     t(`security.types.${profile.type}`),
     profile.exchange,
@@ -105,7 +124,7 @@ export function SecurityHeader({
     sectorName(profile.sector),
     profile.currency,
     ...(fixing ? [t('security.fixingAuction')] : []),
-    ...(analysis ? [t('fa.header.standards')] : []),
+    ...(analysis ? [t(bank ? 'fa.header.standardsBank' : 'fa.header.standards')] : []),
   ]
 
   return (

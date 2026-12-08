@@ -267,6 +267,12 @@ export interface PlatformSettingsDto {
    * the licence and the key's plan are checked (ROADMAP decision 57).
    */
   internationalEvents: boolean
+  /**
+   * The COBAC thresholds FA shows beside a bank's capital and one-month liquidity ratios (screen
+   * 37, seventh version; ROADMAP decision 73): 10.5% and 100% by default, for guidance.
+   */
+  cobacCapitalMinPct: number
+  cobacLiquidityMinPct: number
   updatedAt: IsoDateTime | null
   updatedBy: string | null
 }
@@ -406,6 +412,8 @@ export const AUDIT_ACTIONS = [
   'audit-report-upload',
   'statements-publish',
   'statements-return',
+  /** A bank's prudential disclosure entered on IMP FIN (BANK_PRUDENTIAL, screen 37). */
+  'bank-prudential-save',
 ] as const
 export type AuditAction = (typeof AUDIT_ACTIONS)[number]
 
@@ -495,6 +503,8 @@ export const AUDIT_FIELDS = [
   'sharedAddressAccounts',
   'xafReferenceCurve',
   'curveStaleDays',
+  'cobacCapitalMinPct',
+  'cobacLiquidityMinPct',
   'plan',
   'billingCycle',
   'periodEnd',

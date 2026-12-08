@@ -51,6 +51,8 @@ export function PlatformSettingsForm({ settings }: { settings: PlatformSettingsD
   const [curveStaleDays, setCurveStaleDays] = useState<number | null>(settings.curveStaleDays)
   const [sovereignRatings, setSovereignRatings] = useState(settings.sovereignRatings)
   const [internationalEvents, setInternationalEvents] = useState(settings.internationalEvents)
+  const [capitalMin, setCapitalMin] = useState<number | null>(settings.cobacCapitalMinPct)
+  const [liquidityMin, setLiquidityMin] = useState<number | null>(settings.cobacLiquidityMinPct)
   // The ETFs' currencies (spec section 14.5): EUR, USD, GBP.
   const [rates, setRates] = useState<{ currency: string; ratePct: number | null }[]>(
     settings.riskFreeRates,
@@ -88,6 +90,14 @@ export function PlatformSettingsForm({ settings }: { settings: PlatformSettingsD
       curveStaleDays === null || curveStaleDays < 1 || curveStaleDays > MAX_STALE_DAYS
         ? t('platformSettings.errors.curveStaleDays')
         : null,
+    cobacCapitalMinPct:
+      capitalMin === null || capitalMin <= 0 || capitalMin > 50
+        ? t('platformSettings.errors.cobacCapital')
+        : null,
+    cobacLiquidityMinPct:
+      liquidityMin === null || liquidityMin <= 0 || liquidityMin > 500
+        ? t('platformSettings.errors.cobacLiquidity')
+        : null,
   }
   const server = isApiError(save.error, 400) ? (save.error.problem.errors ?? {}) : {}
   // A rate's error comes under riskFreeRates[0].ratePct, a quota's under quotas.student: the
@@ -111,6 +121,8 @@ export function PlatformSettingsForm({ settings }: { settings: PlatformSettingsD
     curveStaleDays: curveStaleDays ?? 0,
     sovereignRatings,
     internationalEvents,
+    cobacCapitalMinPct: capitalMin ?? 0,
+    cobacLiquidityMinPct: liquidityMin ?? 0,
   }
   const changed =
     JSON.stringify(update) !==
@@ -126,6 +138,8 @@ export function PlatformSettingsForm({ settings }: { settings: PlatformSettingsD
       curveStaleDays: settings.curveStaleDays,
       sovereignRatings: settings.sovereignRatings,
       internationalEvents: settings.internationalEvents,
+      cobacCapitalMinPct: settings.cobacCapitalMinPct,
+      cobacLiquidityMinPct: settings.cobacLiquidityMinPct,
     })
 
   const reset = () => {
@@ -142,6 +156,8 @@ export function PlatformSettingsForm({ settings }: { settings: PlatformSettingsD
     setCurveStaleDays(settings.curveStaleDays)
     setSovereignRatings(settings.sovereignRatings)
     setInternationalEvents(settings.internationalEvents)
+    setCapitalMin(settings.cobacCapitalMinPct)
+    setLiquidityMin(settings.cobacLiquidityMinPct)
   }
 
   const quotaInput = (type: ClientAccountType, quota: keyof QuotaDto) => (
@@ -344,6 +360,35 @@ export function PlatformSettingsForm({ settings }: { settings: PlatformSettingsD
               className="w-28"
             />
           </Field>
+          <div className="flex flex-wrap gap-4">
+            <Field
+              label={t('platformSettings.cobacCapital')}
+              hint={t('platformSettings.cobacHint')}
+              error={error('cobacCapitalMinPct')}
+            >
+              <NumberInput
+                value={capitalMin}
+                onChange={setCapitalMin}
+                decimals={1}
+                suffix="%"
+                highlight
+                className="w-28"
+              />
+            </Field>
+            <Field
+              label={t('platformSettings.cobacLiquidity')}
+              error={error('cobacLiquidityMinPct')}
+            >
+              <NumberInput
+                value={liquidityMin}
+                onChange={setLiquidityMin}
+                decimals={0}
+                suffix="%"
+                highlight
+                className="w-28"
+              />
+            </Field>
+          </div>
           <div className="max-w-xl space-y-1">
             <Switch
               checked={sovereignRatings}

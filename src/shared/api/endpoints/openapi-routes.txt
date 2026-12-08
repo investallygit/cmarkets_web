@@ -207,6 +207,8 @@ POST /data/financials/entries/{id}/approve
 POST /data/financials/entries/{id}/return
 POST /data/financials/entries/{id}/submit
 POST /data/financials/entries/file
+GET /data/financials/prudential
+PUT /data/financials/prudential
 GET /data/financials/reports
 POST /data/financials/reports
 GET /data/financials/reports/{id}/{securityId}

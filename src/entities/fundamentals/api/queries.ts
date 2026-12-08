@@ -1,5 +1,5 @@
 import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
-import type { FinancialsStatement, StatementPeriod } from '@/shared/api/contracts'
+import type { FinancialsStatement, StatementModel, StatementPeriod } from '@/shared/api/contracts'
 import { analysisApi } from '@/shared/api/endpoints'
 
 /** Fiscal years shown by the statements (spec section 9, screen 3). */
@@ -18,6 +18,7 @@ export const fundamentalsKeys = {
   summary: (id: string) => [...fundamentalsKeys.all, 'summary', id] as const,
   comparison: (ids: readonly string[]) =>
     [...fundamentalsKeys.all, 'comparison', [...ids].sort().join(',')] as const,
+  listedBanks: () => [...fundamentalsKeys.all, 'listed-banks'] as const,
 }
 
 /** GET /securities/{id}/ratios: an equity's ratios and its sector's averages. */
@@ -38,6 +39,8 @@ export interface FinancialsView {
   published: boolean
   /** An earlier version of a year in its column; null for the versions published. */
   version: string | null
+  /** The template; the issuer's when left out. */
+  model?: StatementModel
 }
 
 /** GET /securities/{id}/financials: five years (or half-years) of a statement or of the ratios. */
@@ -83,6 +86,16 @@ export function useComparison(ids: readonly string[]) {
     enabled: ids.length > 0,
     staleTime: RATIOS_STALE_MS,
     placeholderData: keepPreviousData,
+  })
+}
+
+/** GET /analysis/compare?model=bank: every listed bank's latest year (screen 37). */
+export function useListedBanks(enabled = true) {
+  return useQuery({
+    queryKey: fundamentalsKeys.listedBanks(),
+    queryFn: ({ signal }) => analysisApi.listedBanks(signal),
+    enabled,
+    staleTime: ACCOUNTS_STALE_MS,
   })
 }
 
