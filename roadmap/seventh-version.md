@@ -291,6 +291,11 @@ Where the seventh is silent or contradicts itself, steps 70 to 79 follow these; 
     lacks, is the Data admin's to enter; without it the turnover shows "—". How soon a portfolio's
     government securities and ETFs count as sold ("within 1 week, configurable") is an ADMCFG
     setting. LIQ lights EQS, as its mockup; the LIQ tab shows on a share's and a bond's profile.
+    (Step 77: the averages a session count the sessions without a trade, so that the calculator's
+    "average volume per session" is what a session absorbs; a BVMAC session with a volume is one
+    trade, the fixing; the free float is entered on IMP FIN; a portfolio's other holdings than
+    BVMAC's, ETFs and foreign listings too, count as sold within the horizon, its cash is not a
+    holding; the demo's RFQ has the agreements its trading concluded, so LIQ ranks those.)
 75. **BT** (screen 39): a backtest runs as a job and is kept (`pf.Backtests`, `pf.BacktestLines`,
     `pf.BacktestSeries`), `BacktestCompleted` going to its author; monthly steps by section 14.9;
     the universe is ETFS's ETFs (EODHD's adjusted monthly closes), BVMAC's shares and CMarket's

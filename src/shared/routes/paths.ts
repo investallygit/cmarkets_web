@@ -31,6 +31,8 @@ export const routes = {
   /** DL, data download (screen 30, fifth version): a client's; the employees' below. */
   dataDownload: '/dl',
   screener: '/eqs',
+  /** LIQ (screen 38, seventh version): BVMAC's shares and the government securities by liquidity. */
+  liquidity: '/liquidity',
   yieldCurves: '/ycrv',
   /** Screen 4 with its calculator on a bond: /ycrv/{bondId}. */
   yieldCurvesBond: '/ycrv/:bondId?',
@@ -115,6 +117,7 @@ export const SECURITY_FUNCTIONS = [
   'des',
   'gp',
   'fa',
+  'liq',
   'dvd',
   'n',
   'doc',

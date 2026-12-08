@@ -32,6 +32,11 @@ describe('function codes (spec section 8)', () => {
     expect(appliesToSecurity(byCode('FA'), 'equity')).toBe(true)
     expect(appliesToSecurity(byCode('FA'), 'bond')).toBe(false)
     expect(appliesToSecurity(byCode('GP'), 'bond')).toBe(true)
+    // LIQ alone opens screen 38, "SEMC LIQ" a share's tab, a bond's too, never an ETF's.
+    expect(byCode('LIQ').resolve()).toBe('/liquidity')
+    expect(byCode('LIQ').resolve('SEMC')).toBe('/securities/SEMC/liq')
+    expect(appliesToSecurity(byCode('LIQ'), 'bond')).toBe(true)
+    expect(appliesToSecurity(byCode('LIQ'), 'etf')).toBe(false)
   })
 
   it("opens an ETF's holdings, performance and distributions, tabs of its profile (screen 19)", () => {

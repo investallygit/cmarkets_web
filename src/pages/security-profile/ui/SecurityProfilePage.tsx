@@ -17,11 +17,12 @@ import { BondTab, type BondFunction } from './BondTab'
 import { CommodityTab, type CommodityFunction } from './CommodityTab'
 import { EquityTab, type EquityFunction } from './EquityTab'
 import { EtfTab, type EtfFunction } from './EtfTab'
+import { LiquidityTab } from './LiquidityTab'
 import { SecurityTabs } from './SecurityTabs'
 import { SharedTab, type SharedFunction } from './SharedTab'
 
 /** Tabs of the Analysis module, as EQS and BP (spec section 6). */
-const ANALYSIS_TABS: ReadonlySet<SecurityFunction> = new Set(['fa', 'bp'])
+const ANALYSIS_TABS: ReadonlySet<SecurityFunction> = new Set(['fa', 'liq', 'bp'])
 
 const isShared = (fn: SecurityFunction): fn is SharedFunction =>
   fn === 'n' || fn === 'doc' || fn === 'ana'
@@ -130,6 +131,7 @@ function ProfileTab({
     return <PanelEmpty message={t('security.notAllowed', { code: TAB_CODES[fn] })} />
   }
   if (isShared(fn)) return <SharedTab fn={fn} security={security} />
+  if (fn === 'liq') return <LiquidityTab security={security} />
   if (security.type === 'commodity') {
     return <CommodityTab fn={fn as CommodityFunction} security={security} reference={reference} />
   }

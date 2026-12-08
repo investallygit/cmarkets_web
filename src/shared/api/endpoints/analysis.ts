@@ -5,6 +5,13 @@ import type {
   FinancialsStatement,
   IndicatorDto,
   IndicatorType,
+  LiquidityBondsDto,
+  LiquidityEquitiesDto,
+  LiquidityExitDto,
+  LiquidityExitInput,
+  LiquidityPeriod,
+  LiquiditySessionsDto,
+  LiquiditySummaryDto,
   RatiosDto,
   SavedBondScreenDto,
   SavedBondScreenInputDto,
@@ -54,7 +61,14 @@ export const analysisRoutes = {
   saveEtfScreen: route('POST', '/analysis/etf-screens', answer<SavedEtfScreenDto>()),
   deleteEtfScreen: route('DELETE', '/analysis/etf-screens/{id}'),
   indicator: route('GET', '/indicators/{securityId}', answer<IndicatorDto>()),
+  liquiditySummary: route('GET', '/liquidity/summary', answer<LiquiditySummaryDto>()),
+  liquidityEquities: route('GET', '/liquidity/equities', answer<LiquidityEquitiesDto>()),
+  liquidityBonds: route('GET', '/liquidity/bonds', answer<LiquidityBondsDto>()),
+  liquiditySessions: route('GET', '/liquidity/{id}/sessions', answer<LiquiditySessionsDto>()),
+  liquidityExit: route('POST', '/liquidity/exit', answer<LiquidityExitDto>()),
 }
+
+const periodOf = (months: LiquidityPeriod) => `${months}m`
 
 export const analysisApi = {
   /**
@@ -120,4 +134,19 @@ export const analysisApi = {
       query: { ...indicator, ...range },
       signal,
     }),
+  /** LIQ's indicators over 1, 3 or 12 months (screen 38). */
+  liquiditySummary: (months: LiquidityPeriod, signal?: AbortSignal) =>
+    send(analysisRoutes.liquiditySummary, { query: { period: periodOf(months) }, signal }),
+  /** BVMAC's shares by score. */
+  liquidityEquities: (months: LiquidityPeriod, signal?: AbortSignal) =>
+    send(analysisRoutes.liquidityEquities, { query: { period: periodOf(months) }, signal }),
+  /** The government securities traded on the RFQ and BVMAC's bonds by score. */
+  liquidityBonds: (months: LiquidityPeriod, signal?: AbortSignal) =>
+    send(analysisRoutes.liquidityBonds, { query: { period: periodOf(months) }, signal }),
+  /** A security's value traded over its last sessions. */
+  liquiditySessions: (id: string, sessions: number, signal?: AbortSignal) =>
+    send(analysisRoutes.liquiditySessions, { params: { id }, query: { n: sessions }, signal }),
+  /** The exit calculator: reads data, changes nothing. */
+  liquidityExit: (input: LiquidityExitInput, signal?: AbortSignal) =>
+    send(analysisRoutes.liquidityExit, { body: input, signal }),
 }

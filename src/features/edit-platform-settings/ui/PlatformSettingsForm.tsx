@@ -23,6 +23,8 @@ const MAX_QUOTA = 10_000
 
 /** A point of a curve is stale after 1 day at least, ten years at most (CMarket.Api's PlatformSettings). */
 const MAX_STALE_DAYS = 3_650
+/** LIQ counts government securities and ETFs as sold within at most three months (step 77). */
+const MAX_LIQUID_WITHIN = 63
 
 type Quotas = Record<ClientAccountType, QuotaDto>
 
@@ -53,6 +55,7 @@ export function PlatformSettingsForm({ settings }: { settings: PlatformSettingsD
   const [internationalEvents, setInternationalEvents] = useState(settings.internationalEvents)
   const [capitalMin, setCapitalMin] = useState<number | null>(settings.cobacCapitalMinPct)
   const [liquidityMin, setLiquidityMin] = useState<number | null>(settings.cobacLiquidityMinPct)
+  const [liquidWithin, setLiquidWithin] = useState<number | null>(settings.liquidWithinSessions)
   // The ETFs' currencies (spec section 14.5): EUR, USD, GBP.
   const [rates, setRates] = useState<{ currency: string; ratePct: number | null }[]>(
     settings.riskFreeRates,
@@ -98,6 +101,10 @@ export function PlatformSettingsForm({ settings }: { settings: PlatformSettingsD
       liquidityMin === null || liquidityMin <= 0 || liquidityMin > 500
         ? t('platformSettings.errors.cobacLiquidity')
         : null,
+    liquidWithinSessions:
+      liquidWithin === null || liquidWithin < 1 || liquidWithin > MAX_LIQUID_WITHIN
+        ? t('platformSettings.errors.liquidWithin')
+        : null,
   }
   const server = isApiError(save.error, 400) ? (save.error.problem.errors ?? {}) : {}
   // A rate's error comes under riskFreeRates[0].ratePct, a quota's under quotas.student: the
@@ -123,6 +130,7 @@ export function PlatformSettingsForm({ settings }: { settings: PlatformSettingsD
     internationalEvents,
     cobacCapitalMinPct: capitalMin ?? 0,
     cobacLiquidityMinPct: liquidityMin ?? 0,
+    liquidWithinSessions: liquidWithin ?? 0,
   }
   const changed =
     JSON.stringify(update) !==
@@ -140,6 +148,7 @@ export function PlatformSettingsForm({ settings }: { settings: PlatformSettingsD
       internationalEvents: settings.internationalEvents,
       cobacCapitalMinPct: settings.cobacCapitalMinPct,
       cobacLiquidityMinPct: settings.cobacLiquidityMinPct,
+      liquidWithinSessions: settings.liquidWithinSessions,
     })
 
   const reset = () => {
@@ -158,6 +167,7 @@ export function PlatformSettingsForm({ settings }: { settings: PlatformSettingsD
     setInternationalEvents(settings.internationalEvents)
     setCapitalMin(settings.cobacCapitalMinPct)
     setLiquidityMin(settings.cobacLiquidityMinPct)
+    setLiquidWithin(settings.liquidWithinSessions)
   }
 
   const quotaInput = (type: ClientAccountType, quota: keyof QuotaDto) => (
@@ -389,6 +399,19 @@ export function PlatformSettingsForm({ settings }: { settings: PlatformSettingsD
               />
             </Field>
           </div>
+          <Field
+            label={t('platformSettings.liquidWithin')}
+            hint={t('platformSettings.liquidWithinHint')}
+            error={error('liquidWithinSessions')}
+          >
+            <NumberInput
+              value={liquidWithin}
+              onChange={setLiquidWithin}
+              decimals={0}
+              highlight
+              className="w-28"
+            />
+          </Field>
           <div className="max-w-xl space-y-1">
             <Switch
               checked={sovereignRatings}

@@ -23,13 +23,13 @@ export interface SecurityProfileKind {
 export const SECURITY_PROFILES: Record<SecurityType, SecurityProfileKind> = {
   // Screen 2.
   equity: {
-    tabs: ['des', 'gp', 'fa', 'dvd', 'n', 'doc', 'hds', 'ana'],
+    tabs: ['des', 'gp', 'fa', 'liq', 'dvd', 'n', 'doc', 'hds', 'ana'],
     titleKey: 'screens.DES.title',
   },
   // Screen 20: the mockup's six tabs, then the news and the research every profile has; under BS,
   // which lists the bonds (the mockup, drawn before BS had an entry, lights YCRV).
   bond: {
-    tabs: ['des', 'gp', 'bp', 'cf', 'rat', 'doc', 'n', 'ana'],
+    tabs: ['des', 'gp', 'bp', 'cf', 'rat', 'liq', 'doc', 'n', 'ana'],
     titleKey: 'security.profiles.bond',
     tabLabels: { gp: 'security.tabs.priceYield' },
     menuParent: 'BS',

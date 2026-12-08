@@ -14,6 +14,8 @@ export {
   useAuditReports,
   useBankPrudential,
   useSaveBankPrudential,
+  useFreeFloats,
+  useSaveFreeFloat,
   useStatementEntries,
   useStatementEntry,
   useStatementEntryActions,

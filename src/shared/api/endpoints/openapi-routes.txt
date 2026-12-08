@@ -207,6 +207,8 @@ POST /data/financials/entries/{id}/approve
 POST /data/financials/entries/{id}/return
 POST /data/financials/entries/{id}/submit
 POST /data/financials/entries/file
+GET /data/financials/free-float
+PUT /data/financials/free-float
 GET /data/financials/prudential
 PUT /data/financials/prudential
 GET /data/financials/reports
@@ -290,6 +292,11 @@ GET /library/{id}/pdf
 POST /library/{id}/purchase
 POST /library/{id}/rating
 POST /library/{id}/report
+GET /liquidity/{id}/sessions
+GET /liquidity/bonds
+GET /liquidity/equities
+POST /liquidity/exit
+GET /liquidity/summary
 GET /macro
 GET /macro/cemac-table
 GET /macro/compare
@@ -364,6 +371,7 @@ GET /portfolios/{id}
 PUT /portfolios/{id}
 GET /portfolios/{id}/allocation
 GET /portfolios/{id}/income
+GET /portfolios/{id}/liquidity
 GET /portfolios/{id}/performance
 GET /portfolios/{id}/positions
 POST /portfolios/{id}/reports

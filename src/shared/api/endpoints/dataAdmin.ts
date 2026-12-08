@@ -3,6 +3,7 @@ import type {
   AuditReportInput,
   BankPrudentialDto,
   BankPrudentialInput,
+  FreeFloatDto,
   StatementEntryCreateInput,
   StatementEntryDto,
   StatementEntryInput,
@@ -141,6 +142,8 @@ export const financialEntryRoutes = {
   discardStatementEntry: route('DELETE', '/data/financials/entries/{id}'),
   bankPrudential: route('GET', '/data/financials/prudential', answer<BankPrudentialDto[]>()),
   saveBankPrudential: route('PUT', '/data/financials/prudential', answer<BankPrudentialDto>()),
+  freeFloats: route('GET', '/data/financials/free-float', answer<FreeFloatDto[]>()),
+  saveFreeFloat: route('PUT', '/data/financials/free-float', answer<FreeFloatDto>()),
 }
 
 /** The calls of the audited accounts. */
@@ -190,6 +193,11 @@ export const financialEntryApi = {
   prudential: (signal?: AbortSignal) => send(financialEntryRoutes.bankPrudential, { signal }),
   savePrudential: (input: BankPrudentialInput) =>
     send(financialEntryRoutes.saveBankPrudential, { body: input }),
+  /** BVMAC's shares and their free float (LIQ's turnover, ROADMAP decision 74). */
+  freeFloats: (signal?: AbortSignal) => send(financialEntryRoutes.freeFloats, { signal }),
+  /** A share's free float in percent of its capital; null clears it. */
+  saveFreeFloat: (securityId: string, freeFloatPct: number | null) =>
+    send(financialEntryRoutes.saveFreeFloat, { body: { securityId, freeFloatPct } }),
 }
 
 export const dataAdminApi = {

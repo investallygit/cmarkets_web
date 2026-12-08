@@ -42,6 +42,7 @@ export const AUDIT_ACTION_GROUPS: readonly {
       'statements-publish',
       'statements-return',
       'bank-prudential-save',
+      'free-float-save',
       'price-correct',
       'security-describe',
       'commodity-describe',

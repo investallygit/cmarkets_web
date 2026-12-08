@@ -338,6 +338,19 @@
       "empty": "Aucune saisie.",
       "open": "Ouvrir"
     },
+    "freeFloat": {
+      "title": "Flottant (LIQ)",
+      "intro": "Le flottant d'une action de la BVMAC en pourcentage de son capital, tel que l'émetteur le publie : la rotation du flottant de LIQ le lit, « — » sans lui.",
+      "code": "Action",
+      "shares": "Actions en circulation",
+      "pct": "Flottant (%)",
+      "save": "Enregistrer",
+      "saveLabel": "Enregistrer le flottant de {{code}}",
+      "saved": "{{code}} : flottant enregistré.",
+      "cleared": "{{code}} : flottant effacé.",
+      "invalid": "De 0 à 100 %, ou vide.",
+      "none": "Aucune action cotée à la BVMAC."
+    },
     "prudential": {
       "title": "Ratios prudentiels (BANK_PRUDENTIAL)",
       "intro": "Les fonds propres, la liquidité et les créances en souffrance d'une banque, tels qu'elle les a publiés : saisis à nouveau, ils remplacent les chiffres.",

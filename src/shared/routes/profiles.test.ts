@@ -8,11 +8,22 @@ import {
 
 describe('the profile of each security type (spec section 9)', () => {
   it("gives a bond screen 20's tabs, then the news and research every profile has", () => {
-    expect(SECURITY_PROFILES.bond.tabs).toEqual(['des', 'gp', 'bp', 'cf', 'rat', 'doc', 'n', 'ana'])
+    expect(SECURITY_PROFILES.bond.tabs).toEqual([
+      'des',
+      'gp',
+      'bp',
+      'cf',
+      'rat',
+      'liq',
+      'doc',
+      'n',
+      'ana',
+    ])
     expect(SECURITY_PROFILES.equity.tabs).toEqual([
       'des',
       'gp',
       'fa',
+      'liq',
       'dvd',
       'n',
       'doc',
@@ -25,6 +36,8 @@ describe('the profile of each security type (spec section 9)', () => {
     expect(securityFunctionTypes('des')).toEqual(['equity', 'bond', 'etf', 'commodity'])
     expect(securityFunctionTypes('fa')).toEqual(['equity'])
     expect(securityFunctionTypes('cf')).toEqual(['bond'])
+    // LIQ, a share's or a bond's liquidity (screen 38, ROADMAP step 77).
+    expect(securityFunctionTypes('liq')).toEqual(['equity', 'bond'])
     expect(hasProfileTab('bond', 'dvd')).toBe(false)
     expect(hasProfileTab('equity', 'rat')).toBe(false)
     // An ETF has no accounts, dividends nor shareholders of its own.

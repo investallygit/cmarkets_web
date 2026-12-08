@@ -299,6 +299,8 @@
     "cobacCapital": "COBAC capital threshold",
     "cobacLiquidity": "COBAC one-month liquidity threshold",
     "cobacHint": "FA shows a bank's capital adequacy and one-month liquidity ratios against these minimums, for guidance until the spec author confirms them (spec section 9, screen 37).",
+    "liquidWithin": "LIQ: government securities and ETFs sold within (sessions)",
+    "liquidWithinHint": "LIQ counts a portfolio's government securities and ETFs as sold within this many sessions, 5 being a week (spec section 14.8); BVMAC's shares and bonds follow their volumes.",
     "days": "days",
     "countryCurve": "{{country}} sovereign curve",
     "otherCurrencies": "EUR and USD: the government curves of EODHD, n/a until their codes are confirmed.",
@@ -314,7 +316,8 @@
       "riskFreeRate": "From 0 to 30%.",
       "curveStaleDays": "From 1 to 3,650 days.",
       "cobacCapital": "Above 0 and up to 50%.",
-      "cobacLiquidity": "Above 0 and up to 500%."
+      "cobacLiquidity": "Above 0 and up to 500%.",
+      "liquidWithin": "From 1 to 63 sessions."
     }
   },
   "directorySettings": {
@@ -480,7 +483,8 @@
       "audit-report-upload": "Audited report uploaded",
       "bank-prudential-save": "Prudential ratios entered",
       "statements-publish": "Accounts published",
-      "statements-return": "Accounts sent back"
+      "statements-return": "Accounts sent back",
+      "free-float-save": "Free float entered"
     },
     "fields": {
       "accountType": "Type",
@@ -564,7 +568,9 @@
       "curveFeedMinimum": "Curve feed from a face of",
       "completionWindow": "Completion window (months)",
       "sovereignRatings": "Sovereign ratings on DEBT",
-      "internationalEvents": "International events on CAL"
+      "internationalEvents": "International events on CAL",
+      "liquidWithinSessions": "LIQ horizon (sessions)",
+      "freeFloatPct": "Free float (%)"
     },
     "targetTypes": {
       "user": "Account",

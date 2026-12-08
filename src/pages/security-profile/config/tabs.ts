@@ -6,6 +6,7 @@ export const TAB_CODES: Record<SecurityFunction, string> = {
   des: 'DES',
   gp: 'GP',
   fa: 'FA',
+  liq: 'LIQ',
   dvd: 'DVD',
   n: 'N',
   doc: 'DOC',
@@ -26,6 +27,7 @@ export const TAB_CODES: Record<SecurityFunction, string> = {
  */
 export const TAB_PERMISSIONS: Partial<Record<SecurityFunction, Permission>> = {
   fa: 'analysis:read',
+  liq: 'analysis:read',
   bp: 'analysis:read',
   ana: 'research:read',
 }

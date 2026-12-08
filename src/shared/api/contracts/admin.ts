@@ -273,6 +273,11 @@ export interface PlatformSettingsDto {
    */
   cobacCapitalMinPct: number
   cobacLiquidityMinPct: number
+  /**
+   * The sessions within which LIQ counts a portfolio's government securities and ETFs as sold
+   * (screen 38, seventh version; ROADMAP decision 74): 5, a week, by default.
+   */
+  liquidWithinSessions: number
   updatedAt: IsoDateTime | null
   updatedBy: string | null
 }
@@ -414,6 +419,8 @@ export const AUDIT_ACTIONS = [
   'statements-return',
   /** A bank's prudential disclosure entered on IMP FIN (BANK_PRUDENTIAL, screen 37). */
   'bank-prudential-save',
+  /** A share's free float entered on IMP FIN (LIQ's turnover, screen 38). */
+  'free-float-save',
 ] as const
 export type AuditAction = (typeof AUDIT_ACTIONS)[number]
 
@@ -505,6 +512,8 @@ export const AUDIT_FIELDS = [
   'curveStaleDays',
   'cobacCapitalMinPct',
   'cobacLiquidityMinPct',
+  'liquidWithinSessions',
+  'freeFloatPct',
   'plan',
   'billingCycle',
   'periodEnd',

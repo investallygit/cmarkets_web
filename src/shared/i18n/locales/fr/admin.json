@@ -299,6 +299,8 @@
     "cobacCapital": "Seuil COBAC de fonds propres",
     "cobacLiquidity": "Seuil COBAC de liquidité à un mois",
     "cobacHint": "FA montre le ratio de solvabilité et le ratio de liquidité à un mois d'une banque face à ces minimums, à titre indicatif jusqu'à confirmation par l'auteur de la spécification (spec section 9, écran 37).",
+    "liquidWithin": "LIQ : titres publics et ETF vendus en (séances)",
+    "liquidWithinHint": "LIQ compte les titres publics et les ETF d'un portefeuille comme vendus en ce nombre de séances, 5 étant une semaine (spec section 14.8) ; les actions et obligations de la BVMAC suivent leurs volumes.",
     "days": "jours",
     "countryCurve": "Courbe souveraine {{country}}",
     "otherCurrencies": "EUR et USD : les courbes d'État d'EODHD, n.d. tant que leurs codes ne sont pas confirmés.",
@@ -314,7 +316,8 @@
       "riskFreeRate": "De 0 à 30 %.",
       "curveStaleDays": "De 1 à 3 650 jours.",
       "cobacCapital": "Au-dessus de 0 et jusqu'à 50 %.",
-      "cobacLiquidity": "Au-dessus de 0 et jusqu'à 500 %."
+      "cobacLiquidity": "Au-dessus de 0 et jusqu'à 500 %.",
+      "liquidWithin": "De 1 à 63 séances."
     }
   },
   "directorySettings": {
@@ -480,7 +483,8 @@
       "audit-report-upload": "Rapport audité chargé",
       "bank-prudential-save": "Ratios prudentiels saisis",
       "statements-publish": "Comptes publiés",
-      "statements-return": "Comptes renvoyés"
+      "statements-return": "Comptes renvoyés",
+      "free-float-save": "Flottant saisi"
     },
     "fields": {
       "accountType": "Type",
@@ -564,7 +568,9 @@
       "curveFeedMinimum": "Courbe alimentée à partir d'un nominal de",
       "completionWindow": "Période de complétion (mois)",
       "sovereignRatings": "Notations souveraines sur DEBT",
-      "internationalEvents": "Événements internationaux sur CAL"
+      "internationalEvents": "Événements internationaux sur CAL",
+      "liquidWithinSessions": "Horizon LIQ (séances)",
+      "freeFloatPct": "Flottant (%)"
     },
     "targetTypes": {
       "user": "Compte",

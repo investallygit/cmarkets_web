@@ -1,0 +1,111 @@
+{
+  "liq": {
+    "period": "Period",
+    "periods": {
+      "1": "1 month",
+      "3": "3 months",
+      "12": "12 months"
+    },
+    "sessionsCount": "{{count}} sessions",
+    "asOf": "Scores of {{date}}, worked out after the fixing",
+    "notYet": "No score yet: LIQ is worked out each evening after the fixing.",
+    "millions": "{{value}} M XAF",
+    "indicators": {
+      "label": "Liquidity indicators",
+      "averageValue": "Average value / session",
+      "traded": "Sessions with trades",
+      "most": "Most liquid security",
+      "least": "Least liquid security",
+      "rfq": "RFQ agreements ({{period}})",
+      "leader": "{{code}} · {{score}}"
+    },
+    "rankedByScore": "Ranked by score",
+    "scoreLabel": "Score {{score}} of 100",
+    "selectRow": "Show {{code}} in the calculator and the chart",
+    "equities": {
+      "title": "BVMAC shares",
+      "security": "Security",
+      "sector": "Sector",
+      "sessions": "Sessions with trades",
+      "volume": "Average volume",
+      "value": "Avg. value (M)",
+      "turnover": "Free-float turnover",
+      "impact": "Price impact (bp/M)",
+      "for100": "Sessions for 100 M",
+      "score": "Score",
+      "note": "Sessions for 100 M: number of sessions needed to buy or sell XAF 100 M without exceeding 25% of average volume. Price impact: average price change per million traded (Amihud ratio). Free-float turnover: volume over the period divided by the free-float shares, which the Data admin enters."
+    },
+    "bonds": {
+      "title": "Government securities and bonds",
+      "options": "RFQ CMarket · BVMAC",
+      "security": "Security",
+      "market": "Market",
+      "markets": {
+        "rfq": "RFQ",
+        "bvmac": "BVMAC"
+      },
+      "trades": "Agreements / trades",
+      "nominal": "Nominal traded (bn)",
+      "days": "Days with trades",
+      "gap": "Avg. price gap (bp)",
+      "score": "Score",
+      "note": "Government securities: agreements concluded on the CMarket RFQ (approved by both SVTs); activity outside CMarket is not known. A BVMAC bond trades at the fixing: a session with a volume is one trade.",
+      "empty": "No government security traded on the RFQ and no BVMAC bond over the period."
+    },
+    "score": {
+      "title": "Liquidity score calculation",
+      "options": "0 to 100",
+      "frequency": "Frequency",
+      "frequencyText": "share of sessions with at least one trade (or days with an RFQ agreement)",
+      "value": "Value traded",
+      "valueText": "average value per session, on a log scale (XAF 100 M = 100)",
+      "impact": "Price impact",
+      "impactText": "average price change per million traded; average price gap for bonds",
+      "note": "Green ≥ 75 · amber 50 to 75 · red < 50. Recalculated each evening after the fixing; 1, 3 or 12-month period.",
+      "security": "{{code}}: {{score}} of 100",
+      "parts": "frequency {{frequency}}%, value {{value}}, impact {{impact}}"
+    },
+    "exit": {
+      "title": "Position exit calculator",
+      "security": "Security",
+      "position": "Position (XAF)",
+      "participation": "Max. share of volume",
+      "sessions_one": "≈ {{count}} session to exit fully",
+      "sessions_other": "≈ {{count}} sessions to exit fully",
+      "detail_one": "about {{count}} month of trading · {{quantity}} {{unit}} at {{perSession}} per session",
+      "detail_other": "about {{count}} months of trading · {{quantity}} {{unit}} at {{perSession}} per session",
+      "units": { "shares": "shares", "bonds": "bonds", "face": "XAF of face" },
+      "never": "No trade over the period: the volumes seen do not let the position be sold.",
+      "week": "Sellable in 1 week",
+      "month": "Sellable in 1 month",
+      "quarter": "Sellable in 3 months",
+      "choose": "Choose a security in the tables.",
+      "invalid": "A position above 0 and a share of the volume above 0 and up to 100%.",
+      "notRanked": "LIQ does not rank this security: it measures BVMAC's shares and bonds and the government securities traded on the RFQ."
+    },
+    "sessions": {
+      "title": "{{code}} · Value traded per session",
+      "titleEmpty": "Value traded per session",
+      "options": "{{count}} sessions · XAF M",
+      "average": "average {{value}} M per session",
+      "note_one": "Red dots: sessions with no trade ({{count}} of {{total}}).",
+      "note_other": "Red dots: sessions with no trade ({{count}} of {{total}}).",
+      "label": "{{code}}'s value traded over its last {{total}} sessions: average XAF {{average}} M a session, {{untraded}} sessions without a trade."
+    },
+    "portfolio": {
+      "title": "My portfolio liquidity",
+      "choose": "Portfolio",
+      "horizons": {
+        "1": "1 day",
+        "5": "1 week",
+        "21": "1 month",
+        "63": "3 months"
+      },
+      "note_one": "Share of the portfolio sellable within each period at 25% of the volume; government securities and ETFs within {{count}} session.",
+      "note_other": "Share of the portfolio sellable within each period at 25% of the volume; government securities and ETFs within {{count}} sessions.",
+      "none": "No portfolio yet: PORT creates one.",
+      "empty": "No holdings in this portfolio.",
+      "locked": "Your plan has no portfolio module: PORT and this panel come with it."
+    }
+  }
+}

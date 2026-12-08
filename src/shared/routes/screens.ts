@@ -12,6 +12,7 @@ import {
   ChartScatter,
   ChartSpline,
   ClipboardList,
+  Droplets,
   FileCheck,
   CreditCard,
   Database,
@@ -131,6 +132,8 @@ export const SCREENS: readonly ScreenDefinition[] = [
   screen('ECO', 'ECO', routes.eco, 'client', Globe, { permission: 'market:read', module: 'monitoring', inMenu: true }),
   screen('FX', 'FX', routes.fx, 'client', ArrowRightLeft, { permission: 'market:read', module: 'monitoring', inMenu: true }),
   screen('EQS', 'EQS', routes.screener, 'client', ScanSearch, { permission: 'analysis:read', module: 'analysis', inMenu: true }),
+  // LIQ (screen 38, ROADMAP step 77): under EQS, as its mockup; also the LIQ tab of a profile.
+  screen('LIQ', 'LIQ', routes.liquidity, 'client', Droplets, { permission: 'analysis:read', module: 'analysis', menuCode: 'EQS' }),
   screen('ETFS', 'ETFS', routes.etfScreener, 'client', Layers, { permission: 'analysis:read', module: 'analysis', inMenu: true }),
   screen('YCRV', 'YCRV', routes.yieldCurves, 'client', ChartSpline, { permission: 'analysis:read', module: 'analysis', inMenu: true, routePattern: routes.yieldCurvesBond }),
   screen('BP', 'BP', routes.bondPricing, 'client', Calculator, { permission: 'analysis:read', module: 'analysis', inMenu: true, routePattern: routes.bondPricingBond }),
