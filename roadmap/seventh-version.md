@@ -313,3 +313,7 @@ Where the seventh is silent or contradicts itself, steps 70 to 79 follow these; 
     client type; not the SVT, decision 16), BT `portfolios:write` with the portfolio module (a CEO,
     who only reads portfolios, runs none), RFQ ORG `rfq:read`. FA and LIQ are tabs of a profile
     and codes (`SEMC FA`, `LIQ`, `SEMC LIQ`), BT a code; none gets an entry of its own in the menu.
+77. **FS's "ETF" box** (the client's note of 8 December, step 80): checked, it keeps the ETFs
+    only, as the boxes above it keep the UCITS, accumulating or hedged funds only. A fund that is
+    not an ETF comes from the "ETF profiles" file, its optional column `etf` set to NO; left
+    empty, the fund is an ETF, as every fund listed before.

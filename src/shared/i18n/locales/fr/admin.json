@@ -285,7 +285,7 @@
     "riskFreeRate": "Taux sans risque",
     "riskFreeRateHint": "Utilisé par le ratio de Sharpe de chaque portefeuille et affiché sous celui-ci.",
     "riskFreeRates": "Taux sans risque des devises des ETF",
-    "riskFreeRatesHint": "Le taux XAF ci-dessus est celui des portefeuilles ; ceux-ci donnent le ratio de Sharpe d’un ETF coté dans chaque devise (ETFS). Les chiffres des ETF sont recalculés.",
+    "riskFreeRatesHint": "Le taux XAF ci-dessus est celui des portefeuilles ; ceux-ci donnent le ratio de Sharpe d’un ETF coté dans chaque devise (FS). Les chiffres des ETF sont recalculés.",
     "riskFreeRateOf": "Taux {{currency}}",
     "bonds": "Obligations",
     "xafReferenceCurve": "Courbe de référence XAF",

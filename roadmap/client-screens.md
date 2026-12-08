@@ -432,6 +432,10 @@ what is still to do. The Data admin's and the Admin's screens are in
 - **Fixed in step 50** ([step 50](steps/step-50-page-bug-sweep.md)): the footer follows the session
   (B37), a button's text starts its accessible name (B05), the plans read in French (B17), the
   picture's ticker tape stands still without motion, no entry cut (B14).
+- **Fixed in step 80** ([step 80](steps/step-80-client-changes.md)): the buttons wait a
+  second at most for the session, then invite to log in, so that an API waking up (a minute and
+  a half on the pre-production site) no longer leaves the page without them; the logo reads
+  "CMarkets".
 
 ## Login, OTP, sign-up, password reset: done
 
@@ -478,7 +482,7 @@ what is still to do. The Data admin's and the Admin's screens are in
   side's answer (B97), their tags stay whole (B30), a double click sends once (B76), every file is
   scanned (B102).
 
-## ETFS · ETF screener (screen 15): done
+## FS · Fund screener (screen 15, ETFS until step 80): done
 
 - **Built in step 32**: the criteria, the results with the domicile's flag and the five blocks
   of the selected ETF of the mockup, saved screens and the XLSX and CSV export, on the evening's
@@ -497,6 +501,10 @@ what is still to do. The Data admin's and the Admin's screens are in
   "73,734 XAF ($121.40)" at the ECB's rate of the price's day, sorted on the francs and exported
   as two columns; block C's market price and NAV the same way (decision 70). See
   [step 73](steps/step-73-etf-prices-in-xaf.md).
+- **Changed in step 80** (the client's note of 8 December): the code FS, "Fund screener", and an
+  "ETF" box below "Currency-hedged only" that keeps the ETFs only (decision 77); the screen's id,
+  its address `/etfs` and the saved layouts stay. See
+  [step 80](steps/step-80-client-changes.md).
 
 ## BP · Bond pricing (screen 16): done
 
@@ -551,7 +559,7 @@ what is still to do. The Data admin's and the Admin's screens are in
 
 - **Built in step 33**: the header and the tabs DES, GP, HLD, PERF, DIST and DOC of the mockup, then
   N and ANA; DES with the price and NAV history, the performance against the index, the risk, the
-  top 10 holdings, the allocation and the structure and costs; under ETFS in the menu (EQS, as the
+  top 10 holdings, the allocation and the structure and costs; under FS in the menu (EQS, as the
   mockup, until [the spec author's answers](third-version.md#the-spec-authors-answers)). See
   [step 33](steps/step-33-etf-profile.md).
 - **After step 49's release**: on a phone HLD cut its names to their first letters; under 36rem

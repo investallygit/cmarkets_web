@@ -115,7 +115,8 @@
       "terMax": "Frais maximum (TER)",
       "ucitsOnly": "UCITS uniquement",
       "accumulatingOnly": "Capitalisation (Acc) uniquement",
-      "hedgedOnly": "Couverture de change uniquement"
+      "hedgedOnly": "Couverture de change uniquement",
+      "etfOnly": "ETF"
     },
     "run": "Lancer",
     "reset": "Réinitialiser",

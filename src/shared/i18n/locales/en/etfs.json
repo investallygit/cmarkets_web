@@ -115,7 +115,8 @@
       "terMax": "Maximum fee (TER)",
       "ucitsOnly": "UCITS only",
       "accumulatingOnly": "Accumulating (Acc) only",
-      "hedgedOnly": "Currency-hedged only"
+      "hedgedOnly": "Currency-hedged only",
+      "etfOnly": "ETF"
     },
     "run": "Run",
     "reset": "Reset",

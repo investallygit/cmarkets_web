@@ -720,5 +720,8 @@ after }], reason }`; `?userId=` matches who acted or the account acted on, and `
   may a user keep, and what does a CEO read of its organisation's (the plan: its type's portfolio
   quota, counted apart; a CEO runs none, decision 75)? "Separate training and test": which figures
   does the screen show (the plan: the test period's, the training period's beside them)?
+- **FS** (the note of 8 December): which funds that are not ETFs should the screener list, and
+  from where (the plan: the "ETF profiles" file, its column `etf` set to NO)? Does the "ETF" box
+  keep the ETFs (the plan, decision 77) or leave them out?
 - **Mockups**: in the images of screens 9 to 12 the Trader's and the Journalist's badges changed
   colour (grey-blue, beige) while the text keeps #B07CFF and #FF7AB6 (the plan: the text).

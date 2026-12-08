@@ -142,7 +142,7 @@ test('NET and MSG from the keyboard: a profile found, a message sent, a dialog c
   await expect(report).toBeFocused()
 })
 
-test('BS, BP and ETFS from the keyboard: a bond picked with the arrows and priced, an ETF opened', async ({
+test('BS, BP and FS from the keyboard: a bond picked with the arrows and priced, an ETF opened', async ({
   page,
 }) => {
   await page.goto('/mkt')
@@ -180,12 +180,12 @@ test('BS, BP and ETFS from the keyboard: a bond picked with the arrows and price
   await page.keyboard.press('Enter')
   await expect(form.getByText(/The inputs changed/)).toBeHidden()
 
-  // ETFS: Enter opens the ETF reached, as a double click does.
+  // FS: Enter opens the ETF reached, as a double click does.
   await page.keyboard.press('Control+K')
-  await page.keyboard.type('ETFS')
+  await page.keyboard.type('FS')
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\/etfs$/)
-  await expect(page).toHaveTitle('ETF screener · CMarket')
+  await expect(page).toHaveTitle('Fund screener · CMarket')
   const etfs = panel(page, /^Results/)
   await expect(etfs.getByRole('heading')).toHaveText(/Results: \d+ ETFs?$/i)
   await tabTo(page, etfs.locator('[tabindex="0"]').first())

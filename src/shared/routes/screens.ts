@@ -135,7 +135,7 @@ export const SCREENS: readonly ScreenDefinition[] = [
   screen('EQS', 'EQS', routes.screener, 'client', ScanSearch, { permission: 'analysis:read', module: 'analysis', inMenu: true }),
   // LIQ (screen 38, ROADMAP step 77): under EQS, as its mockup; also the LIQ tab of a profile.
   screen('LIQ', 'LIQ', routes.liquidity, 'client', Droplets, { permission: 'analysis:read', module: 'analysis', menuCode: 'EQS' }),
-  screen('ETFS', 'ETFS', routes.etfScreener, 'client', Layers, { permission: 'analysis:read', module: 'analysis', inMenu: true }),
+  screen('ETFS', 'FS', routes.etfScreener, 'client', Layers, { permission: 'analysis:read', module: 'analysis', inMenu: true }),
   screen('YCRV', 'YCRV', routes.yieldCurves, 'client', ChartSpline, { permission: 'analysis:read', module: 'analysis', inMenu: true, routePattern: routes.yieldCurvesBond }),
   screen('BP', 'BP', routes.bondPricing, 'client', Calculator, { permission: 'analysis:read', module: 'analysis', inMenu: true, routePattern: routes.bondPricingBond }),
   screen('BS', 'BS', routes.bondScreener, 'client', ScanLine, { permission: 'analysis:read', module: 'analysis', inMenu: true }),

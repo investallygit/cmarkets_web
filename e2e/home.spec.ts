@@ -99,6 +99,6 @@ test('a user already logged in opens the terminal, whose logo leads to the home 
   await header.getByRole('link', { name: 'Open the terminal' }).click()
   await expect(page).toHaveURL(/\/mkt$/)
   await page.goto('/cfg')
-  await page.getByRole('link', { name: 'CMarket', exact: true }).click()
+  await page.getByRole('link', { name: 'CMarkets', exact: true }).click()
   await expect(page).toHaveURL(/\/mkt$/)
 })

@@ -24,6 +24,8 @@ export interface EtfCriteria {
   ucitsOnly: boolean
   accumulatingOnly: boolean
   hedgedOnly: boolean
+  /** The ETFs only, without the other funds (FS, ROADMAP step 80). */
+  etfOnly: boolean
 }
 
 /** The choices of the drop-downs: the mockup's "> 8%", "> 1.0" and "< 0.25%" among them. */
@@ -49,6 +51,7 @@ export function defaultCriteria(): EtfCriteria {
     ucitsOnly: true,
     accumulatingOnly: false,
     hedgedOnly: false,
+    etfOnly: false,
   }
 }
 
@@ -64,6 +67,7 @@ export function toQuery(criteria: EtfCriteria): EtfScreenerQuery {
   if (criteria.ucitsOnly) query.ucits = true
   if (criteria.accumulatingOnly) query.distribution = 'accumulating'
   if (criteria.hedgedOnly) query.hedged = true
+  if (criteria.etfOnly) query.etf = true
   if (criteria.terMax !== null) query.terMax = criteria.terMax
   if (criteria.ytdMin !== null) query.ytdMin = criteria.ytdMin
   if (criteria.sharpeMin !== null) query.sharpeMin = criteria.sharpeMin
@@ -87,6 +91,7 @@ export function toSaved(criteria: EtfCriteria): EtfScreenCriteriaDto {
     ucitsOnly: criteria.ucitsOnly,
     accumulatingOnly: criteria.accumulatingOnly,
     hedgedOnly: criteria.hedgedOnly,
+    etfOnly: criteria.etfOnly,
   }
 }
 
@@ -105,5 +110,6 @@ export function fromSaved(saved: EtfScreenCriteriaDto): EtfCriteria {
     ucitsOnly: saved.ucitsOnly,
     accumulatingOnly: saved.accumulatingOnly,
     hedgedOnly: saved.hedgedOnly,
+    etfOnly: saved.etfOnly ?? false,
   }
 }

@@ -9,7 +9,7 @@ const menu = (audience: 'client' | 'backoffice') =>
   )
 
 describe('the left menu (spec section 9)', () => {
-  it('gives ETFS, BP, BS, CMDTY, ECO, FX, RFQ and OPT entries of their own, after the screens their mockups light', () => {
+  it('gives FS, BP, BS, CMDTY, ECO, FX, RFQ and OPT entries of their own, after the screens their mockups light', () => {
     // CMDTY (screen 21), ECO (screen 25) and FX (screen 26) after MKT, RFQ (screen 22) after BS,
     // OPT (screens 28 and 29) after PORT, ROADMAP decision 15; TRD, the SVT's trader links, and AGR,
     // the agreements that name its bank, in the SVT's own menu (decisions 16 and 26).
@@ -19,7 +19,7 @@ describe('the left menu (spec section 9)', () => {
       'ECO',
       'FX',
       'EQS',
-      'ETFS',
+      'FS',
       'YCRV',
       'BP',
       'BS',

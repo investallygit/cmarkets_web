@@ -27,7 +27,7 @@ interface EtfBlocksPanelProps {
  * liquidity and pricing; costs and yield; performance and risk. APIs GET /etfs/{id} and
  * /etfs/{id}/performance.
  */
-export function EtfBlocksPanel({ etfId, profileLink = true, code = 'ETFS' }: EtfBlocksPanelProps) {
+export function EtfBlocksPanel({ etfId, profileLink = true, code = 'FS' }: EtfBlocksPanelProps) {
   const { t } = useTranslation()
   const etf = useEtf(etfId)
   const identification = etf.data?.identification

@@ -173,7 +173,7 @@ export function EtfScreenerResultsPanel({
           ? t('etfScreener.results', { count: results.data.total })
           : t('etfScreener.resultsTitle')
       }
-      code="ETFS"
+      code="FS"
       options={
         <span className="panel-no-drag flex items-center gap-1.5">
           <DownloadDataLink

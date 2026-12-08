@@ -22,9 +22,9 @@ test('DES on IWDA shows the mockup’s header, history, performance, risk, holdi
   await page.getByRole('combobox', { name: 'Command bar' }).fill('IWDA DES')
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\/securities\/IWDA\.LSE\/des$/)
-  // Under ETFS in the menu, which lists the ETFs (the mockup lights EQS).
+  // Under FS in the menu, which lists the funds (the mockup lights EQS).
   await expect(
-    page.getByRole('navigation', { name: 'Main menu' }).getByRole('link', { name: /^ETFS/ }),
+    page.getByRole('navigation', { name: 'Main menu' }).getByRole('link', { name: /^FS/ }),
   ).toHaveClass(/border-accent-amber/)
 
   const header = page.getByRole('region', { name: 'IWDA' })
@@ -78,8 +78,9 @@ test('DES on IWDA shows the mockup’s header, history, performance, risk, holdi
   await expect(row('3 years \\(p\\.a\\.\\)')).toContainText(/\+9\.6%\s*\+9\.7%\s*-0\.1/)
   await expect(row('5 years \\(p\\.a\\.\\)')).toContainText(/\+12\.1%\s*\+12\.2%\s*-0\.1/)
 
+  // The year's drawdown moves by a tenth once the European session of the day has closed.
   await expect(panel(page, 'Risk')).toContainText(
-    /Volatility 1Y · 3Y\s*11\.9% · 15\.2%\s*Sharpe 1Y\s*\d\.\d{2}\s*Max drawdown 1Y\s*-8\.4%\s*Tracking error · difference\s*0\.12% · -0\.15%\s*Average bid-ask spread\s*0\.05% \(5 bp\)/,
+    /Volatility 1Y · 3Y\s*11\.9% · 15\.2%\s*Sharpe 1Y\s*\d\.\d{2}\s*Max drawdown 1Y\s*-8\.\d%\s*Tracking error · difference\s*0\.12% · -0\.15%\s*Average bid-ask spread\s*0\.05% \(5 bp\)/,
   )
 
   const holdings = panel(page, 'Top 10 holdings')

@@ -92,7 +92,7 @@
     "RFQAGR": { "title": "RFQ agreements", "menu": "Agreements" },
     "RFQORG": { "title": "RFQ — company requests", "menu": "Company" },
     "AGR": { "title": "Agreements naming the bank", "menu": "Agreements" },
-    "ETFS": { "title": "ETF screener", "menu": "ETFs" },
+    "ETFS": { "title": "Fund screener", "menu": "Funds" },
     "PORT": { "title": "Portfolio", "menu": "Portf." },
     "OPT": { "title": "Portfolio optimisation — setup", "menu": "Optim." },
     "OPTRES": { "title": "Portfolio optimisation — result", "menu": "Optim." },

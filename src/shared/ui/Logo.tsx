@@ -14,7 +14,7 @@ interface LogoProps {
  */
 export function Logo({ to = routes.home, compact = false }: LogoProps) {
   return (
-    <Link to={to} aria-label="CMarket" className="flex shrink-0 items-center gap-2">
+    <Link to={to} aria-label="CMarkets" className="flex shrink-0 items-center gap-2">
       <svg aria-hidden viewBox="0 0 32 32" className="size-6">
         <rect width="32" height="32" rx="6" fill="var(--brand-navy)" />
         <path
@@ -35,7 +35,7 @@ export function Logo({ to = routes.home, compact = false }: LogoProps) {
       </svg>
       <span className={clsx('font-sans text-[18px] font-bold', compact && 'hidden sm:inline')}>
         <span className="text-primary">C</span>
-        <span className="text-brand-green">Market</span>
+        <span className="text-brand-green">Markets</span>
       </span>
     </Link>
   )

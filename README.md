@@ -80,7 +80,7 @@ before upload.
 | 17 · Bond screener (BS)                                                   | Done; computed each evening, model prices, yield to worst      |
 | 16 · Bond pricing (BP), which YAS opens                                   | Done; a bond of the list or by hand, at the platform's yield   |
 | 20 · Bond profile (DES on a bond: DES, GP, BP, CF, RAT, DOC)              | Done; a year of daily figures, model prices drawn lighter      |
-| 15 · ETF screener (ETFS)                                                  | Done; prices in XAF, figures each evening, saved screens       |
+| 15 · Fund screener (FS)                                                   | Done; prices in XAF, the ETF box, saved screens                |
 | 19 · ETF profile (DES on an ETF)                                          | Done; prices in XAF, history with NAV, holdings, PERF, DIST    |
 | 14 · Subscription management (SUBS)                                       | Done; renewals charged, failures retried, plans prorated       |
 | Security descriptions on EQS (screen 3), written in CORR                  | Done; in French and English, EODHD's English standing in       |
@@ -110,7 +110,7 @@ before upload.
 | Every Trader's full menu (seventh version), plans of the Admin's accounts | Done; the RFQ read only without an SVT, no 403                 |
 | 22c · RFQ drafts and the two confirmation windows                         | Done; kept 24 h, nothing published without window ②            |
 | 22c · Company RFQ requests (RFQ ORG)                                      | Done; colleagues' requests read only, by trader, XLSX          |
-| 15, 19 · The ETFs' prices in XAF, the currency in brackets                | Done; ETFS's column, the profile's header and chart, PORT      |
+| 15, 19 · The ETFs' prices in XAF, the currency in brackets                | Done; FS's column, the profile's header and chart, PORT        |
 | 36, 37 · Financial analysis of a company and of a bank (FA)               | Done; versions approved twice, COBAC ratios, IMP FIN           |
 | 38 · Security liquidity (LIQ)                                             | Done; scores each evening, exit calculator, portfolio's        |
 | 39 · Backtesting (BT)                                                     | Done; five strategies, run by a job, OTA CEMAC benchmark       |
@@ -174,7 +174,7 @@ src/
               profile of each security type: an equity's, screen 2, a bond's, screen 20, an
               ETF's, screen 19, a commodity's, screen 21), index-profile (screen 31),
               data-download (DL, screen 30),
-              equity-screener, etf-screener (ETFS), yield-curves (YCRV), bond-pricing (BP, which
+              equity-screener, etf-screener (FS), yield-curves (YCRV), bond-pricing (BP, which
               YAS opens), bond-screener (BS), rfq (RFQ), rfq-agreements (RFQ AGR, the SVT's AGR,
               the Admin's RFQ), svt-approval (SVT), svt-traders (TRD), portfolio,
               portfolio-optimisation (OPT and OPT RES),
@@ -242,7 +242,7 @@ src/
               subscriptions, payments and actions), organization, security (with its
               description in French and English), quote (live
               prices), market, bond (with BS's screener and labels, BP's pricing, the bond
-              profile's history, ratings and payments), etf (ETFS's screener, an ETF's blocks,
+              profile's history, ratings and payments), etf (FS's screener, an ETF's blocks,
               performance and distributions, the profile's history, holdings, allocation and
               calendar years, its labels), yield-curve, fundamentals,
               screener, portfolio, optimizer (OPT's setup, result and scenarios), publication,
