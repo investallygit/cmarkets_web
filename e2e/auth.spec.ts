@@ -37,6 +37,29 @@ test('a login needs the password, then the code, and goes back to the page asked
   await expect(page.getByRole('heading', { name: 'Risk metrics' })).toBeVisible()
 })
 
+test('a login kept waiting by a server starting up says why', async ({ page }) => {
+  // The server answers after 9 seconds, as one waking up after a quiet while; the page says why
+  // it waits from the fifth.
+  await page.route('**/api/v1/auth/login', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 9_000))
+    await route.continue()
+  })
+  await page.goto('/login')
+  await page.getByLabel('E-mail address').fill('k.atangana@analyst.example')
+  await page.getByLabel('Password', { exact: true }).fill('cmarket2026')
+  await page.getByRole('button', { name: 'Log in' }).click()
+  const note = page.getByRole('status').filter({ hasText: 'taking longer than usual' })
+  await expect(note).toHaveCount(0)
+  await expect(note).toHaveText(
+    'The server is taking longer than usual to answer: it may be starting up, which can take up to a minute.',
+    { timeout: 8_000 },
+  )
+  await expect(page.getByText('A code was sent by e-mail to k•••@analyst.example.')).toBeVisible({
+    timeout: 10_000,
+  })
+  await expect(note).toHaveCount(0)
+})
+
 test('a Student signs up with a school address and starts the free trial', async ({ page }) => {
   await page.goto('/login')
   await page.getByRole('link', { name: 'Create an account' }).click()

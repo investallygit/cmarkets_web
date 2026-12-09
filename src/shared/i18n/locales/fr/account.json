@@ -41,6 +41,7 @@
       "expired": "Ce code a expiré : demandez-en un nouveau.",
       "tooManyAttempts": "Trop de codes erronés : demandez-en un nouveau."
     },
+    "slowServer": "Le serveur met plus de temps que d'habitude à répondre : il est peut-être en train de démarrer, ce qui peut prendre jusqu'à une minute.",
     "signUp": {
       "title": "Créer un compte",
       "subtitle": "Tous les modules de votre type de compte, gratuits pendant 14 jours.",

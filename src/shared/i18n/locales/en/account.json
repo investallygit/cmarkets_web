@@ -41,6 +41,7 @@
       "expired": "This code has expired: ask for a new one.",
       "tooManyAttempts": "Too many wrong codes: ask for a new one."
     },
+    "slowServer": "The server is taking longer than usual to answer: it may be starting up, which can take up to a minute.",
     "signUp": {
       "title": "Create an account",
       "subtitle": "Every module of your account type, free for 14 days.",

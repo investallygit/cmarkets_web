@@ -10,6 +10,7 @@ import { Field } from '@/shared/ui/form/Field'
 import { TextInput } from '@/shared/ui/form/TextInput'
 import { useVerifyOtp } from '../api/auth'
 import { PrototypeCode } from './PrototypeCode'
+import { SlowServerNote } from './SlowServerNote'
 
 interface OtpFormProps {
   challenge: OtpChallengeDto
@@ -81,6 +82,7 @@ export function OtpForm({ challenge, onResend, resending, onBack }: OtpFormProps
       >
         {t('auth.otp.verify')}
       </Button>
+      <SlowServerNote pending={verify.isPending || resending} />
       <div className="flex items-center justify-between gap-3">
         <Button variant="link" onClick={onBack}>
           {t('auth.otp.back')}

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { OtpForm, useLogin } from '@/entities/session'
+import { OtpForm, SlowServerNote, useLogin } from '@/entities/session'
 import { isApiError } from '@/shared/api'
 import type { LoginRequestDto, OtpChallengeDto } from '@/shared/api/contracts'
 import { env } from '@/shared/config/env'
@@ -89,6 +89,7 @@ export function LoginForm() {
       <Button type="submit" variant="brand" size="lg" busy={login.isPending}>
         {t('auth.login.submit')}
       </Button>
+      <SlowServerNote pending={login.isPending} />
       <p className="text-center font-sans text-label text-secondary">
         {t('auth.login.noAccount')}{' '}
         <Link to={routes.signUp} className="text-info underline underline-offset-2">

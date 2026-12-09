@@ -484,6 +484,10 @@ what is still to do. The Data admin's and the Admin's screens are in
 - **Fixed in step 50** ([step 50](steps/step-50-page-bug-sweep.md)): a suspended account's next
   click says the suspension (B98, with CMarket.Api's 403); the sign-up's documents are scanned
   (B38).
+- **Pre-production, 9 December**: the login seemed stuck after a quiet while, its API sleeping
+  and starting again at the first request. A step kept waiting 5 seconds now says why under its
+  button (a server starting up, up to a minute). CMarket.Api answers a start sooner, scheduling
+  its recurring jobs once it answers, and a login before its code's e-mail goes.
 
 ## NEWS NEW · News studio (screen 13): done
 
