@@ -431,6 +431,7 @@ export const AUDIT_ACTIONS = [
   'mobile-money-numbers',
   'payment-device-create',
   'payment-device-revoke',
+  'payment-bank-save',
 ] as const
 export type AuditAction = (typeof AUDIT_ACTIONS)[number]
 
@@ -576,6 +577,8 @@ export const AUDIT_FIELDS = [
   'receivingNumbers',
   /** The payment a transfer paid, by its id. */
   'payment',
+  /** CMarkets' bank account, as "Bank, holder, IBAN, BIC" (ROADMAP step 82). */
+  'bankAccount',
 ] as const
 export type AuditField = (typeof AUDIT_FIELDS)[number]
 

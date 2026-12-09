@@ -8,6 +8,7 @@ const options = (overrides: Partial<PaymentOptionsDto> = {}): PaymentOptionsDto 
   mobileMoney: 'transfer',
   numbers: [orange],
   transferWindowHours: 23,
+  simulated: false,
   ...overrides,
 })
 
@@ -40,7 +41,14 @@ describe('transferEndKey', () => {
     createdAt: '2026-12-08T09:00:00Z',
     confirmedAt: null,
     failureReason: 'No mobile money transfer arrived in time.',
-    transfer: { to: [orange], from: '+237 6 77 41 20 18', deadline: '2026-12-09T08:00:00Z', ended },
+    transfer: {
+      to: [orange],
+      from: '+237 6 77 41 20 18',
+      deadline: '2026-12-09T08:00:00Z',
+      ended,
+      reference: 'CM7K4Q2X',
+      simulated: false,
+    },
   })
 
   it('says why a payment by transfer ended, in the reader’s language', () => {

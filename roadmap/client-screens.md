@@ -313,7 +313,12 @@ what is still to do. The Data admin's and the Admin's screens are in
   numbers, the amount, the number to send from and the deadline, and "Cancel this payment"; the
   content opens once CMarkets Payments has forwarded the SMS and the rule or a Payment admin has
   confirmed it. The methods are those the server offers: mobile money only on the pre-production
-  site.
+  site; the demo site confirms mobile money by itself, as before (decision 79).
+- **Built in step 82** ([step 82](steps/step-82-payment-information.md)): the transfer's
+  instructions give the numbers the Admin entered in ADMCFG and the payment's reference, to copy
+  and to write in the transfer's message, which pays that payment from any number (decisions 83
+  and 84). On the demo site, the same instructions say that no money is to be sent; the payment
+  confirms by itself after 10 seconds (decision 85).
 
 ## PUB NEW · Publishing studio (screen 7): done
 
@@ -418,6 +423,11 @@ what is still to do. The Data admin's and the Admin's screens are in
   methods the server offers, mobile money only on the pre-production site; mobile money says where
   to send the transfer, follows the payment until it is confirmed and can cancel it, and a new
   choice replaces the payment waiting (decision 79).
+- **Built in step 82** ([step 82](steps/step-82-payment-information.md)): mobile money gives the
+  payment's reference with the numbers the Admin entered; the invoice due by transfer gives the
+  bank account the Admin entered (the settings' until then), its holder and BIC, and the
+  invoice's reference, the PDF too (decisions 83 and 84). The demo site says that no money is to
+  be sent (decision 85).
 
 ## Home page (no mockup): done
 

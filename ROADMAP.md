@@ -153,6 +153,7 @@ in the order below, the screens it touched and the README's status are brought u
 | 79   | [Seventh version done: README, accessibility, every flow](roadmap/steps/step-79-seventh-version-done.md)             | Done   |
 | 80   | [The client's note of 8 December: CMarkets, FS, home page](roadmap/steps/step-80-client-changes.md)                  | Done   |
 | 81   | [Mobile money by transfer: CMarkets Payments, the Payment admin](roadmap/steps/step-81-mobile-money-payments.md)     | Done   |
+| 82   | [The payment information in ADMCFG, a reference for each payment](roadmap/steps/step-82-payment-information.md)      | Done   |
 
 Steps 41 to 48 run in three lanes at once, each with its own steps: see [Lanes](roadmap/lanes.md),
 which also says what waits for what. Step 49 came after them, on a rule step 48 had left open.
@@ -169,7 +170,9 @@ of both repositories: the four points the client's note of 7 December asks for p
 leaves for later (steps 75 to 78). Step 80 makes the changes the client's note of 8 December asks
 once the seventh version was on the pre-production site. Step 81, the user's request of the same
 day, pays mobile money by a transfer to CMarkets' number, which CMarkets Payments, the Payment
-admin's Android app, reads from the operator's SMS.
+admin's Android app, reads from the operator's SMS. Step 82, the user's request of 9 December,
+lets the Admin enter in ADMCFG what the clients pay to, and gives each payment a reference drawn
+at random that its transfer carries; from step 81 the work goes on `main` first.
 
 Steps 1 to 10 built the first version, screen by screen, and have no file of their own: their
 record is under each screen in [Client screens](roadmap/client-screens.md) and

@@ -298,6 +298,10 @@ by which step, and what is still to do. The terminal's screens are in
 - **Built in step 81** ([step 81](steps/step-81-mobile-money-payments.md)): the Payment admin's
   column and the row "Mobile money transfers, the rule, the numbers and the phones",
   `payments:manage`, the Payment admin's and the Admin's (decision 82).
+- **Built in step 82** ([step 82](steps/step-82-payment-information.md)): "Payment information",
+  what the clients pay to: CMarkets' mobile money numbers (five at most) and its bank account for
+  the invoices due by transfer, the settings' named until one is entered; saved together, audited
+  (decision 83).
 
 ## AUDT · Audit log (no mockup): done
 
@@ -315,6 +319,8 @@ by which step, and what is still to do. The terminal's screens are in
 - **Built in step 81** ([step 81](steps/step-81-mobile-money-payments.md)): the mobile money
   actions, grouped: a transfer confirmed or rejected, the automatic rule saved, the payment numbers
   changed, a payments phone registered or revoked.
+- **Built in step 82** ([step 82](steps/step-82-payment-information.md)): "Bank account saved",
+  with the account before and after.
 
 ## PAY · Analyst payouts (no mockup): done
 

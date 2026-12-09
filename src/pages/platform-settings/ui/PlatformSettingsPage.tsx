@@ -3,6 +3,7 @@ import {
   DemoDataPanel,
   DirectorySettingsPanel,
   MacroSettingsPanel,
+  PaymentInformationPanel,
   PermissionsPanel,
   PlatformSettingsPanel,
   RfqSettingsPanel,
@@ -26,6 +27,17 @@ const LAYOUT: readonly ScreenPanel[] = [
   { i: 'exports', name: 'exportAdmin', x: 0, y: 42, w: 8, h: 16, minW: 5, minH: 8 },
   // The demo data in one click (client's question of 28 November 2026).
   { i: 'demoData', name: 'demoData', x: 8, y: 42, w: 4, h: 16, minW: 3, minH: 8 },
+  // What the clients pay to (ROADMAP step 82): the mobile money numbers and the bank account.
+  {
+    i: 'paymentInformation',
+    name: 'paymentInformation',
+    x: 0,
+    y: 58,
+    w: 8,
+    h: 18,
+    minW: 5,
+    minH: 8,
+  },
 ]
 
 /**
@@ -45,6 +57,7 @@ export function PlatformSettingsPage() {
     rfq: <RfqSettingsPanel />,
     exports: <ExportSettingsPanel />,
     demoData: <DemoDataPanel />,
+    paymentInformation: <PaymentInformationPanel />,
   }
   return <ScreenWorkspace screenId="ADMCFG" defaultLayout={LAYOUT} panels={panels} />
 }

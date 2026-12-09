@@ -387,6 +387,8 @@ DELETE /organization/members/{id}
 PUT /organization/members/{id}
 GET /payments/{id}
 POST /payments/{id}/cancel
+GET /payments/information
+PUT /payments/information
 GET /payments/options
 POST /payments/webhooks/{provider}
 GET /portfolios

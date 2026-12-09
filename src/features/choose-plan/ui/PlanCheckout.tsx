@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { CircleCheck, LoaderCircle, TriangleAlert } from 'lucide-react'
+import { CircleCheck, FlaskConical, LoaderCircle, TriangleAlert } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { usePlanName } from '@/entities/subscription'
@@ -408,9 +408,15 @@ function PaymentStatus({ payment, onClose }: { payment: PaymentDto; onClose: () 
   )
 }
 
+/**
+ * The invoice due by bank transfer: CMarkets' account as the Admin entered it (or the settings'),
+ * and the reference drawn for the invoice, to write in the transfer (ROADMAP step 82).
+ */
 function TransferInvoice({ invoice, onClose }: { invoice: InvoiceDto; onClose: () => void }) {
   const { t } = useTranslation()
   const format = useFormat()
+  const simulated = usePaymentOptions().data?.simulated ?? false
+  const transfer = invoice.transfer
   const rows: [string, string][] = [
     [t('invoices.number'), invoice.number],
     [
@@ -418,15 +424,14 @@ function TransferInvoice({ invoice, onClose }: { invoice: InvoiceDto; onClose: (
       t('subscription.xaf', { amount: format.number(invoice.total, 0) }),
     ],
     [t('invoices.dueOn'), invoice.dueOn ? format.isoDate(invoice.dueOn) : ''],
-    ...(invoice.transfer
-      ? ([
-          [t('invoices.bank'), invoice.transfer.bank],
-          ['IBAN', invoice.transfer.iban],
-          ['BIC', invoice.transfer.bic],
-          [t('invoices.reference'), invoice.transfer.reference],
-        ] as [string, string][])
-      : []),
   ]
+  if (transfer) {
+    rows.push([t('invoices.bank'), transfer.bank])
+    if (transfer.holder) rows.push([t('invoices.holder'), transfer.holder])
+    rows.push(['IBAN', transfer.iban])
+    if (transfer.bic) rows.push(['BIC', transfer.bic])
+    rows.push([t('mobileMoney.reference'), transfer.reference])
+  }
   return (
     <>
       <DialogBody>
@@ -434,6 +439,12 @@ function TransferInvoice({ invoice, onClose }: { invoice: InvoiceDto; onClose: (
           <CircleCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-up" />
           {t('subscription.checkout.transferIssued')}
         </p>
+        {simulated && transfer && (
+          <p className="flex items-start gap-2 border border-accent-amber px-2 py-1.5 font-sans text-data text-accent-amber">
+            <FlaskConical aria-hidden className="mt-0.5 size-4 shrink-0" />
+            {t('mobileMoney.simulatedInvoice')}
+          </p>
+        )}
         <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 font-sans text-data">
           {rows.map(([label, value]) => (
             <div key={label} className="contents">
@@ -442,6 +453,9 @@ function TransferInvoice({ invoice, onClose }: { invoice: InvoiceDto; onClose: (
             </div>
           ))}
         </dl>
+        {transfer && (
+          <p className="font-sans text-data text-secondary">{t('mobileMoney.referenceHint')}</p>
+        )}
       </DialogBody>
       <DialogFooter>
         <Button onClick={onClose}>{t('common.close')}</Button>
