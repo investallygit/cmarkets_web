@@ -265,6 +265,7 @@
     "dueBy": "Due {{date}}",
     "dueOn": "Due on",
     "bank": "Bank",
+    "holder": "Account holder",
     "reference": "Reference",
     "download": "Download invoice {{number}} in PDF",
     "pdf": "PDF",

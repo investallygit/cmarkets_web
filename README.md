@@ -39,7 +39,9 @@ Mobile money is paid by a transfer: the payer sends the amount by Orange Money t
 number, and the phone of that number runs CMarkets Payments, the Payment admin's Android app
 (outside this repository), which forwards the operator's SMS to the API. The API confirms the
 payment by its rule, or leaves the transfer to the Payment admin, who decides in the app. The
-demo site keeps mobile money confirmed by itself, as the prototype did (ROADMAP decision 79).
+Admin enters in ADMCFG the numbers and the bank account the clients pay to, and each payment has
+a reference drawn at random, which the payer writes in the transfer's message. The demo site
+shows the transfer it simulates and confirms it by itself (ROADMAP decisions 79 and 85).
 
 ### Stack (spec section 7)
 
@@ -121,6 +123,7 @@ before upload.
 | 38 · Security liquidity (LIQ)                                             | Done; scores each evening, exit calculator, portfolio's        |
 | 39 · Backtesting (BT)                                                     | Done; five strategies, run by a job, OTA CEMAC benchmark       |
 | Mobile money by transfer; the Payment admin's app (CMarkets Payments)     | Done; the phone forwards the SMS, a rule confirms (step 81)    |
+| The payment information (ADMCFG), a reference for each payment            | Done; numbers, bank account, reference in the SMS (step 82)    |
 
 How the screens were built, step by step, what the second version of the spec added (the
 Journalist and CEO account types, screens 10 to 12 and what they change on screen 9), what the
@@ -468,7 +471,8 @@ the settings, `monitoring`, `analysis`, `bonds`, `etfs`, `macro` (ECO, FX and th
 `rfqCompletion` (RFQ's completion ratio, its disputes and RFQ CPL),
 `rfqReports` (RFQ REP), `rfqAgreements` (RFQ AGR),
 `portfolio`, `optimizer` (OPT and OPT RES), `research`, `network`, `messaging`, `newsStudio`,
-`newsAdmin`, `payments`, `mobileMoney` (where to send a mobile money transfer),
+`newsAdmin`, `payments`, `mobileMoney` (where to send a mobile money transfer, with its
+reference, and ADMCFG's payment information),
 `dataAdmin`, `admin`), which `en.ts` and `fr.ts` merge. Add a key to the same area file in both languages. Keys are typed:
 `t('panels.indices')` is checked at compile time. A top-level key lives in one area file only, and
 `locales.test.ts` checks it as well as that both languages have the same keys. A new area file

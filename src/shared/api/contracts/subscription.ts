@@ -1,6 +1,6 @@
 import type { CurrencyCode, IsoDate, IsoDateTime } from './common'
 import type { ClientAccountType, ModuleCode } from './me'
-import type { PaymentDto, ReceivingNumberDto } from './research'
+import type { MobileMoneyOperator, PaymentDto, ReceivingNumberDto } from './research'
 
 export type BillingCycle = 'monthly' | 'yearly'
 
@@ -55,6 +55,47 @@ export interface PaymentOptionsDto {
   mobileMoney: 'prompt' | 'transfer'
   numbers: ReceivingNumberDto[]
   transferWindowHours: number
+  /** Mobile money confirms by itself, as on the demo site (ROADMAP step 82): no money is sent. */
+  simulated: boolean
+}
+
+/** CMarkets' bank account for the invoices due by transfer, as an Admin entered it. */
+export interface BankAccountDto {
+  bankName: string
+  holderName: string | null
+  /** The IBAN or the account number, in capitals and without spaces. */
+  accountNumber: string
+  bic: string | null
+}
+
+/**
+ * GET /payments/information (ADMCFG's "Payment information", ROADMAP step 82): what the clients pay
+ * to, CMarkets' mobile money numbers and bank account; the settings' account until one is entered.
+ */
+export interface PaymentInformationDto {
+  numbers: ReceivingNumberDto[]
+  bank: BankAccountDto | null
+  settingsBank: BankAccountDto
+  bankUpdatedAt: IsoDateTime | null
+}
+
+export interface ReceivingNumberInput {
+  operator: MobileMoneyOperator
+  number: string
+  holderName: string
+}
+
+export interface BankAccountInput {
+  bankName: string
+  holderName: string
+  accountNumber: string
+  bic: string | null
+}
+
+/** PUT /payments/information: the numbers and the bank account as a whole, null for the settings'. */
+export interface PaymentInformationInput {
+  numbers: ReceivingNumberInput[]
+  bank: BankAccountInput | null
 }
 
 /** A plan's method: the checkout's, or an agreement (a media's free plan, given by an Admin). */
@@ -83,12 +124,14 @@ export interface CheckoutDto {
 
 export type InvoiceStatus = 'paid' | 'due' | 'void'
 
-/** Bank details printed on an invoice paid by transfer. */
+/** Bank details printed on an invoice paid by transfer: the Admin's account, or the settings'. */
 export interface TransferDetailsDto {
   bank: string
+  /** The account's name, which the settings' account has none of. */
+  holder: string | null
   iban: string
-  bic: string
-  /** To quote with the transfer. */
+  bic: string | null
+  /** To write in the transfer: drawn at random (ROADMAP step 82), the number of an older invoice. */
   reference: string
 }
 

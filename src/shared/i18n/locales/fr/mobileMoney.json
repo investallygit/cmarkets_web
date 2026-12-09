@@ -19,12 +19,50 @@
     "purchaseHint": "Vous enverrez ensuite le montant par Orange Money depuis ce numéro au numéro de CMarkets : la publication s'ouvre dès que le transfert nous parvient.",
     "continue": "Continuer — {{amount}}",
     "cancel": "Annuler ce paiement",
+    "reference": "Référence du paiement",
+    "referenceHint": "Indiquez-la dans le message du transfert : elle nous dit quel paiement l'argent règle, quel que soit le numéro d'où il vient.",
+    "copyReference": "Copier la référence du paiement",
+    "copied": "Copié : {{value}}",
+    "simulated": "Démo : n'envoyez pas d'argent. Ce paiement se confirme de lui-même en quelques secondes.",
+    "simulatedInvoice": "Démo : n'envoyez pas d'argent. La formule s'applique tout de suite ; la facture reste à régler.",
     "unavailable": "Le mobile money ouvre dès que CMarkets a indiqué son numéro : choisissez un autre moyen, ou réessayez plus tard.",
     "noMethod": "Aucun moyen de paiement n'est encore ouvert : réessayez plus tard.",
     "ended": {
       "expired": "Aucun transfert ne nous est parvenu à temps : le paiement a expiré. Choisissez de nouveau pour obtenir de nouvelles indications ; un transfert envoyé attend notre service des paiements.",
       "cancelled": "Vous avez annulé ce paiement.",
       "replaced": "Ce paiement a été remplacé par votre nouveau choix."
+    }
+  },
+  "paymentInformation": {
+    "intro": "Ce que les clients règlent : affiché au paiement avec la référence propre à chaque paiement, et sur les factures à régler par virement.",
+    "numbers": "Numéros mobile money",
+    "numbersHint": "5 au plus. CMarkets Payments transmet les SMS des transferts vers ces numéros.",
+    "operator": "Opérateur",
+    "number": "Numéro",
+    "holder": "Nom du compte",
+    "add": "Ajouter un numéro",
+    "remove": "Retirer {{number}}",
+    "none": "Aucun numéro : le mobile money reste fermé.",
+    "bank": "Compte bancaire",
+    "bankHint": "Pour les factures à régler par virement bancaire.",
+    "settingsBank": "Tant qu'aucun n'est saisi, les factures indiquent le compte des réglages : {{bank}}, {{iban}}.",
+    "bankName": "Banque",
+    "bankHolder": "Titulaire du compte",
+    "accountNumber": "IBAN ou numéro de compte",
+    "bic": "BIC (facultatif)",
+    "addBank": "Saisir un compte bancaire",
+    "removeBank": "Retirer le compte",
+    "updated": "Compte bancaire mis à jour le {{date}}",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "saved": "Informations de paiement enregistrées.",
+    "errors": {
+      "number": "Un numéro mobile money de la CEMAC avec son indicatif, par exemple +237 6 99 00 00 00.",
+      "duplicate": "Chaque numéro une seule fois.",
+      "holder": "Le nom du compte, de 1 à 100 caractères.",
+      "bankName": "Le nom de la banque, de 1 à 100 caractères.",
+      "accountNumber": "L'IBAN ou le numéro de compte : 8 à 34 lettres et chiffres.",
+      "bic": "Un BIC compte 8 ou 11 lettres et chiffres, par exemple SGCMCMCX."
     }
   }
 }

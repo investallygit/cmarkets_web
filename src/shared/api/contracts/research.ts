@@ -339,6 +339,13 @@ export interface PaymentTransferDto {
   deadline: IsoDateTime
   /** Why a failed one ended: no transfer in time, cancelled by the payer, another choice made. */
   ended: 'expired' | 'cancelled' | 'replaced' | null
+  /**
+   * What the payer writes in the transfer, drawn at random for the payment (CM7K4Q2X, ROADMAP step
+   * 82): a transfer naming it pays this payment whatever number it comes from.
+   */
+  reference: string | null
+  /** The demo's payment, which confirms by itself: no money is to be sent. */
+  simulated: boolean
 }
 
 /** POST /library/{id}/rating */

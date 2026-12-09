@@ -1,5 +1,6 @@
 export { DirectorySettingsForm } from './ui/DirectorySettingsForm'
 export { MacroSettingsForm } from './ui/MacroSettingsForm'
+export { PaymentInformationForm } from './ui/PaymentInformationForm'
 export { PlatformSettingsForm } from './ui/PlatformSettingsForm'
 export { RfqSettingsForm } from './ui/RfqSettingsForm'
 export { SpecialtiesEditor } from './ui/SpecialtiesEditor'

@@ -36,8 +36,15 @@ export class PaymentsPhone {
     return new PaymentsPhone(api, key)
   }
 
-  /** The SMS Orange Money sends CMarkets' phone for a transfer of `amount` from `from`. */
-  async receive(amount: number, from: string): Promise<{ status: string; duplicate: boolean }> {
+  /**
+   * The SMS Orange Money sends CMarkets' phone for a transfer of `amount` from `from`, with the
+   * `message` the payer wrote in it (the payment's reference, step 82).
+   */
+  async receive(
+    amount: number,
+    from: string,
+    message?: string,
+  ): Promise<{ status: string; duplicate: boolean }> {
     const id = `PP${Date.now()}.E2E`
     const response = await this.api.post('/api/v1/mobile-money/sms', {
       headers: { 'X-CMarket-Device-Key': this.key },
@@ -46,6 +53,7 @@ export class PaymentsPhone {
         smsText:
           `Transfert de ${from} E2E PAYER vers 699000000 CMARKETS SA reussi. ID transaction: ${id}, ` +
           `Montant Transaction: ${amount} FCFA, Frais: 0 FCFA, Commission: 0 FCFA, Montant Net: ${amount} FCFA, ` +
+          (message ? `Message: ${message}, ` : '') +
           `Nouveau Solde: 1250000 FCFA.`,
         amount,
         senderNumber: from,

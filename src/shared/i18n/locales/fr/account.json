@@ -265,6 +265,7 @@
     "dueBy": "Avant le {{date}}",
     "dueOn": "À régler avant le",
     "bank": "Banque",
+    "holder": "Titulaire du compte",
     "reference": "Référence",
     "download": "Télécharger la facture {{number}} en PDF",
     "pdf": "PDF",

@@ -348,3 +348,22 @@ Where the seventh is silent or contradicts itself, steps 70 to 79 follow these; 
     Admin: no plan, no quota, the permission `payments:manage`, which the Admin holds too. It
     manages the payments in the app only (the transfers, the rule, CMarkets' numbers, the phones);
     on the web its home is CFG. An Admin creates it in USER; AUDT lists its decisions.
+83. **The payment information** (the user's request of 9 December, step 82): an Admin enters in
+    ADMCFG what the clients pay to, CMarkets' mobile money numbers (those of decision 80, which the
+    Payment admin's app still edits) and its bank account for the invoices due by transfer (the
+    bank, the holder, the IBAN or account number, the BIC if any). The account replaces the
+    settings' once entered; removed, the settings' comes back. Each change is in AUDT. The checkout,
+    the purchase, the e-mail and the invoice's PDF give what was entered.
+84. **A reference for each payment** (step 82): each mobile money payment and each invoice due by
+    transfer gets its own, `CM` and six characters drawn at random among 31 (no 0, 1, I, L or O,
+    so that it is read and copied without doubt; at least one digit, so that a word such as
+    CMARKETS is never taken for one), never given twice. The payer writes it in the transfer's
+    message; a transfer whose SMS holds it pays that payment, whatever number it comes from (a
+    relative's, a shop's), the amount and the rule as in decision 81; without it, the number and
+    the amount pair them as in decision 80. An invoice keeps its number; the reference is what the
+    transfer carries.
+85. **The demo site's mobile money** (decision 79 amended, the user's choice of 9 December): the
+    checkout and the purchase show the transfer the demo simulates as they show a real one, the
+    numbers the Admin entered, the amount and the reference, with a line saying that no money is
+    to be sent; the payment confirms by itself after 10 seconds and may be cancelled meanwhile. The
+    invoice due by transfer says the same.

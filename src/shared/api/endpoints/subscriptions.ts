@@ -4,6 +4,8 @@ import type {
   CheckoutRequestDto,
   InvoiceDto,
   PaymentDto,
+  PaymentInformationDto,
+  PaymentInformationInput,
   PaymentOptionsDto,
   PlanChangeProrationDto,
   PlanDto,
@@ -20,6 +22,8 @@ export const subscriptionsRoutes = {
   payment: route('GET', '/payments/{id}', answer<PaymentDto>()),
   paymentOptions: route('GET', '/payments/options', answer<PaymentOptionsDto>()),
   cancelPayment: route('POST', '/payments/{id}/cancel', answer<PaymentDto>()),
+  paymentInformation: route('GET', '/payments/information', answer<PaymentInformationDto>()),
+  savePaymentInformation: route('PUT', '/payments/information', answer<PaymentInformationDto>()),
   invoices: route('GET', '/invoices', answer<InvoiceDto[]>()),
   invoicePdf: route('GET', '/invoices/{id}/pdf', answer<Blob>()),
 }
@@ -53,6 +57,12 @@ export const subscriptionsApi = {
   paymentOptions: (signal?: AbortSignal) => send(subscriptionsRoutes.paymentOptions, { signal }),
   /** Gives up a payment by mobile money transfer still waiting, before the money is sent. */
   cancelPayment: (id: string) => send(subscriptionsRoutes.cancelPayment, { params: { id } }),
+  /** What the clients pay to (ADMCFG, ROADMAP step 82): the Payment admin's and the Admin's. */
+  paymentInformation: (signal?: AbortSignal) =>
+    send(subscriptionsRoutes.paymentInformation, { signal }),
+  /** The numbers and the bank account as a whole, each change in the audit log. */
+  savePaymentInformation: (input: PaymentInformationInput) =>
+    send(subscriptionsRoutes.savePaymentInformation, { body: input }),
   /** Newest first. */
   invoices: (signal?: AbortSignal) => send(subscriptionsRoutes.invoices, { signal }),
   invoicePdf: (id: string) => sendBlob(subscriptionsRoutes.invoicePdf, { params: { id } }),

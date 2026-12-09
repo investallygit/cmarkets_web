@@ -492,7 +492,8 @@
       "mobile-money-rule-save": "Règle automatique enregistrée",
       "mobile-money-numbers": "Numéros de paiement modifiés",
       "payment-device-create": "Téléphone de paiement enregistré",
-      "payment-device-revoke": "Téléphone de paiement révoqué"
+      "payment-device-revoke": "Téléphone de paiement révoqué",
+      "payment-bank-save": "Compte bancaire enregistré"
     },
     "fields": {
       "accountType": "Type",
@@ -584,7 +585,8 @@
       "rollingWindowMinutes": "Fenêtre (minutes)",
       "active": "Active",
       "receivingNumbers": "Numéros de paiement",
-      "payment": "Paiement"
+      "payment": "Paiement",
+      "bankAccount": "Compte bancaire"
     },
     "targetTypes": {
       "user": "Compte",

@@ -6,7 +6,7 @@ import {
   type Permission,
   type SpecialtyInputDto,
 } from '@/shared/api/contracts'
-import { adminApi } from '@/shared/api/endpoints'
+import { adminApi, subscriptionsApi } from '@/shared/api/endpoints'
 
 export const settingsKeys = {
   all: [...ADMIN_QUERY_ROOT, 'settings'] as const,
@@ -17,6 +17,27 @@ export const settingsKeys = {
   rfq: () => [...settingsKeys.all, 'rfq'] as const,
   specialties: () => [...settingsKeys.all, 'specialties'] as const,
   demoData: () => [...settingsKeys.all, 'demo-data'] as const,
+  paymentInformation: () => [...settingsKeys.all, 'payment-information'] as const,
+}
+
+/**
+ * GET /payments/information (ROADMAP step 82): what the clients pay to, CMarkets' mobile money
+ * numbers and bank account, the settings' account until one is entered.
+ */
+export function usePaymentInformation() {
+  return useQuery({
+    queryKey: settingsKeys.paymentInformation(),
+    queryFn: ({ signal }) => subscriptionsApi.paymentInformation(signal),
+  })
+}
+
+/** PUT /payments/information: the numbers and the account as a whole, each change audited. */
+export function useSavePaymentInformation() {
+  const refresh = useRefreshAdminData()
+  return useMutation({
+    mutationFn: subscriptionsApi.savePaymentInformation,
+    onSuccess: refresh,
+  })
 }
 
 /** While a demo data action runs, its status is read again this often. */

@@ -19,12 +19,50 @@
     "purchaseHint": "Next you send the amount by Orange Money from this number to CMarkets' number: the publication opens as soon as the transfer reaches us.",
     "continue": "Continue — {{amount}}",
     "cancel": "Cancel this payment",
+    "reference": "Payment reference",
+    "referenceHint": "Write it in the transfer's message: it tells us which payment the money is for, whatever number it comes from.",
+    "copyReference": "Copy the payment reference",
+    "copied": "Copied: {{value}}",
+    "simulated": "Demo: send no money. This payment confirms by itself in a few seconds.",
+    "simulatedInvoice": "Demo: send no money. The plan applies at once; the invoice stays due.",
     "unavailable": "Mobile money opens once CMarkets has given its number: choose another method, or try again later.",
     "noMethod": "No payment method is open yet: please try again later.",
     "ended": {
       "expired": "No transfer reached us in time: the payment expired. Choose again to get new details; a transfer you sent waits for our payments team.",
       "cancelled": "You cancelled this payment.",
       "replaced": "This payment was replaced by your new choice."
+    }
+  },
+  "paymentInformation": {
+    "intro": "What the clients pay to: shown at checkout with each payment's own reference, and on the invoices due by bank transfer.",
+    "numbers": "Mobile money numbers",
+    "numbersHint": "Up to 5. CMarkets Payments forwards the SMS of the transfers to these numbers.",
+    "operator": "Operator",
+    "number": "Number",
+    "holder": "Account name",
+    "add": "Add a number",
+    "remove": "Remove {{number}}",
+    "none": "No number: mobile money stays closed.",
+    "bank": "Bank account",
+    "bankHint": "For the invoices due by bank transfer.",
+    "settingsBank": "Until one is entered, the invoices show the account of the settings: {{bank}}, {{iban}}.",
+    "bankName": "Bank",
+    "bankHolder": "Account holder",
+    "accountNumber": "IBAN or account number",
+    "bic": "BIC (optional)",
+    "addBank": "Enter a bank account",
+    "removeBank": "Remove the account",
+    "updated": "Bank account updated {{date}}",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saved": "Payment information saved.",
+    "errors": {
+      "number": "A CEMAC mobile money number with its country code, e.g. +237 6 99 00 00 00.",
+      "duplicate": "Each number once.",
+      "holder": "The account's name, 1 to 100 characters.",
+      "bankName": "The bank's name, 1 to 100 characters.",
+      "accountNumber": "The IBAN or the account number: 8 to 34 letters and digits.",
+      "bic": "A BIC has 8 or 11 letters and digits, such as SGCMCMCX."
     }
   }
 }
