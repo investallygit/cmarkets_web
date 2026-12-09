@@ -367,3 +367,13 @@ Where the seventh is silent or contradicts itself, steps 70 to 79 follow these; 
     numbers the Admin entered, the amount and the reference, with a line saying that no money is
     to be sent; the payment confirms by itself after 10 seconds and may be cancelled meanwhile. The
     invoice due by transfer says the same.
+86. **A bank transfer is a payment, as mobile money's** (step 83, the user's request of 9 December;
+    CMarket.Api's ADR-090): chosen at checkout or for a publication, it waits for its transfer to
+    CMarkets' bank account with the payment's own reference (decision 84), seven days at most,
+    rather than changing the plan at once against an invoice due in 15 days. No SMS reports it: a
+    Payment admin confirms it in the app's Payments tab once the money is on the account, and the
+    plan or the publication opens with its invoice paid. The client may cancel it or choose again
+    before. A renewal by bank transfer stays an invoice due in 15 days, the plan going on (the
+    user's choice), and the demo site confirms a bank transfer by itself as its mobile money.
+87. **No card** (step 83, the user's request): the settings offer mobile money and bank transfer
+    only; the card's code stays for a deployment that offers it again.

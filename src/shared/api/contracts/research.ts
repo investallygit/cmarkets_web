@@ -287,7 +287,11 @@ export interface LibraryPublicationDto extends LibraryItemDto {
   isAuthor: boolean
 }
 
-export type PaymentMethod = 'mobileMoney' | 'card'
+/**
+ * How a payment is paid: mobile money, a bank transfer to CMarkets' account (ROADMAP step 83), or a
+ * card, which the settings no longer offer.
+ */
+export type PaymentMethod = 'mobileMoney' | 'transfer' | 'card'
 
 /** POST /library/{id}/purchase */
 export interface PurchaseRequestDto {
@@ -312,7 +316,10 @@ export interface PaymentDto {
   createdAt: IsoDateTime
   confirmedAt: IsoDateTime | null
   failureReason: string | null
-  /** Mobile money paid by a transfer to CMarket's number (ROADMAP step 81): what to send, where. */
+  /**
+   * Paid by a transfer: mobile money to CMarket's number (ROADMAP step 81), or a bank transfer to
+   * CMarkets' account (step 83). What to send, where.
+   */
   transfer: PaymentTransferDto | null
 }
 
@@ -346,6 +353,22 @@ export interface PaymentTransferDto {
   reference: string | null
   /** The demo's payment, which confirms by itself: no money is to be sent. */
   simulated: boolean
+  /**
+   * A payment by bank transfer (ROADMAP step 83): CMarkets' account to send it to, with the
+   * payment's reference; `to` is then empty and `from` null. The payments team confirms it.
+   */
+  bank: TransferDetailsDto | null
+}
+
+/** Bank details of CMarkets' account: on an invoice due by transfer, on a payment by bank transfer. */
+export interface TransferDetailsDto {
+  bank: string
+  /** The account's name, which the settings' account has none of. */
+  holder: string | null
+  iban: string
+  bic: string | null
+  /** To write in the transfer: drawn at random (ROADMAP step 82), the number of an older invoice. */
+  reference: string
 }
 
 /** POST /library/{id}/rating */

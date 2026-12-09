@@ -196,17 +196,15 @@
       "vat": "VAT {{rate}}%",
       "total": "Total",
       "pay": "Pay {{amount}}",
-      "getInvoice": "Get the invoice",
       "hints": {
         "card": "You confirm the payment on the provider's secure page; the plan starts once it is confirmed.",
         "mobileMoney": "MTN Mobile Money or Orange Money: approve the payment on your phone; the plan starts once the operator confirms it.",
-        "transfer": "The plan starts now; the invoice, with CMarket's bank details, is due within 15 days."
+        "transfer": "Next you send the amount by bank transfer to CMarkets' account, with the payment's reference, within {{days}} days: the plan starts as soon as our payments team sees it."
       },
       "approveOnPhone": "Approve the payment of {{amount}} on your phone. The plan starts as soon as your operator confirms it.",
       "confirmingCard": "Confirming the card payment of {{amount}}…",
       "confirmed": "Payment confirmed: your new plan is active.",
       "closeAndWait": "Close and wait",
-      "transferIssued": "Your plan is active. Pay the invoice by transfer, with its reference:",
       "proration": {
         "loading": "Working out what your days left are worth…",
         "daysLeft": "{{days}} days left of {{plan}}, worth {{currency}} {{value}} excluding VAT.",

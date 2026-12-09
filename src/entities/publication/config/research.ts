@@ -25,7 +25,7 @@ export function ratingsFor(subjectType: SubjectType): readonly (Recommendation |
   return subjectType === 'company' ? RECOMMENDATIONS : OUTLOOKS
 }
 
-export const PAYMENT_METHODS: readonly PaymentMethod[] = ['mobileMoney', 'card']
+export const PAYMENT_METHODS: readonly PaymentMethod[] = ['mobileMoney', 'transfer', 'card']
 
 export const FROZEN_CHART_PERIODS: readonly FrozenChartPeriod[] = ['1M', '3M', '6M', '1Y', '5Y']
 export const FROZEN_CHART_TYPES: readonly FrozenChartType[] = ['line', 'candles']

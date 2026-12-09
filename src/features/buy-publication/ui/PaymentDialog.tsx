@@ -31,7 +31,8 @@ interface PaymentDialogProps {
 /**
  * Payment of a publication (spec section 10): POST /library/{id}/purchase creates the payment,
  * then the operator or the card network confirms it; mobile money paid by a transfer to CMarkets'
- * number shows where to send it, and may be cancelled before (ROADMAP step 81).
+ * number shows where to send it, and may be cancelled before (ROADMAP step 81), as a bank transfer
+ * to CMarkets' account does, which the payments team confirms within days (step 83).
  */
 export function PaymentDialog({ open, onClose, ...payment }: PaymentDialogProps) {
   const { t } = useTranslation()
@@ -55,7 +56,10 @@ function PaymentSteps({
   const purchase = usePurchase(publication.id)
   const cancel = useCancelPayment()
   const finishFollowUp = usePendingPurchases((state) => state.finish)
-  const byTransfer = usePaymentOptions().data?.mobileMoney === 'transfer'
+  const options = usePaymentOptions().data
+  const byTransfer = options?.mobileMoney === 'transfer'
+  // Days to send a bank transfer before its payment expires (ROADMAP step 83).
+  const bankDays = Math.round((options?.bankTransferWindowHours ?? 168) / 24)
   const [phone, setPhone] = useState('')
   const [submitted, setSubmitted] = useState(false)
   const price = t('purchase.amount', { price: format.number(amount, 0) })
@@ -164,6 +168,10 @@ function PaymentSteps({
               mono
             />
           </Field>
+        ) : method === 'transfer' ? (
+          <p className="font-sans text-data text-secondary">
+            {t('bankTransfer.purchaseHint', { days: bankDays })}
+          </p>
         ) : (
           <p className="font-sans text-data text-secondary">{t('purchase.cardHint')}</p>
         )}
@@ -190,7 +198,7 @@ function PaymentSteps({
         <Button type="submit" variant="primary" busy={purchase.isPending}>
           {payment?.status === 'failed'
             ? t('purchase.retry')
-            : method === 'mobileMoney' && byTransfer
+            : method === 'transfer' || (method === 'mobileMoney' && byTransfer)
               ? t('mobileMoney.continue', { amount: price })
               : t('purchase.pay', { price })}
         </Button>

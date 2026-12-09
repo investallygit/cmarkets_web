@@ -426,7 +426,7 @@
       "data": "Data",
       "content": "News and documents",
       "payments": "Media payments",
-      "mobileMoney": "Mobile money (CMarkets Payments)"
+      "mobileMoney": "Mobile money and bank transfers (CMarkets Payments)"
     },
     "actions": {
       "user-create": "Account created",
@@ -493,7 +493,8 @@
       "mobile-money-numbers": "Payment numbers changed",
       "payment-device-create": "Payments phone registered",
       "payment-device-revoke": "Payments phone revoked",
-      "payment-bank-save": "Bank account saved"
+      "payment-bank-save": "Bank account saved",
+      "bank-transfer-confirm": "Bank transfer confirmed"
     },
     "fields": {
       "accountType": "Type",
@@ -613,7 +614,8 @@
       "rfqCase": "RFQ completion case",
       "mobileMoneyDeposit": "Mobile money transfer",
       "mobileMoneyRule": "Automatic rule",
-      "paymentDevice": "Payments phone"
+      "paymentDevice": "Payments phone",
+      "payment": "Payment"
     },
     "quotaOf": "{{quota}}, {{type}}",
     "fieldOf": "{{field}}, {{type}}",

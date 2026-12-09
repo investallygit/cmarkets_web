@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { CircleCheck, FlaskConical, LoaderCircle, TriangleAlert } from 'lucide-react'
+import { CircleCheck, LoaderCircle, TriangleAlert } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { usePlanName } from '@/entities/subscription'
@@ -20,7 +20,6 @@ import { isApiError } from '@/shared/api'
 import type {
   BillingCycle,
   CheckoutMethod,
-  InvoiceDto,
   PaymentDto,
   PlanChangeProrationDto,
   PlanDto,
@@ -47,17 +46,17 @@ interface PlanCheckoutProps {
  * Checkout of a plan (POST /subscription/checkout). The days left of the plan in force buy days of
  * the new one, which applies at once with nothing to pay (ROADMAP decision 7, as SUBS prorates; B99
  * and B73 of ROADMAP step 50: a new period at full price, the days paid lost). Otherwise the methods
- * the settings offer (GET /payments/options, ROADMAP step 81): card or mobile money, followed until
- * confirmed, the dialog closed or not, mobile money paid by a transfer to CMarkets' number which the
- * payer is shown; or a bank transfer against the invoice, the plan applying at once. The screens of
- * the new modules then open.
+ * the settings offer (GET /payments/options, ROADMAP step 81): mobile money or a bank transfer, no
+ * card (step 83), followed until confirmed, the dialog closed or not. Mobile money is paid by a
+ * transfer to CMarkets' number, a bank transfer to CMarkets' account within days, both with the
+ * payment's reference, which the payer is shown; the plan starts once the transfer is confirmed,
+ * a bank transfer's by the payments team. The screens of the new modules then open.
  */
 export function PlanCheckout({ plan, billingCycle, seats, onClose }: PlanCheckoutProps) {
   const { t } = useTranslation()
   const planName = usePlanName()
   const queryClient = useQueryClient()
   const [started, setStarted] = useState<PaymentDto | null>(null)
-  const [invoice, setInvoice] = useState<InvoiceDto | null>(null)
   const payment = useSubscriptionPayment(started).data ?? started
   const confirmed = payment?.status === 'confirmed'
 
@@ -70,7 +69,6 @@ export function PlanCheckout({ plan, billingCycle, seats, onClose }: PlanCheckou
   const close = () => {
     // A payment still pending goes on being followed; anything else starts again next time.
     if (payment?.status !== 'pending') setStarted(null)
-    setInvoice(null)
     onClose()
   }
 
@@ -82,9 +80,7 @@ export function PlanCheckout({ plan, billingCycle, seats, onClose }: PlanCheckou
       width={460}
     >
       {plan &&
-        (invoice ? (
-          <TransferInvoice invoice={invoice} onClose={close} />
-        ) : payment && payment.status !== 'failed' ? (
+        (payment && payment.status !== 'failed' ? (
           <PaymentStatus payment={payment} onClose={close} />
         ) : (
           <CheckoutForm
@@ -94,10 +90,6 @@ export function PlanCheckout({ plan, billingCycle, seats, onClose }: PlanCheckou
             failed={payment}
             onClose={close}
             onPayment={setStarted}
-            onInvoice={(issued) => {
-              setInvoice(issued)
-              void queryClient.invalidateQueries({ queryKey: sessionKeys.me })
-            }}
             onChanged={() => {
               void queryClient.invalidateQueries({ queryKey: sessionKeys.me })
               close()
@@ -116,7 +108,6 @@ interface CheckoutFormProps {
   failed: PaymentDto | null
   onClose: () => void
   onPayment: (payment: PaymentDto) => void
-  onInvoice: (invoice: InvoiceDto) => void
   /** The days left paid for the new plan: it applies at once. */
   onChanged: () => void
 }
@@ -128,7 +119,6 @@ function CheckoutForm({
   failed,
   onClose,
   onPayment,
-  onInvoice,
   onChanged,
 }: CheckoutFormProps) {
   const { t } = useTranslation()
@@ -142,6 +132,8 @@ function CheckoutForm({
   const options = usePaymentOptions()
   const methods = options.data ? offeredMethods(options.data, CHECKOUT_METHODS) : []
   const byTransfer = options.data?.mobileMoney === 'transfer'
+  // Days to send a bank transfer before its payment expires (ROADMAP step 83).
+  const bankDays = Math.round((options.data?.bankTransferWindowHours ?? 168) / 24)
   const [chosen, setChosen] = useState<CheckoutMethod | null>(null)
   // The first method offered until the payer picks one.
   const method: CheckoutMethod | null =
@@ -173,14 +165,13 @@ function CheckoutForm({
           {
             planId: plan.id,
             billingCycle,
-            // Nothing is charged: the API keeps the plan's own method for the renewal.
-            method: prorated ? 'card' : (method ?? 'card'),
+            // Prorated, nothing is charged: the API keeps the plan's own method for the renewal.
+            method: method ?? 'mobileMoney',
             phone: !prorated && method === 'mobileMoney' ? phone.trim() : null,
           },
           {
             onSuccess: (result) => {
               if (result.payment) onPayment(result.payment)
-              else if (result.invoice) onInvoice(result.invoice)
               else {
                 const changed = result.subscription
                 toast.success(
@@ -248,7 +239,7 @@ function CheckoutForm({
             <p className="font-sans text-data text-secondary">
               {method === 'mobileMoney' && byTransfer
                 ? t('mobileMoney.checkoutHint')
-                : t(`subscription.checkout.hints.${method}`)}
+                : t(`subscription.checkout.hints.${method}`, { days: bankDays })}
             </p>
           </>
         )}
@@ -277,11 +268,9 @@ function CheckoutForm({
         >
           {prorated
             ? t('subscription.checkout.proration.change')
-            : method === 'transfer'
-              ? t('subscription.checkout.getInvoice')
-              : method === 'mobileMoney' && byTransfer
-                ? t('mobileMoney.continue', { amount: xaf(amounts.total) })
-                : t('subscription.checkout.pay', { amount: xaf(amounts.total) })}
+            : method === 'transfer' || (method === 'mobileMoney' && byTransfer)
+              ? t('mobileMoney.continue', { amount: xaf(amounts.total) })
+              : t('subscription.checkout.pay', { amount: xaf(amounts.total) })}
         </Button>
       </DialogFooter>
     </form>
@@ -355,7 +344,7 @@ function PaymentStatus({ payment, onClose }: { payment: PaymentDto; onClose: () 
   const format = useFormat()
   const cancel = useCancelPayment()
   const confirmed = payment.status === 'confirmed'
-  // Mobile money paid by a transfer to CMarkets' number (ROADMAP step 81): where and how to send it.
+  // Paid by a transfer to CMarkets' number (ROADMAP step 81) or account (step 83): where and how.
   if (payment.transfer && payment.status === 'pending') {
     return (
       <>
@@ -403,62 +392,6 @@ function PaymentStatus({ payment, onClose }: { payment: PaymentDto; onClose: () 
         <Button onClick={onClose}>
           {confirmed ? t('common.close') : t('subscription.checkout.closeAndWait')}
         </Button>
-      </DialogFooter>
-    </>
-  )
-}
-
-/**
- * The invoice due by bank transfer: CMarkets' account as the Admin entered it (or the settings'),
- * and the reference drawn for the invoice, to write in the transfer (ROADMAP step 82).
- */
-function TransferInvoice({ invoice, onClose }: { invoice: InvoiceDto; onClose: () => void }) {
-  const { t } = useTranslation()
-  const format = useFormat()
-  const simulated = usePaymentOptions().data?.simulated ?? false
-  const transfer = invoice.transfer
-  const rows: [string, string][] = [
-    [t('invoices.number'), invoice.number],
-    [
-      t('subscription.checkout.total'),
-      t('subscription.xaf', { amount: format.number(invoice.total, 0) }),
-    ],
-    [t('invoices.dueOn'), invoice.dueOn ? format.isoDate(invoice.dueOn) : ''],
-  ]
-  if (transfer) {
-    rows.push([t('invoices.bank'), transfer.bank])
-    if (transfer.holder) rows.push([t('invoices.holder'), transfer.holder])
-    rows.push(['IBAN', transfer.iban])
-    if (transfer.bic) rows.push(['BIC', transfer.bic])
-    rows.push([t('mobileMoney.reference'), transfer.reference])
-  }
-  return (
-    <>
-      <DialogBody>
-        <p role="status" className="flex items-start gap-2 font-sans text-label">
-          <CircleCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-up" />
-          {t('subscription.checkout.transferIssued')}
-        </p>
-        {simulated && transfer && (
-          <p className="flex items-start gap-2 border border-accent-amber px-2 py-1.5 font-sans text-data text-accent-amber">
-            <FlaskConical aria-hidden className="mt-0.5 size-4 shrink-0" />
-            {t('mobileMoney.simulatedInvoice')}
-          </p>
-        )}
-        <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 font-sans text-data">
-          {rows.map(([label, value]) => (
-            <div key={label} className="contents">
-              <dt className="text-secondary">{label}</dt>
-              <dd className="font-mono break-all">{value}</dd>
-            </div>
-          ))}
-        </dl>
-        {transfer && (
-          <p className="font-sans text-data text-secondary">{t('mobileMoney.referenceHint')}</p>
-        )}
-      </DialogBody>
-      <DialogFooter>
-        <Button onClick={onClose}>{t('common.close')}</Button>
       </DialogFooter>
     </>
   )
