@@ -4,11 +4,12 @@ import { offeredMethods, transferEndKey } from './payments'
 
 const orange = { operator: 'orange' as const, number: '+237699000000', holderName: 'CMarkets SA' }
 const options = (overrides: Partial<PaymentOptionsDto> = {}): PaymentOptionsDto => ({
-  methods: ['card', 'mobileMoney', 'transfer'],
+  methods: ['mobileMoney', 'transfer'],
   mobileMoney: 'transfer',
   numbers: [orange],
   transferWindowHours: 23,
   simulated: false,
+  bankTransferWindowHours: 168,
   ...overrides,
 })
 
@@ -17,11 +18,29 @@ describe('offeredMethods (ROADMAP step 81)', () => {
     expect(
       offeredMethods(options({ methods: ['mobileMoney'] }), ['card', 'mobileMoney', 'transfer']),
     ).toEqual(['mobileMoney'])
-    expect(offeredMethods(options(), ['mobileMoney', 'card'])).toEqual(['mobileMoney', 'card'])
+    expect(
+      offeredMethods(options({ methods: ['card', 'mobileMoney'] }), ['mobileMoney', 'card']),
+    ).toEqual(['mobileMoney', 'card'])
+  })
+
+  it('offers mobile money and a bank transfer, no card, as the settings do (ROADMAP step 83)', () => {
+    expect(offeredMethods(options(), ['mobileMoney', 'transfer', 'card'])).toEqual([
+      'mobileMoney',
+      'transfer',
+    ])
+    // The bank transfer needs no number of CMarkets': its account is always shown.
+    expect(offeredMethods(options({ numbers: [] }), ['mobileMoney', 'transfer'])).toEqual([
+      'transfer',
+    ])
   })
 
   it('leaves mobile money by transfer out until CMarkets has given its number', () => {
-    expect(offeredMethods(options({ numbers: [] }), ['card', 'mobileMoney'])).toEqual(['card'])
+    expect(
+      offeredMethods(options({ methods: ['card', 'mobileMoney'], numbers: [] }), [
+        'card',
+        'mobileMoney',
+      ]),
+    ).toEqual(['card'])
     expect(
       offeredMethods(options({ numbers: [], mobileMoney: 'prompt' }), ['mobileMoney']),
     ).toEqual(['mobileMoney'])
@@ -48,6 +67,7 @@ describe('transferEndKey', () => {
       ended,
       reference: 'CM7K4Q2X',
       simulated: false,
+      bank: null,
     },
   })
 

@@ -67,6 +67,7 @@
     "payment": "Payment",
     "methods": {
       "mobileMoney": "Mobile money",
+      "transfer": "Bank transfer",
       "card": "Card"
     },
     "buy": "Buy this report — XAF {{price}}",
@@ -74,6 +75,7 @@
     "clientsOnly": "Paid research is bought with a client account: Student, Analyst, Portfolio manager or Trader.",
     "titles": {
       "mobileMoney": "Pay by mobile money",
+      "transfer": "Pay by bank transfer",
       "card": "Pay by card"
     },
     "amount": "XAF {{price}}",

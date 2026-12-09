@@ -196,17 +196,15 @@
       "vat": "TVA {{rate}} %",
       "total": "Total",
       "pay": "Payer {{amount}}",
-      "getInvoice": "Recevoir la facture",
       "hints": {
         "card": "Vous confirmez le paiement sur la page sécurisée du prestataire ; la formule démarre une fois le paiement confirmé.",
         "mobileMoney": "MTN Mobile Money ou Orange Money : validez le paiement sur votre téléphone ; la formule démarre dès que l'opérateur le confirme.",
-        "transfer": "La formule démarre tout de suite ; la facture, avec les coordonnées bancaires de CMarket, est à régler sous 15 jours."
+        "transfer": "Vous enverrez ensuite le montant par virement sur le compte de CMarkets, avec la référence du paiement, sous {{days}} jours : la formule démarre dès que notre service des paiements le voit."
       },
       "approveOnPhone": "Validez le paiement de {{amount}} sur votre téléphone. La formule démarre dès que votre opérateur le confirme.",
       "confirmingCard": "Confirmation du paiement par carte de {{amount}}…",
       "confirmed": "Paiement confirmé : votre nouvelle formule est active.",
       "closeAndWait": "Fermer et patienter",
-      "transferIssued": "Votre formule est active. Réglez la facture par virement, avec sa référence :",
       "proration": {
         "loading": "Calcul de la valeur de vos jours restants…",
         "daysLeft": "{{days}} jours restants de la formule {{plan}}, d’une valeur de {{value}} {{currency}} HT.",

@@ -27,8 +27,9 @@ const OPERATORS: readonly MobileMoneyOperator[] = ['orange', 'mtn', 'airtel', 'm
 /**
  * ADMCFG, the payment information (ROADMAP step 82): what the clients pay to, CMarkets' mobile money
  * numbers (five at most, those CMarkets Payments reads the SMS of) and its bank account for the
- * invoices due by transfer, the settings' account shown until one is entered. The checkout shows
- * them with the reference drawn for each payment. Saved together, each change in the audit log.
+ * payments by bank transfer (step 83) and the invoices due, the settings' account shown until one is
+ * entered. The checkout shows them with the reference drawn for each payment. Saved together, each
+ * change in the audit log.
  */
 export function PaymentInformationForm({ information }: { information: PaymentInformationDto }) {
   const { t } = useTranslation()

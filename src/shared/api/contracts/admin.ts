@@ -432,6 +432,11 @@ export const AUDIT_ACTIONS = [
   'payment-device-create',
   'payment-device-revoke',
   'payment-bank-save',
+  /**
+   * A bank transfer confirmed by the Payment admin (step 83): a payment's, or a renewal's invoice
+   * due, its money seen on CMarkets' account.
+   */
+  'bank-transfer-confirm',
 ] as const
 export type AuditAction = (typeof AUDIT_ACTIONS)[number]
 
@@ -466,6 +471,8 @@ export type AuditTargetType =
   | 'mobileMoneyDeposit'
   | 'mobileMoneyRule'
   | 'paymentDevice'
+  /** A payment by bank transfer, by its id, labelled by its plan or publication (step 83). */
+  | 'payment'
 
 /** What a change is about; `scope` says which account type, permission or security. */
 export const AUDIT_FIELDS = [

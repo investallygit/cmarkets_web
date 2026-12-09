@@ -1,6 +1,11 @@
 import type { CurrencyCode, IsoDate, IsoDateTime } from './common'
 import type { ClientAccountType, ModuleCode } from './me'
-import type { MobileMoneyOperator, PaymentDto, ReceivingNumberDto } from './research'
+import type {
+  MobileMoneyOperator,
+  PaymentDto,
+  ReceivingNumberDto,
+  TransferDetailsDto,
+} from './research'
 
 export type BillingCycle = 'monthly' | 'yearly'
 
@@ -57,6 +62,8 @@ export interface PaymentOptionsDto {
   transferWindowHours: number
   /** Mobile money confirms by itself, as on the demo site (ROADMAP step 82): no money is sent. */
   simulated: boolean
+  /** How long a payment by bank transfer waits for the payments team to see it (ROADMAP step 83). */
+  bankTransferWindowHours: number
 }
 
 /** CMarkets' bank account for the invoices due by transfer, as an Admin entered it. */
@@ -117,23 +124,13 @@ export interface CheckoutRequestDto {
  */
 export interface CheckoutDto {
   payment: PaymentDto | null
+  /** Null since a bank transfer is a payment too (ROADMAP step 83): kept for the API's contract. */
   invoice: InvoiceDto | null
   /** The plan as it stands: the new one after a transfer, the current one until a payment. */
   subscription: SubscriptionDto | null
 }
 
 export type InvoiceStatus = 'paid' | 'due' | 'void'
-
-/** Bank details printed on an invoice paid by transfer: the Admin's account, or the settings'. */
-export interface TransferDetailsDto {
-  bank: string
-  /** The account's name, which the settings' account has none of. */
-  holder: string | null
-  iban: string
-  bic: string | null
-  /** To write in the transfer: drawn at random (ROADMAP step 82), the number of an older invoice. */
-  reference: string
-}
 
 /** GET /invoices: the subscription and the research the user paid, newest first. */
 export interface InvoiceDto {

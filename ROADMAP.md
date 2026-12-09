@@ -154,6 +154,7 @@ in the order below, the screens it touched and the README's status are brought u
 | 80   | [The client's note of 8 December: CMarkets, FS, home page](roadmap/steps/step-80-client-changes.md)                  | Done   |
 | 81   | [Mobile money by transfer: CMarkets Payments, the Payment admin](roadmap/steps/step-81-mobile-money-payments.md)     | Done   |
 | 82   | [The payment information in ADMCFG, a reference for each payment](roadmap/steps/step-82-payment-information.md)      | Done   |
+| 83   | [Bank transfer paid as mobile money, no card](roadmap/steps/step-83-bank-transfers.md)                               | Done   |
 
 Steps 41 to 48 run in three lanes at once, each with its own steps: see [Lanes](roadmap/lanes.md),
 which also says what waits for what. Step 49 came after them, on a rule step 48 had left open.

@@ -67,6 +67,7 @@
     "payment": "Paiement",
     "methods": {
       "mobileMoney": "Mobile money",
+      "transfer": "Virement",
       "card": "Carte"
     },
     "buy": "Acheter cette étude — {{price}} XAF",
@@ -74,6 +75,7 @@
     "clientsOnly": "Les études payantes s'achètent avec un compte client : Étudiant, Analyste, Gérant de portefeuille ou Trader.",
     "titles": {
       "mobileMoney": "Payer par mobile money",
+      "transfer": "Payer par virement",
       "card": "Payer par carte"
     },
     "amount": "{{price}} XAF",

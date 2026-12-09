@@ -73,6 +73,8 @@ export const AUDIT_ACTION_GROUPS: readonly {
       'mobile-money-numbers',
       'payment-device-create',
       'payment-device-revoke',
+      'payment-bank-save',
+      'bank-transfer-confirm',
     ],
   },
 ]

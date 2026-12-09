@@ -24,7 +24,6 @@
     "copyReference": "Copier la référence du paiement",
     "copied": "Copié : {{value}}",
     "simulated": "Démo : n'envoyez pas d'argent. Ce paiement se confirme de lui-même en quelques secondes.",
-    "simulatedInvoice": "Démo : n'envoyez pas d'argent. La formule s'applique tout de suite ; la facture reste à régler.",
     "unavailable": "Le mobile money ouvre dès que CMarkets a indiqué son numéro : choisissez un autre moyen, ou réessayez plus tard.",
     "noMethod": "Aucun moyen de paiement n'est encore ouvert : réessayez plus tard.",
     "ended": {
@@ -32,6 +31,18 @@
       "cancelled": "Vous avez annulé ce paiement.",
       "replaced": "Ce paiement a été remplacé par votre nouveau choix."
     }
+  },
+  "bankTransfer": {
+    "send": "Envoyez {{amount}} par virement sur le compte de CMarkets :",
+    "account": "Compte bancaire de CMarkets",
+    "bank": "Banque",
+    "holder": "Titulaire du compte",
+    "iban": "IBAN ou numéro de compte",
+    "copyIban": "Copier le numéro de compte",
+    "referenceHint": "Indiquez-la dans le libellé du virement : elle nous dit quel paiement l'argent règle.",
+    "hint": "Votre accès s'ouvre dès que notre service des paiements voit le virement sur le compte de CMarkets, en général sous un jour ouvré après son arrivée ; vous pouvez fermer cette fenêtre.",
+    "checkoutHint": "Vous enverrez ensuite le montant par virement sur le compte de CMarkets, avec la référence du paiement, sous {{days}} jours : la formule démarre dès que notre service des paiements le voit.",
+    "purchaseHint": "Vous enverrez ensuite le montant par virement sur le compte de CMarkets, avec la référence du paiement, sous {{days}} jours : la publication s'ouvre dès que notre service des paiements le voit."
   },
   "paymentInformation": {
     "intro": "Ce que les clients règlent : affiché au paiement avec la référence propre à chaque paiement, et sur les factures à régler par virement.",
@@ -44,8 +55,8 @@
     "remove": "Retirer {{number}}",
     "none": "Aucun numéro : le mobile money reste fermé.",
     "bank": "Compte bancaire",
-    "bankHint": "Pour les factures à régler par virement bancaire.",
-    "settingsBank": "Tant qu'aucun n'est saisi, les factures indiquent le compte des réglages : {{bank}}, {{iban}}.",
+    "bankHint": "Pour les paiements par virement bancaire et les factures à régler.",
+    "settingsBank": "Tant qu'aucun n'est saisi, les virements indiquent le compte des réglages : {{bank}}, {{iban}}.",
     "bankName": "Banque",
     "bankHolder": "Titulaire du compte",
     "accountNumber": "IBAN ou numéro de compte",

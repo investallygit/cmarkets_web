@@ -63,9 +63,9 @@ test('a new client pays a plan by an Orange Money transfer that CMarkets Payment
 })
 
 // What the clients pay to (step 82): the Admin enters CMarkets' bank account in ADMCFG, audited; a
-// new client's invoice due by transfer shows it, with the reference drawn for it. The settings'
-// account comes back at the end, for the flows that read it.
-test('the Admin enters the bank account in ADMCFG, and a new client’s invoice shows it', async ({
+// new client's payment by bank transfer shows it (step 83), with the reference drawn for it, no card
+// offered. The settings' account comes back at the end, for the flows that read it.
+test('the Admin enters the bank account in ADMCFG, and a new client’s bank transfer shows it', async ({
   page,
 }) => {
   await ownSession(page, 'l.mvogo@cmarket.example')
@@ -75,7 +75,7 @@ test('the Admin enters the bank account in ADMCFG, and a new client’s invoice 
     '+237699000000',
   )
   await expect(information).toContainText(
-    'Until one is entered, the invoices show the account of the settings',
+    'Until one is entered, the bank transfers show the account of the settings',
   )
   await information.getByRole('button', { name: 'Enter a bank account' }).click()
   await information.getByRole('textbox', { name: 'Bank', exact: true }).fill('Afriland First Bank')
@@ -95,19 +95,24 @@ test('the Admin enters the bank account in ADMCFG, and a new client’s invoice 
     'Afriland First Bank, CMarkets SA, CM2110005000019876543210155, CCEICMCX',
   )
 
-  // A new client pays a plan by transfer to that account, with the invoice's own reference.
+  // A new client pays a plan by bank transfer to that account, with the payment's own reference.
   await page.context().clearCookies()
   await signUp(page, 'N. Ebolowa')
   const dialog = await chooseAnalysis(page)
+  await expect(dialog.getByText('Card', { exact: true })).toHaveCount(0)
   await dialog.getByText('Bank transfer', { exact: true }).click()
-  await dialog.getByRole('button', { name: 'Get the invoice' }).click()
-  await expect(dialog).toContainText('Pay the invoice by transfer, with its reference')
+  await expect(dialog).toContainText('within 7 days')
+  await dialog.getByRole('button', { name: /^Continue/ }).click()
+  await expect(dialog).toContainText("Send XAF 53,663 by bank transfer to CMarkets' account")
   await expect(dialog).toContainText('Afriland First Bank')
   await expect(dialog).toContainText('CMarkets SA')
   await expect(dialog).toContainText('CM21 1000 5000 0198 7654 3210 155')
   await expect(dialog).toContainText('CCEICMCX')
   await expect(dialog.getByText(/^CM[2-9A-HJKMNP-Z]{6}$/)).toBeVisible()
-  await expect(dialog).toContainText("Write it in the transfer's message")
+  await expect(dialog).toContainText("Write it in the transfer's description")
+  // It waits for the payments team; the client cancels it before sending anything.
+  await dialog.getByRole('button', { name: 'Cancel this payment' }).click()
+  await expect(dialog).toContainText('You cancelled this payment.')
 
   // The settings' account again.
   await ownSession(page, 'l.mvogo@cmarket.example')
@@ -116,7 +121,7 @@ test('the Admin enters the bank account in ADMCFG, and a new client’s invoice 
   await information.getByRole('button', { name: 'Save', exact: true }).click()
   await expect(page.getByText('Payment information saved.')).toBeVisible()
   await expect(information).toContainText(
-    'Until one is entered, the invoices show the account of the settings',
+    'Until one is entered, the bank transfers show the account of the settings',
   )
 })
 

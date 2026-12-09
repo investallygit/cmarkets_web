@@ -24,7 +24,6 @@
     "copyReference": "Copy the payment reference",
     "copied": "Copied: {{value}}",
     "simulated": "Demo: send no money. This payment confirms by itself in a few seconds.",
-    "simulatedInvoice": "Demo: send no money. The plan applies at once; the invoice stays due.",
     "unavailable": "Mobile money opens once CMarkets has given its number: choose another method, or try again later.",
     "noMethod": "No payment method is open yet: please try again later.",
     "ended": {
@@ -32,6 +31,18 @@
       "cancelled": "You cancelled this payment.",
       "replaced": "This payment was replaced by your new choice."
     }
+  },
+  "bankTransfer": {
+    "send": "Send {{amount}} by bank transfer to CMarkets' account:",
+    "account": "CMarkets' bank account",
+    "bank": "Bank",
+    "holder": "Account holder",
+    "iban": "IBAN or account number",
+    "copyIban": "Copy the account number",
+    "referenceHint": "Write it in the transfer's description: it tells us which payment the money is for.",
+    "hint": "Your access opens as soon as our payments team sees the transfer on CMarkets' account, usually within a working day of its arrival; you can close this window.",
+    "checkoutHint": "Next you send the amount by bank transfer to CMarkets' account, with the payment's reference, within {{days}} days: the plan starts as soon as our payments team sees it.",
+    "purchaseHint": "Next you send the amount by bank transfer to CMarkets' account, with the payment's reference, within {{days}} days: the publication opens as soon as our payments team sees it."
   },
   "paymentInformation": {
     "intro": "What the clients pay to: shown at checkout with each payment's own reference, and on the invoices due by bank transfer.",
@@ -44,8 +55,8 @@
     "remove": "Remove {{number}}",
     "none": "No number: mobile money stays closed.",
     "bank": "Bank account",
-    "bankHint": "For the invoices due by bank transfer.",
-    "settingsBank": "Until one is entered, the invoices show the account of the settings: {{bank}}, {{iban}}.",
+    "bankHint": "For the payments by bank transfer and the invoices due.",
+    "settingsBank": "Until one is entered, the bank transfers show the account of the settings: {{bank}}, {{iban}}.",
     "bankName": "Bank",
     "bankHolder": "Account holder",
     "accountNumber": "IBAN or account number",
