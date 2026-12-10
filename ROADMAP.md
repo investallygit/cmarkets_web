@@ -157,6 +157,7 @@ in the order below, the screens it touched and the README's status are brought u
 | 83   | [Bank transfer paid as mobile money, no card](roadmap/steps/step-83-bank-transfers.md)                               | Done   |
 | 84   | [The balance, topped up through the Payment Hub](roadmap/steps/step-84-balance-and-payment-hub.md)                   | Done   |
 | 85   | [The balance topped up by card, through the Payment Hub](roadmap/steps/step-85-card-top-ups.md)                      | Done   |
+| 86   | [CMarkets' own mobile money moved to the Payment Hub](roadmap/steps/step-86-payment-hub-move.md)                     | Done   |
 
 Steps 41 to 48 run in three lanes at once, each with its own steps: see [Lanes](roadmap/lanes.md),
 which also says what waits for what. Step 49 came after them, on a rule step 48 had left open.
@@ -179,8 +180,8 @@ at random that its transfer carries; from step 81 the work goes on `main` first.
 the bank transfer a payment as mobile money's, without the card. Step 84, the client's messages
 of 10 December, gives each client a balance, topped up through a Payment Hub shared with
 Investally and Citea (repositories of its own), and pays the plans and the research from it; step
-85 tops it up by card too, on Stripe's page through the hub. Step 86, with the hub's deployment,
-moves CMarkets' own mobile money to the hub.
+85 tops it up by card too, on Stripe's page through the hub. Step 86 moves CMarkets' own mobile
+money to the hub, behind a setting turned on with the hub's deployment.
 
 Steps 1 to 10 built the first version, screen by screen, and have no file of their own: their
 record is under each screen in [Client screens](roadmap/client-screens.md) and

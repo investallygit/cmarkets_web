@@ -12,6 +12,7 @@ import {
   useCancelPayment,
   useCheckout,
   useCheckoutProration,
+  useOptionsAfterMove,
   usePaymentOptions,
   useSubscription,
   useSubscriptionPayment,
@@ -133,6 +134,8 @@ function CheckoutForm({
   // The plan in force pays for the new one: no method, nothing charged.
   const prorated = proration.data?.chargeNow === 0 && Boolean(current) ? proration.data : null
   const options = usePaymentOptions()
+  // A payment cancelled by the move to the Payment Hub: the balance alone from now on (step 86).
+  useOptionsAfterMove(failed)
   const methods = options.data ? offeredMethods(options.data, CHECKOUT_METHODS) : []
   const byTransfer = options.data?.mobileMoney === 'transfer'
   // Days to send a bank transfer before its payment expires (ROADMAP step 83).

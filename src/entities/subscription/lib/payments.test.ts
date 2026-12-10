@@ -48,7 +48,7 @@ describe('offeredMethods (ROADMAP step 81)', () => {
 })
 
 describe('transferEndKey', () => {
-  const failed = (ended: 'expired' | 'cancelled' | 'replaced' | null): PaymentDto => ({
+  const failed = (ended: 'expired' | 'cancelled' | 'replaced' | 'moved' | null): PaymentDto => ({
     id: 'p1',
     purpose: 'subscription',
     publicationId: null,
@@ -75,6 +75,10 @@ describe('transferEndKey', () => {
     expect(transferEndKey(failed('expired'))).toBe('mobileMoney.ended.expired')
     expect(transferEndKey(failed('cancelled'))).toBe('mobileMoney.ended.cancelled')
     expect(transferEndKey(failed('replaced'))).toBe('mobileMoney.ended.replaced')
+  })
+
+  it('says a payment waiting for its transfer was cancelled by the move to the balance (ROADMAP step 86)', () => {
+    expect(transferEndKey(failed('moved'))).toBe('mobileMoney.ended.moved')
   })
 
   it('leaves any other failure to the provider’s own words', () => {

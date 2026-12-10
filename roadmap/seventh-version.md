@@ -408,3 +408,12 @@ Where the seventh is silent or contradicts itself, steps 70 to 79 follow these; 
     Stripe confirms. A card only tops up: CFG's checkout and PUB's purchase still pay from the
     balance, the top-up opened over them offering the card. The demo site simulates the card's
     payment, credited a few seconds later, as it simulates a transfer.
+93. **CMarkets' own mobile money moves to the Payment Hub, behind a setting** (step 86,
+    CMarket.Api's ADR-094): with the hub's deployment, `Payments:MobileMoneyGateway` becomes
+    `Hub`. The checkout and the purchase then offer the balance alone, and CMarkets Payments' SMS
+    are refused. The payments waiting for a mobile money transfer are cancelled once no transfer
+    waits for the Payment admin, their payers e-mailed that a transfer naming them reaches the
+    balance. The plans renewed by mobile money renew from the balance, their payers e-mailed when
+    and how much. What waits by bank transfer (payments, renewals' invoices, plans renewed by
+    transfer) stays with the Payment admin until the client says whether a bank transfer tops up
+    the balance. Until the setting, CMarkets takes mobile money as in steps 81 to 83.

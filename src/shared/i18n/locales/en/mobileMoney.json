@@ -29,7 +29,8 @@
     "ended": {
       "expired": "No transfer reached us in time: the payment expired. Choose again to get new details; a transfer you sent waits for our payments team.",
       "cancelled": "You cancelled this payment.",
-      "replaced": "This payment was replaced by your new choice."
+      "replaced": "This payment was replaced by your new choice.",
+      "moved": "CMarkets now takes payments from your balance: this payment was cancelled, nothing was charged. A transfer sent for it with its reference is credited to your balance: pay from it."
     }
   },
   "bankTransfer": {

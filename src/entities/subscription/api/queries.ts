@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useEffect } from 'react'
 import { isApiError } from '@/shared/api'
 import type { BillingCycle, PaymentDto } from '@/shared/api/contracts'
 import { subscriptionsApi } from '@/shared/api/endpoints'
@@ -113,6 +114,19 @@ export function usePaymentOptions() {
     queryFn: ({ signal }) => subscriptionsApi.paymentOptions(signal),
     staleTime: 5 * 60_000,
   })
+}
+
+/**
+ * A payment cancelled when CMarkets' mobile money moved to the Payment Hub (ROADMAP step 86): the
+ * methods offered changed, the balance alone, so they are read again at once rather than in five
+ * minutes, and the screen that showed the payment offers the balance.
+ */
+export function useOptionsAfterMove(payment: PaymentDto | null | undefined) {
+  const queryClient = useQueryClient()
+  const moved = payment?.status === 'failed' && payment.transfer?.ended === 'moved'
+  useEffect(() => {
+    if (moved) void queryClient.invalidateQueries({ queryKey: subscriptionKeys.paymentOptions })
+  }, [moved, queryClient])
 }
 
 /** POST /payments/{id}/cancel: the payer gives up a payment that waits for its transfer. */
