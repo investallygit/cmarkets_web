@@ -344,8 +344,11 @@ export interface PaymentTransferDto {
   to: ReceivingNumberDto[]
   from: string | null
   deadline: IsoDateTime
-  /** Why a failed one ended: no transfer in time, cancelled by the payer, another choice made. */
-  ended: 'expired' | 'cancelled' | 'replaced' | null
+  /**
+   * Why a failed one ended: no transfer in time, cancelled by the payer, another choice made, or
+   * cancelled when CMarkets' mobile money moved to the Payment Hub (ROADMAP step 86).
+   */
+  ended: 'expired' | 'cancelled' | 'replaced' | 'moved' | null
   /**
    * What the payer writes in the transfer, drawn at random for the payment (CM7K4Q2X, ROADMAP step
    * 82): a transfer naming it pays this payment whatever number it comes from.

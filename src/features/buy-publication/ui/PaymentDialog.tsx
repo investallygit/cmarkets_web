@@ -7,6 +7,7 @@ import {
   TransferInstructions,
   transferEndKey,
   useCancelPayment,
+  useOptionsAfterMove,
   usePaymentOptions,
 } from '@/entities/subscription'
 import { BalancePayment, useBalanceShortfall, walletKeys } from '@/entities/wallet'
@@ -35,7 +36,8 @@ interface PaymentDialogProps {
  * then the operator or the card network confirms it; mobile money paid by a transfer to CMarkets'
  * number shows where to send it, and may be cancelled before (ROADMAP step 81), as a bank transfer
  * to CMarkets' account does, which the payments team confirms within days (step 83). The balance
- * pays at once, or says what it lacks with the top-up form (step 84).
+ * pays at once, or says what it lacks with the top-up form (step 84). A payment cancelled when
+ * CMarkets' mobile money moved to the Payment Hub is not tried again: its method is gone (step 86).
  */
 export function PaymentDialog({ open, onClose, ...payment }: PaymentDialogProps) {
   const { t } = useTranslation()
@@ -69,6 +71,7 @@ function PaymentSteps({
   const price = t('purchase.amount', { price: format.number(amount, 0) })
   const missing = useBalanceShortfall(amount)
   const balanceShort = method === 'balance' && missing !== 0
+  useOptionsAfterMove(payment)
 
   const phoneError =
     (submitted &&
@@ -107,6 +110,25 @@ function PaymentSteps({
           </Button>
           <Button variant="primary" onClick={onClose}>
             {t('purchase.continueReading')}
+          </Button>
+        </DialogFooter>
+      </>
+    )
+  }
+
+  if (payment?.status === 'failed' && payment.transfer?.ended === 'moved') {
+    // The reader closes and pays from the balance, which the preview now offers alone.
+    return (
+      <>
+        <DialogBody>
+          <p role="alert" className="flex items-start gap-1.5 font-sans text-label text-down">
+            <TriangleAlert aria-hidden className="mt-0.5 size-3.5 shrink-0" />
+            {t('mobileMoney.ended.moved')}
+          </p>
+        </DialogBody>
+        <DialogFooter>
+          <Button variant="primary" onClick={onClose}>
+            {t('common.close')}
           </Button>
         </DialogFooter>
       </>

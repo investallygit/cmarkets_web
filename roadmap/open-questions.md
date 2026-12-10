@@ -734,7 +734,9 @@ The client's messages of 10 December (step 84), asked back the same day:
   (CMarkets XAF, Investally XOF?), and is a top-up credited in full or after the card's fees (the
   plan: one account, the platform's currency, in full)?
 - **The bank transfer** of step 83: kept as a way to top up, credited by the payments team in the
-  dashboard, or removed (the plan: in the contract as `bank_transfer`, not built)?
+  dashboard, or removed (the plan: in the contract as `bank_transfer`, not built; once CMarkets
+  moves to the hub, step 86, the checkout no longer offers it, and what waits by bank transfer
+  stays with the Payment admin)?
 - **The automatic levels**: how much per transfer and per day, the same for every app and number,
   a second approval above some amount (the plan: one level per platform, CMarkets' standard rule,
   1,000,000 a transfer and 5,000,000 a day)?

@@ -25,6 +25,8 @@ export function transferEndKey(payment: PaymentDto): TranslationKey | null {
       return 'mobileMoney.ended.cancelled'
     case 'replaced':
       return 'mobileMoney.ended.replaced'
+    case 'moved':
+      return 'mobileMoney.ended.moved'
     default:
       return null
   }

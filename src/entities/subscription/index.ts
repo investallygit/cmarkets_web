@@ -21,6 +21,7 @@ export {
   useCheckoutProration,
   useInvoicePdf,
   useInvoices,
+  useOptionsAfterMove,
   usePaymentOptions,
   usePlans,
   usePublicPlans,

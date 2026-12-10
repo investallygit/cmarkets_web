@@ -325,6 +325,9 @@ what is still to do. The Data admin's and the Admin's screens are in
 - **Built in step 85** ([step 85](steps/step-85-card-top-ups.md)): the top-up form opened over the
   purchase offers the card beside mobile money, on Stripe's page; the note is still bought from the
   balance (decision 92).
+- **Built in step 86** ([step 86](steps/step-86-payment-hub-move.md)): once CMarkets' mobile money
+  moved to the Payment Hub, the purchase offers the balance alone; a payment then waiting for its
+  transfer is cancelled, and its dialog says so with Close alone (decision 93).
 
 ## PUB NEW · Publishing studio (screen 7): done
 
@@ -443,6 +446,9 @@ what is still to do. The Data admin's and the Admin's screens are in
   CFG, a dialog says how it went (credited, declined or expired and why, left without paying); the
   ledger names the card ("Card ending in 4242"), a top-up ended unpaid its reason. The demo site
   simulates the card's payment (decision 92).
+- **Built in step 86** ([step 86](steps/step-86-payment-hub-move.md)): once CMarkets' mobile money
+  moved to the Payment Hub, the checkout offers the balance alone, a plan renewed by mobile money
+  renews from the balance, and a payment cancelled by the move says why (decision 93).
 
 ## Home page (no mockup): done
 
