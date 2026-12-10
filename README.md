@@ -43,10 +43,11 @@ Admin enters in ADMCFG the numbers and the bank account the clients pay to, and 
 a reference drawn at random, which the payer writes in the transfer's message. The demo site
 shows the transfer it simulates and confirms it by itself (ROADMAP decisions 79 and 85).
 
-Each client also has a balance (ROADMAP step 84), topped up through the Payment Hub that CMarkets,
-Investally and Citea share (repositories of its own): a mobile money transfer to CMarkets' number,
-with the client's reference in its message, which the hub reads and credits; CFG's checkout and
-PUB's purchase pay from it at once. The demo site simulates the transfer.
+Each client also has a balance (ROADMAP steps 84 and 85), topped up through the Payment Hub that
+CMarkets, Investally and Citea share (repositories of its own): a mobile money transfer to CMarkets'
+number, with the client's reference in its message, which the hub reads and credits, or a card on
+Stripe's page, which the hub opens and credits once Stripe confirms; CFG's checkout and PUB's
+purchase pay from it at once. The demo site simulates the transfer and the card.
 
 ### Stack (spec section 7)
 
@@ -130,6 +131,7 @@ before upload.
 | Mobile money by transfer; the Payment admin's app (CMarkets Payments)     | Done; the phone forwards the SMS, a rule confirms (step 81)    |
 | The payment information (ADMCFG), a reference for each payment            | Done; numbers, bank account, reference in the SMS (step 82)    |
 | The balance (CFG, PUB), topped up through the Payment Hub                 | Done; plans and notes paid from it, renewals too (step 84)     |
+| The balance topped up by card, on Stripe's page through the hub           | Done; back on the screen left, told how it went (step 85)      |
 
 How the screens were built, step by step, what the second version of the spec added (the
 Journalist and CEO account types, screens 10 to 12 and what they change on screen 9), what the
@@ -248,7 +250,8 @@ src/
               dispute-statement, draw-on-chart,
               compare-securities, edit-profile, edit-network-profile, change-password,
               choose-plan, top-up-wallet (the balance's top-up form, opened from CFG or a
-              payment), manage-members, upload-data-file, review-import, roll-back-import,
+              payment: mobile money or a card, and the return from Stripe's page),
+              manage-members, upload-data-file, review-import, roll-back-import,
               correct-price, describe-security, describe-commodity, edit-public-offer, publish-content,
               create-account,
               manage-account,

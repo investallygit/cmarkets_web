@@ -532,6 +532,8 @@ GET /svt/settings
 PUT /svt/settings
 GET /svt/summary
 GET /wallet
+POST /wallet/card-top-ups
+GET /wallet/card-top-ups/{topUpId}
 GET /wallet/entries
 DELETE /wallet/numbers/{number}
 POST /wallet/simulated-top-ups

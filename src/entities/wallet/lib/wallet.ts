@@ -1,3 +1,4 @@
+import type { CardTopUpState } from '@/shared/api/contracts'
 import type { TranslationKey } from '@/shared/i18n'
 
 /** What the balance lacks to pay `amount`; zero when it covers it (ROADMAP step 84). */
@@ -16,4 +17,14 @@ const OPERATORS: Record<string, TranslationKey> = {
 /** The operator of a number in words; null for one the hub names otherwise (its label shows). */
 export function operatorKey(operator: string): TranslationKey | null {
   return OPERATORS[operator] ?? null
+}
+
+/** A card top-up whose state no longer changes: credited, or ended without money (ROADMAP step 85). */
+export function cardTopUpSettled(status: CardTopUpState | undefined): boolean {
+  return status === 'credited' || status === 'failed' || status === 'expired'
+}
+
+/** A card top-up's id as the hub writes it: what the return from Stripe may carry. */
+export function isTopUpId(value: string | null): value is string {
+  return value !== null && /^ctu_[0-9A-Za-z]{10,40}$/.test(value)
 }

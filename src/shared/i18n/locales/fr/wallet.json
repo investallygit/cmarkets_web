@@ -10,6 +10,11 @@
     "lacking": "Manque pour ce paiement",
     "topUp": "Recharger",
     "topUpTitle": "Recharger votre solde",
+    "methodLabel": "Comment recharger",
+    "methods": {
+      "mobileMoney": "Mobile money",
+      "card": "Carte"
+    },
     "copied": "Copié : {{value}}",
     "step1": "1. Envoyez le mobile money à l'un des numéros de CMarkets",
     "numbers": "Numéros mobile money de CMarkets",
@@ -26,6 +31,33 @@
       "send": "Simuler le transfert",
       "sent": "Transfert de {{amount}} simulé : crédité vers {{time}}.",
       "invalid": "Un montant entier de {{min}} à {{max}} XAF."
+    },
+    "card": {
+      "amount": "Montant (XAF)",
+      "limits": "De {{min}} à {{max}} XAF.",
+      "invalid": "Un montant de {{min}} à {{max}} XAF.",
+      "how": "Vous payez sur la page sécurisée de Stripe, puis revenez ici ; le solde est crédité dès que Stripe confirme le paiement.",
+      "pay": "Payer par carte",
+      "simulatedNotice": "Site de démonstration : aucune carte n'est débitée. Le paiement par carte est simulé et crédité quelques secondes plus tard.",
+      "simulate": "Simuler le paiement par carte",
+      "simulated": "Paiement par carte de {{amount}} simulé : crédité vers {{time}}."
+    },
+    "cardReturn": {
+      "title": "Recharge par carte",
+      "confirming": "Confirmation de votre paiement par carte…",
+      "paid": "Paiement accepté : crédit de votre solde…",
+      "slow": "Cela prend plus de temps que d'habitude : votre solde se met à jour de lui-même dès que Stripe confirme le paiement.",
+      "credited": "Votre solde a été rechargé de {{amount}}.",
+      "creditedPlain": "Votre solde a été rechargé.",
+      "failed": "Le paiement par carte n'est pas passé : {{reason}}",
+      "reasons": {
+        "declined": "la carte a été refusée.",
+        "expired": "la page de Stripe a expiré avant le paiement.",
+        "canceled": "il a été annulé.",
+        "other": "Stripe ne l'a pas accepté."
+      },
+      "cancelled": "Vous avez quitté le paiement par carte : rien n'a été débité.",
+      "unknown": "Cette recharge par carte n'est pas connue."
     },
     "operators": {
       "orange": "Orange Money",

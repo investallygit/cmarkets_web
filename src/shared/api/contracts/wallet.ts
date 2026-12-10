@@ -53,6 +53,14 @@ export interface WalletDto {
   simulated: boolean
   /** The hub did not answer: CMarkets' numbers are missing for now. */
   numbersUnavailable: boolean
+  /** The card top-ups offered (Stripe, through the hub) and their limits; null: no card (ROADMAP step 85). */
+  card: CardOfferDto | null
+}
+
+/** What a card top-up may be, in the balance's currency (ROADMAP step 85). */
+export interface CardOfferDto {
+  minAmount: number
+  maxAmount: number
 }
 
 /** GET /wallet/entries: a line of the ledger, newest first; `amount` is positive either way. */
@@ -78,4 +86,32 @@ export interface SimulatedTopUpDto {
   hubTransactionId: string
   amount: number
   creditsAt: IsoDateTime
+}
+
+/**
+ * POST /wallet/card-top-ups (ROADMAP step 85): Stripe's page to send the client to, which brings
+ * them back with `?topUp=`; on the demo site no page, the card's payment simulated and credited at
+ * `creditsAt`.
+ */
+export interface CardTopUpDto {
+  topUpId: string
+  checkoutUrl: string | null
+  simulated: boolean
+  creditsAt: IsoDateTime | null
+}
+
+/** A card top-up: waiting for the payment, paid (the credit on its way), credited, failed, expired. */
+export type CardTopUpState = 'pending' | 'paid' | 'credited' | 'failed' | 'expired'
+
+/** Why a card top-up ended without money. */
+export type CardFailureReason = 'expired' | 'declined' | 'canceled' | 'other'
+
+/** GET /wallet/card-top-ups/{topUpId}: where the card top-up stands as the client comes back. */
+export interface CardTopUpStatusDto {
+  topUpId: string
+  status: CardTopUpState
+  /** Unknown while the demo's simulated payment waits. */
+  amount: number | null
+  currency: CurrencyCode
+  failureReason: CardFailureReason | null
 }

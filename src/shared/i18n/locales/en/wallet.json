@@ -10,6 +10,11 @@
     "lacking": "Missing for this payment",
     "topUp": "Top up",
     "topUpTitle": "Top up your balance",
+    "methodLabel": "How to top up",
+    "methods": {
+      "mobileMoney": "Mobile money",
+      "card": "Card"
+    },
     "copied": "Copied: {{value}}",
     "step1": "1. Send mobile money to one of CMarkets' numbers",
     "numbers": "CMarkets' mobile money numbers",
@@ -26,6 +31,33 @@
       "send": "Simulate the transfer",
       "sent": "Transfer of {{amount}} simulated: credited at about {{time}}.",
       "invalid": "A whole amount from {{min}} to {{max}} XAF."
+    },
+    "card": {
+      "amount": "Amount (XAF)",
+      "limits": "From {{min}} to {{max}} XAF.",
+      "invalid": "An amount from {{min}} to {{max}} XAF.",
+      "how": "You pay on Stripe's secure page, then come back here; the balance is credited once Stripe confirms the payment.",
+      "pay": "Pay by card",
+      "simulatedNotice": "Demo site: no card is charged. The card payment is simulated and credited a few seconds later.",
+      "simulate": "Simulate the card payment",
+      "simulated": "Card payment of {{amount}} simulated: credited at about {{time}}."
+    },
+    "cardReturn": {
+      "title": "Card top-up",
+      "confirming": "Confirming your card payment…",
+      "paid": "Payment accepted: crediting your balance…",
+      "slow": "This takes longer than usual: your balance updates by itself once Stripe confirms the payment.",
+      "credited": "Your balance was topped up with {{amount}}.",
+      "creditedPlain": "Your balance was topped up.",
+      "failed": "The card payment did not go through: {{reason}}",
+      "reasons": {
+        "declined": "the card was declined.",
+        "expired": "Stripe's page closed before the payment.",
+        "canceled": "it was cancelled.",
+        "other": "Stripe did not take it."
+      },
+      "cancelled": "You left the card payment: nothing was charged.",
+      "unknown": "This card top-up is not known."
     },
     "operators": {
       "orange": "Orange Money",

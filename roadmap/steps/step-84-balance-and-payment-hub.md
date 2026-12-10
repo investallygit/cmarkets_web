@@ -88,10 +88,11 @@ Built and checked on 10 December 2026, with CMarket.Api's phase 65 (ADR-092).
 ## Later
 
 Cards, with the hub's phase 5 (Stripe): `POST /v1/card-top-ups`, the card in the top-up form and
-the return from Stripe's page; decision 87 (no card) stands until then. A number verified by a code
-sent to it, and the nightly reconciliation with the hub's transactions.
+the return from Stripe's page; decision 87 (no card) stands until then. Built in
+[step 85](step-85-card-top-ups.md). A number verified by a code sent to it, and the nightly
+reconciliation with the hub's transactions.
 
-Step 85, with the hub's phase 6: CMarkets moves from its own mobile money to the hub. Its numbers
+Step 86, with the hub's phase 6: CMarkets moves from its own mobile money to the hub. Its numbers
 and its rule go to the hub, the phone to the new app, CMarket.Api refuses `POST /mobile-money/sms`,
 the payments waiting are cancelled with an e-mail, the renewals by mobile money or transfer move
 to the balance; then the `/mobile-money` routes, the Payment admin and CMarkets Payments go.

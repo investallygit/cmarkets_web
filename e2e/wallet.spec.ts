@@ -118,12 +118,61 @@ test('a new client buys a note of the library from the balance', async ({ page, 
   const dialog = page.getByRole('dialog', { name: 'Pay from your balance' })
   await expect(dialog).toContainText('XAF 20,000')
   await dialog.getByRole('button', { name: 'Pay XAF 15,000 from the balance' }).click()
-  // Owned at once: a toast says so, and the preview gives way to the note, its form with it.
-  await expect(page.getByText(/^Payment confirmed: SEMC: volume growth/)).toBeVisible()
+  // Owned at once: a toast says so, and the preview gives way to the note, its form with it. The
+  // dialog says so too until then, out of the page's root, where dialogs are drawn.
+  await expect(
+    page.locator('#root').getByText(/^Payment confirmed: SEMC: volume growth/),
+  ).toBeVisible()
   await expect(preview.getByText('Purchased')).toBeVisible()
   await page.goto('/cfg')
   await expect(panel(page, 'Balance')).toContainText('XAF 5,000')
   await expect(panel(page, 'Balance')).toContainText('Research: SEMC: volume growth')
+})
+
+// A card top-up (ROADMAP step 85): on the demo site no card is charged, the payment is simulated
+// and credited a few seconds later by Stripe's test card; back from Stripe's page, the client hears
+// how it went, on the screen they left.
+test('a client tops up by card on the demo site and hears how it went', async ({ page }) => {
+  await signUp(page, 'S. Owona')
+  await page.goto('/cfg')
+  const balance = panel(page, 'Balance')
+  await balance.getByRole('button', { name: 'Top up' }).last().click()
+  const topUp = page.getByRole('dialog', { name: 'Top up your balance' })
+  // The choice's radio is hidden behind its label, which takes the click.
+  await topUp
+    .locator('label')
+    .filter({ hasText: /^Card$/ })
+    .click()
+  await expect(topUp.getByRole('radio', { name: 'Card' })).toBeChecked()
+  await expect(topUp).toContainText('Demo site: no card is charged.')
+  await expect(topUp).toContainText('From 500 to 1,000,000 XAF.')
+  const amount = topUp.getByRole('textbox', { name: 'Amount (XAF)' })
+  await amount.fill('100')
+  await topUp.getByRole('button', { name: 'Simulate the card payment' }).click()
+  await expect(topUp.getByText('An amount from 500 to 1,000,000 XAF.')).toBeVisible()
+  await amount.fill('25000')
+  const opened = page.waitForResponse(
+    (response) => response.url().endsWith('/api/v1/wallet/card-top-ups') && response.ok(),
+  )
+  await topUp.getByRole('button', { name: 'Simulate the card payment' }).click()
+  const { topUpId } = (await (await opened).json()) as { topUpId: string }
+  await expect(topUp.getByRole('status')).toContainText('Card payment of XAF 25,000 simulated')
+  await topUp.getByRole('button', { name: 'Close' }).last().click()
+
+  await expect(balance).toContainText('XAF 25,000', { timeout: 45_000 })
+  await expect(balance).toContainText('Card ending in 4242')
+
+  // As Stripe's page brings the client back: the top-up is credited, then the address is clean.
+  await page.goto(`/cfg?topUp=${topUpId}`)
+  const back = page.getByRole('dialog', { name: 'Card top-up' })
+  await expect(back).toContainText('Your balance was topped up with XAF 25,000.')
+  await back.getByRole('button', { name: 'Close' }).last().click()
+  await expect(back).toBeHidden()
+  await expect(page).toHaveURL(/\/cfg$/)
+  await page.goto(`/cfg?topUp=${topUpId}&cancelled=1`)
+  await expect(page.getByRole('dialog', { name: 'Card top-up' })).toContainText(
+    'You left the card payment: nothing was charged.',
+  )
 })
 
 /** A new Portfolio manager, from the sign-up page: a trial that carries nothing over. */
