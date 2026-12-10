@@ -224,6 +224,9 @@ by which step, and what is still to do. The terminal's screens are in
   eleventh counter and a type "+ Create account" creates, CMarket's like the Data admin: it manages
   the mobile money transfers in CMarkets Payments, the Android app, and its home on the web is CFG
   (decision 82).
+- **Built in step 87** ([step 87](steps/step-87-bank-transfer-kept.md)): once CMarkets' mobile
+  money has moved to the Payment Hub, the Payment admin keeps confirming the bank transfers in
+  CMarkets Payments, whose phones forward no SMS any more (decision 94).
 
 ## ADMCFG · Platform settings (no mockup): done
 

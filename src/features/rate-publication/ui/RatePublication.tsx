@@ -42,7 +42,7 @@ export function RatePublication({ publication }: { publication: LibraryPublicati
                 onError: (error) => toast.error(error.message),
               })
             }
-            className="p-0.5 text-accent-amber disabled:opacity-50"
+            className="p-1 text-accent-amber disabled:opacity-50"
           >
             <Star
               aria-hidden

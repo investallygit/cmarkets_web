@@ -34,7 +34,8 @@ When the setting is on:
 
   They stay until the client says whether a bank transfer tops up the balance
   ([open question](../open-questions.md#the-payment-hub)). The Payment admin keeps CMarkets
-  Payments for them.
+  Payments for them. The client answered on 11 December that the bank transfer stays as it is:
+  [step 87](step-87-bank-transfer-kept.md) offers it beside the balance after the move too.
 
 - **On screen**: a payment the move cancelled says so and offers no second try. The methods are
   read again at once, the balance alone.
@@ -112,5 +113,7 @@ Built and checked on 10 December 2026, with CMarket.Api's phase 67 (ADR-094).
 
 ## Waiting for
 
-- The hub's deployment: where the client hosts it (open question 6 of the hub).
-- The client's answer on the bank transfer, a way to top up or none.
+- The hub's deployment: the client deploys it itself (its answer of 11 December).
+- The client's answer on the bank transfer: it stays as it is (11 December,
+  [step 87](step-87-bank-transfer-kept.md)), and so does the Payment admin; step 87's "Later"
+  replaces this step's.

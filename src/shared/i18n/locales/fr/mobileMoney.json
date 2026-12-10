@@ -30,7 +30,7 @@
       "expired": "Aucun transfert ne nous est parvenu à temps : le paiement a expiré. Choisissez de nouveau pour obtenir de nouvelles indications ; un transfert envoyé attend notre service des paiements.",
       "cancelled": "Vous avez annulé ce paiement.",
       "replaced": "Ce paiement a été remplacé par votre nouveau choix.",
-      "moved": "CMarkets règle désormais les paiements depuis votre solde : ce paiement est annulé, rien n'a été prélevé. Un transfert envoyé pour lui avec sa référence est crédité sur votre solde : réglez depuis celui-ci."
+      "moved": "Le mobile money passe désormais par votre solde : ce paiement est annulé, rien n'a été prélevé. Un transfert envoyé pour lui avec sa référence est crédité sur votre solde : réglez depuis celui-ci."
     }
   },
   "bankTransfer": {
