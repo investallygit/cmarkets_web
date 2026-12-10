@@ -1,0 +1,70 @@
+{
+  "wallet": {
+    "xaf": "XAF {{amount}}",
+    "loading": "Reading your balance…",
+    "unavailable": "Your balance could not be read.",
+    "balance": "Balance",
+    "current": "Your balance",
+    "reference": "Your reference",
+    "missing": "It lacks {{amount}} to pay this.",
+    "lacking": "Missing for this payment",
+    "topUp": "Top up",
+    "topUpTitle": "Top up your balance",
+    "copied": "Copied: {{value}}",
+    "step1": "1. Send mobile money to one of CMarkets' numbers",
+    "numbers": "CMarkets' mobile money numbers",
+    "numbersUnavailable": "CMarkets' numbers could not be loaded: try again in a few minutes.",
+    "noNumbers": "No number is set up yet: contact CMarkets to top up.",
+    "copyNumber": "Copy the number {{number}}",
+    "step2": "2. Write your reference in the transfer's message",
+    "copyReference": "Copy your reference",
+    "referenceHint": "It names you, whatever number you send from. A transfer from a number already verified as yours is credited without it.",
+    "creditHint": "Your balance is credited as soon as the transfer reaches us, and updates here by itself. A large transfer is checked by our payments team first.",
+    "simulated": {
+      "notice": "Demo site: no money is sent. Simulate a transfer: it is credited to your balance after a few seconds.",
+      "amount": "Amount (XAF)",
+      "send": "Simulate the transfer",
+      "sent": "Transfer of {{amount}} simulated: credited at about {{time}}.",
+      "invalid": "A whole amount from {{min}} to {{max}} XAF."
+    },
+    "operators": {
+      "orange": "Orange Money",
+      "mtn": "MTN Mobile Money",
+      "airtel": "Airtel Money",
+      "moov": "Moov Money"
+    },
+    "notices": {
+      "title": "Transfers not credited yet",
+      "transferPendingReview": "Transfer of {{amount}} being checked by our payments team since {{date}}.",
+      "transferRejected": "Transfer of {{amount}} of {{date}} not credited.",
+      "cardTopUpFailed": "Card top-up of {{amount}} of {{date}} failed.",
+      "reason": "Reason: {{reason}}"
+    },
+    "ledger": {
+      "title": "History",
+      "description": "Description",
+      "amount": "Amount",
+      "balanceAfter": "Balance",
+      "empty": "No top-up yet: send mobile money with your reference.",
+      "plan": "{{plan}} plan",
+      "publication": "Research: {{title}}",
+      "mobileMoneyFrom": "Mobile money from {{number}}",
+      "mobileMoney": "Mobile money",
+      "cardEnding": "Card ending in {{last4}}",
+      "card": "Card",
+      "bankTransfer": "Bank transfer",
+      "manual": "Credited by our payments team"
+    },
+    "verified": {
+      "title": "Numbers that identify you",
+      "none": "None yet: your first transfer with your reference adds its number.",
+      "reference": "From a transfer with your reference, {{date}}",
+      "team": "Linked by our payments team, {{date}}",
+      "hint": "A transfer from these numbers is credited to you even without your reference.",
+      "remove": "Remove {{number}}",
+      "removeTitle": "Remove this number?",
+      "removeMessage": "Transfers from {{number}} will then need your reference to reach your balance.",
+      "removeConfirm": "Remove"
+    }
+  }
+}

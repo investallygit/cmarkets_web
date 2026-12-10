@@ -68,7 +68,8 @@
     "methods": {
       "mobileMoney": "Mobile money",
       "transfer": "Bank transfer",
-      "card": "Card"
+      "card": "Card",
+      "balance": "Balance"
     },
     "buy": "Buy this report — XAF {{price}}",
     "studentPrice": "Student price, instead of XAF {{price}}",
@@ -76,7 +77,8 @@
     "titles": {
       "mobileMoney": "Pay by mobile money",
       "transfer": "Pay by bank transfer",
-      "card": "Pay by card"
+      "card": "Pay by card",
+      "balance": "Pay from your balance"
     },
     "amount": "XAF {{price}}",
     "summary": "{{title}}: {{price}}. Once the payment is confirmed, the full content replaces the preview, with your name as a watermark.",
@@ -91,7 +93,9 @@
     "approveOnPhone": "Approve the payment of {{price}} on your phone. The publication opens as soon as your operator confirms it.",
     "confirmingCard": "Confirming the card payment of {{price}}…",
     "continueReading": "Close and wait",
-    "confirmed": "Payment confirmed: {{title}} is yours, with its future updates."
+    "confirmed": "Payment confirmed: {{title}} is yours, with its future updates.",
+    "payFromBalance": "Pay {{price}} from the balance",
+    "balanceHint": "Taken from your balance at once: the note opens now."
   },
   "rating": {
     "rate": "Rate this publication",

@@ -59,7 +59,8 @@
       "card": "Card",
       "mobileMoney": "Mobile money",
       "transfer": "Transfer",
-      "agreement": "Agreement"
+      "agreement": "Agreement",
+      "balance": "Balance"
     },
     "details": {
       "choose": "Select an account to see its subscription.",

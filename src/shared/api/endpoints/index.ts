@@ -28,6 +28,7 @@ import { researchRoutes } from './research'
 import { rfqRoutes } from './rfq'
 import { securitiesRoutes } from './securities'
 import { subscriptionsRoutes } from './subscriptions'
+import { walletsRoutes } from './wallets'
 import { watchlistsRoutes } from './watchlists'
 
 export {
@@ -91,6 +92,7 @@ export {
 } from './rfq'
 export { securitiesApi, securitiesRoutes, type SecurityFilters } from './securities'
 export { subscriptionsApi, subscriptionsRoutes } from './subscriptions'
+export { walletsApi, walletsRoutes } from './wallets'
 export { watchlistsApi, watchlistsRoutes } from './watchlists'
 
 export {
@@ -131,5 +133,6 @@ export const ROUTE_TABLES: Readonly<Record<string, RouteTable>> = {
   Rfq: rfqRoutes,
   Securities: securitiesRoutes,
   Subscriptions: subscriptionsRoutes,
+  Wallets: walletsRoutes,
   Watchlists: watchlistsRoutes,
 }

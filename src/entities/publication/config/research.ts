@@ -25,7 +25,13 @@ export function ratingsFor(subjectType: SubjectType): readonly (Recommendation |
   return subjectType === 'company' ? RECOMMENDATIONS : OUTLOOKS
 }
 
-export const PAYMENT_METHODS: readonly PaymentMethod[] = ['mobileMoney', 'transfer', 'card']
+/** The balance first, paid at once (ROADMAP step 84), then the transfers and, where offered, the card. */
+export const PAYMENT_METHODS: readonly PaymentMethod[] = [
+  'balance',
+  'mobileMoney',
+  'transfer',
+  'card',
+]
 
 export const FROZEN_CHART_PERIODS: readonly FrozenChartPeriod[] = ['1M', '3M', '6M', '1Y', '5Y']
 export const FROZEN_CHART_TYPES: readonly FrozenChartType[] = ['line', 'candles']

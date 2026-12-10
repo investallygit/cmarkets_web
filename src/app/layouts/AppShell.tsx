@@ -23,10 +23,12 @@ import { useRfqAgreementSync } from '@/entities/rfq-agreement'
 import { useSecurityRealtimeSync } from '@/entities/security'
 import { mayWriteMessages, useMe, useProfilePreferences } from '@/entities/session'
 import { holdsRfqKey, useRfqRealtimeSync } from '@/entities/svt-link'
+import { useWalletRealtimeSync } from '@/entities/wallet'
 import { useYieldCurveRealtimeSync } from '@/entities/yield-curve'
 import { InactivityLogout } from '@/features/log-out'
 import { AlertDialogHost } from '@/features/manage-alerts'
 import { WatchlistDialogHost } from '@/features/manage-watchlists'
+import { TopUpDialogHost } from '@/features/top-up-wallet'
 import { useNoBrowserTranslation } from '@/shared/lib/useNoBrowserTranslation'
 import { TableExportContext } from '@/shared/ui/tableExport'
 import { Toaster } from '@/shared/ui/Toaster'
@@ -64,6 +66,7 @@ export function AppShell() {
   useDataImportRealtimeSync()
   useExportRealtimeSync()
   useBacktestRealtimeSync()
+  useWalletRealtimeSync()
   // The second hub, of the messaging, for the users who write to others.
   useChatRealtimeSync(me.data ? mayWriteMessages(me.data) : false, me.data?.id)
   useRfqRealtimeSync(me.data ? holdsRfqKey(me.data) : false)
@@ -101,6 +104,8 @@ export function AppShell() {
       {/* Forms opened from the right-click menu of any security. */}
       <WatchlistDialogHost />
       <AlertDialogHost />
+      {/* The top-up form, opened by CFG's balance or a payment the balance does not cover. */}
+      <TopUpDialogHost />
       <InactivityLogout />
       <Toaster />
     </TableExportContext.Provider>

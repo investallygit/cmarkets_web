@@ -43,6 +43,11 @@ Admin enters in ADMCFG the numbers and the bank account the clients pay to, and 
 a reference drawn at random, which the payer writes in the transfer's message. The demo site
 shows the transfer it simulates and confirms it by itself (ROADMAP decisions 79 and 85).
 
+Each client also has a balance (ROADMAP step 84), topped up through the Payment Hub that CMarkets,
+Investally and Citea share (repositories of its own): a mobile money transfer to CMarkets' number,
+with the client's reference in its message, which the hub reads and credits; CFG's checkout and
+PUB's purchase pay from it at once. The demo site simulates the transfer.
+
 ### Stack (spec section 7)
 
 React 18, strict TypeScript, Vite · TanStack Query (server data) · Zustand (layout, preferences,
@@ -124,6 +129,7 @@ before upload.
 | 39 · Backtesting (BT)                                                     | Done; five strategies, run by a job, OTA CEMAC benchmark       |
 | Mobile money by transfer; the Payment admin's app (CMarkets Payments)     | Done; the phone forwards the SMS, a rule confirms (step 81)    |
 | The payment information (ADMCFG), a reference for each payment            | Done; numbers, bank account, reference in the SMS (step 82)    |
+| The balance (CFG, PUB), topped up through the Payment Hub                 | Done; plans and notes paid from it, renewals too (step 84)     |
 
 How the screens were built, step by step, what the second version of the spec added (the
 Journalist and CEO account types, screens 10 to 12 and what they change on screen 9), what the
@@ -202,7 +208,8 @@ src/
               audit-log (AUDT), account-settings (ME), home,
               auth (login, sign-up, password reset), status, ui-kit (/_kit)
   widgets/    self-contained blocks: the panels (indices-panel, recent-sessions-panel, news-panel,
-              subscription-panel, current-upload-panel, messaging-panels, news-studio-panels,
+              subscription-panel, wallet-panel (CFG's balance), current-upload-panel,
+              messaging-panels, news-studio-panels,
               news-moderation-panels, news-sources-panels, media-payments-panels,
               subscription-admin-panels,
               bond-screener-results-panel, bond-analytics-panel, bond-pricing-panels,
@@ -240,7 +247,8 @@ src/
               manage-subscription,
               dispute-statement, draw-on-chart,
               compare-securities, edit-profile, edit-network-profile, change-password,
-              choose-plan, manage-members, upload-data-file, review-import, roll-back-import,
+              choose-plan, top-up-wallet (the balance's top-up form, opened from CFG or a
+              payment), manage-members, upload-data-file, review-import, roll-back-import,
               correct-price, describe-security, describe-commodity, edit-public-offer, publish-content,
               create-account,
               manage-account,
@@ -249,7 +257,8 @@ src/
               edit-permissions, switch-language, switch-account, workspace-layout
   entities/   business data: session, data-export (DL), subscription (CFG's plan and
               checkout, the methods offered and a mobile money transfer's instructions, SUBS's
-              subscriptions, payments and actions), organization, security (with its
+              subscriptions, payments and actions), wallet (the balance, its ledger, the
+              top-up form's store, WalletChanged), organization, security (with its
               description in French and English), quote (live
               prices), market, bond (with BS's screener and labels, BP's pricing, the bond
               profile's history, ratings and payments), etf (FS's screener, an ETF's blocks,

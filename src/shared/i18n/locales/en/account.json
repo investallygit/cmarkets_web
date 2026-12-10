@@ -187,7 +187,8 @@
     "methods": {
       "card": "Card",
       "mobileMoney": "Mobile money",
-      "transfer": "Bank transfer"
+      "transfer": "Bank transfer",
+      "balance": "Balance"
     },
     "checkout": {
       "title": "{{plan}} plan",
@@ -199,7 +200,8 @@
       "hints": {
         "card": "You confirm the payment on the provider's secure page; the plan starts once it is confirmed.",
         "mobileMoney": "MTN Mobile Money or Orange Money: approve the payment on your phone; the plan starts once the operator confirms it.",
-        "transfer": "Next you send the amount by bank transfer to CMarkets' account, with the payment's reference, within {{days}} days: the plan starts as soon as our payments team sees it."
+        "transfer": "Next you send the amount by bank transfer to CMarkets' account, with the payment's reference, within {{days}} days: the plan starts as soon as our payments team sees it.",
+        "balance": "Taken from your balance at once: the plan starts now."
       },
       "approveOnPhone": "Approve the payment of {{amount}} on your phone. The plan starts as soon as your operator confirms it.",
       "confirmingCard": "Confirming the card payment of {{amount}}…",
@@ -212,7 +214,8 @@
         "free": "{{plan}} is free by agreement: a full period from today, to {{date}}.",
         "change": "Change the plan",
         "changed": "Plan changed: {{plan}} until {{date}}."
-      }
+      },
+      "payFromBalance": "Pay {{amount}} from the balance"
     },
     "planNames": {
       "monitoring": "Monitoring",

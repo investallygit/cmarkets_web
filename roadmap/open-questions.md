@@ -725,3 +725,25 @@ after }], reason }`; `?userId=` matches who acted or the account acted on, and `
   keep the ETFs (the plan, decision 77) or leave them out?
 - **Mockups**: in the images of screens 9 to 12 the Trader's and the Journalist's badges changed
   colour (grey-blue, beige) while the text keeps #B07CFF and #FF7AB6 (the plan: the text).
+
+## The Payment Hub
+
+The client's messages of 10 December (step 84), asked back the same day:
+
+- **Stripe**: one account and the same keys for every app (Investally's)? Which currency per app
+  (CMarkets XAF, Investally XOF?), and is a top-up credited in full or after the card's fees (the
+  plan: one account, the platform's currency, in full)?
+- **The bank transfer** of step 83: kept as a way to top up, credited by the payments team in the
+  dashboard, or removed (the plan: in the contract as `bank_transfer`, not built)?
+- **The automatic levels**: how much per transfer and per day, the same for every app and number,
+  a second approval above some amount (the plan: one level per platform, CMarkets' standard rule,
+  1,000,000 a transfer and 5,000,000 a day)?
+- **Finding the client**: may a client write their reference in the transfer's message, so that a
+  transfer from another phone is credited, and does a number identify a client only once verified
+  (the plan: yes to both, decision 91)?
+- **The balance**: is it ever refunded or withdrawn? One per user, or also one per company for the
+  organisations' plans (the plan: never refunded, one per user)?
+- **Hosting**: Azure, in CMarkets' subscription? Which domain names? The hub must never sleep (the
+  SMS, Stripe's webhooks), which costs more than the pre-production's plan.
+- **The dashboard**: who uses it, and does each person see every app?
+- **Investally**: who adds the contract's routes to its back end?

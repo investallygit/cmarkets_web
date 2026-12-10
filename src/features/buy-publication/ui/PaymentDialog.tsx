@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query'
 import { CircleCheck, LoaderCircle, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -8,6 +9,7 @@ import {
   useCancelPayment,
   usePaymentOptions,
 } from '@/entities/subscription'
+import { BalancePayment, useBalanceShortfall, walletKeys } from '@/entities/wallet'
 import { isApiError } from '@/shared/api'
 import type { LibraryPublicationDto, PaymentDto, PaymentMethod } from '@/shared/api/contracts'
 import { useFormat } from '@/shared/i18n'
@@ -32,7 +34,8 @@ interface PaymentDialogProps {
  * Payment of a publication (spec section 10): POST /library/{id}/purchase creates the payment,
  * then the operator or the card network confirms it; mobile money paid by a transfer to CMarkets'
  * number shows where to send it, and may be cancelled before (ROADMAP step 81), as a bank transfer
- * to CMarkets' account does, which the payments team confirms within days (step 83).
+ * to CMarkets' account does, which the payments team confirms within days (step 83). The balance
+ * pays at once, or says what it lacks with the top-up form (step 84).
  */
 export function PaymentDialog({ open, onClose, ...payment }: PaymentDialogProps) {
   const { t } = useTranslation()
@@ -53,6 +56,7 @@ function PaymentSteps({
 }: Omit<PaymentDialogProps, 'open'>) {
   const { t } = useTranslation()
   const format = useFormat()
+  const queryClient = useQueryClient()
   const purchase = usePurchase(publication.id)
   const cancel = useCancelPayment()
   const finishFollowUp = usePendingPurchases((state) => state.finish)
@@ -63,6 +67,8 @@ function PaymentSteps({
   const [phone, setPhone] = useState('')
   const [submitted, setSubmitted] = useState(false)
   const price = t('purchase.amount', { price: format.number(amount, 0) })
+  const missing = useBalanceShortfall(amount)
+  const balanceShort = method === 'balance' && missing !== 0
 
   const phoneError =
     (submitted &&
@@ -143,9 +149,16 @@ function PaymentSteps({
         event.preventDefault()
         setSubmitted(true)
         if (method === 'mobileMoney' && !isMobileMoneyNumber(phone)) return
+        if (balanceShort) return
         purchase.mutate(
           { method, phone: method === 'mobileMoney' ? phone.trim() : null },
-          { onSuccess: onStarted },
+          {
+            onSuccess: (started) => {
+              if (started.method === 'balance')
+                void queryClient.invalidateQueries({ queryKey: walletKeys.all })
+              onStarted(started)
+            },
+          },
         )
       }}
     >
@@ -168,6 +181,8 @@ function PaymentSteps({
               mono
             />
           </Field>
+        ) : method === 'balance' ? (
+          <BalancePayment amount={amount} hint={t('purchase.balanceHint')} />
         ) : method === 'transfer' ? (
           <p className="font-sans text-data text-secondary">
             {t('bankTransfer.purchaseHint', { days: bankDays })}
@@ -195,12 +210,14 @@ function PaymentSteps({
       </DialogBody>
       <DialogFooter>
         <Button onClick={onClose}>{t('common.cancel')}</Button>
-        <Button type="submit" variant="primary" busy={purchase.isPending}>
+        <Button type="submit" variant="primary" busy={purchase.isPending} disabled={balanceShort}>
           {payment?.status === 'failed'
             ? t('purchase.retry')
-            : method === 'transfer' || (method === 'mobileMoney' && byTransfer)
-              ? t('mobileMoney.continue', { amount: price })
-              : t('purchase.pay', { price })}
+            : method === 'balance'
+              ? t('purchase.payFromBalance', { price })
+              : method === 'transfer' || (method === 'mobileMoney' && byTransfer)
+                ? t('mobileMoney.continue', { amount: price })
+                : t('purchase.pay', { price })}
         </Button>
       </DialogFooter>
     </form>

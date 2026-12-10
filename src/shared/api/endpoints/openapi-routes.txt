@@ -351,13 +351,16 @@ POST /mobile-money/deposits/{id}/reject
 GET /mobile-money/devices
 POST /mobile-money/devices
 DELETE /mobile-money/devices/{id}
+POST /mobile-money/invoices/{id}/confirm
 GET /mobile-money/numbers
 PUT /mobile-money/numbers
 GET /mobile-money/payments
+POST /mobile-money/payments/{id}/confirm
 GET /mobile-money/rules
 POST /mobile-money/rules
 PUT /mobile-money/rules/{id}
 POST /mobile-money/sms
+GET /mobile-money/sms/numbers
 GET /mobile-money/summary
 GET /news
 GET /news-files/{id}
@@ -528,6 +531,10 @@ POST /svt/links/{linkId}/revoke
 GET /svt/settings
 PUT /svt/settings
 GET /svt/summary
+GET /wallet
+GET /wallet/entries
+DELETE /wallet/numbers/{number}
+POST /wallet/simulated-top-ups
 GET /watchlists
 POST /watchlists
 DELETE /watchlists/{id}

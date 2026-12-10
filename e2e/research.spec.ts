@@ -59,6 +59,8 @@ test(
     await switchAccount(page, 'Portfolio manager', /manager/i)
     await page.goto('/pub')
     const preview = panel(page, 'Preview')
+    // The balance is offered first (ROADMAP step 84): this flow pays by a transfer.
+    await preview.getByText('Mobile money', { exact: true }).click()
     await preview.getByRole('button', { name: 'Buy this report — XAF 15,000' }).click()
     const dialog = page.getByRole('dialog')
     await dialog.getByRole('button', { name: 'Continue — XAF 15,000' }).click()
@@ -94,6 +96,7 @@ test(
     await panel(page, 'Publications: 128 results')
       .getByRole('button', { name: /Cameroon: debt trajectory/ })
       .click()
+    await preview.getByText('Mobile money', { exact: true }).click()
     await preview.getByRole('button', { name: 'Buy this report — XAF 25,000' }).click()
     await dialog.getByRole('textbox', { name: 'Mobile money number' }).fill('+237 6 99 99 00 00')
     await dialog.getByRole('button', { name: 'Continue — XAF 25,000' }).click()
@@ -114,6 +117,7 @@ test(
     const preview = panel(page, 'Preview')
     // Not bought by the flow before, whose payment of it was cancelled.
     await list.getByRole('button', { name: /Cameroon: debt trajectory/ }).click()
+    await preview.getByText('Mobile money', { exact: true }).click()
     await preview.getByRole('button', { name: 'Buy this report — XAF 25,000' }).click()
     const dialog = page.getByRole('dialog')
     await dialog.getByRole('textbox', { name: 'Mobile money number' }).fill('+237 6 70 12 34 56')

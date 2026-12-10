@@ -35,6 +35,7 @@ import rfqCriteria from './en/rfqCriteria.json'
 import rfqEntry from './en/rfqEntry.json'
 import rfqOrg from './en/rfqOrg.json'
 import subscriptions from './en/subscriptions.json'
+import wallet from './en/wallet.json'
 
 /**
  * The English strings, one file per area of the app in ./en: the shell and the shared UI (core),
@@ -76,6 +77,7 @@ const en = {
   ...payments,
   ...messaging,
   ...mobileMoney,
+  ...wallet,
   ...dataAdmin,
   ...admin,
   ...subscriptions,

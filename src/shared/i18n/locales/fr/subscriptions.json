@@ -59,7 +59,8 @@
       "card": "Carte",
       "mobileMoney": "Mobile money",
       "transfer": "Virement",
-      "agreement": "Convention"
+      "agreement": "Convention",
+      "balance": "Solde"
     },
     "details": {
       "choose": "Choisissez un compte pour voir son abonnement.",

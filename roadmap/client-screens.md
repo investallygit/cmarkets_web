@@ -319,6 +319,9 @@ what is still to do. The Data admin's and the Admin's screens are in
   and to write in the transfer's message, which pays that payment from any number (decisions 83
   and 84). On the demo site, the same instructions say that no money is to be sent; the payment
   confirms by itself after 10 seconds (decision 85).
+- **Built in step 84** ([step 84](steps/step-84-balance-and-payment-hub.md)): the balance is the
+  first method; a note is bought from it at once, or the dialog says what it lacks and opens the
+  top-up form (decision 89).
 
 ## PUB NEW · Publishing studio (screen 7): done
 
@@ -428,6 +431,10 @@ what is still to do. The Data admin's and the Admin's screens are in
   bank account the Admin entered (the settings' until then), its holder and BIC, and the
   invoice's reference, the PDF too (decisions 83 and 84). The demo site says that no money is to
   be sent (decision 85).
+- **Built in step 84** ([step 84](steps/step-84-balance-and-payment-hub.md)): the "Balance" panel
+  (the balance, the reference, "Top up", the transfers being checked or rejected, the ledger, the
+  numbers that identify the client), topped up through the Payment Hub; the checkout pays from the
+  balance at once, or says what it lacks and opens the top-up form (decisions 89 to 91).
 
 ## Home page (no mockup): done
 

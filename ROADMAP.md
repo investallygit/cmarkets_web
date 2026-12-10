@@ -155,6 +155,7 @@ in the order below, the screens it touched and the README's status are brought u
 | 81   | [Mobile money by transfer: CMarkets Payments, the Payment admin](roadmap/steps/step-81-mobile-money-payments.md)     | Done   |
 | 82   | [The payment information in ADMCFG, a reference for each payment](roadmap/steps/step-82-payment-information.md)      | Done   |
 | 83   | [Bank transfer paid as mobile money, no card](roadmap/steps/step-83-bank-transfers.md)                               | Done   |
+| 84   | [The balance, topped up through the Payment Hub](roadmap/steps/step-84-balance-and-payment-hub.md)                   | Done   |
 
 Steps 41 to 48 run in three lanes at once, each with its own steps: see [Lanes](roadmap/lanes.md),
 which also says what waits for what. Step 49 came after them, on a rule step 48 had left open.
@@ -173,7 +174,10 @@ once the seventh version was on the pre-production site. Step 81, the user's req
 day, pays mobile money by a transfer to CMarkets' number, which CMarkets Payments, the Payment
 admin's Android app, reads from the operator's SMS. Step 82, the user's request of 9 December,
 lets the Admin enter in ADMCFG what the clients pay to, and gives each payment a reference drawn
-at random that its transfer carries; from step 81 the work goes on `main` first.
+at random that its transfer carries; from step 81 the work goes on `main` first. Step 83 makes
+the bank transfer a payment as mobile money's, without the card. Step 84, the client's messages
+of 10 December, gives each client a balance, topped up through a Payment Hub shared with
+Investally and Citea (repositories of its own), and pays the plans and the research from it.
 
 Steps 1 to 10 built the first version, screen by screen, and have no file of their own: their
 record is under each screen in [Client screens](roadmap/client-screens.md) and
