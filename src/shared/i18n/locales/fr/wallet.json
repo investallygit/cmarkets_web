@@ -1,0 +1,70 @@
+{
+  "wallet": {
+    "xaf": "{{amount}} XAF",
+    "loading": "Lecture de votre solde…",
+    "unavailable": "Votre solde n'a pas pu être lu.",
+    "balance": "Solde",
+    "current": "Votre solde",
+    "reference": "Votre référence",
+    "missing": "Il manque {{amount}} pour régler ce paiement.",
+    "lacking": "Manque pour ce paiement",
+    "topUp": "Recharger",
+    "topUpTitle": "Recharger votre solde",
+    "copied": "Copié : {{value}}",
+    "step1": "1. Envoyez le mobile money à l'un des numéros de CMarkets",
+    "numbers": "Numéros mobile money de CMarkets",
+    "numbersUnavailable": "Les numéros de CMarkets n'ont pas pu être chargés : réessayez dans quelques minutes.",
+    "noNumbers": "Aucun numéro n'est encore configuré : contactez CMarkets pour recharger.",
+    "copyNumber": "Copier le numéro {{number}}",
+    "step2": "2. Indiquez votre référence dans le message du transfert",
+    "copyReference": "Copier votre référence",
+    "referenceHint": "Elle vous désigne, quel que soit le numéro d'où vous envoyez. Un transfert d'un numéro déjà vérifié comme le vôtre est crédité même sans elle.",
+    "creditHint": "Votre solde est crédité dès que le transfert nous parvient et se met à jour ici tout seul. Un transfert important est d'abord vérifié par notre service des paiements.",
+    "simulated": {
+      "notice": "Site de démonstration : aucun argent n'est envoyé. Simulez un transfert : il est crédité sur votre solde après quelques secondes.",
+      "amount": "Montant (XAF)",
+      "send": "Simuler le transfert",
+      "sent": "Transfert de {{amount}} simulé : crédité vers {{time}}.",
+      "invalid": "Un montant entier de {{min}} à {{max}} XAF."
+    },
+    "operators": {
+      "orange": "Orange Money",
+      "mtn": "MTN Mobile Money",
+      "airtel": "Airtel Money",
+      "moov": "Moov Money"
+    },
+    "notices": {
+      "title": "Transferts pas encore crédités",
+      "transferPendingReview": "Transfert de {{amount}} en cours de vérification par notre service des paiements depuis le {{date}}.",
+      "transferRejected": "Transfert de {{amount}} du {{date}} non crédité.",
+      "cardTopUpFailed": "Recharge par carte de {{amount}} du {{date}} échouée.",
+      "reason": "Motif : {{reason}}"
+    },
+    "ledger": {
+      "title": "Historique",
+      "description": "Libellé",
+      "amount": "Montant",
+      "balanceAfter": "Solde",
+      "empty": "Aucune recharge pour l'instant : envoyez du mobile money avec votre référence.",
+      "plan": "Formule {{plan}}",
+      "publication": "Recherche : {{title}}",
+      "mobileMoneyFrom": "Mobile money du {{number}}",
+      "mobileMoney": "Mobile money",
+      "cardEnding": "Carte se terminant par {{last4}}",
+      "card": "Carte",
+      "bankTransfer": "Virement bancaire",
+      "manual": "Crédité par notre service des paiements"
+    },
+    "verified": {
+      "title": "Numéros qui vous identifient",
+      "none": "Aucun pour l'instant : votre premier transfert avec votre référence ajoute son numéro.",
+      "reference": "D'un transfert avec votre référence, le {{date}}",
+      "team": "Associé par notre service des paiements, le {{date}}",
+      "hint": "Un transfert depuis ces numéros vous est crédité même sans votre référence.",
+      "remove": "Retirer le {{number}}",
+      "removeTitle": "Retirer ce numéro ?",
+      "removeMessage": "Les transferts depuis le {{number}} devront alors porter votre référence pour atteindre votre solde.",
+      "removeConfirm": "Retirer"
+    }
+  }
+}

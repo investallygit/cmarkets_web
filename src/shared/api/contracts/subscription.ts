@@ -48,7 +48,7 @@ export interface SubscriptionDto {
   planName: string
 }
 
-export type CheckoutMethod = 'card' | 'mobileMoney' | 'transfer'
+export type CheckoutMethod = 'balance' | 'card' | 'mobileMoney' | 'transfer'
 
 /**
  * GET /payments/options (ROADMAP step 81): the methods a checkout and a purchase offer, and how

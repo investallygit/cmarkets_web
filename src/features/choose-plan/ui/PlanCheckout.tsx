@@ -16,6 +16,7 @@ import {
   useSubscription,
   useSubscriptionPayment,
 } from '@/entities/subscription'
+import { BalancePayment, useBalanceShortfall, walletKeys } from '@/entities/wallet'
 import { isApiError } from '@/shared/api'
 import type {
   BillingCycle,
@@ -46,11 +47,12 @@ interface PlanCheckoutProps {
  * Checkout of a plan (POST /subscription/checkout). The days left of the plan in force buy days of
  * the new one, which applies at once with nothing to pay (ROADMAP decision 7, as SUBS prorates; B99
  * and B73 of ROADMAP step 50: a new period at full price, the days paid lost). Otherwise the methods
- * the settings offer (GET /payments/options, ROADMAP step 81): mobile money or a bank transfer, no
- * card (step 83), followed until confirmed, the dialog closed or not. Mobile money is paid by a
- * transfer to CMarkets' number, a bank transfer to CMarkets' account within days, both with the
- * payment's reference, which the payer is shown; the plan starts once the transfer is confirmed,
- * a bank transfer's by the payments team. The screens of the new modules then open.
+ * the settings offer (GET /payments/options, ROADMAP step 81): the balance, mobile money or a bank
+ * transfer, no card (step 83). The balance pays at once (step 84), or says what it lacks and opens
+ * the top-up form over the checkout. A transfer is followed until confirmed, the dialog closed or
+ * not: mobile money to CMarkets' number, a bank transfer to CMarkets' account within days, both
+ * with the payment's reference, which the payer is shown; the plan starts once the transfer is
+ * confirmed, a bank transfer's by the payments team. The screens of the new modules then open.
  */
 export function PlanCheckout({ plan, billingCycle, seats, onClose }: PlanCheckoutProps) {
   const { t } = useTranslation()
@@ -123,6 +125,7 @@ function CheckoutForm({
 }: CheckoutFormProps) {
   const { t } = useTranslation()
   const format = useFormat()
+  const queryClient = useQueryClient()
   const checkout = useCheckout()
   const planName = usePlanName()
   const current = useSubscription().data
@@ -144,6 +147,9 @@ function CheckoutForm({
   const unitPrice = billingCycle === 'yearly' ? plan.yearlyPrice : plan.monthlyPrice
   const amounts = amountsFromNet(unitPrice, seats, plan.taxRatePct)
   const xaf = (value: number) => t('subscription.xaf', { amount: format.number(value, 0) })
+  // From the balance, the payment waits for it to cover the total (ROADMAP step 84).
+  const missing = useBalanceShortfall(amounts.total)
+  const balanceShort = method === 'balance' && missing !== 0
   const phoneError =
     (submitted &&
       method === 'mobileMoney' &&
@@ -161,6 +167,7 @@ function CheckoutForm({
         setSubmitted(true)
         if (!prorated && method === null) return
         if (!prorated && method === 'mobileMoney' && !isMobileMoneyNumber(phone)) return
+        if (!prorated && balanceShort) return
         checkout.mutate(
           {
             planId: plan.id,
@@ -171,6 +178,8 @@ function CheckoutForm({
           },
           {
             onSuccess: (result) => {
+              if (result.payment?.method === 'balance')
+                void queryClient.invalidateQueries({ queryKey: walletKeys.all })
               if (result.payment) onPayment(result.payment)
               else {
                 const changed = result.subscription
@@ -236,11 +245,18 @@ function CheckoutForm({
                 />
               </Field>
             )}
-            <p className="font-sans text-data text-secondary">
-              {method === 'mobileMoney' && byTransfer
-                ? t('mobileMoney.checkoutHint')
-                : t(`subscription.checkout.hints.${method}`, { days: bankDays })}
-            </p>
+            {method === 'balance' ? (
+              <BalancePayment
+                amount={amounts.total}
+                hint={t('subscription.checkout.hints.balance')}
+              />
+            ) : (
+              <p className="font-sans text-data text-secondary">
+                {method === 'mobileMoney' && byTransfer
+                  ? t('mobileMoney.checkoutHint')
+                  : t(`subscription.checkout.hints.${method}`, { days: bankDays })}
+              </p>
+            )}
           </>
         )}
         {failed?.status === 'failed' && (
@@ -264,13 +280,15 @@ function CheckoutForm({
           type="submit"
           variant="primary"
           busy={checkout.isPending}
-          disabled={proration.isPending || (!prorated && method === null)}
+          disabled={proration.isPending || (!prorated && (method === null || balanceShort))}
         >
           {prorated
             ? t('subscription.checkout.proration.change')
-            : method === 'transfer' || (method === 'mobileMoney' && byTransfer)
-              ? t('mobileMoney.continue', { amount: xaf(amounts.total) })
-              : t('subscription.checkout.pay', { amount: xaf(amounts.total) })}
+            : method === 'balance'
+              ? t('subscription.checkout.payFromBalance', { amount: xaf(amounts.total) })
+              : method === 'transfer' || (method === 'mobileMoney' && byTransfer)
+                ? t('mobileMoney.continue', { amount: xaf(amounts.total) })
+                : t('subscription.checkout.pay', { amount: xaf(amounts.total) })}
         </Button>
       </DialogFooter>
     </form>

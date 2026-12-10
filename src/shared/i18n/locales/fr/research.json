@@ -68,7 +68,8 @@
     "methods": {
       "mobileMoney": "Mobile money",
       "transfer": "Virement",
-      "card": "Carte"
+      "card": "Carte",
+      "balance": "Solde"
     },
     "buy": "Acheter cette étude — {{price}} XAF",
     "studentPrice": "Prix étudiant, au lieu de {{price}} XAF",
@@ -76,7 +77,8 @@
     "titles": {
       "mobileMoney": "Payer par mobile money",
       "transfer": "Payer par virement",
-      "card": "Payer par carte"
+      "card": "Payer par carte",
+      "balance": "Payer avec votre solde"
     },
     "amount": "{{price}} XAF",
     "summary": "{{title}} : {{price}}. Une fois le paiement confirmé, le contenu complet remplace l'aperçu, avec votre nom en filigrane.",
@@ -91,7 +93,9 @@
     "approveOnPhone": "Validez le paiement de {{price}} sur votre téléphone. La publication s'ouvre dès que votre opérateur le confirme.",
     "confirmingCard": "Confirmation du paiement par carte de {{price}}…",
     "continueReading": "Fermer et patienter",
-    "confirmed": "Paiement confirmé : {{title}} est à vous, avec ses mises à jour."
+    "confirmed": "Paiement confirmé : {{title}} est à vous, avec ses mises à jour.",
+    "payFromBalance": "Payer {{price}} avec le solde",
+    "balanceHint": "Prélevé sur votre solde tout de suite : la note s’ouvre maintenant."
   },
   "rating": {
     "rate": "Noter cette publication",

@@ -54,6 +54,11 @@ export interface RealtimeEventMap {
   ExportReady: { exportId: string; status: string; rows: number; fileName: string | null }
   /** A backtest's job ran: done or failed (screen 39, seventh version); to its author. */
   BacktestCompleted: { backtestId: string; status: string }
+  /**
+   * The client's balance was topped up or paid, or the Payment Hub told of a transfer (ROADMAP
+   * step 84); to its user, in every tab.
+   */
+  WalletChanged: { balance: number; currency: string }
 }
 
 export type RealtimeEventName = keyof RealtimeEventMap

@@ -288,10 +288,10 @@ export interface LibraryPublicationDto extends LibraryItemDto {
 }
 
 /**
- * How a payment is paid: mobile money, a bank transfer to CMarkets' account (ROADMAP step 83), or a
- * card, which the settings no longer offer.
+ * How a payment is paid: the client's balance, paid at once (ROADMAP step 84), mobile money, a bank
+ * transfer to CMarkets' account (ROADMAP step 83), or a card, which the settings no longer offer.
  */
-export type PaymentMethod = 'mobileMoney' | 'transfer' | 'card'
+export type PaymentMethod = 'balance' | 'mobileMoney' | 'transfer' | 'card'
 
 /** POST /library/{id}/purchase */
 export interface PurchaseRequestDto {

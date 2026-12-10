@@ -165,7 +165,7 @@ test('a new Analyst gets the trial and waits for the approval to publish', async
   await page.goto('/signup')
   await page.getByText('Analyst', { exact: true }).click()
   await page.getByLabel('Full name').fill('R. Mintsa')
-  await page.getByLabel('E-mail address').fill('r.mintsa@research.example')
+  await page.getByLabel('E-mail address').fill(`r.mintsa.${Date.now()}@research.example`)
   await page.getByLabel('Password', { exact: true }).fill('analyste2026')
   await page.getByLabel('Confirm the password').fill('analyste2026')
   await page.getByText('I accept the terms of use').click()
@@ -190,22 +190,18 @@ test('a new Analyst gets the trial and waits for the approval to publish', async
   await page.goto('/cfg')
   await expect(panel(page, 'Profile')).toContainText('Analyst · awaiting approval')
 
-  // A trial carries nothing over: a full month of Analysis, against an invoice to pay by transfer.
+  // A trial carries nothing over: a full month of Analysis. A bank transfer is a payment with its
+  // own reference (ROADMAP step 83): the plan changes once the payments team sees the money.
   const subscription = panel(page, 'Subscription')
   await subscription.getByRole('tab', { name: 'Monthly' }).click()
   await subscription.getByRole('button', { name: 'Choose Analysis' }).click()
   const dialog = page.getByRole('dialog', { name: 'Analysis plan' })
   await expect(dialog).toContainText('1 user × XAF')
   await dialog.getByText('Bank transfer', { exact: true }).click()
-  await dialog.getByRole('button', { name: 'Get the invoice' }).click()
-  await expect(dialog).toContainText('Pay the invoice by transfer, with its reference')
-  await expect(dialog).toContainText('CM21 10005 00001 01234567890 12')
-  // The footer's Close, after the title bar's.
-  await dialog.getByRole('button', { name: 'Close' }).last().click()
-  await expect(subscription).toContainText('An invoice is due by bank transfer')
-  await expect(
-    panel(page, 'Invoices')
-      .getByRole('row', { name: /Analysis/ })
-      .first(),
-  ).toContainText(/Due \d{2}\/\d{2}/)
+  await dialog.getByRole('button', { name: /^Continue — XAF/ }).click()
+  await expect(dialog).toContainText("by bank transfer to CMarkets' account")
+  await expect(dialog.getByText(/^CM[2-9A-HJKMNP-Z]{6}$/)).toBeVisible()
+  await dialog.getByRole('button', { name: 'Close and wait' }).click()
+  await expect(subscription).toContainText('Free trial until')
+  await expect(panel(page, 'Invoices')).toContainText('No invoice yet.')
 })

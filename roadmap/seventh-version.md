@@ -377,3 +377,26 @@ Where the seventh is silent or contradicts itself, steps 70 to 79 follow these; 
     user's choice), and the demo site confirms a bank transfer by itself as its mobile money.
 87. **No card** (step 83, the user's request): the settings offer mobile money and bank transfer
     only; the card's code stays for a deployment that offers it again.
+88. **A Payment Hub shared by the apps** (the client's messages of 10 December, step 84): CMarkets,
+    Investally and Citea are platforms of one hub, in repositories of its own (its API, its
+    dashboard, its SMS app). The phones of the receiving numbers run one app, which only forwards
+    the operators' SMS to the hub; the payments team works in the hub's web dashboard, several
+    people at once, with several numbers and phones, a platform linked to one number or more. Once
+    CMarkets moves to the hub (step 85), this replaces decisions 80 and 82: CMarkets Payments, the
+    management in the app and the Payment admin go.
+89. **A balance topped up, then spent** (step 84): a client tops up their CMarkets balance by
+    mobile money, a transfer to CMarkets' number, or by card (Stripe, through the hub), and pays
+    plans and research notes from it; a renewal takes its amount from the balance. This replaces
+    decision 79 and, for the payments, decisions 84 and 86; it ends decision 87, the card coming
+    back as a way to top up. An invoice is issued when the balance pays; a top-up has a receipt.
+90. **The contract with the hub** (step 84, `docs/contract` of payment_back_end_api): CMarket.Api
+    serves `resolve`, `credits`, `events` and `health`, each request signed by the hub
+    (HMAC-SHA256, within 5 minutes), a credit made once per `hubTransactionId`; it calls the hub's
+    `numbers`, `card-top-ups` and `transactions` with its key. The hub's rule, per platform,
+    decides what is credited without a person (decision 81's threshold and cap, moved to the hub).
+91. **Finding the client** (step 84, an open question meanwhile): by the reference each client
+    gets (`CM` and six characters, decision 84's alphabet), written in the transfer's message, then
+    by the client's verified numbers. A number becomes verified when a transfer carrying the
+    client's reference came from it, when the payments team credits a transfer from it to the
+    client, or by a code sent to it; a number only typed in identifies no one, since anyone could
+    type another's number and receive their money.

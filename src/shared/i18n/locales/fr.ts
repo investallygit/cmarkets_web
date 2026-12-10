@@ -35,6 +35,7 @@ import rfqCriteria from './fr/rfqCriteria.json'
 import rfqEntry from './fr/rfqEntry.json'
 import rfqOrg from './fr/rfqOrg.json'
 import subscriptions from './fr/subscriptions.json'
+import wallet from './fr/wallet.json'
 
 /** The French strings: the same area files as en.ts, in ./fr. */
 const fr = {
@@ -72,6 +73,7 @@ const fr = {
   ...payments,
   ...messaging,
   ...mobileMoney,
+  ...wallet,
   ...dataAdmin,
   ...admin,
   ...subscriptions,
