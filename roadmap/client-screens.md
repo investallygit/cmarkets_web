@@ -328,6 +328,8 @@ what is still to do. The Data admin's and the Admin's screens are in
 - **Built in step 86** ([step 86](steps/step-86-payment-hub-move.md)): once CMarkets' mobile money
   moved to the Payment Hub, the purchase offers the balance alone; a payment then waiting for its
   transfer is cancelled, and its dialog says so with Close alone (decision 93).
+- **Built in step 87** ([step 87](steps/step-87-bank-transfer-kept.md)): the bank transfer stays
+  beside the balance once CMarkets has moved, as step 83 built it (decision 94).
 
 ## PUB NEW · Publishing studio (screen 7): done
 
@@ -449,6 +451,8 @@ what is still to do. The Data admin's and the Admin's screens are in
 - **Built in step 86** ([step 86](steps/step-86-payment-hub-move.md)): once CMarkets' mobile money
   moved to the Payment Hub, the checkout offers the balance alone, a plan renewed by mobile money
   renews from the balance, and a payment cancelled by the move says why (decision 93).
+- **Built in step 87** ([step 87](steps/step-87-bank-transfer-kept.md)): the bank transfer stays
+  beside the balance once CMarkets has moved, as step 83 built it (decision 94).
 
 ## Home page (no mockup): done
 

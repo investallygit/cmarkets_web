@@ -38,7 +38,7 @@ const moved: PaymentDto = {
   status: 'failed',
   createdAt: '2026-12-10T21:30:00Z',
   confirmedAt: null,
-  failureReason: 'Cancelled: CMarkets now takes payments from the balance.',
+  failureReason: 'Cancelled: mobile money now goes through the balance.',
   transfer: {
     to: [],
     from: '+237 6 70 12 34 56',
@@ -53,8 +53,8 @@ const moved: PaymentDto = {
 afterEach(() => vi.clearAllMocks())
 
 describe('PaymentDialog, a payment cancelled by the move to the Payment Hub (ROADMAP step 86)', () => {
-  it('says the balance pays from now on, offers no second try and reads the methods again', async () => {
-    vi.mocked(subscriptionsApi.paymentOptions).mockResolvedValue(options(['balance']))
+  it('says mobile money goes through the balance, offers no second try and reads the methods again', async () => {
+    vi.mocked(subscriptionsApi.paymentOptions).mockResolvedValue(options(['balance', 'transfer']))
     const onClose = vi.fn()
     const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
     // The methods as the reader saw them before the move, read less than five minutes ago.
@@ -78,12 +78,14 @@ describe('PaymentDialog, a payment cancelled by the move to the Payment Hub (ROA
     const user = userEvent.setup()
 
     expect(
-      await screen.findByText(/^CMarkets now takes payments from your balance: this payment was/),
+      await screen.findByText(/^Mobile money now goes through your balance: this payment was/),
     ).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Try again' })).not.toBeInTheDocument()
     expect(screen.queryByRole('textbox', { name: 'Mobile money number' })).not.toBeInTheDocument()
     await waitFor(() =>
-      expect(queryClient.getQueryData(['payments', 'options'])).toEqual(options(['balance'])),
+      expect(queryClient.getQueryData(['payments', 'options'])).toEqual(
+        options(['balance', 'transfer']),
+      ),
     )
     expect(subscriptionsApi.paymentOptions).toHaveBeenCalledTimes(1)
 

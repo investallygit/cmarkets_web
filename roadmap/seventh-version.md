@@ -417,3 +417,11 @@ Where the seventh is silent or contradicts itself, steps 70 to 79 follow these; 
     and how much. What waits by bank transfer (payments, renewals' invoices, plans renewed by
     transfer) stays with the Payment admin until the client says whether a bank transfer tops up
     the balance. Until the setting, CMarkets takes mobile money as in steps 81 to 83.
+94. **The bank transfer stays as it is** (step 87, the client's answer of 11 December;
+    CMarket.Api's ADR-095): the bank transfer of step 83 does not top up the balance, and it is not
+    removed. Once CMarkets moves to the hub, the checkout and the purchase offer the balance first,
+    then the bank transfer, never mobile money. The Payment admin keeps confirming the bank
+    transfers in CMarkets Payments: the payments, the renewals' invoices and the plans renewed by
+    transfer. The hub's contract keeps `bank_transfer`, which CMarkets does not use. The same day
+    the client said it deploys the hub itself and sends Stripe's keys later, and that Investally and
+    Citea come after CMarkets.

@@ -118,8 +118,9 @@ export function usePaymentOptions() {
 
 /**
  * A payment cancelled when CMarkets' mobile money moved to the Payment Hub (ROADMAP step 86): the
- * methods offered changed, the balance alone, so they are read again at once rather than in five
- * minutes, and the screen that showed the payment offers the balance.
+ * methods offered changed, the balance and the bank transfer without mobile money (step 87), so
+ * they are read again at once rather than in five minutes, and the screen that showed the payment
+ * offers them.
  */
 export function useOptionsAfterMove(payment: PaymentDto | null | undefined) {
   const queryClient = useQueryClient()

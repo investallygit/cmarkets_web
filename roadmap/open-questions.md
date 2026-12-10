@@ -749,3 +749,9 @@ The client's messages of 10 December (step 84), asked back the same day:
   SMS, Stripe's webhooks), which costs more than the pre-production's plan.
 - **The dashboard**: who uses it, and does each person see every app?
 - **Investally**: who adds the contract's routes to its back end?
+
+Answered on 11 December 2026, through the user ([step 87](steps/step-87-bank-transfer-kept.md)):
+the client deploys the hub itself; it sends Stripe's keys later; the bank transfer stays as it is
+(decision 94); Investally's routes are the client's, later, and Investally and Citea come after
+CMarkets. The automatic levels, finding the client, the balance and the dashboard's users wait,
+the plan's choices meanwhile.
