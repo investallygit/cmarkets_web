@@ -1,11 +1,12 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { walletsApi } from '@/shared/api/endpoints'
-import { shortfall } from '../lib/wallet'
+import { cardTopUpSettled, shortfall } from '../lib/wallet'
 
 export const walletKeys = {
   all: ['wallet'] as const,
   current: () => [...walletKeys.all, 'current'] as const,
   entries: (page: number) => [...walletKeys.all, 'entries', page] as const,
+  cardTopUp: (topUpId: string | null) => [...walletKeys.all, 'card-top-up', topUpId] as const,
 }
 
 /** Lines of the ledger a page of CFG's balance shows. */
@@ -52,4 +53,30 @@ export function useRemoveWalletNumber() {
 /** POST /wallet/simulated-top-ups: the demo's transfer, which the played hub credits shortly. */
 export function useSimulateTopUp() {
   return useMutation({ mutationFn: walletsApi.simulateTopUp })
+}
+
+/**
+ * POST /wallet/card-top-ups (ROADMAP step 85): Stripe's page to send the client to, which brings
+ * them back to `returnPath`; on the demo site, a card payment simulated and credited shortly.
+ */
+export function useOpenCardTopUp() {
+  return useMutation({
+    mutationFn: ({ amount, returnPath }: { amount: number; returnPath: string }) =>
+      walletsApi.openCardTopUp(amount, returnPath),
+  })
+}
+
+/**
+ * GET /wallet/card-top-ups/{topUpId}: the card top-up the client comes back from Stripe with, asked
+ * every two seconds until it is credited or ended, and at once when the hub credits the balance
+ * (WalletChanged refreshes the wallet's queries).
+ */
+export function useCardTopUp(topUpId: string | null) {
+  return useQuery({
+    queryKey: walletKeys.cardTopUp(topUpId),
+    queryFn: ({ signal }) => walletsApi.cardTopUp(topUpId ?? '', signal),
+    enabled: topUpId !== null,
+    refetchInterval: (query) => (cardTopUpSettled(query.state.data?.status) ? false : 2_000),
+    retry: false,
+  })
 }

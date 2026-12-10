@@ -8,7 +8,12 @@ import {
   useWallet,
   useWalletEntries,
 } from '@/entities/wallet'
-import type { WalletDto, WalletEntryDto, WalletNoticeDto } from '@/shared/api/contracts'
+import type {
+  CardFailureReason,
+  WalletDto,
+  WalletEntryDto,
+  WalletNoticeDto,
+} from '@/shared/api/contracts'
 import { useFormat } from '@/shared/i18n'
 import { formatMobileMoneyNumber } from '@/shared/lib/phone'
 import { ConfirmDialog } from '@/shared/ui/ConfirmDialog'
@@ -73,6 +78,18 @@ function WalletBody({ wallet }: { wallet: WalletDto }) {
   )
 }
 
+/** The reasons the hub gives for a card top-up that failed (ROADMAP step 85). */
+const CARD_FAILURE_REASONS: readonly CardFailureReason[] = [
+  'expired',
+  'declined',
+  'canceled',
+  'other',
+]
+
+function isCardFailureReason(reason: string | null): reason is CardFailureReason {
+  return CARD_FAILURE_REASONS.some((known) => known === reason)
+}
+
 /** A transfer the payments team checks, one it rejected, a card top-up that failed. */
 function Notice({ notice }: { notice: WalletNoticeDto }) {
   const { t } = useTranslation()
@@ -90,6 +107,13 @@ function Notice({ notice }: { notice: WalletNoticeDto }) {
         {notice.reason && notice.type === 'transferRejected' && (
           <span className="block text-secondary">
             {t('wallet.notices.reason', { reason: notice.reason })}
+          </span>
+        )}
+        {notice.type === 'cardTopUpFailed' && isCardFailureReason(notice.reason) && (
+          <span className="block text-secondary">
+            {t('wallet.notices.reason', {
+              reason: t(`wallet.cardReturn.reasons.${notice.reason}`),
+            })}
           </span>
         )}
       </span>

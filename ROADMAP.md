@@ -156,6 +156,7 @@ in the order below, the screens it touched and the README's status are brought u
 | 82   | [The payment information in ADMCFG, a reference for each payment](roadmap/steps/step-82-payment-information.md)      | Done   |
 | 83   | [Bank transfer paid as mobile money, no card](roadmap/steps/step-83-bank-transfers.md)                               | Done   |
 | 84   | [The balance, topped up through the Payment Hub](roadmap/steps/step-84-balance-and-payment-hub.md)                   | Done   |
+| 85   | [The balance topped up by card, through the Payment Hub](roadmap/steps/step-85-card-top-ups.md)                      | Done   |
 
 Steps 41 to 48 run in three lanes at once, each with its own steps: see [Lanes](roadmap/lanes.md),
 which also says what waits for what. Step 49 came after them, on a rule step 48 had left open.
@@ -177,7 +178,9 @@ lets the Admin enter in ADMCFG what the clients pay to, and gives each payment a
 at random that its transfer carries; from step 81 the work goes on `main` first. Step 83 makes
 the bank transfer a payment as mobile money's, without the card. Step 84, the client's messages
 of 10 December, gives each client a balance, topped up through a Payment Hub shared with
-Investally and Citea (repositories of its own), and pays the plans and the research from it.
+Investally and Citea (repositories of its own), and pays the plans and the research from it; step
+85 tops it up by card too, on Stripe's page through the hub. Step 86, with the hub's deployment,
+moves CMarkets' own mobile money to the hub.
 
 Steps 1 to 10 built the first version, screen by screen, and have no file of their own: their
 record is under each screen in [Client screens](roadmap/client-screens.md) and

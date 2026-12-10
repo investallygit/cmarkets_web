@@ -322,6 +322,9 @@ what is still to do. The Data admin's and the Admin's screens are in
 - **Built in step 84** ([step 84](steps/step-84-balance-and-payment-hub.md)): the balance is the
   first method; a note is bought from it at once, or the dialog says what it lacks and opens the
   top-up form (decision 89).
+- **Built in step 85** ([step 85](steps/step-85-card-top-ups.md)): the top-up form opened over the
+  purchase offers the card beside mobile money, on Stripe's page; the note is still bought from the
+  balance (decision 92).
 
 ## PUB NEW · Publishing studio (screen 7): done
 
@@ -435,6 +438,11 @@ what is still to do. The Data admin's and the Admin's screens are in
   (the balance, the reference, "Top up", the transfers being checked or rejected, the ledger, the
   numbers that identify the client), topped up through the Payment Hub; the checkout pays from the
   balance at once, or says what it lacks and opens the top-up form (decisions 89 to 91).
+- **Built in step 85** ([step 85](steps/step-85-card-top-ups.md)): the top-up form offers the card
+  beside mobile money, from 500 to 1,000,000 XAF, paid on Stripe's page through the hub; back on
+  CFG, a dialog says how it went (credited, declined or expired and why, left without paying); the
+  ledger names the card ("Card ending in 4242"), a top-up ended unpaid its reason. The demo site
+  simulates the card's payment (decision 92).
 
 ## Home page (no mockup): done
 

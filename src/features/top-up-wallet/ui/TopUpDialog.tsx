@@ -15,8 +15,10 @@ import { formatMobileMoneyNumber } from '@/shared/lib/phone'
 import { Dialog, DialogBody, DialogFooter } from '@/shared/ui/Dialog'
 import { Button } from '@/shared/ui/form/Button'
 import { Field } from '@/shared/ui/form/Field'
+import { SegmentedControl } from '@/shared/ui/form/SegmentedControl'
 import { TextInput } from '@/shared/ui/form/TextInput'
 import { toast } from '@/shared/ui/toast'
+import { CardTopUpForm } from './CardTopUpForm'
 
 /** The demo's transfers, as the API takes them (POST /wallet/simulated-top-ups). */
 const SIMULATED_MIN = 100
@@ -30,9 +32,9 @@ interface TopUpDialogProps {
 /**
  * Topping up the balance (ROADMAP step 84): a mobile money transfer to one of CMarkets' numbers,
  * the client's reference written in its message, which the Payment Hub reads from the operator's
- * SMS and credits; the balance updates by itself once it is credited (WalletChanged). Where the API
- * plays the hub, as on the demo site, no money is sent: the client simulates the transfer, which
- * is credited after a few seconds.
+ * SMS and credits; or a card on Stripe's page (ROADMAP step 85). The balance updates by itself once
+ * it is credited (WalletChanged). Where the API plays the hub, as on the demo site, no money is
+ * sent: the client simulates the transfer or the card's payment, credited after a few seconds.
  */
 export function TopUpDialog({ request, onClose }: TopUpDialogProps) {
   const { t } = useTranslation()
@@ -64,12 +66,8 @@ export function TopUpDialog({ request, onClose }: TopUpDialogProps) {
 function TopUpSteps({ wallet, missing }: { wallet: WalletDto; missing: number | null }) {
   const { t } = useTranslation()
   const format = useFormat()
+  const [method, setMethod] = useState<'mobileMoney' | 'card'>('mobileMoney')
   const xaf = (value: number) => t('wallet.xaf', { amount: format.number(value, 0) })
-  const copy = (value: string, label: string) =>
-    void navigator.clipboard.writeText(value).then(
-      () => toast.success(t('wallet.copied', { value: label })),
-      () => undefined,
-    )
   return (
     <div className="flex flex-col gap-3">
       <dl className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 font-sans text-data">
@@ -82,6 +80,39 @@ function TopUpSteps({ wallet, missing }: { wallet: WalletDto; missing: number | 
           </>
         )}
       </dl>
+      {wallet.card && (
+        <SegmentedControl
+          aria-label={t('wallet.methodLabel')}
+          value={method}
+          onChange={setMethod}
+          options={[
+            { value: 'mobileMoney', label: t('wallet.methods.mobileMoney') },
+            { value: 'card', label: t('wallet.methods.card') },
+          ]}
+        />
+      )}
+      {method === 'card' && wallet.card ? (
+        <CardTopUpForm offer={wallet.card} simulated={wallet.simulated} initial={missing} />
+      ) : (
+        <MobileMoneySteps wallet={wallet} missing={missing} />
+      )}
+    </div>
+  )
+}
+
+/**
+ * A top-up by mobile money: a transfer to one of CMarkets' numbers with the client's reference in
+ * its message; on the demo site, a transfer simulated.
+ */
+function MobileMoneySteps({ wallet, missing }: { wallet: WalletDto; missing: number | null }) {
+  const { t } = useTranslation()
+  const copy = (value: string, label: string) =>
+    void navigator.clipboard.writeText(value).then(
+      () => toast.success(t('wallet.copied', { value: label })),
+      () => undefined,
+    )
+  return (
+    <>
       {wallet.simulated && <SimulatedTransfer initial={missing} />}
       <section aria-labelledby="top-up-numbers" className="flex flex-col gap-1.5">
         <h3 id="top-up-numbers" className="font-sans text-label font-semibold">
@@ -146,7 +177,7 @@ function TopUpSteps({ wallet, missing }: { wallet: WalletDto; missing: number | 
         <p className="font-sans text-data text-secondary">{t('wallet.referenceHint')}</p>
       </section>
       <p className="font-sans text-data text-secondary">{t('wallet.creditHint')}</p>
-    </div>
+    </>
   )
 }
 

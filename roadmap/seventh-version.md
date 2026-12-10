@@ -382,7 +382,7 @@ Where the seventh is silent or contradicts itself, steps 70 to 79 follow these; 
     dashboard, its SMS app). The phones of the receiving numbers run one app, which only forwards
     the operators' SMS to the hub; the payments team works in the hub's web dashboard, several
     people at once, with several numbers and phones, a platform linked to one number or more. Once
-    CMarkets moves to the hub (step 85), this replaces decisions 80 and 82: CMarkets Payments, the
+    CMarkets moves to the hub (step 86), this replaces decisions 80 and 82: CMarkets Payments, the
     management in the app and the Payment admin go.
 89. **A balance topped up, then spent** (step 84): a client tops up their CMarkets balance by
     mobile money, a transfer to CMarkets' number, or by card (Stripe, through the hub), and pays
@@ -400,3 +400,11 @@ Where the seventh is silent or contradicts itself, steps 70 to 79 follow these; 
     client's reference came from it, when the payments team credits a transfer from it to the
     client, or by a code sent to it; a number only typed in identifies no one, since anyone could
     type another's number and receive their money.
+92. **A card tops up the balance, on Stripe's page** (step 85, the client's messages of 10
+    December; CMarket.Api's ADR-093, the hub's phase 5): the top-up form offers the card beside
+    mobile money, an amount from 500 to 1,000,000 XAF said before paying, and sends the client to
+    Stripe's page, opened by the hub; no card number is typed on CMarkets. Stripe brings the client
+    back to the screen they left, which says how it went, and the hub credits the balance once
+    Stripe confirms. A card only tops up: CFG's checkout and PUB's purchase still pay from the
+    balance, the top-up opened over them offering the card. The demo site simulates the card's
+    payment, credited a few seconds later, as it simulates a transfer.
