@@ -25,12 +25,15 @@ export function ratingsFor(subjectType: SubjectType): readonly (Recommendation |
   return subjectType === 'company' ? RECOMMENDATIONS : OUTLOOKS
 }
 
-/** The balance first, paid at once (ROADMAP step 84), then the transfers and, where offered, the card. */
+/**
+ * The balance first, paid at once (ROADMAP step 84), the card on Stripe's page where offered
+ * (step 88), then the transfers.
+ */
 export const PAYMENT_METHODS: readonly PaymentMethod[] = [
   'balance',
+  'card',
   'mobileMoney',
   'transfer',
-  'card',
 ]
 
 export const FROZEN_CHART_PERIODS: readonly FrozenChartPeriod[] = ['1M', '3M', '6M', '1Y', '5Y']

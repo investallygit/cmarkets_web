@@ -105,6 +105,29 @@ export function useSubscriptionPayment(payment: PaymentDto | null) {
 }
 
 /**
+ * GET /payments/{id} by its id alone, asked again while pending (ROADMAP step 88): a card's payment
+ * its payer comes back to from Stripe's page; once confirmed, the plan and the invoices read again.
+ */
+export function usePaymentById(id: string | null) {
+  const queryClient = useQueryClient()
+  return useQuery({
+    queryKey: subscriptionKeys.payment(id ?? ''),
+    queryFn: async ({ signal }) => {
+      const current = await subscriptionsApi.payment(id ?? '', signal)
+      if (current.status === 'confirmed') {
+        void queryClient.invalidateQueries({ queryKey: subscriptionKeys.current() })
+        void queryClient.invalidateQueries({ queryKey: subscriptionKeys.invoices })
+      }
+      return current
+    },
+    enabled: id !== null,
+    refetchInterval: (current) =>
+      current.state.data?.status === 'pending' ? PAYMENT_POLL_MS : false,
+    staleTime: 0,
+  })
+}
+
+/**
  * GET /payments/options: the methods offered and how mobile money is paid (ROADMAP step 81). The
  * Payment admin changes CMarket's numbers rarely: read again every five minutes at most.
  */
@@ -130,7 +153,10 @@ export function useOptionsAfterMove(payment: PaymentDto | null | undefined) {
   }, [moved, queryClient])
 }
 
-/** POST /payments/{id}/cancel: the payer gives up a payment that waits for its transfer. */
+/**
+ * POST /payments/{id}/cancel: the payer gives up a payment that waits for its transfer, or a
+ * card's payment as they come back from Stripe's page without paying (ROADMAP step 88).
+ */
 export function useCancelPayment() {
   const queryClient = useQueryClient()
   return useMutation({

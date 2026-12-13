@@ -175,6 +175,57 @@ test('a client tops up by card on the demo site and hears how it went', async ({
   )
 })
 
+// A plan paid by card (ROADMAP step 88): the card tops up the balance through the Payment Hub, by
+// the plan's amount, and the balance pays the plan as soon as the top-up is credited. On the demo
+// site no card is charged: the payment is simulated, credited a few seconds later by Stripe's test
+// card. Back from Stripe's page, the client hears how it went, on the screen they left.
+test('a new client pays a plan by card and the balance pays it once the card is credited', async ({
+  page,
+}) => {
+  await signUp(page, 'C. Ndongo')
+  await page.goto('/cfg')
+  const subscription = panel(page, 'Subscription')
+  await subscription.getByRole('tab', { name: 'Monthly' }).click()
+  await subscription.getByRole('button', { name: 'Choose Analysis' }).click()
+  const checkout = page.getByRole('dialog', { name: 'Analysis plan' })
+  // The card right after the balance; its radio is hidden behind its label, which takes the click.
+  await checkout
+    .locator('label')
+    .filter({ hasText: /^Card$/ })
+    .click()
+  await expect(checkout.getByRole('radio', { name: 'Card' })).toBeChecked()
+  await expect(checkout).toContainText("You pay on Stripe's secure page")
+  const opened = page.waitForResponse(
+    (response) => response.url().endsWith('/api/v1/subscription/checkout') && response.ok(),
+  )
+  await checkout.getByRole('button', { name: /^Pay XAF [\d,]+ by card$/ }).click()
+  const { payment } = (await (await opened).json()) as { payment: { id: string } }
+  await expect(checkout).toContainText('Payment confirmed: your new plan is active.', {
+    timeout: 45_000,
+  })
+  await checkout.getByRole('button', { name: 'Close' }).last().click()
+  await expect(subscription).toContainText('Analysis')
+  await expect(subscription).not.toContainText('Trial')
+  // The card's money went through the balance: topped up, then the plan paid from it.
+  const balance = panel(page, 'Balance')
+  await expect(balance).toContainText('Card ending in 4242')
+  await expect(balance).toContainText('Analysis plan')
+  await expect(balance).toContainText('XAF 0')
+  await expect(
+    panel(page, 'Invoices')
+      .getByRole('row', { name: /Analysis/ })
+      .first(),
+  ).toContainText('Paid')
+
+  // As Stripe's page brings the client back: the plan is theirs, then the address is clean.
+  await page.goto(`/cfg?payment=${payment.id}`)
+  const back = page.getByRole('dialog', { name: 'Card payment' })
+  await expect(back).toContainText('Payment confirmed: your new plan is active.')
+  await back.getByRole('button', { name: 'Close' }).last().click()
+  await expect(back).toBeHidden()
+  await expect(page).toHaveURL(/\/cfg$/)
+})
+
 /** A new Portfolio manager, from the sign-up page: a trial that carries nothing over. */
 async function signUp(page: Page, name: string) {
   await ownSession(page, 'k.atangana@analyst.example')

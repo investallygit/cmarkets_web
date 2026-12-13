@@ -330,6 +330,9 @@ what is still to do. The Data admin's and the Admin's screens are in
   transfer is cancelled, and its dialog says so with Close alone (decision 93).
 - **Built in step 87** ([step 87](steps/step-87-bank-transfer-kept.md)): the bank transfer stays
   beside the balance once CMarkets has moved, as step 83 built it (decision 94).
+- **Built in step 88** ([step 88](steps/step-88-card-payments.md)): the purchase offers the card
+  after the balance, on Stripe's page; back on the note, a dialog says how it went, and the note
+  is the reader's once the hub credits the card (decision 95).
 
 ## PUB NEW · Publishing studio (screen 7): done
 
@@ -453,6 +456,10 @@ what is still to do. The Data admin's and the Admin's screens are in
   renews from the balance, and a payment cancelled by the move says why (decision 93).
 - **Built in step 87** ([step 87](steps/step-87-bank-transfer-kept.md)): the bank transfer stays
   beside the balance once CMarkets has moved, as step 83 built it (decision 94).
+- **Built in step 88** ([step 88](steps/step-88-card-payments.md)): the checkout offers the card
+  after the balance, within its limits, on Stripe's page; back on CFG, a dialog says how it went,
+  and the plan starts once the hub credits the card, paid from the balance, renewed from it
+  (decision 95).
 
 ## Home page (no mockup): done
 

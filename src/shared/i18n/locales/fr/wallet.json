@@ -98,5 +98,30 @@
       "removeMessage": "Les transferts depuis le {{number}} devront alors porter votre référence pour atteindre votre solde.",
       "removeConfirm": "Retirer"
     }
+  },
+  "cardPayment": {
+    "title": "Paiement par carte",
+    "confirming": "Confirmation de votre paiement par carte de {{amount}}…",
+    "slow": "Cela prend plus de temps que d'habitude : le paiement se termine de lui-même dès que Stripe le confirme, et vous pouvez fermer cette fenêtre.",
+    "confirmedPlan": "Paiement confirmé : votre nouvelle formule est active.",
+    "confirmedPublication": "Paiement confirmé : la publication est à vous.",
+    "unknown": "Ce paiement par carte est inconnu.",
+    "limits": "Une carte règle de {{min}} à {{max}} : choisissez un autre moyen pour ce montant.",
+    "hintPlan": "Vous payez sur la page sécurisée de Stripe ; la formule démarre dès que Stripe confirme le paiement.",
+    "hintPublication": "Vous payez sur la page sécurisée de Stripe ; la publication est à vous dès que Stripe confirme le paiement.",
+    "payByCard": "Payer {{amount}} par carte",
+    "opening": "Ouverture de la page de Stripe…",
+    "ended": {
+      "expired": "La page de Stripe s'est fermée avant le paiement : rien n'a été débité.",
+      "declined": "La carte a été refusée : rien n'a été débité.",
+      "cancelled": "Le paiement par carte a été annulé : rien n'a été débité.",
+      "left": "Vous avez quitté la page de Stripe sans payer : rien n'a été débité.",
+      "replaced": "Remplacé par un autre choix : rien n'a été débité.",
+      "unavailable": "Le paiement par carte est indisponible pour l'instant : rien n'a été débité. Réessayez plus tard ou choisissez un autre moyen.",
+      "refused": "La carte n'accepte pas ce montant : rien n'a été débité.",
+      "balanceSpent": "Votre solde ne couvrait plus le paiement à l'arrivée de l'argent de la carte : cet argent reste sur votre solde.",
+      "boughtAlready": "Vous aviez déjà acheté la publication : l'argent de la carte reste sur votre solde.",
+      "failed": "Le paiement par carte n'a pas abouti : rien n'a été débité."
+    }
   }
 }

@@ -5,7 +5,8 @@ import { useTranslation } from 'react-i18next'
 import { usePendingPurchases, usePurchase } from '@/entities/publication'
 import {
   TransferInstructions,
-  transferEndKey,
+  cardLimitsMissed,
+  paymentEndKey,
   useCancelPayment,
   useOptionsAfterMove,
   usePaymentOptions,
@@ -38,6 +39,8 @@ interface PaymentDialogProps {
  * to CMarkets' account does, which the payments team confirms within days (step 83). The balance
  * pays at once, or says what it lacks with the top-up form (step 84). A payment cancelled when
  * CMarkets' mobile money moved to the Payment Hub is not tried again: its method is gone (step 86).
+ * The card goes to Stripe's page through the Payment Hub (step 88), within its limits, and back to
+ * this page, where `CardPaymentReturn` says how it went.
  */
 export function PaymentDialog({ open, onClose, ...payment }: PaymentDialogProps) {
   const { t } = useTranslation()
@@ -68,9 +71,13 @@ function PaymentSteps({
   const bankDays = Math.round((options?.bankTransferWindowHours ?? 168) / 24)
   const [phone, setPhone] = useState('')
   const [submitted, setSubmitted] = useState(false)
+  // Leaving for Stripe's page: the button stays busy until the page changes.
+  const [redirecting, setRedirecting] = useState(false)
   const price = t('purchase.amount', { price: format.number(amount, 0) })
   const missing = useBalanceShortfall(amount)
   const balanceShort = method === 'balance' && missing !== 0
+  // The card within the limits the Payment Hub takes (ROADMAP step 88).
+  const cardLimits = method === 'card' ? cardLimitsMissed(options, amount) : null
   useOptionsAfterMove(payment)
 
   const phoneError =
@@ -171,11 +178,21 @@ function PaymentSteps({
         event.preventDefault()
         setSubmitted(true)
         if (method === 'mobileMoney' && !isMobileMoneyNumber(phone)) return
-        if (balanceShort) return
+        if (balanceShort || cardLimits) return
         purchase.mutate(
-          { method, phone: method === 'mobileMoney' ? phone.trim() : null },
+          {
+            method,
+            phone: method === 'mobileMoney' ? phone.trim() : null,
+            // Stripe's page sends the reader back here (ROADMAP step 88).
+            ...(method === 'card' ? { returnPath: window.location.pathname } : {}),
+          },
           {
             onSuccess: (started) => {
+              if (started.checkoutUrl) {
+                setRedirecting(true)
+                window.location.assign(started.checkoutUrl)
+                return
+              }
               if (started.method === 'balance')
                 void queryClient.invalidateQueries({ queryKey: walletKeys.all })
               onStarted(started)
@@ -209,8 +226,15 @@ function PaymentSteps({
           <p className="font-sans text-data text-secondary">
             {t('bankTransfer.purchaseHint', { days: bankDays })}
           </p>
+        ) : cardLimits ? (
+          <p role="alert" className="font-sans text-label text-down">
+            {t('cardPayment.limits', {
+              min: t('purchase.amount', { price: format.number(cardLimits.minAmount, 0) }),
+              max: t('purchase.amount', { price: format.number(cardLimits.maxAmount, 0) }),
+            })}
+          </p>
         ) : (
-          <p className="font-sans text-data text-secondary">{t('purchase.cardHint')}</p>
+          <p className="font-sans text-data text-secondary">{t('cardPayment.hintPublication')}</p>
         )}
         {method === 'mobileMoney' && byTransfer && (
           <p className="font-sans text-data text-secondary">{t('mobileMoney.purchaseHint')}</p>
@@ -219,7 +243,7 @@ function PaymentSteps({
           <p role="alert" className="flex items-start gap-1.5 font-sans text-label text-down">
             <TriangleAlert aria-hidden className="mt-0.5 size-3.5 shrink-0" />
             {(() => {
-              const ended = transferEndKey(payment)
+              const ended = paymentEndKey(payment)
               return ended ? t(ended) : (payment.failureReason ?? t('purchase.failed'))
             })()}
           </p>
@@ -232,14 +256,21 @@ function PaymentSteps({
       </DialogBody>
       <DialogFooter>
         <Button onClick={onClose}>{t('common.cancel')}</Button>
-        <Button type="submit" variant="primary" busy={purchase.isPending} disabled={balanceShort}>
+        <Button
+          type="submit"
+          variant="primary"
+          busy={purchase.isPending || redirecting}
+          disabled={balanceShort || cardLimits !== null}
+        >
           {payment?.status === 'failed'
             ? t('purchase.retry')
             : method === 'balance'
               ? t('purchase.payFromBalance', { price })
-              : method === 'transfer' || (method === 'mobileMoney' && byTransfer)
-                ? t('mobileMoney.continue', { amount: price })
-                : t('purchase.pay', { price })}
+              : method === 'card'
+                ? t('cardPayment.payByCard', { amount: price })
+                : method === 'transfer' || (method === 'mobileMoney' && byTransfer)
+                  ? t('mobileMoney.continue', { amount: price })
+                  : t('purchase.pay', { price })}
         </Button>
       </DialogFooter>
     </form>

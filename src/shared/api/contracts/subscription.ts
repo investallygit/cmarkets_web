@@ -1,5 +1,6 @@
 import type { CurrencyCode, IsoDate, IsoDateTime } from './common'
 import type { ClientAccountType, ModuleCode } from './me'
+import type { CardOfferDto } from './wallet'
 import type {
   MobileMoneyOperator,
   PaymentDto,
@@ -64,6 +65,11 @@ export interface PaymentOptionsDto {
   simulated: boolean
   /** How long a payment by bank transfer waits for the payments team to see it (ROADMAP step 83). */
   bankTransferWindowHours: number
+  /**
+   * The card through the Payment Hub, on Stripe's page (ROADMAP step 88): the least and the most
+   * it pays; null when the card is not offered so.
+   */
+  card: CardOfferDto | null
 }
 
 /** CMarkets' bank account for the invoices due by transfer, as an Admin entered it. */
@@ -115,6 +121,8 @@ export interface CheckoutRequestDto {
   method: CheckoutMethod
   /** The mobile money number to charge. */
   phone: string | null
+  /** By card (ROADMAP step 88): the page of the site Stripe sends the payer back to, "/cfg". */
+  returnPath?: string
 }
 
 /**

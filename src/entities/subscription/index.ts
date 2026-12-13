@@ -22,6 +22,7 @@ export {
   useInvoicePdf,
   useInvoices,
   useOptionsAfterMove,
+  usePaymentById,
   usePaymentOptions,
   usePlans,
   usePublicPlans,
@@ -29,7 +30,14 @@ export {
   useSubscriptionPayment,
 } from './api/queries'
 export { BILLING_CYCLES, CHECKOUT_METHODS } from './config/subscription'
-export { offeredMethods, transferEndKey } from './lib/payments'
+export {
+  cardEndKey,
+  cardLimitsMissed,
+  isPaymentId,
+  offeredMethods,
+  paymentEndKey,
+  transferEndKey,
+} from './lib/payments'
 export { TransferInstructions } from './ui/TransferInstructions'
 export { planNameOf, planNameOfLabel, usePlanName } from './lib/planName'
 export {

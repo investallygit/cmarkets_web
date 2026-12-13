@@ -27,6 +27,8 @@ const PENDING: PaymentDto = {
   confirmedAt: null,
   failureReason: null,
   transfer: null,
+  checkoutUrl: null,
+  cardEnded: null,
 }
 
 afterEach(() => usePendingPurchases.setState({ purchases: {} }))
