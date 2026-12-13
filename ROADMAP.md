@@ -159,6 +159,7 @@ in the order below, the screens it touched and the README's status are brought u
 | 85   | [The balance topped up by card, through the Payment Hub](roadmap/steps/step-85-card-top-ups.md)                      | Done   |
 | 86   | [CMarkets' own mobile money moved to the Payment Hub](roadmap/steps/step-86-payment-hub-move.md)                     | Done   |
 | 87   | [The bank transfer kept once CMarkets moves to the hub](roadmap/steps/step-87-bank-transfer-kept.md)                 | Done   |
+| 88   | [Plans and notes paid by card, through the balance](roadmap/steps/step-88-card-payments.md)                          | Done   |
 
 Steps 41 to 48 run in three lanes at once, each with its own steps: see [Lanes](roadmap/lanes.md),
 which also says what waits for what. Step 49 came after them, on a rule step 48 had left open.
@@ -183,7 +184,9 @@ of 10 December, gives each client a balance, topped up through a Payment Hub sha
 Investally and Citea (repositories of its own), and pays the plans and the research from it; step
 85 tops it up by card too, on Stripe's page through the hub. Step 86 moves CMarkets' own mobile
 money to the hub, behind a setting turned on with the hub's deployment. Step 87, the client's
-answers of 11 December, keeps the bank transfer beside the balance once CMarkets has moved.
+answers of 11 December, keeps the bank transfer beside the balance once CMarkets has moved. Step
+88, asked on 13 December, offers the card at CFG's checkout and PUB's purchase, through the
+balance.
 
 Steps 1 to 10 built the first version, screen by screen, and have no file of their own: their
 record is under each screen in [Client screens](roadmap/client-screens.md) and

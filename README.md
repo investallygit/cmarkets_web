@@ -47,7 +47,8 @@ Each client also has a balance (ROADMAP steps 84 and 85), topped up through the 
 CMarkets, Investally and Citea share (repositories of its own): a mobile money transfer to CMarkets'
 number, with the client's reference in its message, which the hub reads and credits, or a card on
 Stripe's page, which the hub opens and credits once Stripe confirms; CFG's checkout and PUB's
-purchase pay from it at once. The demo site simulates the transfer and the card. With the hub's
+purchase pay from it at once, or by card (ROADMAP step 88): the card tops up the balance by the
+amount, which then pays at once. The demo site simulates the transfer and the card. With the hub's
 deployment, a setting moves CMarkets' own mobile money to it (ROADMAP step 86): the clients pay
 from the balance or by bank transfer (step 87), CMarkets Payments' SMS are refused, the payments
 waiting for a mobile money transfer are cancelled and the plans renewed by mobile money renew from
@@ -138,6 +139,7 @@ before upload.
 | The balance topped up by card, on Stripe's page through the hub           | Done; back on the screen left, told how it went (step 85)      |
 | CMarkets' mobile money moved to the Payment Hub, behind a setting         | Done; the balance alone, the app's SMS refused (step 86)       |
 | The bank transfer kept once CMarkets moves to the hub                     | Done; beside the balance, the Payment admin's (step 87)        |
+| Plans and notes paid by card, through the balance                         | Done; Stripe's page, back on the screen left (step 88)         |
 
 How the screens were built, step by step, what the second version of the spec added (the
 Journalist and CEO account types, screens 10 to 12 and what they change on screen 9), what the

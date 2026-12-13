@@ -98,5 +98,30 @@
       "removeMessage": "Transfers from {{number}} will then need your reference to reach your balance.",
       "removeConfirm": "Remove"
     }
+  },
+  "cardPayment": {
+    "title": "Card payment",
+    "confirming": "Confirming your card payment of {{amount}}…",
+    "slow": "This takes longer than usual: the payment completes by itself once Stripe confirms it, and you can close this window.",
+    "confirmedPlan": "Payment confirmed: your new plan is active.",
+    "confirmedPublication": "Payment confirmed: the publication is yours.",
+    "unknown": "This card payment is not known.",
+    "limits": "A card pays from {{min}} to {{max}}: choose another method for this amount.",
+    "hintPlan": "You pay on Stripe's secure page; the plan starts as soon as Stripe confirms the payment.",
+    "hintPublication": "You pay on Stripe's secure page; the publication is yours as soon as Stripe confirms the payment.",
+    "payByCard": "Pay {{amount}} by card",
+    "opening": "Opening Stripe's page…",
+    "ended": {
+      "expired": "Stripe's page closed before the payment: nothing was charged.",
+      "declined": "The card was declined: nothing was charged.",
+      "cancelled": "The card payment was cancelled: nothing was charged.",
+      "left": "You left Stripe's page without paying: nothing was charged.",
+      "replaced": "Replaced by another choice: nothing was charged.",
+      "unavailable": "Card payments are unavailable for now: nothing was charged. Try again later, or choose another method.",
+      "refused": "The card does not take this amount: nothing was charged.",
+      "balanceSpent": "Your balance no longer covered the payment when the card's money arrived: that money stays in your balance.",
+      "boughtAlready": "You had bought the publication already: the card's money stays in your balance.",
+      "failed": "The card payment did not go through: nothing was charged."
+    }
   }
 }

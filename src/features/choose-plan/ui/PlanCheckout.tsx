@@ -7,8 +7,9 @@ import { sessionKeys } from '@/entities/session'
 import {
   CHECKOUT_METHODS,
   TransferInstructions,
+  cardLimitsMissed,
   offeredMethods,
-  transferEndKey,
+  paymentEndKey,
   useCancelPayment,
   useCheckout,
   useCheckoutProration,
@@ -48,9 +49,10 @@ interface PlanCheckoutProps {
  * Checkout of a plan (POST /subscription/checkout). The days left of the plan in force buy days of
  * the new one, which applies at once with nothing to pay (ROADMAP decision 7, as SUBS prorates; B99
  * and B73 of ROADMAP step 50: a new period at full price, the days paid lost). Otherwise the methods
- * the settings offer (GET /payments/options, ROADMAP step 81): the balance, mobile money or a bank
- * transfer, no card (step 83). The balance pays at once (step 84), or says what it lacks and opens
- * the top-up form over the checkout. A transfer is followed until confirmed, the dialog closed or
+ * the settings offer (GET /payments/options, ROADMAP step 81): the balance, the card, mobile money
+ * or a bank transfer. The balance pays at once (step 84), or says what it lacks and opens the
+ * top-up form over the checkout. The card goes to Stripe's page through the Payment Hub (step 88),
+ * within its limits, and back to this page, where `CardPaymentReturn` says how it went. A transfer is followed until confirmed, the dialog closed or
  * not: mobile money to CMarkets' number, a bank transfer to CMarkets' account within days, both
  * with the payment's reference, which the payer is shown; the plan starts once the transfer is
  * confirmed, a bank transfer's by the payments team. The screens of the new modules then open.
@@ -146,6 +148,8 @@ function CheckoutForm({
     chosen && methods.includes(chosen) ? chosen : (methods[0] ?? null)
   const [phone, setPhone] = useState('')
   const [submitted, setSubmitted] = useState(false)
+  // Leaving for Stripe's page: the button stays busy until the page changes.
+  const [redirecting, setRedirecting] = useState(false)
 
   const unitPrice = billingCycle === 'yearly' ? plan.yearlyPrice : plan.monthlyPrice
   const amounts = amountsFromNet(unitPrice, seats, plan.taxRatePct)
@@ -153,6 +157,8 @@ function CheckoutForm({
   // From the balance, the payment waits for it to cover the total (ROADMAP step 84).
   const missing = useBalanceShortfall(amounts.total)
   const balanceShort = method === 'balance' && missing !== 0
+  // The card within the limits the Payment Hub takes (ROADMAP step 88).
+  const cardLimits = method === 'card' ? cardLimitsMissed(options.data, amounts.total) : null
   const phoneError =
     (submitted &&
       method === 'mobileMoney' &&
@@ -170,7 +176,8 @@ function CheckoutForm({
         setSubmitted(true)
         if (!prorated && method === null) return
         if (!prorated && method === 'mobileMoney' && !isMobileMoneyNumber(phone)) return
-        if (!prorated && balanceShort) return
+        if (!prorated && (balanceShort || cardLimits)) return
+        const byCard = !prorated && method === 'card'
         checkout.mutate(
           {
             planId: plan.id,
@@ -178,9 +185,17 @@ function CheckoutForm({
             // Prorated, nothing is charged: the API keeps the plan's own method for the renewal.
             method: method ?? 'mobileMoney',
             phone: !prorated && method === 'mobileMoney' ? phone.trim() : null,
+            // Stripe's page sends the payer back here (ROADMAP step 88).
+            ...(byCard ? { returnPath: window.location.pathname } : {}),
           },
           {
             onSuccess: (result) => {
+              const page = result.payment?.checkoutUrl
+              if (page) {
+                setRedirecting(true)
+                window.location.assign(page)
+                return
+              }
               if (result.payment?.method === 'balance')
                 void queryClient.invalidateQueries({ queryKey: walletKeys.all })
               if (result.payment) onPayment(result.payment)
@@ -253,6 +268,17 @@ function CheckoutForm({
                 amount={amounts.total}
                 hint={t('subscription.checkout.hints.balance')}
               />
+            ) : method === 'card' ? (
+              cardLimits ? (
+                <p role="alert" className="font-sans text-label text-down">
+                  {t('cardPayment.limits', {
+                    min: xaf(cardLimits.minAmount),
+                    max: xaf(cardLimits.maxAmount),
+                  })}
+                </p>
+              ) : (
+                <p className="font-sans text-data text-secondary">{t('cardPayment.hintPlan')}</p>
+              )
             ) : (
               <p className="font-sans text-data text-secondary">
                 {method === 'mobileMoney' && byTransfer
@@ -266,7 +292,7 @@ function CheckoutForm({
           <p role="alert" className="flex items-start gap-1.5 font-sans text-label text-down">
             <TriangleAlert aria-hidden className="mt-0.5 size-3.5 shrink-0" />
             {(() => {
-              const ended = transferEndKey(failed)
+              const ended = paymentEndKey(failed)
               return ended ? t(ended) : (failed.failureReason ?? t('purchase.failed'))
             })()}
           </p>
@@ -282,16 +308,21 @@ function CheckoutForm({
         <Button
           type="submit"
           variant="primary"
-          busy={checkout.isPending}
-          disabled={proration.isPending || (!prorated && (method === null || balanceShort))}
+          busy={checkout.isPending || redirecting}
+          disabled={
+            proration.isPending ||
+            (!prorated && (method === null || balanceShort || cardLimits !== null))
+          }
         >
           {prorated
             ? t('subscription.checkout.proration.change')
             : method === 'balance'
               ? t('subscription.checkout.payFromBalance', { amount: xaf(amounts.total) })
-              : method === 'transfer' || (method === 'mobileMoney' && byTransfer)
-                ? t('mobileMoney.continue', { amount: xaf(amounts.total) })
-                : t('subscription.checkout.pay', { amount: xaf(amounts.total) })}
+              : method === 'card'
+                ? t('cardPayment.payByCard', { amount: xaf(amounts.total) })
+                : method === 'transfer' || (method === 'mobileMoney' && byTransfer)
+                  ? t('mobileMoney.continue', { amount: xaf(amounts.total) })
+                  : t('subscription.checkout.pay', { amount: xaf(amounts.total) })}
         </Button>
       </DialogFooter>
     </form>

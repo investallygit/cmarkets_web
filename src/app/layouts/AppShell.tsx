@@ -25,6 +25,7 @@ import { mayWriteMessages, useMe, useProfilePreferences } from '@/entities/sessi
 import { holdsRfqKey, useRfqRealtimeSync } from '@/entities/svt-link'
 import { useWalletRealtimeSync } from '@/entities/wallet'
 import { useYieldCurveRealtimeSync } from '@/entities/yield-curve'
+import { CardPaymentReturn } from '@/features/card-payment-return'
 import { InactivityLogout } from '@/features/log-out'
 import { AlertDialogHost } from '@/features/manage-alerts'
 import { WatchlistDialogHost } from '@/features/manage-watchlists'
@@ -106,6 +107,8 @@ export function AppShell() {
       <AlertDialogHost />
       {/* The top-up form, opened by CFG's balance or a payment the balance does not cover. */}
       <TopUpDialogHost />
+      {/* The payer back from Stripe's page after paying a plan or a publication by card. */}
+      <CardPaymentReturn />
       <InactivityLogout />
       <Toaster />
     </TableExportContext.Provider>

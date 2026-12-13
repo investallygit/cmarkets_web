@@ -298,6 +298,8 @@ export interface PurchaseRequestDto {
   method: PaymentMethod
   /** The mobile money number to charge. */
   phone: string | null
+  /** By card (ROADMAP step 88): the page of the site Stripe sends the payer back to, "/library". */
+  returnPath?: string
 }
 
 export type PaymentStatus = 'pending' | 'confirmed' | 'failed'
@@ -321,7 +323,32 @@ export interface PaymentDto {
    * CMarkets' account (step 83). What to send, where.
    */
   transfer: PaymentTransferDto | null
+  /**
+   * A card's payment just opened through the Payment Hub (ROADMAP step 88): Stripe's page to send
+   * the payer to; null otherwise, on the demo site too, where the card is simulated.
+   */
+  checkoutUrl: string | null
+  /** Why a card's payment through the Payment Hub failed; null for any other payment. */
+  cardEnded: CardPaymentEnd | null
 }
+
+/**
+ * Why a card's payment through the Payment Hub failed (ROADMAP step 88): Stripe's page expired,
+ * the card declined or the payment cancelled by Stripe, the page left by the payer, replaced by
+ * another choice, the hub unavailable or refusing the amount; the card's money kept in the balance
+ * when the balance no longer covered the payment or the publication was bought already.
+ */
+export type CardPaymentEnd =
+  | 'expired'
+  | 'declined'
+  | 'cancelled'
+  | 'left'
+  | 'replaced'
+  | 'unavailable'
+  | 'refused'
+  | 'balanceSpent'
+  | 'boughtAlready'
+  | 'failed'
 
 /** The mobile money operators of the CEMAC whose SMS CMarkets Payments reads. */
 export type MobileMoneyOperator = 'orange' | 'mtn' | 'airtel' | 'moov' | 'other'

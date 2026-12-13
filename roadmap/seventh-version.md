@@ -423,3 +423,10 @@ Where the seventh is silent or contradicts itself, steps 70 to 79 follow these; 
     transfer. The hub's contract keeps `bank_transfer`, which CMarkets does not use. The same day
     the client said it deploys the hub itself and sends Stripe's keys later, and that Investally and
     Citea come after CMarkets.
+95. **A plan or a note is paid by card too, through the balance** (step 88, asked on 13
+    December; CMarket.Api's ADR-096): CFG's checkout and PUB's purchase offer the card after the
+    balance, within its limits. The card tops up the balance on Stripe's page through the hub, by
+    the amount to pay, and the hub's credit pays the plan or the note from the balance at once,
+    whether the client comes back or not; the hub itself is unchanged. Back on the screen left, a
+    dialog says how it went. The plan renews from the balance. A payment that can no longer be paid
+    leaves the card's money in the balance.
