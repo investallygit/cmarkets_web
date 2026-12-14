@@ -127,6 +127,13 @@ export interface MeDto {
   trialEndsAt: IsoDate | null
   /** What the screens remember for the user (PUT /me/preferences). */
   preferences: MePreferencesDto
+  /**
+   * The user's own type while an Admin or a Data admin views CMarkets as `accountType`, read only
+   * (the X-View-As header, ROADMAP step 89); null otherwise.
+   */
+  viewedFrom: AccountType | null
+  /** The types the user may view CMarkets as: the Admin's and the Data admin's; empty otherwise. */
+  viewAsRoles: AccountType[]
 }
 
 /** What the screens remember for the user: RFQ ORG's "My RFQs only" (seventh version, step 72). */

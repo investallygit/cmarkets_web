@@ -2,6 +2,7 @@ import { env } from '@/shared/config/env'
 import type { AccessTokenDto } from './contracts'
 import { fetchApi } from './fetchApi'
 import { ApiError, readProblem } from './problem'
+import { setViewAs } from './viewAs'
 
 /**
  * The user's session (spec section 10): a JWT access token valid 15 minutes, kept in memory only,
@@ -77,6 +78,8 @@ export function startSession(dto: AccessTokenDto): void {
 export function endSession(reason: SessionEndReason): void {
   token = null
   if (state.status === 'anonymous') return
+  // The next login opens on the user's own type (ROADMAP step 89).
+  setViewAs(null)
   setState({ status: 'anonymous', endReason: reason })
   if (reason !== 'expired')
     channel?.postMessage({ type: 'logout', reason } satisfies SessionMessage)

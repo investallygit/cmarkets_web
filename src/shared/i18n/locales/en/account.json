@@ -272,5 +272,14 @@
     "pdf": "PDF",
     "downloadHint": "Select an invoice to download it in PDF.",
     "none": "No invoice yet."
+  },
+  "viewAs": {
+    "menu": "View CMarkets as",
+    "own": "My own account ({{type}})",
+    "role": "{{type}} (read only)",
+    "region": "Viewing as another account type",
+    "banner": "Viewing CMarkets as: {{type}}.",
+    "readOnly": "Read only: nothing is saved while you view as another account type.",
+    "exit": "Back to {{type}}"
   }
 }

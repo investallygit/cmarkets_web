@@ -25,6 +25,8 @@ const analyst: MeDto = {
   modules: ['monitoring', 'analysis', 'portfolio'],
   trialEndsAt: null,
   preferences: { rfqMineOnly: false },
+  viewedFrom: null,
+  viewAsRoles: [],
 }
 
 const list = (id: string, code: string, name: string, securityIds: string[]): WatchlistDto => ({

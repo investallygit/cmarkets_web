@@ -1,3 +1,4 @@
+import { clsx } from 'clsx'
 import { useTranslation } from 'react-i18next'
 import { Outlet } from 'react-router'
 import { useAlertRealtimeSync } from '@/entities/alert'
@@ -30,6 +31,7 @@ import { InactivityLogout } from '@/features/log-out'
 import { AlertDialogHost } from '@/features/manage-alerts'
 import { WatchlistDialogHost } from '@/features/manage-watchlists'
 import { TopUpDialogHost } from '@/features/top-up-wallet'
+import { ViewAsBanner } from '@/features/view-as-role'
 import { useNoBrowserTranslation } from '@/shared/lib/useNoBrowserTranslation'
 import { TableExportContext } from '@/shared/ui/tableExport'
 import { Toaster } from '@/shared/ui/Toaster'
@@ -68,9 +70,12 @@ export function AppShell() {
   useExportRealtimeSync()
   useBacktestRealtimeSync()
   useWalletRealtimeSync()
-  // The second hub, of the messaging, for the users who write to others.
-  useChatRealtimeSync(me.data ? mayWriteMessages(me.data) : false, me.data?.id)
-  useRfqRealtimeSync(me.data ? holdsRfqKey(me.data) : false)
+  // The second hub, of the messaging, for the users who write to others. Neither it nor the RFQ's
+  // while an employee views CMarkets as another type: a hub answers the user's own type, and the
+  // view only reads (ROADMAP step 89).
+  const ownType = me.data && !me.data.viewedFrom
+  useChatRealtimeSync(ownType ? mayWriteMessages(me.data) : false, me.data?.id)
+  useRfqRealtimeSync(ownType ? holdsRfqKey(me.data) : false)
   useRfqTradingSync()
   useRfqAgreementSync()
   // The terminal speaks French and English itself (spec section 7), and its live figures must not
@@ -91,7 +96,16 @@ export function AppShell() {
   return (
     // Spec section 12: Students cannot export tables.
     <TableExportContext.Provider value={me.data.permissions.includes('analysis:export')}>
-      <div className="grid h-full grid-cols-[auto_minmax(0,1fr)] grid-rows-[40px_24px_minmax(0,1fr)_22px]">
+      <div
+        className={clsx(
+          'grid h-full grid-cols-[auto_minmax(0,1fr)]',
+          // An Admin or a Data admin viewing CMarkets as another type: its banner above the top bar.
+          me.data.viewedFrom
+            ? 'grid-rows-[auto_40px_24px_minmax(0,1fr)_22px]'
+            : 'grid-rows-[40px_24px_minmax(0,1fr)_22px]',
+        )}
+      >
+        {me.data.viewedFrom && <ViewAsBanner className="col-span-2" />}
         <TopBar className="col-span-2" />
         <div className="col-span-2 min-w-0 border-b bg-app">
           <TickerTape />

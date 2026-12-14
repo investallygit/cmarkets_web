@@ -68,7 +68,7 @@ test('the command bar says an unknown function and a code the account may not ru
   // The Student has no NEWS NEW, the News provider's studio: it is said, not searched as a name
   // (B39).
   await page.getByRole('button', { name: /analyst/i }).click()
-  await page.getByRole('menuitemradio', { name: 'Student' }).click()
+  await page.getByRole('menuitemradio', { name: 'Student', exact: true }).click()
   await expect(page.getByRole('button', { name: /student/i })).toBeVisible()
   await bar.fill('NEWS NEW')
   await bar.press('Enter')
@@ -153,7 +153,7 @@ test('the client menu gives FS, BP, BS, CMDTY, ECO, FX, OPT, CAL, LIQ and BT ent
 test('the back-office menu replaces the client menu for a Data admin', async ({ page }) => {
   await page.goto('/mkt')
   await page.getByRole('button', { name: /analyst/i }).click()
-  await page.getByRole('menuitemradio', { name: 'Data admin' }).click()
+  await page.getByRole('menuitemradio', { name: 'Data admin', exact: true }).click()
   // IMP opens the upload waiting in its preview.
   await expect(page).toHaveURL(/\/imp(\?import=|$)/)
   await expect(page.getByText('Back-office', { exact: true })).toBeVisible()

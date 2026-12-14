@@ -6,13 +6,15 @@ import { audienceOf, canAccessScreen, initialOf, useCurrentUser } from '@/entiti
 import { useLogoutMenuItems } from '@/features/log-out'
 import { useAccountMenuItems } from '@/features/switch-account'
 import { useLanguageMenuItems } from '@/features/switch-language'
+import { useViewAsMenuItems } from '@/features/view-as-role'
 import { screenById } from '@/shared/routes/screens'
 import { ContextMenu } from '@/shared/ui/ContextMenu'
 import type { MenuItem } from '@/shared/ui/menu'
 
 /**
  * User badge of the top bar ("K. ANALYST"): the professional profile (NET ME), settings, language,
- * the prototype's account switch and the logout.
+ * the view of CMarkets as another account type (an Admin's or a Data admin's, ROADMAP step 89), the
+ * prototype's account switch and the logout.
  */
 export function UserMenu() {
   const { t } = useTranslation()
@@ -22,6 +24,7 @@ export function UserMenu() {
   const close = useCallback(() => setPosition(null), [])
   const languageItems = useLanguageMenuItems()
   const accountItems = useAccountMenuItems()
+  const viewAsItems = useViewAsMenuItems()
   const logoutItems = useLogoutMenuItems()
   const navigate = useNavigate()
   // A client's CFG, or an employee's own settings (B72).
@@ -71,6 +74,7 @@ export function UserMenu() {
         ]
       : []),
     ...languageItems,
+    ...viewAsItems,
     ...accountItems,
     ...logoutItems,
   ]
