@@ -24,6 +24,8 @@ const ME: MeDto = {
   modules: [],
   trialEndsAt: null,
   preferences: { rfqMineOnly: false },
+  viewedFrom: null,
+  viewAsRoles: [],
 }
 
 function renderUpdate(cached: MeDto) {

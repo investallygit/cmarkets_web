@@ -272,5 +272,14 @@
     "pdf": "PDF",
     "downloadHint": "Choisissez une facture pour la télécharger en PDF.",
     "none": "Aucune facture pour l'instant."
+  },
+  "viewAs": {
+    "menu": "Voir CMarkets en tant que",
+    "own": "Mon propre compte ({{type}})",
+    "role": "{{type}} (lecture seule)",
+    "region": "Vue en tant qu'un autre type de compte",
+    "banner": "Vue de CMarkets en tant que : {{type}}.",
+    "readOnly": "Lecture seule : rien n'est enregistré pendant que vous voyez un autre type de compte.",
+    "exit": "Revenir à {{type}}"
   }
 }

@@ -17,7 +17,7 @@ const DISCLOSURES = [
 async function switchAccount(page: Page, account: string, badge: RegExp) {
   await page.goto('/mkt')
   await page.getByRole('button', { name: /analyst/i }).click()
-  await page.getByRole('menuitemradio', { name: account }).click()
+  await page.getByRole('menuitemradio', { name: account, exact: true }).click()
   await expect(page.getByRole('button', { name: badge })).toBeVisible()
 }
 

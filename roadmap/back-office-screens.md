@@ -398,3 +398,10 @@ by which step, and what is still to do. The terminal's screens are in
   (password, where the login codes go) on ME, CFG's two panels, from the user menu's "My settings"
   and the command bar. Until then they changed their password only through "Forgot your password?",
   and nothing else. CMarket.Api's `/me` routes needed no change.
+
+## View as another account type (user menu, no mockup): done
+
+- **Built in step 89** ([step 89](steps/step-89-view-as-account-type.md), decision 96): the Admin and
+  the Data admin choose a type in the user menu and see CMarkets as it does, read only, under a
+  banner that names the type and leads back to their own. The Admin views as the client types, the
+  SVT and the Data admin; the Data admin as the client types and the SVT.

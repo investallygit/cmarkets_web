@@ -430,3 +430,10 @@ Where the seventh is silent or contradicts itself, steps 70 to 79 follow these; 
     whether the client comes back or not; the hub itself is unchanged. Back on the screen left, a
     dialog says how it went. The plan renews from the balance. A payment that can no longer be paid
     leaves the card's money in the balance.
+96. **The Admin and the Data admin view CMarkets as another account type** (step 89, asked on 14
+    December, "the admin, data admin account should have access to all menus"; CMarket.Api's
+    ADR-097): asked how, the user chose that the Data admin gets none of the Admin's back-office,
+    and that both choose a type from the user menu and see CMarkets as it does, under a banner that
+    names the type and leads back. The Admin views as the client types, the SVT and the Data admin;
+    the Data admin as the client types and the SVT. The view only reads: the server refuses every
+    change but the requests that only compute.

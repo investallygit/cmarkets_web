@@ -140,6 +140,7 @@ before upload.
 | CMarkets' mobile money moved to the Payment Hub, behind a setting         | Done; the balance alone, the app's SMS refused (step 86)       |
 | The bank transfer kept once CMarkets moves to the hub                     | Done; beside the balance, the Payment admin's (step 87)        |
 | Plans and notes paid by card, through the balance                         | Done; Stripe's page, back on the screen left (step 88)         |
+| The Admin and the Data admin view CMarkets as another account type        | Done; read only, under a banner leading back (step 89)         |
 
 How the screens were built, step by step, what the second version of the spec added (the
 Journalist and CEO account types, screens 10 to 12 and what they change on screen 9), what the
@@ -247,7 +248,7 @@ src/
               edit-svt-settings, cancel-rfq-agreement, resend-rfq-ticket, duplicate-rfq,
               manage-portfolios, record-transaction, generate-portfolio-report, import-opt-universe,
               run-optimization, save-opt-scenario, create-portfolio-from-allocation,
-              rebalance-portfolio, export-opt-scenario, buy-publication,
+              rebalance-portfolio, export-opt-scenario, buy-publication, view-as-role,
               rate-publication, report-publication, follow-analyst, report-profile,
               start-conversation, send-message, share-news, report-conversation, block-user,
               create-publication, edit-publication, edit-news, import-news, report-news,

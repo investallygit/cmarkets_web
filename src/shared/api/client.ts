@@ -1,7 +1,9 @@
 import { env } from '@/shared/config/env'
+import { routes } from '@/shared/routes/paths'
 import { fetchApi } from './fetchApi'
 import { ApiError, readProblem } from './problem'
 import { endSession, getAccessToken, refreshAccessToken } from './session'
+import { getViewAs, setViewAs, VIEW_AS_HEADER } from './viewAs'
 
 type QueryValue = string | number | boolean | null | undefined
 export type QueryParams = Record<string, QueryValue | readonly QueryValue[]>
@@ -33,9 +35,32 @@ function buildUrl(path: string, query?: QueryParams): string {
   return url.toString()
 }
 
+/** The access token, and the account type an employee views CMarkets as (ROADMAP step 89). */
 function withToken(init: RequestInit, token: string | null): RequestInit {
   if (!token) return init
-  return { ...init, headers: { ...init.headers, Authorization: `Bearer ${token}` } }
+  const viewAs = getViewAs()
+  return {
+    ...init,
+    headers: {
+      ...init.headers,
+      Authorization: `Bearer ${token}`,
+      ...(viewAs && { [VIEW_AS_HEADER]: viewAs }),
+    },
+  }
+}
+
+/**
+ * The server no longer lets the user view as the tab's type (its own type changed, a forged
+ * value): the tab goes back to the user's own type, reloaded as it is left from the banner.
+ */
+async function refusedViewAs(response: Response): Promise<boolean> {
+  if (response.status !== 403 || !getViewAs()) return false
+  try {
+    const problem = (await response.clone().json()) as { code?: unknown }
+    return problem.code === 'viewAs'
+  } catch {
+    return false
+  }
 }
 
 /**
@@ -52,6 +77,10 @@ async function send(url: string, init: RequestInit, anonymous = false): Promise<
     if (renewed) response = await fetchApi(url, withToken(init, renewed))
   }
   if (response.status === 401) endSession('expired')
+  if (await refusedViewAs(response)) {
+    setViewAs(null)
+    window.location.assign(routes.app)
+  }
   return response
 }
 
