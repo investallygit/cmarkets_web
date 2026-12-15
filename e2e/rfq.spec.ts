@@ -140,7 +140,7 @@ test(
     await form.getByRole('combobox', { name: 'Account type' }).selectOption('svt')
     const bank = form.getByRole('combobox', { name: 'Organisation' })
     await expect(bank.getByRole('option')).toHaveText([
-      'Choose its bank',
+      'Choose its firm',
       'Bank D',
       'Bank E',
       'Bank F',
@@ -161,11 +161,11 @@ test(
     const bankF = rfq.getByRole('row', { name: /^Bank F/ })
     await expect(bankF.getByRole('cell').nth(3)).toHaveText('1')
     await expect(bankF.getByRole('cell').nth(4)).toHaveText('0')
-    await rfq.getByRole('textbox', { name: 'New bank' }).fill('Bank K')
+    await rfq.getByRole('textbox', { name: 'New SVT' }).fill('Bank K')
     await rfq
       .getByRole('textbox', { name: "Back office's e-mail", exact: true })
       .fill('back-office@bank-k.example')
-    await rfq.getByRole('button', { name: 'Add the bank' }).click()
+    await rfq.getByRole('button', { name: 'Add the SVT' }).click()
     await rfq.getByRole('checkbox', { name: 'On the list · Bank H' }).uncheck({ force: true })
     // The SVTs' window (ROADMAP step 45): 45 minutes, the cut-off at 15:30, 09:30 the next day.
     await rfq.getByRole('textbox', { name: 'Window (minutes)' }).fill('45')

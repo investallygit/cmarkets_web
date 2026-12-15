@@ -55,6 +55,8 @@ export const routes = {
   rfqOrg: '/rfq/org',
   /** RFQ AGR (screen 23): the organisation's agreements, under RFQ's tabs (ROADMAP step 46). */
   rfqAgreements: '/rfq/agreements',
+  /** RFQ LIM: the Middle Office's limits and their breaches, under RFQ's tabs (ROADMAP step 92). */
+  rfqLimits: '/rfq/limits',
   /** AGR: the agreements that name an SVT's bank, in its menu (ROADMAP decision 16). */
   svtAgreements: '/svt/agreements',
   portfolio: '/port',

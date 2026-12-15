@@ -152,13 +152,19 @@ Numbered after the seventh version's (62 to 96). Each is also an
       letters, digits and dashes, unique; DES, the RFQ, window ②, the agreements, the ticket and
       the export show both, "—" for the one missing.
 102.  **Back Office and Middle Office** are two flags of an organisation's member, which its
-      administrator sets in CFG's members, added to the account type's permissions (an account may
-      hold both); "signatory" is a third flag, for the Back Office only, which the CRCT's authorised
-      signatures need. `/me` lists them and the menu follows.
+      administrator sets in CFG's members, on an active Trader, Manager or CEO (an account may hold
+      both); "signatory" is a third flag, for the Back Office only, which the CRCT's authorised
+      signatures need. `/me` lists them and the menu follows. A flag adds the post-trade
+      (`posttrade:*`) or the limits (`limits:write`) to the type's permissions and takes away
+      `rfq:trade`: the Market Convention (art. 6) keeps the back and middle office from publishing
+      or answering a request. The flags' permissions are no role table's, so the Admin's matrix
+      cannot give them to a whole type. Refined in step 92, which found publishing to remove.
 103.  **The Middle Office's limits**: the organisation's limits (per request, per day) become the
       Middle Office's to set, per trader as well as for the organisation; a breach refuses the
       request as today and alerts the Middle Office. The SVT's daily limit per client stays on
-      screen 27.
+      screen 27. The Middle Office alone reads and sets them, on a tab of the RFQ of its own (RFQ
+      LIM), with the breaches of 30 days; an empty field is no limit. Refined in step 92: the plan
+      had them on CFG, whose grid is full, and CMarket had no organisation limits yet to move.
 104.  **Who quotes**: an SVT of the Admin's list becomes an organisation, a bank or a brokerage
       firm, with the States that licensed it; its Trader and Manager accounts post quotes, on the
       securities of those States only. The SVT account type stays the back office that approves.
@@ -187,6 +193,7 @@ Numbered after the seventh version's (62 to 96). Each is also an
       hand, like the calendar's events; `AUCTION_NONCOMP` and `SVT_TRADES`, whose columns section 11
       does not give, take the columns the screens show, with a template each.
 113.  **Section 17's governance**: the Admin's organisation record gains the AML check (licence,
-      managers, beneficial owners, checked by whom and when); the information barrier is a test of
-      every new route (another organisation's data answers 404); CMarket's staff reading another
-      organisation's post-trade or SVT reports is logged in the audit log.
+      managers, beneficial owners, checked by whom and when), shown in USER's account details of
+      each of its members, the managers and owners required, each record audited; the information
+      barrier is a test of every new route (another organisation's data answers 404); CMarket's
+      staff reading another organisation's post-trade or SVT reports is logged in the audit log.

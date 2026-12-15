@@ -437,6 +437,8 @@ export const AUDIT_ACTIONS = [
    * due, its money seen on CMarkets' account.
    */
   'bank-transfer-confirm',
+  /** An organisation's AML check recorded by the Admin on USER (ROADMAP decision 113). */
+  'organization-aml-check',
 ] as const
 export type AuditAction = (typeof AUDIT_ACTIONS)[number]
 
@@ -473,6 +475,8 @@ export type AuditTargetType =
   | 'paymentDevice'
   /** A payment by bank transfer, by its id, labelled by its plan or publication (step 83). */
   | 'payment'
+  /** A client organisation, by its id (its AML check, ROADMAP decision 113). */
+  | 'organization'
 
 /** What a change is about; `scope` says which account type, permission or security. */
 export const AUDIT_FIELDS = [

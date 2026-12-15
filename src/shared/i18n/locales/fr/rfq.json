@@ -1,7 +1,7 @@
 {
   "rfq": {
     "realtime": {
-      "linkRequested": "Un trader demande un lien à votre banque : la demande attend sur TRD."
+      "linkRequested": "Un trader demande un lien à votre établissement : la demande attend sur TRD."
     },
     "linkStatus": {
       "pending": "En attente",
@@ -32,7 +32,7 @@
         "svt": "SVT",
         "choose": "Choisir un SVT",
         "none": "Chaque SVT de la liste vous est lié, ou attend votre demande.",
-        "note": "Les comptes SVT de la banque sont prévenus par e-mail et confirment le lien dans leur espace ; la demande attend 7 jours.",
+        "note": "Les comptes du SVT sont prévenus par e-mail et confirment le lien dans leur espace ; la demande attend 7 jours.",
         "submit": "Envoyer la demande",
         "sent": "Demande envoyée à {{name}}."
       }
@@ -44,7 +44,7 @@
       "linked": "Traders liés",
       "export": "Exporter",
       "noRequests": "Aucune demande en attente.",
-      "noLinked": "Aucun trader n'est encore lié à votre banque.",
+      "noLinked": "Aucun trader n'est encore lié à votre établissement.",
       "requested": "Demandé le {{date}} à {{time}} · expire le {{expires}}",
       "columns": {
         "trader": "Trader · organisation",
@@ -63,13 +63,13 @@
       "hint": "Sélectionnez un trader pour modifier sa limite ou retirer le lien ; Entrée modifie la limite.",
       "declined": "Demande de {{name}} refusée.",
       "removeTitle": "Retirer ce lien ?",
-      "removeConfirm": "{{name}} ne pourra plus choisir votre banque pour une transaction.",
+      "removeConfirm": "{{name}} ne pourra plus choisir votre établissement pour une transaction.",
       "removed": "Lien de {{name}} retiré.",
       "confirmDialog": {
         "title": "Confirmer le lien de {{name}}",
         "limit": "Limite quotidienne (XAF)",
         "noLimit": "Sans limite",
-        "note": "Le client traite par votre banque jusqu'à ce montant par jour ; le lien vaut jusqu'à ce que sa confirmation soit à renouveler (un an par défaut).",
+        "note": "Le client traite par votre établissement jusqu'à ce montant par jour ; le lien vaut jusqu'à ce que sa confirmation soit à renouveler (un an par défaut).",
         "submit": "Confirmer le lien",
         "done": "Lien de {{name}} confirmé."
       },
@@ -100,21 +100,28 @@
     "curveFeedHint": "Tant que l'option est active, chaque accord conclu d'au moins ce nominal donne à la série de son État un point à la maturité la plus proche de son échéance (YCRV : un point secondaire de CMarket). Les accords d'un jour sont moyennés par nominal ; le point de l'admin données du même jour prime ; un accord annulé quitte la courbe.",
     "curveFeedMinimum": "À partir d'un nominal de (XAF)",
     "svts": "SVT agréés",
-    "svtsHint": "Les banques agréées Spécialistes en Valeurs du Trésor ; décochez-en une pour la retirer de la liste.",
-    "bank": "Banque",
+    "svtsHint": "Les banques et sociétés de bourse agréées Spécialistes en Valeurs du Trésor, avec les États qui les ont agréées : leurs traders coteront les titres de ces États. Décochez-en une pour la retirer de la liste.",
+    "bank": "SVT",
+    "kind": "Type",
+    "kinds": {
+      "bank": "Banque",
+      "brokerageFirm": "Société de bourse"
+    },
+    "states": "Agréé par",
+    "statesOf": "États qui ont agréé {{name}}",
     "backOffice": "E-mail du back-office",
     "active": "Sur la liste",
     "accounts": "Comptes SVT",
     "links": "Liens en vigueur",
-    "newBank": "Nouvelle banque",
-    "addBank": "Ajouter la banque",
+    "newBank": "Nouveau SVT",
+    "addBank": "Ajouter le SVT",
     "save": "Enregistrer les réglages du RFQ",
     "saved": "Réglages du RFQ enregistrés.",
     "errors": {
       "amount": "De 1 million à 10 milliards de XAF, en francs entiers.",
       "months": "De 1 à 36 mois.",
       "email": "Une adresse e-mail.",
-      "name": "Le nom de la banque.",
+      "name": "Le nom du SVT.",
       "window": "De 15 à 240 minutes.",
       "cutOff": "De 08:00 à 20:00.",
       "nextDay": "À partir de 07:00, avant l'heure limite.",
@@ -132,7 +139,8 @@
       "organization": "Demandes de l'entreprise",
       "agreements": "Accords",
       "reporting": "Reporting BEAC",
-      "completion": "Complétion"
+      "completion": "Complétion",
+      "limits": "Limites"
     },
     "side": {
       "buy": "Achat",
@@ -358,7 +366,7 @@
   },
   "svt": {
     "realtime": {
-      "requested": "Un accord attend l'approbation de votre banque sur SVT.",
+      "requested": "Un accord attend l'approbation de votre établissement sur SVT.",
       "reminder": "Rappel : l'approbation d'un accord est due dans les 15 minutes."
     },
     "counters": {
@@ -385,7 +393,7 @@
         "counterparty": "Contrepartie · SVT",
         "checks": "Contrôles"
       },
-      "empty": "Aucun accord n'attend l'approbation de votre banque.",
+      "empty": "Aucun accord n'attend l'approbation de votre établissement.",
       "note": "Sans décision à temps, l'accord expire. « Limite » : le nominal dépasse la limite journalière fixée pour ce client ; « Lien » : le rattachement du client n'est plus confirmé. Un accord n'est conclu qu'une fois approuvé par les deux SVT (celui de l'acheteur et celui du vendeur).",
       "bothLegs": "les deux jambes",
       "fourEyes": "Quatre yeux",
@@ -480,9 +488,9 @@
       "reject": "Rejeter (motif obligatoire)",
       "approved": "{{number}} approuvé.",
       "concluded": "{{number}} approuvé : l'accord est conclu, son ticket envoyé.",
-      "firstApproval": "{{number}} : votre approbation est enregistrée ; un autre approbateur de votre banque la complète.",
-      "secondEyes": "Quatre yeux : un autre approbateur de votre banque complète cette approbation.",
-      "notApprover": "Votre banque liste ses approbateurs : vous n'en faites pas partie.",
+      "firstApproval": "{{number}} : votre approbation est enregistrée ; un autre approbateur de votre établissement la complète.",
+      "secondEyes": "Quatre yeux : un autre approbateur de votre établissement complète cette approbation.",
+      "notApprover": "Votre établissement liste ses approbateurs : vous n'en faites pas partie.",
       "rejected": "{{number}} rejeté : les deux traders en reçoivent le motif.",
       "rejectTitle": "Rejeter {{number}}",
       "rejectIntro": "L'accord est annulé et les deux traders reçoivent le motif.",
@@ -500,7 +508,7 @@
       "cutOffValue": "{{cutOff}} (sinon {{nextDay}} le jour ouvré suivant)",
       "fourEyes": "Double approbation",
       "fourEyesValue": "au-delà de {{amount}} XAF",
-      "oneApprover": "Avec un seul compte qui approuve, son approbation engage la banque : aucune seconde n’est demandée.",
+      "oneApprover": "Avec un seul compte qui approuve, son approbation engage l’établissement : aucune seconde n’est demandée.",
       "approvers": "Approbateurs autorisés",
       "allApprove_one": "tout compte SVT ({{count}} personne)",
       "allApprove_other": "tout compte SVT ({{count}} personnes)",
@@ -517,8 +525,8 @@
       "adminWindow": "La fenêtre et l'heure limite sont celles de l'Admin (ADMCFG).",
       "edit": "Modifier les réglages",
       "threshold": "Quatre yeux au-delà de (XAF)",
-      "thresholdHint": "Au-delà de ce nominal, deux approbateurs différents de votre banque.",
-      "everyAccount": "Tout compte SVT de la banque approuve",
+      "thresholdHint": "Au-delà de ce nominal, deux approbateurs différents de votre établissement.",
+      "everyAccount": "Tout compte SVT de l'établissement approuve",
       "listedOnly": "Seulement les comptes cochés",
       "approverOf": "{{name}} approuve",
       "noDefault": "Pas de limite par défaut",

@@ -1,12 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { isApiError } from '@/shared/api'
-import type { MemberUpdateDto } from '@/shared/api/contracts'
+import type { DeskRolesInput, MemberUpdateDto } from '@/shared/api/contracts'
 import { organizationApi } from '@/shared/api/endpoints'
 
 export const organizationKeys = {
   all: ['organization'] as const,
   current: () => [...organizationKeys.all, 'current'] as const,
   members: () => [...organizationKeys.all, 'members'] as const,
+  limits: () => [...organizationKeys.all, 'limits'] as const,
 }
 
 /** GET /organization: null for an individual account (a 404), not asked when /me says so. */
@@ -65,5 +66,39 @@ export function useRemoveMember() {
   return useMutation({
     mutationFn: organizationApi.removeMember,
     onSuccess: refresh,
+  })
+}
+
+/**
+ * PUT /organization/members/{id}/desk-roles (ROADMAP decision 102): the administrator gives a
+ * member the Back Office, the Middle Office or the signature. The limits' traders change with it.
+ */
+export function useSetDeskRoles() {
+  const refresh = useRefresh()
+  return useMutation({
+    mutationFn: ({ id, input }: { id: string; input: DeskRolesInput }) =>
+      organizationApi.setDeskRoles(id, input),
+    onSuccess: refresh,
+  })
+}
+
+/**
+ * GET /organization/limits (ROADMAP decision 103): the RFQ's limits of the organisation and its
+ * traders, the breaches of 30 days; for its Middle Office alone.
+ */
+export function useRfqLimits(enabled: boolean) {
+  return useQuery({
+    queryKey: organizationKeys.limits(),
+    queryFn: ({ signal }) => organizationApi.limits(signal),
+    enabled,
+  })
+}
+
+/** PUT /organization/limits: the Middle Office sets them, the whole list at once. */
+export function useUpdateRfqLimits() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: organizationApi.updateLimits,
+    onSuccess: (limits) => queryClient.setQueryData(organizationKeys.limits(), limits),
   })
 }

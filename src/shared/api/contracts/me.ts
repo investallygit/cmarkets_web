@@ -1,4 +1,5 @@
 import type { IsoDate } from './common'
+import type { DeskRole } from './organization'
 
 /**
  * Spec section 12. The first seven are clients, the News provider added by the third version;
@@ -96,6 +97,11 @@ export const PERMISSIONS = [
   // The mobile money transfers read from the SMS of CMarket's phones, the rule, the numbers the
   // clients pay to (ROADMAP step 81): the Payment admin and the Admin, in CMarkets Payments.
   'payments:manage',
+  // The desk roles of the eighth version (ROADMAP decision 102), outside the matrix: the Back
+  // Office's and the Middle Office's post-trade, the Middle Office's limits.
+  'posttrade:read',
+  'posttrade:write',
+  'limits:write',
 ] as const
 export type Permission = (typeof PERMISSIONS)[number]
 
@@ -134,6 +140,8 @@ export interface MeDto {
   viewedFrom: AccountType | null
   /** The types the user may view CMarkets as: the Admin's and the Data admin's; empty otherwise. */
   viewAsRoles: AccountType[]
+  /** The desk roles in the organisation (ROADMAP decision 102); none while viewing as another type. */
+  deskRoles: DeskRole[]
 }
 
 /** What the screens remember for the user: RFQ ORG's "My RFQs only" (seventh version, step 72). */

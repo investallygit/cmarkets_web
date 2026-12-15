@@ -1,6 +1,6 @@
 import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
 import { ADMIN_QUERY_ROOT, useRefreshAdminData } from '@/shared/api'
-import type { AccountType } from '@/shared/api/contracts'
+import type { AccountType, OrganizationAmlInput } from '@/shared/api/contracts'
 import { adminApi, type AccountQuery } from '@/shared/api/endpoints'
 
 export type { AccountQuery }
@@ -13,6 +13,7 @@ export const accountKeys = {
   counts: () => [...accountKeys.all, 'counts'] as const,
   details: (id: string) => [...accountKeys.all, 'details', id] as const,
   organizations: () => [...accountKeys.all, 'organizations'] as const,
+  aml: (organizationId: string) => [...accountKeys.all, 'aml', organizationId] as const,
 }
 
 /** GET /admin/users?type=&status=&q=&sort=&page=: a page of the accounts. */
@@ -93,6 +94,28 @@ export function useResetTwoFactor() {
   const refresh = useRefreshAdminData()
   return useMutation({
     mutationFn: adminApi.resetMfa,
+    onSuccess: refresh,
+  })
+}
+
+/**
+ * GET /admin/organizations/{id}/aml (spec section 17, ROADMAP decision 113): the organisation's
+ * licence, managers and beneficial owners, who checked them and when.
+ */
+export function useOrganizationAml(organizationId: string | null) {
+  return useQuery({
+    queryKey: accountKeys.aml(organizationId ?? ''),
+    queryFn: ({ signal }) => adminApi.organizationAml(organizationId ?? '', signal),
+    enabled: organizationId !== null,
+  })
+}
+
+/** PUT /admin/organizations/{id}/aml: the Admin records the check; the audit log gains an entry. */
+export function useRecordOrganizationAml() {
+  const refresh = useRefreshAdminData()
+  return useMutation({
+    mutationFn: ({ id, input }: { id: string; input: OrganizationAmlInput }) =>
+      adminApi.recordAml(id, input),
     onSuccess: refresh,
   })
 }

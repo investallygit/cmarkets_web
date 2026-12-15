@@ -80,6 +80,7 @@
       "svt": "SVT {{name}}",
       "keptUntil": "Kept as a draft until {{time}}",
       "readOnly": "{{name}}'s request: read only.",
+      "endClient": "End client: {{client}}",
       "tracking": "Tracking",
       "agreements": "Agreements",
       "columns": {

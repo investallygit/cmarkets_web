@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AccountTypeText, useAccount } from '@/entities/account'
+import { OrganizationAmlSection } from '@/features/check-organization-aml'
 import { AccountActions } from '@/features/manage-account'
 import type { AdminUserDetailsDto } from '@/shared/api/contracts'
 import { useFormat } from '@/shared/i18n'
@@ -19,8 +20,9 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 
 /**
  * Screen 9, account details: type, organisation, subscription, two-factor, publications and
- * sales of an analyst or research bought by a client, logins; then Change type, Reset two-factor,
- * View audit log and Suspend (GET /admin/users/{id}).
+ * sales of an analyst or research bought by a client, logins; the AML check of the account's
+ * organisation (section 17, ROADMAP decision 113); then Change type, Reset two-factor, View audit
+ * log and Suspend (GET /admin/users/{id}).
  */
 export function AccountDetailsPanel({ accountId }: { accountId: string | null }) {
   const { t } = useTranslation()
@@ -173,6 +175,7 @@ function AccountDetails({ account }: { account: AdminUserDetailsDto }) {
           })}
         </p>
       )}
+      {account.organization && <OrganizationAmlSection organizationId={account.organization.id} />}
       <AccountActions account={account} />
     </div>
   )

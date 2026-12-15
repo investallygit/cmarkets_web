@@ -9,6 +9,7 @@ import commodities from './fr/commodities.json'
 import core from './fr/core.json'
 import dataAdmin from './fr/dataAdmin.json'
 import debt from './fr/debt.json'
+import deskRoles from './fr/deskRoles.json'
 import etfs from './fr/etfs.json'
 import fa from './fr/fa.json'
 import home from './fr/home.json'
@@ -34,6 +35,7 @@ import rfqCompletion from './fr/rfqCompletion.json'
 import rfqCriteria from './fr/rfqCriteria.json'
 import rfqEntry from './fr/rfqEntry.json'
 import rfqOrg from './fr/rfqOrg.json'
+import permissions from './fr/permissions.json'
 import rfqRules from './fr/rfqRules.json'
 import subscriptions from './fr/subscriptions.json'
 import wallet from './fr/wallet.json'
@@ -69,6 +71,8 @@ const fr = {
   ...rfqEntry,
   ...rfqOrg,
   ...rfqRules,
+  ...deskRoles,
+  ...permissions,
   ...network,
   ...newsStudio,
   ...newsAdmin,

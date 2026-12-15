@@ -1,7 +1,7 @@
 {
   "rfq": {
     "realtime": {
-      "linkRequested": "A trader asks your bank for a link: the request waits on TRD."
+      "linkRequested": "A trader asks your firm for a link: the request waits on TRD."
     },
     "linkStatus": {
       "pending": "Pending",
@@ -32,7 +32,7 @@
         "svt": "SVT",
         "choose": "Choose an SVT",
         "none": "Every SVT of the list is linked to you, or waits for your request.",
-        "note": "The bank's SVT accounts are told by e-mail and confirm the link in their workspace; the request waits 7 days.",
+        "note": "The SVT's accounts are told by e-mail and confirm the link in their workspace; the request waits 7 days.",
         "submit": "Send the request",
         "sent": "Request sent to {{name}}."
       }
@@ -44,7 +44,7 @@
       "linked": "Linked traders",
       "export": "Export",
       "noRequests": "No request waits.",
-      "noLinked": "No trader is linked to your bank yet.",
+      "noLinked": "No trader is linked to your firm yet.",
       "requested": "Requested {{date}} {{time}} · expires {{expires}}",
       "columns": {
         "trader": "Trader · organisation",
@@ -63,13 +63,13 @@
       "hint": "Select a trader to change the limit or remove the link; Enter changes the limit.",
       "declined": "{{name}}'s request declined.",
       "removeTitle": "Remove this link?",
-      "removeConfirm": "{{name}} will no longer choose your bank for a trade.",
+      "removeConfirm": "{{name}} will no longer choose your firm for a trade.",
       "removed": "{{name}}'s link removed.",
       "confirmDialog": {
         "title": "Confirm {{name}}'s link",
         "limit": "Daily limit (XAF)",
         "noLimit": "No limit",
-        "note": "The client trades through your bank up to this amount a day; the link holds until its confirmation is due again (a year by default).",
+        "note": "The client trades through your firm up to this amount a day; the link holds until its confirmation is due again (a year by default).",
         "submit": "Confirm the link",
         "done": "{{name}}'s link confirmed."
       },
@@ -100,21 +100,28 @@
     "curveFeedHint": "While the option is on, each agreement concluded with at least this face gives its state's series a point at the tenor nearest its maturity (YCRV: a secondary point of CMarket). A day's agreements are averaged by face; the Data admin's point of the same day stands; a cancelled agreement leaves the curve.",
     "curveFeedMinimum": "From a face amount of (XAF)",
     "svts": "Licensed SVTs",
-    "svtsHint": "The banks licensed as Treasury Securities Specialists; untick one to take it off the list.",
-    "bank": "Bank",
+    "svtsHint": "The banks and brokerage firms licensed as Treasury Securities Specialists, with the States that licensed them: their traders will quote those States' securities. Untick one to take it off the list.",
+    "bank": "SVT",
+    "kind": "Type",
+    "kinds": {
+      "bank": "Bank",
+      "brokerageFirm": "Brokerage firm"
+    },
+    "states": "Licensed by",
+    "statesOf": "States that licensed {{name}}",
     "backOffice": "Back office's e-mail",
     "active": "On the list",
     "accounts": "SVT accounts",
     "links": "Links in force",
-    "newBank": "New bank",
-    "addBank": "Add the bank",
+    "newBank": "New SVT",
+    "addBank": "Add the SVT",
     "save": "Save the RFQ settings",
     "saved": "RFQ settings saved.",
     "errors": {
       "amount": "From XAF 1 million to 10 billion, in whole francs.",
       "months": "From 1 to 36 months.",
       "email": "An e-mail address.",
-      "name": "The bank's name.",
+      "name": "The SVT's name.",
       "window": "From 15 to 240 minutes.",
       "cutOff": "From 08:00 to 20:00.",
       "nextDay": "From 07:00, before the cut-off.",
@@ -132,7 +139,8 @@
       "organization": "Company requests",
       "agreements": "Agreements",
       "reporting": "BEAC reporting",
-      "completion": "Completion"
+      "completion": "Completion",
+      "limits": "Limits"
     },
     "side": {
       "buy": "Buy",
@@ -358,7 +366,7 @@
   },
   "svt": {
     "realtime": {
-      "requested": "An agreement waits for your bank's approval on SVT.",
+      "requested": "An agreement waits for your firm's approval on SVT.",
       "reminder": "Reminder: an agreement's approval is due within 15 minutes."
     },
     "counters": {
@@ -385,7 +393,7 @@
         "counterparty": "Counterparty · SVT",
         "checks": "Checks"
       },
-      "empty": "No agreement waits for your bank's approval.",
+      "empty": "No agreement waits for your firm's approval.",
       "note": "Without a decision in time, the agreement expires. \"Limit\": the face amount exceeds the daily limit set for this client; \"Link\": the client's link is no longer confirmed. An agreement is only concluded once both SVTs (the buyer's and the seller's) have approved it.",
       "bothLegs": "both legs",
       "fourEyes": "Four eyes",
@@ -480,9 +488,9 @@
       "reject": "Reject (reason required)",
       "approved": "{{number}} approved.",
       "concluded": "{{number}} approved: the agreement is concluded, its ticket sent.",
-      "firstApproval": "{{number}}: your approval is recorded; another approver of your bank completes it.",
-      "secondEyes": "Four eyes: another approver of your bank completes this approval.",
-      "notApprover": "Your bank lists its approvers: you are not among them.",
+      "firstApproval": "{{number}}: your approval is recorded; another approver of your firm completes it.",
+      "secondEyes": "Four eyes: another approver of your firm completes this approval.",
+      "notApprover": "Your firm lists its approvers: you are not among them.",
       "rejected": "{{number}} rejected: both traders are told the reason.",
       "rejectTitle": "Reject {{number}}",
       "rejectIntro": "The agreement is cancelled and both traders receive the reason.",
@@ -500,7 +508,7 @@
       "cutOffValue": "{{cutOff}} (else {{nextDay}} the next business day)",
       "fourEyes": "Four-eyes approval",
       "fourEyesValue": "above XAF {{amount}}",
-      "oneApprover": "With one account that approves, its approval is the bank's: no second one is asked.",
+      "oneApprover": "With one account that approves, its approval is the firm's: no second one is asked.",
       "approvers": "Authorised approvers",
       "allApprove_one": "every SVT account ({{count}} person)",
       "allApprove_other": "every SVT account ({{count}} people)",
@@ -517,8 +525,8 @@
       "adminWindow": "The window and the cut-off are the Admin's (ADMCFG).",
       "edit": "Edit the settings",
       "threshold": "Four eyes above (XAF)",
-      "thresholdHint": "Above this face amount, two different approvers of your bank.",
-      "everyAccount": "Every SVT account of the bank approves",
+      "thresholdHint": "Above this face amount, two different approvers of your firm.",
+      "everyAccount": "Every SVT account of the firm approves",
       "listedOnly": "Only the accounts ticked",
       "approverOf": "{{name}} approves",
       "noDefault": "No default limit",

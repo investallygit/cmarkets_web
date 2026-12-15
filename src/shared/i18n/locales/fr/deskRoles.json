@@ -1,0 +1,76 @@
+{
+  "deskRoles": {
+    "column": "Rôles",
+    "roles": {
+      "backOffice": "Back Office",
+      "middleOffice": "Middle Office",
+      "signatory": "Signataire"
+    },
+    "short": {
+      "backOffice": "BO",
+      "middleOffice": "MO",
+      "signatory": "SIG"
+    },
+    "menu": "Back Office, Middle Office…",
+    "dialog": {
+      "title": "Rôles · {{name}}",
+      "intro": "Le Back Office confirme les accords et émet les instructions CRCT ; le Middle Office fixe les limites du RFQ et est prévenu de chaque dépassement. Aucun des deux ne publie ni ne répond à une demande : le front office reste séparé (Convention de place, art. 6).",
+      "signatoryHint": "Un utilisateur du Back Office dont la CRCT détient la signature : deux signent au-delà de 1 milliard de XAF.",
+      "save": "Enregistrer les rôles",
+      "saved": "Rôles de {{name}} enregistrés."
+    },
+    "limits": {
+      "title": "Limites",
+      "intro": "Une demande au-delà de l'une de ces limites est refusée sur son nominal, et le Middle Office est prévenu. Les limites propres d'un trader s'appliquent en plus de celles de l'organisation ; laissez un champ vide pour aucune limite.",
+      "organization": "L'organisation, tous ses traders",
+      "trader": "Trader",
+      "perRequest": "Par demande (XAF)",
+      "perDay": "Par jour (XAF)",
+      "usedToday": "Demandé aujourd'hui",
+      "noTraders": "Aucun membre de l'organisation ne négocie sur le RFQ.",
+      "save": "Enregistrer les limites",
+      "cancel": "Annuler",
+      "saved": "Limites enregistrées.",
+      "updated": "Mis à jour le {{date}} par {{name}}",
+      "errors": {
+        "amount": "Un montant entier de francs supérieur à zéro, ou vide pour aucune limite.",
+        "order": "La limite par demande ne dépasse pas la limite par jour."
+      }
+    },
+    "breaches": {
+      "title": "Dépassements",
+      "empty": "Aucune demande n'a dépassé une limite en 30 jours.",
+      "at": "Quand",
+      "trader": "Trader",
+      "limit": "Limite",
+      "faceAmount": "Demande",
+      "usedToday": "Déjà aujourd'hui",
+      "which": {
+        "organization": {
+          "perRequest": "Organisation, par demande",
+          "perDay": "Organisation, par jour"
+        },
+        "trader": {
+          "perRequest": "Trader, par demande",
+          "perDay": "Trader, par jour"
+        }
+      }
+    },
+    "aml": {
+      "title": "Contrôle LBC/FT · {{name}}",
+      "licence": "Agrément",
+      "managers": "Dirigeants",
+      "beneficialOwners": "Bénéficiaires effectifs",
+      "checked": "Contrôlé le {{date}} par {{name}}",
+      "notChecked": "Pas encore contrôlée : la section 17 demande de contrôler chaque organisation à son inscription.",
+      "record": "Enregistrer le contrôle",
+      "update": "Mettre à jour le contrôle",
+      "save": "Enregistrer le contrôle",
+      "cancel": "Annuler",
+      "saved": "Le contrôle LBC/FT de {{name}} est enregistré.",
+      "licenceHint": "Son numéro et qui l'a délivré (COBAC, COSUMAF), s'il en détient un.",
+      "peopleHint": "Noms et fonctions, ou parts pour les bénéficiaires ; 500 caractères au plus.",
+      "required": "Nommez-les : le contrôle enregistre qui ils sont."
+    }
+  }
+}

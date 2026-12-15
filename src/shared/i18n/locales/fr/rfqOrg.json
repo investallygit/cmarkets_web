@@ -80,6 +80,7 @@
       "svt": "SVT {{name}}",
       "keptUntil": "Gardé en brouillon jusqu'à {{time}}",
       "readOnly": "Demande de {{name}} : lecture seule.",
+      "endClient": "Client final : {{client}}",
       "tracking": "Suivi",
       "agreements": "Accords",
       "columns": {

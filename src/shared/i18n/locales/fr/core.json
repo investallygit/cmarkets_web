@@ -93,7 +93,8 @@
     "TRD": { "title": "Liens des traders", "menu": "Traders" },
     "RFQAGR": { "title": "Accords RFQ", "menu": "Accords" },
     "RFQORG": { "title": "RFQ — demandes de l'entreprise", "menu": "Entreprise" },
-    "AGR": { "title": "Accords nommant la banque", "menu": "Accords" },
+    "RFQLIM": { "title": "RFQ — limites du Middle Office", "menu": "Limites" },
+    "AGR": { "title": "Accords nommant l'établissement", "menu": "Accords" },
     "ETFS": { "title": "Filtre de fonds", "menu": "Fonds" },
     "PORT": { "title": "Portefeuille", "menu": "Portef." },
     "OPT": { "title": "Optimisation de portefeuille — paramétrage", "menu": "Optim." },
@@ -427,7 +428,9 @@
     "rfqOrgIndicators": "Indicateurs",
     "rfqOrgRequests": "Demandes de l'entreprise",
     "rfqOrgDetail": "Détail",
-    "rfqOrgByTrader": "Par trader"
+    "rfqOrgByTrader": "Par trader",
+    "rfqLimits": "Limites",
+    "rfqLimitBreaches": "Dépassements"
   },
   "columns": {
     "index": "Indice",

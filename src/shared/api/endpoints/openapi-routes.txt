@@ -59,6 +59,8 @@ POST /admin/news/{id}/approve
 POST /admin/news/{id}/retype
 POST /admin/news/{id}/takedown
 GET /admin/organizations
+GET /admin/organizations/{id}/aml
+PUT /admin/organizations/{id}/aml
 GET /admin/payouts
 POST /admin/payouts/{id}/mark-paid
 GET /admin/publications
@@ -384,10 +386,13 @@ GET /optimizer/scenarios/{id}/export
 POST /optimizer/scenarios/{id}/rebalance
 POST /optimizer/scenarios/{id}/to-portfolio
 GET /organization
+GET /organization/limits
+PUT /organization/limits
 GET /organization/members
 POST /organization/members
 DELETE /organization/members/{id}
 PUT /organization/members/{id}
+PUT /organization/members/{id}/desk-roles
 GET /payments/{id}
 POST /payments/{id}/cancel
 GET /payments/information

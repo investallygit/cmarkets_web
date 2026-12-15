@@ -20,6 +20,7 @@ import {
   FileCheck2,
   FileText,
   FlaskConical,
+  Gauge,
   Globe,
   Gavel,
   HandCoins,
@@ -162,6 +163,8 @@ export const SCREENS: readonly ScreenDefinition[] = [
   // RFQ AGR (screen 23, ROADMAP step 46): the organisation's agreements under RFQ's tabs, which RFQ's entry lights; AGR in
   // the SVT's menu, the agreements that name its bank (decision 16); the Admin's under its RFQ entry (decision 17).
   screen('RFQAGR', 'RFQ AGR', routes.rfqAgreements, 'client', FileCheck2, { permission: 'rfq:read', menuCode: 'RFQ' }),
+  // RFQ LIM (eighth version, ROADMAP step 92, decision 103): the Middle Office's limits and their breaches under RFQ's tabs.
+  screen('RFQLIM', 'RFQ LIM', routes.rfqLimits, 'client', Gauge, { permission: 'limits:write', menuCode: 'RFQ' }),
   screen('AGR', 'RFQ AGR', routes.svtAgreements, 'client', FileCheck2, { permission: 'svt:approve', inMenu: true, menuCode: 'AGR' }),
   screen('PORT', 'PORT', routes.portfolio, 'client', Briefcase, { permission: 'portfolios:read', module: 'portfolio', inMenu: true, routePattern: routes.portfolioTabs }),
   // OPT (screens 28 and 29) after PORT, which its mockups light: an entry of its own (ROADMAP decision 15).
