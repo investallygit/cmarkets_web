@@ -741,9 +741,13 @@ what is still to do. The Data admin's and the Admin's screens are in
   clears what was typed (B83), a page past the last goes to the last (B66); the cancellation's
   letters are scanned (B102).
 
-- **Eighth version, to do**: "Raise a dispute" and the DISPUTE badge (decision 110) in
-  [step 93](steps/step-93-agreement-disputes-and-beac-report.md); a cancellation only before
-  settlement, and the agreements made on a firm quote, in steps
+- **Built in step 93 (eighth version)**: the detail's "Disputes": a party's Trader, Manager or
+  Back Office raises one on a concluded agreement (a reason, three documents), the counterparty
+  and both SVTs told, and either party closes it, settled amicably or referred to the regulator;
+  the DISPUTE badge in the list and the detail (decision 110). See
+  [step 93](steps/step-93-agreement-disputes-and-beac-report.md).
+- **Eighth version, to do**: a cancellation only before settlement, and the agreements made on a
+  firm quote, in steps
   [94](steps/step-94-svt-quotes.md) and [95](steps/step-95-post-trade-confirmations.md).
 
 ## RFQ QTE · SVT quotes (screen 45): to do

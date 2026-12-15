@@ -2,7 +2,9 @@ import type {
   AgreementRecipient,
   RfqAgreementRecipientDto,
   RfqAgreementRowDto,
+  RfqDisputeOutcome,
 } from '@/shared/api/contracts'
+import type { BadgeTone } from '@/shared/ui/Badge'
 
 type Svts = Pick<RfqAgreementRowDto, 'buyerSvt' | 'sellerSvt'>
 
@@ -35,4 +37,15 @@ export function recipientName(recipient: RfqAgreementRecipientDto, agreement: Sv
   if (recipient.kind === 'buyerSvt') return agreement.buyerSvt.name
   if (recipient.kind === 'sellerSvt') return agreement.sellerSvt.name
   return recipient.name
+}
+
+/**
+ * The DISPUTE badge (screen 23, eighth version; ROADMAP decision 110): while a dispute is open,
+ * and once it went to the regulator, which the platform no longer settles; none once settled
+ * amicably or for an agreement never disputed.
+ */
+export function disputeBadge(dispute: RfqDisputeOutcome | null): BadgeTone | null {
+  if (dispute === 'open') return 'down'
+  if (dispute === 'referredToRegulator') return 'warning'
+  return null
 }

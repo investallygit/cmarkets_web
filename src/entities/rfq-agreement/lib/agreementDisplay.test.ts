@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { RfqAgreementRecipientDto } from '@/shared/api/contracts'
-import { oneSvt, recipientLabelKey, recipientName } from './agreementDisplay'
+import { disputeBadge, oneSvt, recipientLabelKey, recipientName } from './agreementDisplay'
 
 const bankD = { id: 'd', name: 'Bank D' }
 const bankE = { id: 'e', name: 'Bank E' }
@@ -31,5 +31,14 @@ describe("an agreement's recipients (screen 23)", () => {
     expect(recipientName(recipient('sellerSvt', 'Back office titres Bank E'), twoSvts)).toBe(
       'Bank E',
     )
+  })
+})
+
+describe('disputeBadge', () => {
+  it('shows an open dispute and one referred to the regulator, not one settled', () => {
+    expect(disputeBadge('open')).toBe('down')
+    expect(disputeBadge('referredToRegulator')).toBe('warning')
+    expect(disputeBadge('settledAmicably')).toBeNull()
+    expect(disputeBadge(null)).toBeNull()
   })
 })

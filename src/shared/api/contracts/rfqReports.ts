@@ -1,4 +1,5 @@
 import type { IsoDate, IsoDateTime } from './common'
+import type { RfqClientCategory } from './rfqTrading'
 
 // Screen 24, RFQ REP (spec section 10, "Daily reporting to the BEAC"; ROADMAP step 47, CMarket.Api's
 // phase 38): each business day, the agreements concluded on the platform since the previous send,
@@ -61,6 +62,19 @@ export interface DailyReportMaturityDto {
   sharePct: number
 }
 
+/**
+ * A line of "4. By holder category" (eighth version, Instruction 002/CRCT/2023, art. 17): what the
+ * end clients of a category and a residence bought and sold; null and null for the agreements
+ * made before the end client was asked ("not stated").
+ */
+export interface DailyReportHolderDto {
+  category: RfqClientCategory | null
+  /** A CEMAC state's code, or "NR" for a non-resident. */
+  residence: string | null
+  bought: number
+  sold: number
+}
+
 /** The PDF's key figures and tables; XAF. */
 export interface DailyReportFiguresDto {
   agreementCount: number
@@ -73,6 +87,8 @@ export interface DailyReportFiguresDto {
   byMaturity: DailyReportMaturityDto[]
   /** The PDF's "Cancellations" line: agreements reported before and cancelled in the period. */
   cancellations: { agreementCount: number; faceAmount: number }
+  /** Each side of each agreement once; null on a report made before the eighth version. */
+  byHolder: DailyReportHolderDto[] | null
 }
 
 export type DailyReportFileKind = 'summary' | 'transactions'
@@ -127,7 +143,10 @@ export interface DailyReportDto {
   recipients: DailyReportRecipientsDto
   /** None before the day is made; the summary alone for a nil report. */
   files: DailyReportFileDto[]
-  /** The Excel file's columns, in order (the spec's 17, then the status: an open question). */
+  /**
+   * The Excel file's columns, in order: the eighth version's 22, then the status (an open
+   * question); a report made before it, the seventh's 17 and the status.
+   */
   columns: string[]
   sends: DailyReportSendDto[]
 }

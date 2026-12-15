@@ -71,6 +71,10 @@ test('RFQ REP lists the reports by business day and shows one as it was sent, it
   await expect(preview.getByText('1 page')).toBeVisible()
   await expect(preview.getByRole('rowheader', { name: /^OTA CMR 3 yr \d{4}$/ })).toBeVisible()
   await expect(preview.getByRole('rowheader', { name: '1 to 3 years' })).toBeVisible()
+  // The eighth version's part 4: each side of each agreement by the end client's category.
+  const byHolder = preview.getByRole('region', { name: '4. By holder category' })
+  await expect(byHolder.getByRole('columnheader', { name: 'Holder category' })).toBeVisible()
+  await expect(byHolder.getByRole('rowheader', { name: 'Total' })).toBeVisible()
   await expect(
     preview.getByText(/^SHA-256 fingerprint of the Excel file: [0-9a-f]{64}$/),
   ).toBeVisible()
@@ -78,7 +82,8 @@ test('RFQ REP lists the reports by business day and shows one as it was sent, it
   const send = panel(page, /^Send of \d{2}\/\d{2}\/\d{4}$/)
   await expect(send.getByText(/^CMarket · BTA\/OTA trades · \d{2}\/\d{2}\/\d{4}$/)).toBeVisible()
   await expect(send.getByText(/^CMarket_BEAC_synthese_\d{8}\.pdf$/)).toBeVisible()
-  await expect(send.getByText(/^3 rows · 18 columns/)).toBeVisible()
+  await expect(send.getByText(/^3 rows · 23 columns/)).toBeVisible()
+  await expect(send.getByText(/^Agreement no\. · Origin · .* · Status$/)).toBeVisible()
   await expect(
     send.getByText("552 5.3.4 Message size exceeds the fixed limit of the recipient's server."),
   ).toBeVisible()

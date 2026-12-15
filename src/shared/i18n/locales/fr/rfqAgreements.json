@@ -162,6 +162,44 @@
       "done": "Accord {{number}} annulé.",
       "reasonRequired": "Indiquez le motif de l'annulation.",
       "letterRequired": "Joignez la demande écrite."
+    },
+    "dispute": {
+      "short": "LITIGE",
+      "badge": {
+        "open": "LITIGE · ouvert",
+        "settledAmicably": "Litige réglé",
+        "referredToRegulator": "LITIGE · porté devant le régulateur"
+      },
+      "status": {
+        "open": "Ouvert",
+        "settledAmicably": "Réglé à l'amiable",
+        "referredToRegulator": "Porté devant le régulateur"
+      },
+      "section": "Litiges",
+      "raisedBy": "Ouvert par {{who}} ({{role}}), le {{date}}",
+      "closedBy": "{{status}} : clos par {{who}}, le {{date}}",
+      "attached": "Documents joints",
+      "raise": "Ouvrir un litige",
+      "rule": "Chaque partie peut en ouvrir un : la contrepartie et les deux SVT sont prévenues. Il n'annule ni ne suspend le règlement ; à défaut de règlement amiable, il est porté devant le régulateur (Convention de place, art. 32).",
+      "close": "Clore le litige",
+      "raiseTitle": "Ouvrir un litige sur {{number}}",
+      "raiseIntro": "La contrepartie et les deux SVT sont prévenues, et l'accord porte un badge LITIGE. CMarket conserve les horodatages, le ticket et le journal d'audit comme preuves.",
+      "reason": "Motif",
+      "reasonRequired": "Dites sur quoi porte le litige.",
+      "documents": "Documents ({{count}} au plus)",
+      "full": "{{count}} documents joints : le maximum pour un litige.",
+      "remove": "Retirer {{name}}",
+      "raiseSubmit": "Ouvrir le litige",
+      "raised": "Litige ouvert sur {{number}} : la contrepartie et les deux SVT sont prévenues.",
+      "closeTitle": "Clore le litige sur {{number}}",
+      "closeIntro": "Comment s'est-il terminé ? L'autre partie et les deux SVT sont prévenues.",
+      "outcome": "Issue",
+      "outcomeRequired": "Choisissez l'issue.",
+      "note": "Note",
+      "noteHint": "Les termes du règlement, ou la saisine du régulateur.",
+      "noteRequired": "Dites comment le litige s'est terminé.",
+      "closeSubmit": "Clore le litige",
+      "closed": "Litige sur {{number}} clos."
     }
   }
 }

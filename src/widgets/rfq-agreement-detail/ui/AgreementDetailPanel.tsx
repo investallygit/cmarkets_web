@@ -1,8 +1,9 @@
 import { useId, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AGREEMENT_TONES, formatQuote } from '@/entities/rfq'
-import { EMAIL_TONES, useRfqAgreement } from '@/entities/rfq-agreement'
+import { disputeBadge, EMAIL_TONES, useRfqAgreement } from '@/entities/rfq-agreement'
 import { CancelAgreementDialog } from '@/features/cancel-rfq-agreement'
+import { CloseDisputeDialog, RaiseDisputeDialog } from '@/features/dispute-rfq-agreement'
 import { ResendTicketDialog } from '@/features/resend-rfq-ticket'
 import type { RfqAgreementDetailsDto, RfqPartyDto } from '@/shared/api/contracts'
 import { useFormat, useLocale } from '@/shared/i18n'
@@ -12,6 +13,7 @@ import { Panel } from '@/shared/ui/Panel'
 import { QueryView } from '@/shared/ui/QueryView'
 import { ScrollArea } from '@/shared/ui/ScrollArea'
 import { AgreementApprovals } from './AgreementApprovals'
+import { AgreementDisputes } from './AgreementDisputes'
 import { AgreementEmails } from './AgreementEmails'
 import { AgreementTicket } from './AgreementTicket'
 import { SECTION, SECTION_HEADING } from './detailStyles'
@@ -21,7 +23,7 @@ import { SECTION, SECTION_HEADING } from './detailStyles'
  * (organisation, trader, chosen SVT), security and CRCT code, face amount, price and rate, amount,
  * settlement date; e-mail log per recipient; Download ticket PDF, Resend ticket, Cancel
  * agreement"): the agreement picked, both SVTs' approvals, its e-mails, its ticket, its
- * cancellation once entered.
+ * cancellation once entered; since the eighth version its disputes (ROADMAP decision 110).
  */
 export function AgreementDetailPanel({ id }: { id: string | null }) {
   const { t } = useTranslation()
@@ -48,6 +50,7 @@ function AgreementDetail({ details }: { details: RfqAgreementDetailsDto }) {
   const locale = useLocale()
   const [cancelling, setCancelling] = useState(false)
   const [resending, setResending] = useState(false)
+  const [disputing, setDisputing] = useState<'raise' | 'close' | null>(null)
   const cancellationId = useId()
   const { agreement, request, cancellation } = details
   const xaf = (amount: number) =>
@@ -62,6 +65,7 @@ function AgreementDetail({ details }: { details: RfqAgreementDetailsDto }) {
         ? agreement.createdAt
         : details.endedAt
   const quote = `${formatQuote(agreement.price, locale)}% · ${formatQuote(agreement.ratePct, locale)}%`
+  const disputeTone = disputeBadge(agreement.dispute)
 
   return (
     <ScrollArea className="min-h-0 flex-1 font-sans text-label">
@@ -76,6 +80,11 @@ function AgreementDetail({ details }: { details: RfqAgreementDetailsDto }) {
           {agreement.emailStatus && (
             <Badge tone={EMAIL_TONES[agreement.emailStatus]}>
               {t(`rfqAgreements.emailBadge.${agreement.emailStatus}`)}
+            </Badge>
+          )}
+          {disputeTone && agreement.dispute && (
+            <Badge tone={disputeTone}>
+              {t(`rfqAgreements.dispute.badge.${agreement.dispute}`)}
             </Badge>
           )}
         </div>
@@ -130,6 +139,11 @@ function AgreementDetail({ details }: { details: RfqAgreementDetailsDto }) {
         <AgreementApprovals details={details} />
         <AgreementEmails details={details} />
         <AgreementTicket details={details} onResend={() => setResending(true)} />
+        <AgreementDisputes
+          details={details}
+          onRaise={() => setDisputing('raise')}
+          onClose={() => setDisputing('close')}
+        />
 
         {cancellation && (
           <section aria-labelledby={cancellationId} className={SECTION}>
@@ -181,6 +195,14 @@ function AgreementDetail({ details }: { details: RfqAgreementDetailsDto }) {
       <ResendTicketDialog
         details={resending ? details : null}
         onClose={() => setResending(false)}
+      />
+      <RaiseDisputeDialog
+        details={disputing === 'raise' ? details : null}
+        onClose={() => setDisputing(null)}
+      />
+      <CloseDisputeDialog
+        details={disputing === 'close' ? details : null}
+        onClose={() => setDisputing(null)}
       />
     </ScrollArea>
   )

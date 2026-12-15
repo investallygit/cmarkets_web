@@ -407,8 +407,10 @@ by which step, and what is still to do. The terminal's screens are in
 - **To do**: the content and the BEAC's business days, once agreed with the BEAC. The agreements
   concluded by the SVTs (step 45) and cancelled on RFQ AGR (step 46) reach it with nothing more.
 
-- **Eighth version, to do**: the Excel's 22 columns and the PDF's "4. By holder category"
-  (decision 111) in [step 93](steps/step-93-agreement-disputes-and-beac-report.md).
+- **Built in step 93 (eighth version)**: the Excel's 22 columns and the status, the PDF's and the
+  preview's "4. By holder category" (decision 111); a report sent before keeps its 18 columns. The
+  Admin reads every agreement's disputes on RFQ AGR. See
+  [step 93](steps/step-93-agreement-disputes-and-beac-report.md).
 
 ## ME · An employee's own settings (no mockup): done
 

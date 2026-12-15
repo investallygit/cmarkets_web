@@ -484,6 +484,8 @@ DELETE /rfq/agreement-filters/{id}
 GET /rfq/agreements
 GET /rfq/agreements/{id}
 POST /rfq/agreements/{id}/cancel
+POST /rfq/agreements/{id}/dispute
+POST /rfq/agreements/{id}/dispute/close
 POST /rfq/agreements/{id}/resend
 GET /rfq/agreements/{id}/ticket.pdf
 GET /rfq/agreements/export

@@ -5,6 +5,7 @@ import { useFormat } from '@/shared/i18n'
 import { Panel } from '@/shared/ui/Panel'
 import { QueryView } from '@/shared/ui/QueryView'
 import { ScrollArea } from '@/shared/ui/ScrollArea'
+import { HolderCategories } from './HolderCategories'
 
 /**
  * Screen 24's "PDF summary preview" (API /rfq/daily-reports/{date}): the one page of the selected
@@ -224,6 +225,13 @@ function SummaryPage({ report }: { report: DailyReportDto }) {
               })}
         </p>
       </section>
+
+      {figures.byHolder && (
+        <HolderCategories
+          holders={figures.byHolder}
+          millions={(xaf) => millions(xaf, format.number)}
+        />
+      )}
 
       <footer className="flex flex-col gap-0.5 border-t pt-3 text-secondary">
         {report.madeAt && (

@@ -184,11 +184,15 @@ Numbered after the seventh version's (62 to 96). Each is also an
       XLSX and PDF, once two different authorised users of the SVT's organisation approved; the
       format follows the mockup until the BEAC gives its own.
 110.  **Screen 23's dispute**: either party raises it, once per agreement while one is open; its
-      states are Open, Settled amicably, Referred to the regulator; both parties close it, the Admin
-      reads every one. It neither cancels nor stops the agreement's settlement.
-111.  **The BEAC report's account columns**: "own or third-party account (for each party)" is one
-      column per party; the end client's category and residence are those of the third-party side,
-      both sides joined by " / " when both are.
+      states are Open, Settled amicably, Referred to the regulator; either party closes it (refined
+      in step 93: a party's Trader, Manager or Back Office raises and closes it, its CEO and Middle
+      Office, the SVTs and the Admin read every one). It neither cancels nor stops the agreement's
+      settlement. The notices are in the app: the counterparty and both SVTs.
+111.  **The BEAC report's account columns**: "own or third-party account (for each party)", the end
+      client's category and its residence are one column each, writing both parties, "buyer /
+      seller" ("Own / Third party"), which keeps the spec's count of 22 (revised in step 93: the
+      plan had one account column per party, 23). "4. By holder category" counts each side of each
+      agreement once, bought and sold.
 112.  **Payment incidents**: a new `PAYMENT_INCIDENTS` file of the Data admin and the same entry by
       hand, like the calendar's events; `AUCTION_NONCOMP` and `SVT_TRADES`, whose columns section 11
       does not give, take the columns the screens show, with a template each.
