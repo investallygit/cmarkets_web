@@ -19,6 +19,8 @@ export function useRfqTradingSync() {
   const refresh = (...keys: (readonly unknown[])[]) => {
     for (const queryKey of keys) void queryClient.invalidateQueries({ queryKey })
   }
+  // A deal on an SVT's firm quote (screen 45) has no request to read again.
+  const requestOf = (rfqId: string | null) => (rfqId ? rfqKeys.request(rfqId) : rfqKeys.mines())
 
   useRfqEvent('RfqPublished', () => refresh(rfqKeys.boards(), rfqKeys.mines(), rfqOrgKeys.all))
   useRfqEvent('RfqClosed', ({ rfqId }) =>
@@ -47,7 +49,7 @@ export function useRfqTradingSync() {
     ),
   )
   useRfqEvent('AgreementCreated', ({ rfqId }) =>
-    refresh(rfqKeys.request(rfqId), rfqKeys.blotters(), rfqOrgKeys.all),
+    refresh(requestOf(rfqId), rfqKeys.blotters(), rfqOrgKeys.all),
   )
   // A link confirmed or removed changes the SVTs a trader may choose, and whether it answers.
   useRfqEvent('SvtLinkChanged', () => refresh(rfqKeys.setup(), rfqKeys.boards()))
@@ -68,7 +70,7 @@ export function useRfqTradingSync() {
   )
   useRfqEvent('AgreementConcluded', ({ agreementId, rfqId }) =>
     refresh(
-      rfqKeys.request(rfqId),
+      requestOf(rfqId),
       rfqKeys.mines(),
       rfqKeys.blotters(),
       svtApprovalKeys.detail(agreementId),
@@ -77,7 +79,7 @@ export function useRfqTradingSync() {
   )
   useRfqEvent('AgreementRejected', ({ agreementId, rfqId }) =>
     refresh(
-      rfqKeys.request(rfqId),
+      requestOf(rfqId),
       rfqKeys.mines(),
       rfqKeys.blotters(),
       svtApprovalKeys.summary(),

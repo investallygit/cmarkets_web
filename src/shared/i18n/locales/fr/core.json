@@ -93,6 +93,7 @@
     "TRD": { "title": "Liens des traders", "menu": "Traders" },
     "RFQAGR": { "title": "Accords RFQ", "menu": "Accords" },
     "RFQORG": { "title": "RFQ — demandes de l'entreprise", "menu": "Entreprise" },
+    "RFQQTE": { "title": "RFQ — cotations des SVT", "menu": "Cotations" },
     "RFQLIM": { "title": "RFQ — limites du Middle Office", "menu": "Limites" },
     "AGR": { "title": "Accords nommant l'établissement", "menu": "Accords" },
     "ETFS": { "title": "Filtre de fonds", "menu": "Fonds" },
@@ -429,6 +430,10 @@
     "rfqOrgRequests": "Demandes de l'entreprise",
     "rfqOrgDetail": "Détail",
     "rfqOrgByTrader": "Par trader",
+    "rfqQuoteCounters": "Cotations du jour",
+    "rfqQuotes": "Cotations publiées par les SVT",
+    "rfqQuoteDeal": "Traiter sur une cotation ferme",
+    "rfqQuoteDepth": "Profondeur",
     "rfqLimits": "Limites",
     "rfqLimitBreaches": "Dépassements"
   },

@@ -82,6 +82,8 @@
       "title": "Agreement {{number}}",
       "empty": "Pick an agreement in the list.",
       "request": "Request",
+      "firmQuote": "Firm quote",
+      "firmQuoteOf": "{{number}} of {{svt}}, dealt at the posted price",
       "rank": "agreement {{rank}} / {{count}}",
       "anonymous": "anonymous",
       "buyer": "Buyer",

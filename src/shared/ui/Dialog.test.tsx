@@ -22,6 +22,24 @@ function Rename({ panel = true }: { panel?: boolean }) {
   )
 }
 
+/** A dialog opened from another one, as RFQ QTE's form from "My quotes". */
+function MyQuotes() {
+  const [open, setOpen] = useState(true)
+  const [posting, setPosting] = useState(false)
+  return (
+    <Dialog open={open} onClose={() => setOpen(false)} title="My quotes">
+      <button type="button" onClick={() => setPosting(true)}>
+        Post a quote
+      </button>
+      <Dialog open={posting} onClose={() => setPosting(false)} title="Post a quote">
+        <button type="button" onClick={() => setPosting(false)}>
+          Cancel
+        </button>
+      </Dialog>
+    </Dialog>
+  )
+}
+
 /** A dialog shown while some state holds, as "Leave the group" in MSG. */
 function LeaveGroup({ onLeave = () => {} }: { onLeave?: () => void }) {
   const [leaving, setLeaving] = useState(false)
@@ -82,5 +100,16 @@ describe('Dialog', () => {
     expect(document.body).toHaveFocus()
     rerender(<Rename panel={false} />)
     expect(document.body).toHaveFocus()
+  })
+
+  it('stays open when a dialog opened from it closes', async () => {
+    const user = userEvent.setup()
+    render(<MyQuotes />)
+    await user.click(screen.getByRole('button', { name: 'Post a quote' }))
+    const form = screen.getByRole('dialog', { name: 'Post a quote' })
+    // The browser closes the form itself (a second Escape): its close event passes up React's tree.
+    fireEvent(form, new Event('close'))
+    expect(screen.queryByRole('dialog', { name: 'Post a quote' })).not.toBeInTheDocument()
+    expect(screen.getByRole('dialog', { name: 'My quotes' })).toBeInTheDocument()
   })
 })

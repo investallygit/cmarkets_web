@@ -1,0 +1,158 @@
+{
+  "rfqQuotes": {
+    "counters": {
+      "lines": "Lines quoted",
+      "ofLive": "of {{count}} live",
+      "firm": "Firm quotes",
+      "indicative": "Indicative",
+      "svts": "Contributing SVTs",
+      "brokers_one": "incl. {{count}} broker",
+      "brokers_other": "incl. {{count}} brokers",
+      "spread": "Avg spread (firm)",
+      "reference": "ref. {{bp}} bp · {{cents}} c",
+      "dealt": "Dealt on quotes today"
+    },
+    "filters": {
+      "type": "Type",
+      "both": "BTA + OTA",
+      "country": "Country",
+      "all": "All",
+      "svt": "SVT",
+      "kind": "Quote",
+      "firmAndIndicative": "Firm + indic.",
+      "firmOnly": "Firm only"
+    },
+    "columns": {
+      "security": "Security",
+      "maturity": "Maturity",
+      "ciu": "CIU",
+      "svt": "SVT",
+      "type": "Type",
+      "bid": "SVT bid",
+      "size": "Size",
+      "ask": "SVT offer",
+      "spread": "Spread",
+      "updated": "Upd.",
+      "action": "Action"
+    },
+    "type": {
+      "firm": "Firm",
+      "indicative": "Indicative",
+      "firmShort": "FIRM",
+      "indicativeShort": "INDIC."
+    },
+    "status": {
+      "live": "Live",
+      "withdrawn": "Withdrawn",
+      "expired": "Expired",
+      "filled": "Filled"
+    },
+    "empty": "No quote is live for these filters.",
+    "note": "Firm: the SVT deals at the posted price up to the posted size (SVT specifications, II-2-b). Indicative: information only; its RFQ button opens a prefilled request. Lots: BTA by XAF 1,000,000, OTA by XAF 10,000 (Reg. 03/19, art. 4). A BTA is quoted in rate, an OTA in clean price.",
+    "rfq": "RFQ",
+    "deal": {
+      "button": "Deal",
+      "pick": "Pick a firm quote in the list, by a click or the arrow keys, to deal on it at its posted price.",
+      "indicative": "An indicative quote is not dealt: request quotes on its line instead.",
+      "requestQuotes": "Request quotes on {{security}}",
+      "mine": "Your organisation posted this quote: its own traders do not deal on it.",
+      "readOnly": "Only a Trader or a Manager with a confirmed SVT deals on a firm quote.",
+      "headline": {
+        "buy": "{{security}} · {{svt}} offers at {{value}}",
+        "sell": "{{security}} · {{svt}} bids at {{value}}"
+      },
+      "side": "Side",
+      "buy": "Buy",
+      "sell": "Sell",
+      "face": "Face amount (XAF)",
+      "faceHint": "Lots of XAF {{lot}} · {{size}} left on this side · {{securities}} securities",
+      "faceRequired": "Enter the face amount.",
+      "beyondSize": "At most {{size}} is left on this side of the quote.",
+      "valueDate": "Value date",
+      "defaultDate": "{{date}} · T+2 (default)",
+      "svt": "My settlement SVT",
+      "cleanPrice": "Clean price",
+      "accrued": "Accrued interest",
+      "dirtyPrice": "Dirty price",
+      "rate": "Rate",
+      "yield": "Yield",
+      "settlementAmount": "Settlement amount",
+      "submit": "Deal at posted price",
+      "done": "Agreement {{number}} made at the posted price: it awaits your SVT, then the back offices.",
+      "window": {
+        "title": "Deal on a firm quote",
+        "intro": "Check the deal before it binds you at the posted price.",
+        "security": "Security",
+        "side": "Side",
+        "sides": {
+          "buy": "Buy from {{svt}}, at its offer",
+          "sell": "Sell to {{svt}}, at its bid"
+        },
+        "price": "Posted price",
+        "notice": "The agreement is made at once at the posted price, the SVT that quoted bound by its quote; it then awaits your settlement SVT's approval.",
+        "back": "Edit the deal",
+        "confirm": "Deal"
+      }
+    },
+    "depth": {
+      "pick": "Pick a quote to see every quote on its line.",
+      "title": "Depth · {{security}}",
+      "fairValue": "CMarket fair value {{value}}",
+      "quotes": "The quotes on the line",
+      "yield": "Yld",
+      "last": "Last agreements on this line",
+      "none": "No agreement on this line yet.",
+      "origin": {
+        "rfq": "RFQ",
+        "firmQuote": "firm quote"
+      }
+    },
+    "mine": {
+      "button": "My quotes",
+      "title": "My quotes · {{svt}}",
+      "states": "Your SVT quotes the lines of the States that licensed it: {{states}}.",
+      "empty": "Your SVT has no quote today.",
+      "validUntil": "Valid until",
+      "status": "Status",
+      "actions": "Actions",
+      "amend": "Amend",
+      "withdraw": "Withdraw",
+      "post": "Post a quote",
+      "posted": "Quote posted.",
+      "amended": "Quote amended.",
+      "withdrawn": "Quote withdrawn.",
+      "withdrawTitle": "Withdraw the quote",
+      "withdrawMessage": "Withdraw your quote on {{security}}? The agreements already made on it stand.",
+      "form": {
+        "postTitle": "Post a quote",
+        "amendTitle": "Amend the quote",
+        "security": "Security",
+        "btaNote": "A BTA is quoted in rate: the bid rate at or above the offer rate.",
+        "otaNote": "An OTA is quoted in clean price: the bid price at or below the offer price.",
+        "kind": "Quote",
+        "bid": "Bid",
+        "ask": "Offer",
+        "bidSize": "Bid size (XAF)",
+        "askSize": "Offer size (XAF)",
+        "sizeOptional": "Optional on an indicative quote",
+        "required": "Required.",
+        "spread": "Spread {{spread}} {{unit}}",
+        "validUntil": "Valid until",
+        "sessionEnd": "End of the session · {{time}}",
+        "cancel": "Cancel",
+        "post": "Post",
+        "amend": "Amend"
+      },
+      "import": {
+        "button": "Bulk update by file",
+        "title": "Bulk update by file",
+        "intro": "A row a line: its ISIN, CIU or code, the bid and the offer, the sizes, firm or indicative, the validity (empty for the session's end). Each row posts your quote on the line or amends the live one; all rows or none.",
+        "templateCsv": "CSV template",
+        "templateXlsx": "Excel template",
+        "submit": "Send the file",
+        "rowError": "Row {{row}}: {{message}}",
+        "done": "{{posted}} quotes posted, {{amended}} amended."
+      }
+    }
+  }
+}

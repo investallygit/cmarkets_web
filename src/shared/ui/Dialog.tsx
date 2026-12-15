@@ -72,12 +72,16 @@ export function Dialog({
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
+      // A dialog opened from this one (RFQ QTE's "My quotes" and its form) passes its cancel and
+      // close up the React tree, portal or not: only this dialog's own close this one.
       onCancel={(event) => {
+        if (event.target !== event.currentTarget) return
         event.preventDefault()
         onClose()
       }}
       // The browser may close the dialog itself, e.g. on a second Escape.
-      onClose={() => {
+      onClose={(event) => {
+        if (event.target !== event.currentTarget) return
         openerRef.current = null
         if (open) onClose()
       }}

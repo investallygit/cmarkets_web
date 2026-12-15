@@ -79,8 +79,9 @@ export function formatQuote(value: number, locale: Locale): string {
 /** The decimals a quote is shown with: two at least, as many as it has up to four. */
 export function quoteDecimals(value: number | null): number {
   if (value === null) return 2
-  const rounded = Math.round(value * 10_000) / 10_000
-  return Number.isInteger(rounded * 100) ? 2 : Number.isInteger(rounded * 1_000) ? 3 : 4
+  // From the text to the ten-thousandth: 4.69 × 100 is 468.99999… in floating point (B of step 94).
+  const decimals = (value.toFixed(4).split('.')[1] ?? '').replace(/0+$/, '').length
+  return Math.max(2, decimals)
 }
 
 /** A face amount as screen 22 writes it: "500 M", "1 Bn", "1.5 Bn"; a decimal only when needed. */

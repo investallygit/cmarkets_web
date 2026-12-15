@@ -9,6 +9,7 @@ import type {
   RfqAgreementStatus,
   RfqRequestStatus,
   RfqResponseStatus,
+  SvtQuoteStatus,
   SvtApprovalStatus,
   SvtLinkStatus,
 } from '@/shared/api/contracts'
@@ -113,7 +114,8 @@ export interface RfqEventMap {
   /** The requester confirmed the selection: the responders read their outcome. */
   RfqConfirmed: { rfqId: string; status: RfqRequestStatus; agreements: number }
   /** An agreement made at a confirmation, awaiting its SVTs. */
-  AgreementCreated: { agreementId: string; rfqId: string; status: RfqAgreementStatus }
+  /** `rfqId` is null on a deal on an SVT's firm quote (screen 45), which no request made. */
+  AgreementCreated: { agreementId: string; rfqId: string | null; status: RfqAgreementStatus }
   /**
    * An agreement waits for the user's bank (screen 27, ROADMAP step 45), or its deadline is 15
    * minutes away (`reminder`).
@@ -127,11 +129,16 @@ export interface RfqEventMap {
   /** An SVT decided on an agreement of the user's organisation or bank, or its approval expired. */
   ApprovalDecided: { agreementId: string; svtId: string; status: SvtApprovalStatus }
   /** Both SVTs approved: the agreement is concluded, its ticket e-mailed. */
-  AgreementConcluded: { agreementId: string; rfqId: string }
+  AgreementConcluded: { agreementId: string; rfqId: string | null }
   /** An SVT rejected the agreement, or no decision came in time (expired). */
-  AgreementRejected: { agreementId: string; rfqId: string; status: RfqAgreementStatus }
+  AgreementRejected: { agreementId: string; rfqId: string | null; status: RfqAgreementStatus }
   /** A completion case of these organisations was written or neutralised (ROADMAP step 62). */
   RfqCompletionChanged: { organizationIds: string[] }
+  /** RFQ QTE (screen 45, ROADMAP step 94): a quote posted, amended or expired, withdrawn, dealt on. */
+  QuotePosted: { quoteId: string; securityId: string }
+  QuoteUpdated: { quoteId: string; securityId: string; status: SvtQuoteStatus }
+  QuoteWithdrawn: { quoteId: string; securityId: string }
+  QuoteHit: { quoteId: string; securityId: string; status: SvtQuoteStatus }
 }
 
 export type RfqEventName = keyof RfqEventMap

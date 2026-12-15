@@ -53,6 +53,8 @@ export const routes = {
   svtTraders: '/svt/traders',
   /** RFQ ORG (screen 22c): the organisation's requests, under RFQ's tabs (ROADMAP step 72). */
   rfqOrg: '/rfq/org',
+  /** RFQ QTE (screen 45): the SVTs' quotes, under RFQ's tabs (ROADMAP step 94). */
+  rfqQuotes: '/rfq/quotes',
   /** RFQ AGR (screen 23): the organisation's agreements, under RFQ's tabs (ROADMAP step 46). */
   rfqAgreements: '/rfq/agreements',
   /** RFQ LIM: the Middle Office's limits and their breaches, under RFQ's tabs (ROADMAP step 92). */

@@ -750,10 +750,19 @@ what is still to do. The Data admin's and the Admin's screens are in
   firm quote, in steps
   [94](steps/step-94-svt-quotes.md) and [95](steps/step-95-post-trade-confirmations.md).
 
-## RFQ QTE · SVT quotes (screen 45): to do
+## RFQ QTE · SVT quotes (screen 45): done
 
-- **Eighth version**: the SVTs' firm and indicative quotes, dealing on a firm quote, the depth,
-  "My quotes" (decisions 104 to 106), in [step 94](steps/step-94-svt-quotes.md).
+- **Built in step 94** ([step 94](steps/step-94-svt-quotes.md), decisions 104 to 106): a tab of
+  the RFQ between RFQ ORG and Agreements, for every reader of the RFQ. The counters, the quotes
+  with their filters (type, country, SVT, quote type, "Firm only"), the deal on the firm quote
+  picked (side, face amount checked against the lot and the size left, value date T+2, end
+  client, settlement SVT; the prices and the settlement amount; window ② deals, the agreement
+  awaiting the dealer's SVT alone; 409 when the size is gone), an indicative quote's request on
+  its line, the depth (each quote's yields, CMarket's fair value, the last three agreements).
+  "My quotes" for the traders of an SVT: post, amend, withdraw, bulk update by file. Live on
+  `/hubs/rfq`. A row, 22 px high, is the target rather than a button in it (WCAG 2.5.8).
+- **Still to do**: each SVT's weighted spread against the reference and the Admin's reference
+  spreads (screen 47, step 97).
 
 ## RFQ PTM · Post-trade (screen 46): to do
 

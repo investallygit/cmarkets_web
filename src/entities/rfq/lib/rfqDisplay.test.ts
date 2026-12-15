@@ -21,6 +21,11 @@ describe('formatQuote', () => {
     expect(formatQuote(6.05, 'fr')).toBe('6,05')
     expect(formatQuote(97.07971, 'en')).toBe('97.0797')
   })
+
+  it('keeps two decimals of a value that floating point stretches (4.69 × 100 is 468.99…)', () => {
+    expect(formatQuote(4.69, 'en')).toBe('4.69')
+    expect(formatQuote(5.91, 'en')).toBe('5.91')
+  })
 })
 
 describe('formatFace', () => {

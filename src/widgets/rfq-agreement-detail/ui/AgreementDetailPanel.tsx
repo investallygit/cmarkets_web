@@ -90,15 +90,25 @@ function AgreementDetail({ details }: { details: RfqAgreementDetailsDto }) {
         </div>
 
         <dl className="grid grid-cols-[minmax(7rem,auto)_1fr] gap-x-3 gap-y-1.5">
-          <Row label={t('rfqAgreements.detail.request')}>
-            {`${request.number} · `}
-            <span className="whitespace-nowrap">
-              {t('rfqAgreements.detail.rank', { rank: details.rank, count: request.agreements })}
-            </span>
-            {request.anonymous && (
-              <span className="text-secondary">{` · ${t('rfqAgreements.detail.anonymous')}`}</span>
-            )}
-          </Row>
+          {request && (
+            <Row label={t('rfqAgreements.detail.request')}>
+              {`${request.number} · `}
+              <span className="whitespace-nowrap">
+                {t('rfqAgreements.detail.rank', { rank: details.rank, count: request.agreements })}
+              </span>
+              {request.anonymous && (
+                <span className="text-secondary">{` · ${t('rfqAgreements.detail.anonymous')}`}</span>
+              )}
+            </Row>
+          )}
+          {details.quote && (
+            <Row label={t('rfqAgreements.detail.firmQuote')}>
+              {t('rfqAgreements.detail.firmQuoteOf', {
+                number: details.quote.number,
+                svt: details.quote.svt.name,
+              })}
+            </Row>
+          )}
           <Row label={t('rfqAgreements.detail.buyer')}>{party(agreement.buyer)}</Row>
           <Row label={t('rfqAgreements.detail.buyerSvt')}>{agreement.buyerSvt.name}</Row>
           <Row label={t('rfqAgreements.detail.seller')}>{party(agreement.seller)}</Row>

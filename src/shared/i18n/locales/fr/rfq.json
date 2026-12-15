@@ -137,6 +137,7 @@
       "label": "Écrans du RFQ",
       "trading": "Négociation",
       "organization": "Demandes de l'entreprise",
+      "quotes": "Cotations SVT",
       "agreements": "Accords",
       "reporting": "Reporting BEAC",
       "completion": "Complétion",
