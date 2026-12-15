@@ -29,6 +29,7 @@ const ECMR: BondDto = {
   nominal: 10_000,
   amountOutstanding: 160_000_000_000,
   isin: 'CM0000020010',
+  ciu: null,
   issuerCategory: 'sovereign',
   sector: null,
   market: 'bvmac',

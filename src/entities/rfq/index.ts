@@ -56,6 +56,19 @@ export {
 } from './api/org'
 export { useRfqTradingSync } from './api/useRfqTradingSync'
 export {
+  ACCOUNTS,
+  CLIENT_CATEGORIES,
+  criteriaLot,
+  endClientOf,
+  fitsLot,
+  LOTS,
+  lotOf,
+  NO_END_CLIENT,
+  NON_RESIDENT,
+  RESIDENCES,
+  type EndClientEntry,
+} from './lib/endClient'
+export {
   APPROVAL_TONES,
   checkResult,
   COMMENT_MAX_LENGTH,
@@ -109,3 +122,5 @@ export {
   shortNumber,
 } from './lib/rfqDisplay'
 export { CompletionRatio } from './ui/CompletionRatio'
+export { EndClientFields } from './ui/EndClientFields'
+export { useDescribeEndClient } from './lib/describeEndClient'

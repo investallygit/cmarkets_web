@@ -448,7 +448,7 @@
       "sellerClient": "Seller (your client)",
       "sellerSvt": "Seller's SVT",
       "you": "{{name}} (you)",
-      "security": "Security · CRCT code",
+      "security": "Security · CIU · ISIN",
       "facePrice": "Face · price",
       "rate": "rate {{rate}}%",
       "yield": "yield {{rate}}%",

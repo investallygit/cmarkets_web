@@ -92,7 +92,8 @@ function AgreementDetail({ detail }: { detail: SvtApprovalDetailDto }) {
           {svtName(agreement.sellerSvt.name, mine.side !== 'buyer')}
         </Row>
         <Row label={t('svt.detail.security')}>
-          <span className="text-accent-amber">{security.code}</span> · {security.isin ?? '—'}
+          <span className="text-accent-amber">{security.code}</span> ·{' '}
+          {t('rfqRules.ciuIsin', { ciu: security.ciu ?? '—', isin: security.isin ?? '—' })}
         </Row>
         <Row label={t('svt.detail.facePrice')}>
           {format.number(agreement.faceAmount, 0)} · {formatQuote(agreement.price, format.locale)} ·{' '}

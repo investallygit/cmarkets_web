@@ -1,0 +1,41 @@
+{
+  "rfqRules": {
+    "endClient": {
+      "title": "Client final",
+      "account": "Compte",
+      "accounts": {
+        "own": "Compte propre",
+        "thirdParty": "Compte de tiers (client)"
+      },
+      "category": "Catégorie du client",
+      "categories": {
+        "bank": "Banque",
+        "insurer": "Assureur",
+        "fund": "Fonds d'investissement",
+        "pensionFund": "Fonds de pension",
+        "company": "Entreprise",
+        "individual": "Particulier"
+      },
+      "residence": "Résidence du client",
+      "residences": {
+        "CM": "Résident CEMAC · Cameroun",
+        "GA": "Résident CEMAC · Gabon",
+        "CG": "Résident CEMAC · Congo",
+        "TD": "Résident CEMAC · Tchad",
+        "CF": "Résident CEMAC · République centrafricaine",
+        "GQ": "Résident CEMAC · Guinée équatoriale",
+        "NR": "Non-résident"
+      },
+      "choose": "Choisir…",
+      "required": "Obligatoire : le reporting BEAC et les rapports SVT l'indiquent.",
+      "summary": "{{account}} · {{category}} · {{residence}}",
+      "note": "Visible seulement par votre back-office et votre SVT, jamais par la contrepartie."
+    },
+    "lot": {
+      "hint": "Par lots de {{lot}} XAF",
+      "error": "Le titre {{instrument}} se négocie par lots de {{lot}} XAF : saisissez un multiple de ce montant."
+    },
+    "ciu": "CIU",
+    "ciuIsin": "CIU {{ciu}} · ISIN {{isin}}"
+  }
+}

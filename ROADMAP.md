@@ -169,7 +169,7 @@ in the order below, the screens it touched and the README's status are brought u
 | 88   | [Plans and notes paid by card, through the balance](roadmap/steps/step-88-card-payments.md)                          | Done   |
 | 89   | [The Admin and the Data admin view CMarkets as another type](roadmap/steps/step-89-view-as-account-type.md)          | Done   |
 | 90   | [Eighth version of the spec: the plan, its decisions, questions](roadmap/steps/step-90-eighth-version-plan.md)       | Done   |
-| 91   | [Government securities: CIU, BTA, T+2, lots, end client](roadmap/steps/step-91-government-securities-rules.md)       | To do  |
+| 91   | [Government securities: CIU, BTA, T+2, lots, end client](roadmap/steps/step-91-government-securities-rules.md)       | Done   |
 | 92   | [Back Office, Middle Office, SVT firms, AML check](roadmap/steps/step-92-back-office-and-middle-office.md)           | To do  |
 | 93   | [Screen 23's dispute, screen 24's 22 columns](roadmap/steps/step-93-agreement-disputes-and-beac-report.md)           | To do  |
 | 94   | [RFQ QTE: the SVTs' quotes (screen 45)](roadmap/steps/step-94-svt-quotes.md)                                         | To do  |

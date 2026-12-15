@@ -2,9 +2,12 @@ import { clsx } from 'clsx'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
+  criteriaLot,
   criteriaQuery,
   draftInputOf,
   DURATIONS,
+  EndClientFields,
+  fitsLot,
   entryOfDraft,
   formatQuote,
   newEntry,
@@ -118,13 +121,28 @@ export function NewRfqForm({
 
   const minimum = setup.minimumTradingAmount
   const face = entry.faceAmount
+  // The lots (eighth version, ROADMAP decision 98): a BTA by the million, an OTA by ten thousand.
+  const lot = byCriteria ? criteriaLot(entry.criteria.securityTypes) : (security?.lot ?? 1)
   const faceInvalid = face === null || face < minimum || !Number.isInteger(face)
+  const offLot = !faceInvalid && face !== null && !fitsLot(face, lot)
   const refused = confirmation.error ?? save.error
   const serverErrors = isApiError(refused, 400) ? refused.problem.errors : undefined
   const faceError =
     (submitted && faceInvalid
       ? t('rfqTrading.newRequest.errors.faceAmount', { minimum: format.number(minimum, 0) })
-      : undefined) ?? serverErrors?.faceAmount?.[0]
+      : undefined) ??
+    (submitted && offLot
+      ? t('rfqRules.lot.error', {
+          instrument: lot === 10_000 ? 'OTA' : 'BTA',
+          lot: format.number(lot, 0),
+        })
+      : undefined) ??
+    serverErrors?.faceAmount?.[0]
+  // The end client (eighth version, ROADMAP decision 100): each field to choose.
+  const needed = (chosen: string, field: string) =>
+    (submitted && !chosen ? t('rfqRules.endClient.required') : undefined) ??
+    serverErrors?.[field]?.[0]
+  const endClientMissing = !entry.account || !entry.clientCategory || !entry.clientResidence
   const otherError = refused && !isApiError(refused, 400) ? refused.message : undefined
   const completion = entry.minCompletion
   const completionInvalid =
@@ -146,7 +164,8 @@ export function NewRfqForm({
   // "Publish request" sends nothing: the entry saved as a draft, window ② opens on its summary.
   const openWindow = async () => {
     setSubmitted(true)
-    if (faceInvalid || (!byCriteria && !security) || !entry.svtId || !entry.settlementDate) return
+    if (faceInvalid || offLot || (!byCriteria && !security) || !entry.svtId) return
+    if (!entry.settlementDate || endClientMissing) return
     if ((byCriteria && eligibleCount === 0) || completionInvalid) return
     confirmation.reset()
     try {
@@ -233,6 +252,7 @@ export function NewRfqForm({
       </Field>
       <Field
         label={byCriteria ? t('rfqCriteria.amount') : t('rfqTrading.newRequest.faceAmount')}
+        hint={t('rfqRules.lot.hint', { lot: format.number(lot, 0) })}
         error={faceError}
       >
         <NumberInput
@@ -302,6 +322,16 @@ export function NewRfqForm({
           }
         />
       </Field>
+      <EndClientFields
+        value={entry}
+        onChange={update}
+        disabled={!setup.canTrade}
+        errors={{
+          account: needed(entry.account, 'account'),
+          clientCategory: needed(entry.clientCategory, 'clientCategory'),
+          clientResidence: needed(entry.clientResidence, 'clientResidence'),
+        }}
+      />
       <Field label={t('rfqTrading.newRequest.anonymous')} group>
         <SegmentedControl
           value={entry.anonymous ? 'yes' : 'no'}

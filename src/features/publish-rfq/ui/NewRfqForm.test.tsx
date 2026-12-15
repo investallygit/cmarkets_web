@@ -24,6 +24,8 @@ const setup: RfqSetupDto = {
       couponPct: 6,
       isin: null,
       quoteTypes: ['price', 'yield'],
+      ciu: 'CM-O-291028',
+      lot: 10_000,
     },
   ],
   settlementDates: ['2026-12-08'],
@@ -49,6 +51,7 @@ const summary: RfqPublicationDto = {
     country: 'CM',
     maturityDate: '2029-10-28',
     isin: null,
+    ciu: 'CM-O-291028',
   },
   criteria: null,
   faceAmount: 500_000_000,
@@ -60,6 +63,7 @@ const summary: RfqPublicationDto = {
   minResponderCompletion: null,
   excludeNewcomers: false,
   reference: { price: 100.05, ratePct: 6.08 },
+  endClient: { account: 'own', category: 'bank', residence: 'CM' },
   audience: { traders: 46, organizations: 18 },
 }
 
@@ -117,6 +121,19 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks())
 
 describe('New request (RFQ, screen 22c)', () => {
+  it('asks for the face amount in whole lots of the security', async () => {
+    const { user } = openRfq()
+    expect(screen.getByText('In lots of XAF 10,000')).toBeVisible()
+
+    await user.type(face(), '500005000')
+    await user.click(screen.getByRole('button', { name: 'Publish request' }))
+
+    expect(
+      screen.getByText('OTA trades in lots of XAF 10,000: enter a multiple of it.'),
+    ).toBeVisible()
+    expect(rfqApi.saveDraft).not.toHaveBeenCalled()
+  })
+
   it('sends nothing on Enter in a field', async () => {
     const { user } = openRfq()
 
@@ -131,13 +148,30 @@ describe('New request (RFQ, screen 22c)', () => {
     const { user, onPublished } = openRfq()
     await user.type(face(), '500000000')
 
+    // The end client is required (eighth version, ROADMAP decision 100): nothing is saved without.
+    await user.click(screen.getByRole('button', { name: 'Publish request' }))
+    expect(
+      screen.getAllByText('Required: the BEAC reporting and the SVT reports state it.'),
+    ).toHaveLength(3)
+    expect(rfqApi.saveDraft).not.toHaveBeenCalled()
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Account' }), 'own')
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Client category' }), 'bank')
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Client residence' }), 'CM')
+
     await user.click(screen.getByRole('button', { name: 'Publish request' }))
 
     const window2 = within(await screen.findByRole('dialog'))
     expect(window2.getByText('Confirm publication of the request')).toBeVisible()
     expect(window2.getByText('46 traders from 18 organisations')).toBeVisible()
+    expect(window2.getByText('Own account · Bank · CEMAC resident · Cameroon')).toBeVisible()
     expect(rfqApi.saveDraft).toHaveBeenCalledWith(
-      expect.objectContaining({ securityId: 'OTA-CM-3Y', faceAmount: 500_000_000 }),
+      expect.objectContaining({
+        securityId: 'OTA-CM-3Y',
+        faceAmount: 500_000_000,
+        account: 'own',
+        clientCategory: 'bank',
+        clientResidence: 'CM',
+      }),
     )
     expect(rfqApi.publish).not.toHaveBeenCalled()
 
@@ -159,7 +193,7 @@ describe('New request (RFQ, screen 22c)', () => {
 
     const window1 = within(await screen.findByRole('dialog'))
     expect(window1.getByText('You are about to leave RFQ Trading for EQS Analysis.')).toBeVisible()
-    expect(window1.getByText(/of 9 fields filled/)).toBeVisible()
+    expect(window1.getByText(/of 12 fields filled/)).toBeVisible()
     // "Stay on the request" has the focus: Enter stays.
     expect(window1.getByRole('button', { name: 'Stay on the request' })).toHaveFocus()
     await user.keyboard('{Enter}')

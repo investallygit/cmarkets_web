@@ -1,5 +1,10 @@
 import { useTranslation } from 'react-i18next'
-import { formatQuote, useDescribeCriteria, usePublishRfq } from '@/entities/rfq'
+import {
+  formatQuote,
+  useDescribeCriteria,
+  useDescribeEndClient,
+  usePublishRfq,
+} from '@/entities/rfq'
 import { isApiError } from '@/shared/api'
 import type { RfqPublicationDto, RfqRequestDto } from '@/shared/api/contracts'
 import { useFormat, useLocale } from '@/shared/i18n'
@@ -30,6 +35,7 @@ export function PublishWindow({ state, onBack, onPublished }: PublishWindowProps
   const format = useFormat()
   const locale = useLocale()
   const describe = useDescribeCriteria()
+  const describeClient = useDescribeEndClient()
   const publish = usePublishRfq()
   const summary = state?.summary
   const refused = publish.error
@@ -56,6 +62,9 @@ export function PublishWindow({ state, onBack, onPublished }: PublishWindowProps
         ...(summary.criteria
           ? [{ label: t('rfqEntry.publish.eligible'), value: summary.criteria.eligible }]
           : []),
+        ...(summary.security?.ciu
+          ? [{ label: t('rfqRules.ciu'), value: summary.security.ciu }]
+          : []),
         {
           label: t('rfqEntry.publish.nominal'),
           value: `${format.number(summary.faceAmount, 0)} XAF`,
@@ -73,6 +82,9 @@ export function PublishWindow({ state, onBack, onPublished }: PublishWindowProps
           label: t('rfqEntry.publish.svt'),
           value: `${t('rfqEntry.summary.svtNamed', { name: summary.svt.name })} ✓`,
         },
+        ...(summary.endClient
+          ? [{ label: t('rfqRules.endClient.title'), value: describeClient(summary.endClient) }]
+          : []),
         {
           label: t('rfqEntry.publish.anonymous'),
           value: t(summary.anonymous ? 'rfqTrading.newRequest.yes' : 'rfqTrading.newRequest.no'),

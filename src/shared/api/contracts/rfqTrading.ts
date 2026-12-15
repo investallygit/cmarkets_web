@@ -29,6 +29,27 @@ export type RfqResponseStatus =
 /** "Awaiting SVT, Concluded, Rejected by an SVT, Expired, Cancelled" (ROADMAP steps 44 to 47). */
 export type RfqAgreementStatus = 'awaitingSvt' | 'concluded' | 'rejected' | 'expired' | 'cancelled'
 
+/**
+ * Whose account a request, an answer or a deal trades for (screen 22, eighth version; ROADMAP
+ * decision 100): the organisation's own, or a client's.
+ */
+export type RfqAccount = 'own' | 'thirdParty'
+
+/** The end client's category: "bank, insurer, fund, pension fund, company, individual". */
+export type RfqClientCategory =
+  'bank' | 'insurer' | 'fund' | 'pensionFund' | 'company' | 'individual'
+
+/**
+ * The end client of a request, an answer or a party of an agreement: its account, category and
+ * residence, a CEMAC state's two-letter code or 'NR' for a non-resident. Sent only to whom may
+ * read it: the author, the party's back office and middle office, its settlement SVT.
+ */
+export interface RfqEndClientDto {
+  account: RfqAccount
+  category: RfqClientCategory
+  residence: string
+}
+
 /** An outstanding BTA or OTA of the master list, with the quote types it takes. */
 export interface RfqSecurityDto {
   id: string
@@ -40,14 +61,22 @@ export interface RfqSecurityDto {
   country: string
   maturityDate: IsoDate
   couponPct: number
-  /** Its CRCT code. */
+  /** Its ISIN, where it has one. */
   isin: string | null
   quoteTypes: RfqQuoteType[]
+  /** Its CRCT code (CIU, eighth version; ROADMAP decision 101). */
+  ciu: string | null
+  /**
+   * The face amount trades in multiples of it (ROADMAP decision 98): XAF 1,000,000 for a BTA,
+   * XAF 10,000 for an OTA.
+   */
+  lot: number
 }
 
 /**
- * GET /rfq/setup: the securities, the settlement dates offered (T+1 on the BEAC's days first), the
- * minimum trading amount and the trader's confirmed SVTs; `canTrade` false without one.
+ * GET /rfq/setup: the securities, the settlement dates offered (T+1 on the BEAC's days first, the
+ * second, T+2, the value date by default since the eighth version), the minimum trading amount
+ * and the trader's confirmed SVTs; `canTrade` false without one.
  */
 /**
  * Why the user may not trade at the RFQ (ROADMAP decisions 64 and 65, seventh version): its switch
@@ -149,6 +178,8 @@ export interface RfqSecurityRefDto {
   country: string
   maturityDate: IsoDate
   isin: string | null
+  /** Its CRCT code (eighth version). */
+  ciu: string | null
 }
 
 /** The responder's own answer: all a responder reads of a request's answers. */
@@ -171,6 +202,8 @@ export interface RfqMyResponseDto {
   /** By criteria, the security offered and its yield; null on a request for a security. */
   security: RfqSecurityRefDto | null
   yieldPct: number | null
+  /** The end client it trades for (eighth version); null on an answer sent before it. */
+  endClient: RfqEndClientDto | null
 }
 
 /**
@@ -322,6 +355,8 @@ export interface RfqRequestDto {
   agreements: RfqAgreementDto[]
   minResponderCompletion: number | null
   excludeNewcomers: boolean
+  /** The end client, to the request's author alone (eighth version); null to any other reader. */
+  endClient: RfqEndClientDto | null
 }
 
 /** GET /rfq/mine: the trader's requests of the day and those open, or its organisation's. */
@@ -405,6 +440,10 @@ export interface RfqDraftInput {
   minResponderCompletion: number | null
   excludeNewcomers: boolean
   entryStartedAt?: IsoDateTime
+  /** The end client (eighth version), each required to publish. */
+  account: RfqAccount | null
+  clientCategory: RfqClientCategory | null
+  clientResidence: string | null
 }
 
 /** A draft as its author reads it: read by no one else, deleted 24 hours after its last change. */
@@ -447,6 +486,8 @@ export interface RfqPublicationDto {
   /** The CMarket curve's price and rate or yield at the settlement date; null by criteria. */
   reference: RfqQuoteDto | null
   audience: RfqAudienceDto
+  /** The end client the request will state (eighth version). */
+  endClient: RfqEndClientDto | null
 }
 
 /** POST /rfq/{id}/publish: the token of the confirmation window. */
@@ -463,6 +504,10 @@ export interface RfqAnswerInput {
   quantity: number
   svtId: string
   validitySeconds: number
+  /** The end client, required when sending (eighth version); an improvement keeps the answer's. */
+  account?: RfqAccount
+  clientCategory?: RfqClientCategory
+  clientResidence?: string
 }
 
 /** POST /rfq/{id}/confirm: the version of the selection shown. */

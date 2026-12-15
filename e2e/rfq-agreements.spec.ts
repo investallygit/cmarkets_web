@@ -48,7 +48,7 @@ test('the RFQ tabs open the agreements, a click shows one', async ({ page }) => 
   await expect(page).toHaveURL(/agreement=/)
   const detail = panel(page, /^Agreement ACC-/)
   await expect(detail).toContainText(/RFQ-\d{6}-\d{4} · agreement \d \/ \d/)
-  await expect(detail).toContainText('Security · CRCT code')
+  await expect(detail).toContainText('Security · CIU · ISIN')
 })
 
 // @fresh-db: the demo's agreements as seeded, which the last flow changes.

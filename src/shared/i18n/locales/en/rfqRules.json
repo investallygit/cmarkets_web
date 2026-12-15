@@ -1,0 +1,41 @@
+{
+  "rfqRules": {
+    "endClient": {
+      "title": "End client",
+      "account": "Account",
+      "accounts": {
+        "own": "Own account",
+        "thirdParty": "Third party (client)"
+      },
+      "category": "Client category",
+      "categories": {
+        "bank": "Bank",
+        "insurer": "Insurer",
+        "fund": "Investment fund",
+        "pensionFund": "Pension fund",
+        "company": "Company",
+        "individual": "Individual"
+      },
+      "residence": "Client residence",
+      "residences": {
+        "CM": "CEMAC resident · Cameroon",
+        "GA": "CEMAC resident · Gabon",
+        "CG": "CEMAC resident · Congo",
+        "TD": "CEMAC resident · Chad",
+        "CF": "CEMAC resident · Central African Republic",
+        "GQ": "CEMAC resident · Equatorial Guinea",
+        "NR": "Non-resident"
+      },
+      "choose": "Choose…",
+      "required": "Required: the BEAC reporting and the SVT reports state it.",
+      "summary": "{{account}} · {{category}} · {{residence}}",
+      "note": "Seen only by your back office and your SVT, never by the counterparty."
+    },
+    "lot": {
+      "hint": "In lots of XAF {{lot}}",
+      "error": "{{instrument}} trades in lots of XAF {{lot}}: enter a multiple of it."
+    },
+    "ciu": "CIU",
+    "ciuIsin": "CIU {{ciu}} · ISIN {{isin}}"
+  }
+}

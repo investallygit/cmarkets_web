@@ -18,6 +18,7 @@ const offered = (country: string, remainingYears: number) => ({
     country,
     maturityDate: '2029-11-02',
     isin: null,
+    ciu: null,
   },
   remainingYears,
 })

@@ -88,7 +88,7 @@
       "buyerSvt": "SVT de l'acheteur",
       "seller": "Vendeur",
       "sellerSvt": "SVT du vendeur",
-      "security": "Titre · code CRCT",
+      "security": "Titre · CIU · ISIN",
       "nominal": "Nominal",
       "priceRate": "Prix pied de coupon · taux",
       "priceYield": "Prix pied de coupon · rendement",

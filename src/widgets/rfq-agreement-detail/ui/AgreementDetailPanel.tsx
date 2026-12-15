@@ -96,8 +96,13 @@ function AgreementDetail({ details }: { details: RfqAgreementDetailsDto }) {
           <Row label={t('rfqAgreements.detail.sellerSvt')}>{agreement.sellerSvt.name}</Row>
           <Row label={t('rfqAgreements.detail.security')}>
             <span className="text-accent-amber">{agreement.security.code}</span>
-            {agreement.security.isin && (
-              <span className="font-mono">{` · ${agreement.security.isin}`}</span>
+            {(agreement.security.ciu || agreement.security.isin) && (
+              <span className="font-mono">
+                {` · ${t('rfqRules.ciuIsin', {
+                  ciu: agreement.security.ciu ?? '—',
+                  isin: agreement.security.isin ?? '—',
+                })}`}
+              </span>
             )}
           </Row>
           <Row label={t('rfqAgreements.detail.nominal')}>{xaf(agreement.faceAmount)}</Row>

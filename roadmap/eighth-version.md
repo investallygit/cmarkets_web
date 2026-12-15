@@ -129,10 +129,14 @@ The client's note gives no order of priority.
 Numbered after the seventh version's (62 to 96). Each is also an
 [open question](open-questions.md#eighth-version) until the client confirms it.
 
-97. **The BTA convention**: "interest paid in advance, 360-day basis" is a discount: price =
-    100 × (1 − r × d / 360), d the days from the value date to maturity, no accrued interest. It
-    replaces the simple interest of `RfqPricing` for the RFQ, the quotes, BP on a BTA and the
-    curve fed by agreements; agreements already concluded keep their stored price and amount.
+97. **The BTA convention**: "interest paid in advance, 360-day basis" names the convention
+    CMarket already applies, so nothing changes: the bill is bought at
+    100 / (1 + r × d / 360), its interest paid in advance in the discount, no accrued interest.
+    Section 14 of this version still converts an auction's BTA rate as simple interest on 360
+    days, y = (1 + r × d / 360)^(365 / d) − 1 with its example (4.95 %, 182 days, 5.0819 %),
+    and section 17's table points to section 14.1 for the convention; a true discount,
+    100 × (1 − r × d / 360), would break that example (5.2140 %). Revised in step 91, when the
+    plan of step 90 had chosen the discount; the client is asked to confirm.
 98. **Lots and existing requests**: the lot rule applies to new requests, answers, quotes and
     drafts being published; open requests and drafts that break it stay as they are, a draft
     asking for a valid amount before window ②.
@@ -143,8 +147,10 @@ Numbered after the seventh version's (62 to 96). Each is also an
       a draft before publishing; they are shown to their author, the author's organisation's Back
       Office and Middle Office, and the settlement SVT of that party, never to the counterparty nor
       to the other traders of the board.
-101.  **CIU and ISIN**: the securities file gains a `ciu` column, required for a BTA and an OTA; the
-      ISIN becomes optional for them; DES, the RFQ, the quotes, the PDFs and the reports show both.
+101.  **CIU and ISIN**: the bond list (`BOND_MASTER`) gains a last column `ciu`, optional so that
+      the files before it still read (the list stays keyed by ISIN), a code of up to 20 capital
+      letters, digits and dashes, unique; DES, the RFQ, window ②, the agreements, the ticket and
+      the export show both, "—" for the one missing.
 102.  **Back Office and Middle Office** are two flags of an organisation's member, which its
       administrator sets in CFG's members, added to the account type's permissions (an account may
       hold both); "signatory" is a third flag, for the Back Office only, which the CRCT's authorised

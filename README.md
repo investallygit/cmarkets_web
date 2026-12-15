@@ -141,7 +141,7 @@ before upload.
 | The bank transfer kept once CMarkets moves to the hub                     | Done; beside the balance, the Payment admin's (step 87)        |
 | Plans and notes paid by card, through the balance                         | Done; Stripe's page, back on the screen left (step 88)         |
 | The Admin and the Data admin view CMarkets as another account type        | Done; read only, under a banner leading back (step 89)         |
-| Government securities (eighth version): CIU, BTA, T+2, lots, client       | To do (steps 91 to 93)                                         |
+| Government securities (eighth version): CIU, BTA, T+2, lots, client       | Done; chosen on request and answer, author reads it (step 91)  |
 | Back Office and Middle Office roles, SVT brokerage firms                  | To do (step 92)                                                |
 | 45 · SVT quotes (RFQ QTE)                                                 | To do (step 94)                                                |
 | 46 · Post-trade (RFQ PTM)                                                 | To do (steps 95 and 96)                                        |
@@ -497,6 +497,7 @@ Every UI string is in French and English, in `shared/i18n/locales/en/` and `fr/`
 per area of the app (`core` for the shell and the shared UI, `home`, `account` for the login and
 the settings, `monitoring`, `analysis`, `bonds`, `etfs`, `macro` (ECO, FX and their settings),
 `rfq` (RFQ, SVT, TRD and the RFQ's settings), `rfqCriteria` (RFQ's requests by criteria),
+`rfqRules` (the government securities' rules: the end client, the lots, the CIU),
 `rfqCompletion` (RFQ's completion ratio, its disputes and RFQ CPL),
 `rfqReports` (RFQ REP), `rfqAgreements` (RFQ AGR),
 `portfolio`, `optimizer` (OPT and OPT RES), `research`, `network`, `messaging`, `newsStudio`,

@@ -4,12 +4,18 @@ import { useTranslation } from 'react-i18next'
 import {
   countryCode3,
   criteriaChecks,
+  EndClientFields,
+  endClientOf,
+  fitsLot,
   formatFace,
+  lotOf,
+  type EndClientEntry,
   formatQuote,
   quoteDecimals,
   RESPONSE_TONES,
   tradingClosedNote,
   useDescribeCriteria,
+  useDescribeEndClient,
   useRfqPricing,
   useRfqRequestEligible,
   useServerNow,
@@ -61,6 +67,7 @@ export function CriteriaAnswerForm({
   const format = useFormat()
   const locale = useLocale()
   const describe = useDescribeCriteria()
+  const describeClient = useDescribeEndClient()
   const now = useServerNow()
   const [submitted, setSubmitted] = useState(false)
   const answer = useAnswerWindow(request, () => setSubmitted(false))
@@ -79,6 +86,12 @@ export function CriteriaAnswerForm({
   )
   const [quantity, setQuantity] = useState<number | null>(mine?.quantity ?? null)
   const [svtId, setSvtId] = useState(mine?.svt.id ?? svts[0]?.id ?? '')
+  // The end client (eighth version, ROADMAP decision 100), kept by an improvement.
+  const [client, setClient] = useState<EndClientEntry>({
+    account: mine?.endClient?.account ?? '',
+    clientCategory: mine?.endClient?.category ?? '',
+    clientResidence: mine?.endClient?.residence ?? '',
+  })
   const [validity, setValidity] = useState(() => {
     const minutes = mine ? Math.round(mine.validitySeconds / 60) : 2
     return String(VALIDITIES.find((choice) => choice >= minutes) ?? 30)
@@ -112,6 +125,11 @@ export function CriteriaAnswerForm({
     quantity < least ||
     quantity > request.faceAmount ||
     !Number.isInteger(quantity)
+  // The offered security's lots (eighth version, ROADMAP decision 98).
+  const instrument = offered?.security.instrument ?? null
+  const lot = lotOf(instrument)
+  const offLot = !quantityInvalid && !fitsLot(quantity, lot)
+  const endClient = endClientOf(client)
   const pending = answer.busy
   const error = answer.error
   const serverErrors = isApiError(error, 400) ? error.problem.errors : undefined
@@ -128,13 +146,21 @@ export function CriteriaAnswerForm({
           minimum: format.number(least, 0),
           face: format.number(request.faceAmount, 0),
         })
-      : undefined) ?? serverErrors?.quantity?.[0]
+      : undefined) ??
+    (submitted && offLot
+      ? t('rfqRules.lot.error', { instrument: instrument ?? 'BTA', lot: format.number(lot, 0) })
+      : undefined) ??
+    serverErrors?.quantity?.[0]
+  const needed = (chosen: string, field: string) =>
+    (submitted && !live && !chosen ? t('rfqRules.endClient.required') : undefined) ??
+    serverErrors?.[field]?.[0]
   const otherError = error && !isApiError(error, 400) ? error.message : undefined
 
   // "Send my answer" sends nothing: window ② shows the answer, its own button sends it.
   const confirm = () => {
     setSubmitted(true)
     if (blocked || !offered || value === null || value <= 0 || quantityInvalid || !svtId) return
+    if (offLot || (!live && !endClient)) return
     const svt = svts.find((candidate) => candidate.id === svtId)
     answer.open({
       input: {
@@ -143,6 +169,13 @@ export function CriteriaAnswerForm({
         quantity: quantity!,
         svtId,
         validitySeconds: Number(validity) * 60,
+        ...(!live && endClient
+          ? {
+              account: endClient.account,
+              clientCategory: endClient.category,
+              clientResidence: endClient.residence,
+            }
+          : {}),
       },
       responseId: live && mine ? mine.id : null,
       rows: [
@@ -159,6 +192,9 @@ export function CriteriaAnswerForm({
           : []),
         { label: t('rfqEntry.answer.quantity'), value: `${format.number(quantity!, 0)} XAF` },
         { label: t('rfqEntry.answer.svt'), value: svt ? `${svt.name} (SVT)` : '' },
+        ...(endClient
+          ? [{ label: t('rfqRules.endClient.title'), value: describeClient(endClient) }]
+          : []),
         {
           label: t('rfqEntry.answer.validity'),
           value: t('rfqTrading.newRequest.minutes', { count: Number(validity) }),
@@ -232,6 +268,7 @@ export function CriteriaAnswerForm({
         </Field>
         <Field
           label={t('rfqTrading.answer.quantity', { face: formatFace(request.faceAmount, locale) })}
+          hint={t('rfqRules.lot.hint', { lot: format.number(lot, 0) })}
           error={quantityError}
         >
           <NumberInput value={quantity} onChange={setQuantity} decimals={0} disabled={blocked} />
@@ -263,6 +300,17 @@ export function CriteriaAnswerForm({
           />
         </Field>
       </div>
+      <EndClientFields
+        row
+        value={client}
+        onChange={(change) => setClient((current) => ({ ...current, ...change }))}
+        disabled={blocked || live}
+        errors={{
+          account: needed(client.account, 'account'),
+          clientCategory: needed(client.clientCategory, 'clientCategory'),
+          clientResidence: needed(client.clientResidence, 'clientResidence'),
+        }}
+      />
       {offered && checks && (
         <ul
           aria-label={t('rfqCriteria.answer.checks.label')}

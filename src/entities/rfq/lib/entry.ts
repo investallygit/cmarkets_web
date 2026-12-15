@@ -7,6 +7,7 @@ import type {
   RfqSide,
 } from '@/shared/api/contracts'
 import type { CriteriaDraft } from './criteria'
+import { NO_END_CLIENT, type EndClientEntry } from './endClient'
 
 /** "Request duration (1 to 30 minutes)", the choices the form offers. */
 export const DURATIONS = [1, 2, 3, 5, 10, 15, 20, 30] as const
@@ -18,7 +19,7 @@ const MAX_FACE_AMOUNT = 10_000_000_000_000
  * The New request's fields as the form holds them (screen 22): both modes' at once, so that the
  * trader may switch back, as a draft keeps them (seventh version, ROADMAP decision 66).
  */
-export interface RfqEntry {
+export interface RfqEntry extends EndClientEntry {
   mode: RfqMode
   securityId: string
   side: RfqSide
@@ -44,8 +45,9 @@ const NO_CRITERIA: CriteriaDraft = {
 
 /**
  * A new request's first state: the security asked for (BS's "Request a price (RFQ)") or the list's
- * first, a purchase quoted as its kind first is, the first settlement date offered (T+1), 5
- * minutes, the first confirmed SVT, anonymous.
+ * first, a purchase quoted as its kind first is, the value date T+2, the second date offered
+ * (eighth version, ROADMAP decision 99), 5 minutes, the first confirmed SVT, anonymous; the end
+ * client to choose.
  */
 export function newEntry(setup: RfqSetupDto, securityId?: string | null): RfqEntry {
   const security =
@@ -56,13 +58,14 @@ export function newEntry(setup: RfqSetupDto, securityId?: string | null): RfqEnt
     side: 'buy',
     faceAmount: null,
     quoteType: security?.quoteTypes[0] ?? 'price',
-    settlementDate: setup.settlementDates[0] ?? '',
+    settlementDate: setup.settlementDates[1] ?? setup.settlementDates[0] ?? '',
     duration: 5,
     svtId: setup.svts[0]?.id ?? '',
     anonymous: true,
     minCompletion: null,
     excludeNewcomers: false,
     criteria: NO_CRITERIA,
+    ...NO_END_CLIENT,
   }
 }
 
@@ -98,6 +101,9 @@ export function entryOfDraft(draft: RfqDraftDto, setup: RfqSetupDto): RfqEntry {
       countries: draft.countries,
       securityTypes: draft.securityTypes,
     },
+    account: draft.account ?? '',
+    clientCategory: draft.clientCategory ?? '',
+    clientResidence: draft.clientResidence ?? '',
   }
 }
 
@@ -130,6 +136,9 @@ export function draftInputOf(entry: RfqEntry, entryStartedAt: Date | null): RfqD
     minResponderCompletion:
       completion !== null && Number.isInteger(completion) ? within(completion, 1, 100) : null,
     excludeNewcomers: entry.excludeNewcomers,
+    account: entry.account || null,
+    clientCategory: entry.clientCategory || null,
+    clientResidence: entry.clientResidence || null,
     ...(entryStartedAt ? { entryStartedAt: entryStartedAt.toISOString() } : {}),
   }
 }
@@ -146,6 +155,9 @@ export function entryFilled(entry: RfqEntry): { filled: number; total: number } 
     entry.duration > 0,
     entry.svtId !== '',
     true,
+    entry.account !== '',
+    entry.clientCategory !== '',
+    entry.clientResidence !== '',
   ]
   const own =
     entry.mode === 'criteria'
