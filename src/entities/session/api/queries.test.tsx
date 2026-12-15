@@ -26,6 +26,7 @@ const ME: MeDto = {
   preferences: { rfqMineOnly: false },
   viewedFrom: null,
   viewAsRoles: [],
+  deskRoles: [],
 }
 
 function renderUpdate(cached: MeDto) {

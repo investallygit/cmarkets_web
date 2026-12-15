@@ -4,16 +4,18 @@ import { useTranslation } from 'react-i18next'
 import { isEmailAddress } from '@/entities/session'
 import { useSaveRfqSettings } from '@/entities/platform-settings'
 import { isApiError } from '@/shared/api'
-import type { LicensedSvtInput, RfqAdminSettingsDto } from '@/shared/api/contracts'
+import type { LicensedSvtInput, RfqAdminSettingsDto, SvtKind } from '@/shared/api/contracts'
 import { useFormat } from '@/shared/i18n'
 import { Button } from '@/shared/ui/form/Button'
 import { Checkbox } from '@/shared/ui/form/Checkbox'
 import { Field } from '@/shared/ui/form/Field'
 import { NumberInput } from '@/shared/ui/form/NumberInput'
+import { Select } from '@/shared/ui/form/Select'
 import { Switch } from '@/shared/ui/form/Switch'
 import { TextInput } from '@/shared/ui/form/TextInput'
 import { toast } from '@/shared/ui/toast'
 import { Section } from './Section'
+import { StatesToggle } from './StatesToggle'
 
 /** CMarket.Api's bounds (RfqSettings, LicensedSvt). */
 const MIN_AMOUNT = 1_000_000
@@ -32,7 +34,7 @@ const isAmount = (value: number | null) =>
 /** "16:00:00" as the API writes a time, "16:00" as the time input does. */
 const hhmm = (time: string) => time.slice(0, 5)
 
-/** A row of the list as edited: its id once saved, the bank's name, the counts once saved. */
+/** A row of the list as edited: its id once saved, the SVT's name, the counts once saved. */
 interface SvtRow extends LicensedSvtInput {
   key: string
   accounts: number
@@ -44,8 +46,9 @@ interface SvtRow extends LicensedSvtInput {
  * BEAC confirms the module's status (decision 24), the minimum trading amount, how long a link's
  * confirmation holds, the SVTs' approval window with its cut-off and the next business day's
  * deadline (step 45), the CMarket curve fed by the concluded agreements from a face amount (step 49,
- * decision 27), and the licensed SVTs with their back offices' addresses; a bank added by its name,
- * none taken off (unticked instead). Saved together, each value changed in the audit log.
+ * decision 27), and the licensed SVTs with their back offices' addresses, each a bank or a brokerage
+ * firm with the States that licensed it (eighth version, decision 104); one added by its name, none
+ * taken off (unticked instead). Saved together, each value changed in the audit log.
  */
 export function RfqSettingsForm({ settings }: { settings: RfqAdminSettingsDto }) {
   const { t } = useTranslation()
@@ -58,6 +61,8 @@ export function RfqSettingsForm({ settings }: { settings: RfqAdminSettingsDto })
       name: svt.name,
       backOfficeEmail: svt.backOfficeEmail,
       active: svt.active,
+      kind: svt.kind,
+      states: svt.states,
       accounts: svt.accounts,
       links: svt.links,
     }))
@@ -76,6 +81,10 @@ export function RfqSettingsForm({ settings }: { settings: RfqAdminSettingsDto })
   const [newName, setNewName] = useState('')
   const [newEmail, setNewEmail] = useState('')
   const [submitted, setSubmitted] = useState(false)
+  const kinds = (['bank', 'brokerageFirm'] as const).map((kind) => ({
+    value: kind,
+    label: t(`rfqSettings.kinds.${kind}`),
+  }))
 
   const local = {
     minimumTradingAmount: isAmount(amount) ? null : t('rfqSettings.errors.amount'),
@@ -122,9 +131,23 @@ export function RfqSettingsForm({ settings }: { settings: RfqAdminSettingsDto })
     feedsCurve !== settings.curveFeedEnabled ||
     curveMinimum !== settings.curveFeedMinimum ||
     completionMonths !== settings.completionWindowMonths ||
-    JSON.stringify(rows.map(({ id, backOfficeEmail, active }) => [id, backOfficeEmail, active])) !==
+    JSON.stringify(
+      rows.map(({ id, backOfficeEmail, active, kind, states }) => [
+        id,
+        backOfficeEmail,
+        active,
+        kind,
+        states,
+      ]),
+    ) !==
       JSON.stringify(
-        settings.svts.map(({ id, backOfficeEmail, active }) => [id, backOfficeEmail, active]),
+        settings.svts.map(({ id, backOfficeEmail, active, kind, states }) => [
+          id,
+          backOfficeEmail,
+          active,
+          kind,
+          states,
+        ]),
       )
 
   const setRow = (key: string, change: Partial<SvtRow>) =>
@@ -140,6 +163,8 @@ export function RfqSettingsForm({ settings }: { settings: RfqAdminSettingsDto })
         name: newName.trim(),
         backOfficeEmail: newEmail.trim(),
         active: true,
+        kind: 'bank',
+        states: [],
         accounts: 0,
         links: 0,
       },
@@ -181,11 +206,13 @@ export function RfqSettingsForm({ settings }: { settings: RfqAdminSettingsDto })
             curveFeedEnabled: feedsCurve,
             curveFeedMinimum: curveMinimum ?? 0,
             completionWindowMonths: completionMonths ?? 0,
-            svts: rows.map(({ id, name, backOfficeEmail, active }) => ({
+            svts: rows.map(({ id, name, backOfficeEmail, active, kind, states }) => ({
               id,
               name: id ? null : name,
               backOfficeEmail: backOfficeEmail.trim(),
               active,
+              kind,
+              states,
             })),
           },
           {
@@ -282,6 +309,8 @@ export function RfqSettingsForm({ settings }: { settings: RfqAdminSettingsDto })
             <thead className="text-left text-label text-secondary">
               <tr>
                 <th className="py-1 pr-2 font-normal">{t('rfqSettings.bank')}</th>
+                <th className="py-1 pr-2 font-normal">{t('rfqSettings.kind')}</th>
+                <th className="py-1 pr-2 font-normal">{t('rfqSettings.states')}</th>
                 <th className="py-1 pr-2 font-normal">{t('rfqSettings.backOffice')}</th>
                 <th className="py-1 pr-2 font-normal">{t('rfqSettings.active')}</th>
                 <th className="py-1 pr-2 text-right font-normal">{t('rfqSettings.accounts')}</th>
@@ -291,7 +320,22 @@ export function RfqSettingsForm({ settings }: { settings: RfqAdminSettingsDto })
             <tbody>
               {rows.map((row) => (
                 <tr key={row.key} className="border-t">
-                  <td className="py-1 pr-2 text-primary">{row.name}</td>
+                  <td className="py-1 pr-2 whitespace-nowrap text-primary">{row.name}</td>
+                  <td className="py-1 pr-2">
+                    <Select<SvtKind>
+                      value={row.kind}
+                      options={kinds}
+                      onChange={(kind) => setRow(row.key, { kind })}
+                      aria-label={`${t('rfqSettings.kind')} · ${row.name ?? ''}`}
+                    />
+                  </td>
+                  <td className="py-1 pr-2">
+                    <StatesToggle
+                      values={row.states}
+                      onChange={(states) => setRow(row.key, { states })}
+                      label={t('rfqSettings.statesOf', { name: row.name ?? '' })}
+                    />
+                  </td>
                   <td className="py-1 pr-2">
                     <TextInput
                       type="email"

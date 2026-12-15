@@ -1,8 +1,11 @@
 import type {
+  DeskRolesInput,
   MemberInviteDto,
   MemberUpdateDto,
   OrganizationDto,
   OrganizationMemberDto,
+  RfqLimitsDto,
+  RfqLimitsInput,
 } from '../contracts'
 import { answer, route, send } from './define'
 
@@ -13,6 +16,9 @@ export const organizationRoutes = {
   invite: route('POST', '/organization/members', answer<OrganizationMemberDto>()),
   updateMember: route('PUT', '/organization/members/{id}', answer<OrganizationMemberDto>()),
   removeMember: route('DELETE', '/organization/members/{id}'),
+  deskRoles: route('PUT', '/organization/members/{id}/desk-roles', answer<OrganizationMemberDto>()),
+  limits: route('GET', '/organization/limits', answer<RfqLimitsDto>()),
+  updateLimits: route('PUT', '/organization/limits', answer<RfqLimitsDto>()),
 }
 
 export const organizationApi = {
@@ -27,4 +33,11 @@ export const organizationApi = {
     send(organizationRoutes.updateMember, { params: { id }, body: update }),
   /** A member leaves, or an invitation is withdrawn. */
   removeMember: (id: string) => send(organizationRoutes.removeMember, { params: { id } }),
+  /** The administrator gives a member the Back Office, the Middle Office or the signature. */
+  setDeskRoles: (id: string, input: DeskRolesInput) =>
+    send(organizationRoutes.deskRoles, { params: { id }, body: input }),
+  /** The RFQ's limits: the Middle Office's, read by the administrators and the CEO. */
+  limits: (signal?: AbortSignal) => send(organizationRoutes.limits, { signal }),
+  /** The Middle Office sets the limits, the whole list at once. */
+  updateLimits: (input: RfqLimitsInput) => send(organizationRoutes.updateLimits, { body: input }),
 }

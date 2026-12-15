@@ -106,6 +106,9 @@ export const PERMISSION_LABELS: Record<Permission, TranslationKey> = {
   'rfq:read': 'permissions.labels.rfqRead',
   'rfq:report': 'permissions.labels.rfqReport',
   'payments:manage': 'permissions.labels.paymentsManage',
+  'posttrade:read': 'permissions.labels.postTradeRead',
+  'posttrade:write': 'permissions.labels.postTradeWrite',
+  'limits:write': 'permissions.labels.limitsWrite',
 }
 
 /**

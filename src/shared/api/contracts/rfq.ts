@@ -79,10 +79,17 @@ export interface DailyLimitInput {
   dailyLimit: number | null
 }
 
+/** What a licensed SVT is (eighth version: "a bank or brokerage firm"). */
+export type SvtKind = 'bank' | 'brokerageFirm'
+
+/** The CEMAC States that license an SVT (ROADMAP decision 104), in their order. */
+export const CEMAC_STATES = ['CM', 'GA', 'CG', 'TD', 'CF', 'GQ'] as const
+export type CemacState = (typeof CEMAC_STATES)[number]
+
 /** A licensed SVT as ADMCFG lists it, with its SVT accounts and its links in force. */
 export interface AdminLicensedSvtDto {
   id: string
-  /** The bank, whose SVT accounts USER creates. */
+  /** The bank or the brokerage firm, whose SVT accounts USER creates. */
   organizationId: string
   name: string
   backOfficeEmail: string
@@ -90,6 +97,9 @@ export interface AdminLicensedSvtDto {
   active: boolean
   accounts: number
   links: number
+  kind: SvtKind
+  /** The States that licensed it (ROADMAP decision 104): its traders quote their securities. */
+  states: CemacState[]
 }
 
 /**
@@ -125,6 +135,8 @@ export interface LicensedSvtInput {
   name: string | null
   backOfficeEmail: string
   active: boolean
+  kind: SvtKind
+  states: CemacState[]
 }
 
 /** PUT /admin/rfq/svt: the whole list in its order; none leaves it (untick one instead). */

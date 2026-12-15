@@ -1,0 +1,76 @@
+{
+  "deskRoles": {
+    "column": "Desk roles",
+    "roles": {
+      "backOffice": "Back Office",
+      "middleOffice": "Middle Office",
+      "signatory": "Signatory"
+    },
+    "short": {
+      "backOffice": "BO",
+      "middleOffice": "MO",
+      "signatory": "SIG"
+    },
+    "menu": "Back Office, Middle Office…",
+    "dialog": {
+      "title": "Desk roles · {{name}}",
+      "intro": "The Back Office confirms the agreements and issues the CRCT instructions; the Middle Office sets the RFQ's limits and is told of each breach. Neither publishes nor answers a request: the front office stays apart (Market Convention, art. 6).",
+      "signatoryHint": "A Back Office user whose signature the CRCT holds: two sign above XAF 1 billion.",
+      "save": "Save the roles",
+      "saved": "{{name}}'s desk roles saved."
+    },
+    "limits": {
+      "title": "Limits",
+      "intro": "A request beyond one of these limits is refused on its face amount, and the Middle Office is notified. A trader's own limits apply as well as the organisation's; leave a field empty for no limit.",
+      "organization": "The organisation, all its traders",
+      "trader": "Trader",
+      "perRequest": "Per request (XAF)",
+      "perDay": "Per day (XAF)",
+      "usedToday": "Requested today",
+      "noTraders": "No member of the organisation trades on the RFQ.",
+      "save": "Save the limits",
+      "cancel": "Cancel",
+      "saved": "Limits saved.",
+      "updated": "Updated {{date}} by {{name}}",
+      "errors": {
+        "amount": "A whole amount of francs above zero, or empty for no limit.",
+        "order": "The limit per request is at most the limit per day."
+      }
+    },
+    "breaches": {
+      "title": "Breaches",
+      "empty": "No request went beyond a limit in 30 days.",
+      "at": "When",
+      "trader": "Trader",
+      "limit": "Limit",
+      "faceAmount": "Request",
+      "usedToday": "Already today",
+      "which": {
+        "organization": {
+          "perRequest": "Organisation, per request",
+          "perDay": "Organisation, per day"
+        },
+        "trader": {
+          "perRequest": "Trader, per request",
+          "perDay": "Trader, per day"
+        }
+      }
+    },
+    "aml": {
+      "title": "AML check · {{name}}",
+      "licence": "Licence",
+      "managers": "Managers",
+      "beneficialOwners": "Beneficial owners",
+      "checked": "Checked {{date}} by {{name}}",
+      "notChecked": "Not checked yet: section 17 asks for each organisation to be checked at its registration.",
+      "record": "Record the check",
+      "update": "Update the check",
+      "save": "Save the check",
+      "cancel": "Cancel",
+      "saved": "The AML check of {{name}} is recorded.",
+      "licenceHint": "Its number and who issued it (COBAC, COSUMAF), when it holds one.",
+      "peopleHint": "Names and roles, or shares for the owners; 500 characters at most.",
+      "required": "Name them: the check records who they are."
+    }
+  }
+}

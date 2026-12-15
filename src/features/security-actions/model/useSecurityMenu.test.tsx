@@ -27,6 +27,7 @@ const analyst: MeDto = {
   preferences: { rfqMineOnly: false },
   viewedFrom: null,
   viewAsRoles: [],
+  deskRoles: [],
 }
 
 const list = (id: string, code: string, name: string, securityIds: string[]): WatchlistDto => ({

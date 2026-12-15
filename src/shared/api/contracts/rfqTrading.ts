@@ -355,7 +355,10 @@ export interface RfqRequestDto {
   agreements: RfqAgreementDto[]
   minResponderCompletion: number | null
   excludeNewcomers: boolean
-  /** The end client, to the request's author alone (eighth version); null to any other reader. */
+  /**
+   * The end client, to the request's author and to its organisation's Back Office and Middle Office
+   * (eighth version, ROADMAP decision 100); null to any other reader.
+   */
   endClient: RfqEndClientDto | null
 }
 

@@ -460,6 +460,10 @@ what is still to do. The Data admin's and the Admin's screens are in
   after the balance, within its limits, on Stripe's page; back on CFG, a dialog says how it went,
   and the plan starts once the hub credits the card, paid from the balance, renewed from it
   (decision 95).
+- **Built in step 92 (eighth version)**: the members' desk roles (BO, MO, SIG), which the
+  administrator sets from an active Trader's, Manager's or CEO's menu; a desk role stops the
+  member publishing or answering on the RFQ (decision 102). See
+  [step 92](steps/step-92-back-office-and-middle-office.md).
 
 ## Home page (no mockup): done
 
@@ -701,8 +705,10 @@ what is still to do. The Data admin's and the Admin's screens are in
   answer, shown in window ②, read by the author alone; the CIU beside the ISIN in window ②, the
   agreements and SVT's detail; the BTA's convention kept (decisions 97 to 101). See
   [step 91](steps/step-91-government-securities-rules.md).
-- **Eighth version, to do**: the Middle Office's limits in
-  [step 92](steps/step-92-back-office-and-middle-office.md).
+- **Built in step 92 (eighth version)**: RFQ LIM, the RFQ's tab for the Middle Office alone: the
+  organisation's and each trader's limits per request and per day, beside today's requests, and
+  the breaches of 30 days; a request beyond one is refused on its face amount and the Middle
+  Office notified (decision 103). See [step 92](steps/step-92-back-office-and-middle-office.md).
 
 ## RFQ ORG · Company requests (screen 22c): done
 
@@ -715,6 +721,9 @@ what is still to do. The Data admin's and the Admin's screens are in
   [step 72](steps/step-72-rfq-company-requests.md).
 - **Checked in step 79**: from the keyboard (the tab, the status, a request by the arrows); the
   period's two dates no longer cut on a phone. See [step 79](steps/step-79-seventh-version-done.md).
+- **Built in step 92 (eighth version)**: the detail shows a colleague's end client to the Back
+  Office and the Middle Office (decision 100). See
+  [step 92](steps/step-92-back-office-and-middle-office.md).
 
 ## RFQ AGR · Agreements (screen 23): done
 
@@ -806,9 +815,11 @@ what is still to do. The Data admin's and the Admin's screens are in
 - **Built in step 62 (sixth version)**: each linked trader's organisation's completion (decision
   53).
 
-- **Eighth version, to do**: open to the back offices of brokerage firms licensed as SVT, the
-  States that licensed each (decision 104), in
-  [step 92](steps/step-92-back-office-and-middle-office.md); the menu's Compliance (screen 47).
+- **Built in step 92 (eighth version)**: the Admin's list names banks and brokerage firms, with
+  the States that licensed each, and an SVT account belongs to either; the strings say "your
+  firm" (decision 104). See [step 92](steps/step-92-back-office-and-middle-office.md).
+- **Eighth version, to do**: the menu's Compliance (screen 47), in
+  [step 97](steps/step-97-svt-compliance.md).
 
 ## SVT REP · SVT compliance (screen 47): to do
 

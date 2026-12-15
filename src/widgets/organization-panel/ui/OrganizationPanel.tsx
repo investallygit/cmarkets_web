@@ -6,6 +6,7 @@ import { useMembers, useOrganization } from '@/entities/organization'
 import { useCurrentUser } from '@/entities/session'
 import type { OrganizationDto, OrganizationMemberDto } from '@/shared/api/contracts'
 import { useFormat } from '@/shared/i18n'
+import { Badge } from '@/shared/ui/Badge'
 import { createDataColumnHelper } from '@/shared/ui/dataColumns'
 import { DataTable } from '@/shared/ui/DataTable'
 import { Panel } from '@/shared/ui/Panel'
@@ -16,7 +17,8 @@ const getMemberId = (member: OrganizationMemberDto) => member.id
 
 /**
  * CFG, the organisation (spec section 6): its members and the invitations not yet accepted.
- * Administrators invite by e-mail, and change a role or remove a member from the right-click menu.
+ * Administrators invite by e-mail, and change a role, give the desk roles (Back Office, Middle
+ * Office, signatory: ROADMAP decision 102) or remove a member from the right-click menu.
  */
 export function OrganizationPanel() {
   const { t } = useTranslation()
@@ -84,6 +86,25 @@ function Members({ organization }: { organization: OrganizationDto }) {
             <span className="font-sans">{t(`organization.roles.${getValue()}`)}</span>
           ),
         }),
+        helper.accessor(
+          (member) => member.deskRoles.map((r) => t(`deskRoles.short.${r}`)).join(' '),
+          {
+            id: 'deskRoles',
+            header: t('deskRoles.column'),
+            meta: { width: '112px' },
+            cell: ({ row }) => (
+              <span className="flex gap-1">
+                {row.original.deskRoles.map((role) => (
+                  <span key={role} title={t(`deskRoles.roles.${role}`)}>
+                    <Badge tone={role === 'middleOffice' ? 'amber' : 'info'}>
+                      {t(`deskRoles.short.${role}`)}
+                    </Badge>
+                  </span>
+                ))}
+              </span>
+            ),
+          },
+        ),
       ]),
     [t, format],
   )

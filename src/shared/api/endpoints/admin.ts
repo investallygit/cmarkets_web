@@ -1,4 +1,6 @@
 import type {
+  OrganizationAmlDto,
+  OrganizationAmlInput,
   AccountCountsDto,
   ExportAdminSettingsDto,
   ExportLogRowDto,
@@ -149,6 +151,8 @@ export const adminRoutes = {
   reactivate: route('POST', '/admin/users/{id}/reactivate', answer<AdminUserDetailsDto>()),
   resetMfa: route('POST', '/admin/users/{id}/reset-mfa', answer<AdminUserDetailsDto>()),
   organizations: route('GET', '/admin/organizations', answer<{ id: string; name: string }[]>()),
+  organizationAml: route('GET', '/admin/organizations/{id}/aml', answer<OrganizationAmlDto>()),
+  recordAml: route('PUT', '/admin/organizations/{id}/aml', answer<OrganizationAmlDto>()),
   analystRequests: route('GET', '/admin/analyst-requests', answer<AnalystRequestDto[]>()),
   analystDocument: route('GET', '/admin/analyst-requests/{id}/documents/{kind}', answer<Blob>()),
   approveAnalyst: route(
@@ -420,6 +424,12 @@ export const adminApi = {
   resetMfa: (id: string) => send(adminRoutes.resetMfa, { params: { id } }),
   /** Those an account can be put in. */
   organizations: (signal?: AbortSignal) => send(adminRoutes.organizations, { signal }),
+  /** An organisation's AML check (spec section 17, ROADMAP decision 113). */
+  organizationAml: (id: string, signal?: AbortSignal) =>
+    send(adminRoutes.organizationAml, { params: { id }, signal }),
+  /** The Admin records the check: the managers and the beneficial owners named. */
+  recordAml: (id: string, input: OrganizationAmlInput) =>
+    send(adminRoutes.recordAml, { params: { id }, body: input }),
   /** The requests of Analysts, Journalists and CEOs, newest first. */
   analystRequests: (status: VerificationStatus, signal?: AbortSignal) =>
     send(adminRoutes.analystRequests, { query: { status }, signal }),

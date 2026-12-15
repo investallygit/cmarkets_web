@@ -142,7 +142,7 @@ before upload.
 | Plans and notes paid by card, through the balance                         | Done; Stripe's page, back on the screen left (step 88)         |
 | The Admin and the Data admin view CMarkets as another account type        | Done; read only, under a banner leading back (step 89)         |
 | Government securities (eighth version): CIU, BTA, T+2, lots, client       | Done; chosen on request and answer, author reads it (step 91)  |
-| Back Office and Middle Office roles, SVT brokerage firms                  | To do (step 92)                                                |
+| Back Office and Middle Office roles, SVT brokerage firms                  | Done; CFG's roles, RFQ LIM's limits, USER's AML (step 92)      |
 | 45 · SVT quotes (RFQ QTE)                                                 | To do (step 94)                                                |
 | 46 · Post-trade (RFQ PTM)                                                 | To do (steps 95 and 96)                                        |
 | 47 · SVT compliance (SVT REP)                                             | To do (step 97)                                                |
@@ -221,7 +221,8 @@ src/
               content (NEWS), admin-users (USER), subscription-management (SUBS), news-sources
               (SRC), media-payments (MPAY),
               analyst-requests (ANLY),
-              moderation (MOD), payouts (PAY), rfq-reporting (RFQ REP), rfq-completion (RFQ CPL), platform-settings (ADMCFG),
+              moderation (MOD), payouts (PAY), rfq-reporting (RFQ REP), rfq-completion (RFQ CPL),
+              rfq-limits (RFQ LIM), platform-settings (ADMCFG),
               auction-market (AUC, AUC NEXT, APE), beac-monetary-policy (BEAC), sovereign-debt (DEBT),
               security-liquidity (LIQ), backtesting (BT),
               audit-log (AUDT), account-settings (ME), home,
@@ -245,7 +246,8 @@ src/
               debt-panels,
               rfq-tabs, rfq-report-panels, svt-approval-panels, rfq-agreement-filters,
               rfq-agreement-list, rfq-agreement-detail, rfq-org-indicators, rfq-org-list,
-              rfq-org-detail, rfq-org-by-trader, opt-setup-panels, opt-result-panels...),
+              rfq-org-detail, rfq-org-by-trader, rfq-limits-panels (RFQ LIM's limits and breaches),
+              opt-setup-panels, opt-result-panels...),
               the security header and the shell bars (top-bar, side-menu, status-bar, ticker-tape)
   features/   user actions: log-in, sign-up, reset-password, log-out, command-bar, download-data,
               security-actions, manage-watchlists, manage-alerts, edit-calendar-event (CORR's
@@ -268,10 +270,11 @@ src/
               compare-securities, edit-profile, edit-network-profile, change-password,
               choose-plan, top-up-wallet (the balance's top-up form, opened from CFG or a
               payment: mobile money or a card, and the return from Stripe's page),
-              manage-members, upload-data-file, review-import, roll-back-import,
+              manage-members (CFG's members, their desk roles), edit-rfq-limits (RFQ LIM),
+              upload-data-file, review-import, roll-back-import,
               correct-price, describe-security, describe-commodity, edit-public-offer, publish-content,
               create-account,
-              manage-account,
+              manage-account, check-organization-aml (USER's AML check),
               review-analyst-request, moderate-publication, moderate-report, mark-payout-paid,
               edit-platform-settings, manage-demo-data (ADMCFG's demo in one click),
               edit-permissions, switch-language, switch-account, workspace-layout
@@ -499,11 +502,13 @@ the settings, `monitoring`, `analysis`, `bonds`, `etfs`, `macro` (ECO, FX and th
 `rfq` (RFQ, SVT, TRD and the RFQ's settings), `rfqCriteria` (RFQ's requests by criteria),
 `rfqRules` (the government securities' rules: the end client, the lots, the CIU),
 `rfqCompletion` (RFQ's completion ratio, its disputes and RFQ CPL),
-`rfqReports` (RFQ REP), `rfqAgreements` (RFQ AGR),
+`rfqReports` (RFQ REP), `rfqAgreements` (RFQ AGR), `deskRoles` (the Back Office and Middle
+Office, RFQ LIM's limits, the AML check),
 `portfolio`, `optimizer` (OPT and OPT RES), `research`, `network`, `messaging`, `newsStudio`,
 `newsAdmin`, `payments`, `mobileMoney` (where to send a mobile money transfer, with its
 reference, and ADMCFG's payment information),
-`dataAdmin`, `admin`), which `en.ts` and `fr.ts` merge. Add a key to the same area file in both languages. Keys are typed:
+`dataAdmin`, `admin`, `permissions` (the permissions' names)), which `en.ts` and `fr.ts` merge.
+Add a key to the same area file in both languages. Keys are typed:
 `t('panels.indices')` is checked at compile time. A top-level key lives in one area file only, and
 `locales.test.ts` checks it as well as that both languages have the same keys. A new area file
 goes in both folders and is added to both `en.ts` and `fr.ts`.

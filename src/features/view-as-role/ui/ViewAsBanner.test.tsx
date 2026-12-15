@@ -27,6 +27,7 @@ const admin: MeDto = {
   preferences: { rfqMineOnly: false },
   viewedFrom: null,
   viewAsRoles: ['student', 'trader', 'svt', 'dataAdmin'],
+  deskRoles: [],
 }
 
 const asTrader: MeDto = { ...admin, accountType: 'trader', viewedFrom: 'admin' }

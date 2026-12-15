@@ -233,8 +233,10 @@ by which step, and what is still to do. The terminal's screens are in
   money has moved to the Payment Hub, the Payment admin keeps confirming the bank transfers in
   CMarkets Payments, whose phones forward no SMS any more (decision 94).
 
-- **Eighth version, to do**: an organisation's AML check (licence, managers, beneficial owners;
-  decision 113) in [step 92](steps/step-92-back-office-and-middle-office.md).
+- **Built in step 92 (eighth version)**: the account details of an account in an organisation
+  show the organisation's AML check (licence, managers, beneficial owners, who checked it when),
+  which the Admin records or updates, audited (decision 113). See
+  [step 92](steps/step-92-back-office-and-middle-office.md).
 
 ## ADMCFG · Platform settings (no mockup): done
 
@@ -314,10 +316,11 @@ by which step, and what is still to do. The terminal's screens are in
   the invoices due by transfer, the settings' named until one is entered; saved together, audited
   (decision 83).
 
-- **Eighth version, to do**: the licensed SVTs as banks or brokerage firms with their States
-  (decision 104) in [step 92](steps/step-92-back-office-and-middle-office.md); the SVT criteria's
-  thresholds and the reports' addresses per State (decision 109) in
-  [step 97](steps/step-97-svt-compliance.md).
+- **Built in step 92 (eighth version)**: the licensed SVTs as banks or brokerage firms, with the
+  States that licensed each (decision 104). See
+  [step 92](steps/step-92-back-office-and-middle-office.md).
+- **Eighth version, to do**: the SVT criteria's thresholds and the reports' addresses per State
+  (decision 109) in [step 97](steps/step-97-svt-compliance.md).
 
 ## AUDT · Audit log (no mockup): done
 

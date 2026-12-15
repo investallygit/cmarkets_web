@@ -8,7 +8,14 @@ export const AUDIT_ACTION_GROUPS: readonly {
 }[] = [
   {
     label: 'audit.groups.accounts',
-    actions: ['user-create', 'user-type', 'user-suspend', 'user-reactivate', 'user-reset-mfa'],
+    actions: [
+      'user-create',
+      'user-type',
+      'user-suspend',
+      'user-reactivate',
+      'user-reset-mfa',
+      'organization-aml-check',
+    ],
   },
   { label: 'audit.groups.statuses', actions: ['status-approve', 'status-reject'] },
   {

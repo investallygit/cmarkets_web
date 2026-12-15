@@ -3,9 +3,12 @@ import { useTranslation } from 'react-i18next'
 import {
   formatFace,
   useDescribeCriteria,
+  useDescribeEndClient,
   useDownloadRfqAgreements,
+  useRfqRequest,
   useRfqTimeline,
 } from '@/entities/rfq'
+import { useCurrentUser } from '@/entities/session'
 import type { RfqOrgRowDto, RfqTimelineEventDto } from '@/shared/api/contracts'
 import { useFormat, useLocale } from '@/shared/i18n'
 import { saveBlob } from '@/shared/lib/download'
@@ -43,7 +46,8 @@ const KIND_TONE: Partial<Record<RfqTimelineEventDto['kind'], string>> = {
  * Screen 22c's detail (spec: "Timestamped tracking (entry, publication, responses, selection, SVT
  * approvals, PDFs sent), agreements (counterparty, security, quantity, yield, SVT approvals);
  * buttons Open in RFQ Trading, Duplicate, Agreements PDF"; GET /rfq/{id}/timeline). Another
- * trader's request offers the PDF alone (ROADMAP decision 69); the CEO reads it the same way.
+ * trader's request offers the PDF alone (ROADMAP decision 69); the CEO reads it the same way. The
+ * Back Office and the Middle Office read its end client too (decision 100).
  */
 export function OrgDetailPanel({ row, onOpen }: OrgDetailPanelProps) {
   const { t } = useTranslation()
@@ -53,6 +57,11 @@ export function OrgDetailPanel({ row, onOpen }: OrgDetailPanelProps) {
   const timeline = useRfqTimeline(row?.id ?? null)
   const download = useDownloadRfqAgreements()
   const text = useTimelineText()
+  const describeClient = useDescribeEndClient()
+  // A published request of a colleague: its end client, which the server gives the desk roles.
+  const desk = useCurrentUser().deskRoles.some((role) => role !== 'signatory')
+  const request = useRfqRequest(desk && row?.number && !row.mine ? row.id : null)
+  const endClient = request.data?.id === row?.id ? request.data?.endClient : null
 
   if (!row)
     return (
@@ -107,6 +116,11 @@ export function OrgDetailPanel({ row, onOpen }: OrgDetailPanelProps) {
         <div>
           <p className="font-semibold">{headline}</p>
           <p className="font-sans text-data text-secondary">{facts}</p>
+          {endClient && (
+            <p className="font-sans text-data text-secondary">
+              {t('rfqOrg.detail.endClient', { client: describeClient(endClient) })}
+            </p>
+          )}
           {!row.mine && (
             <p className="font-sans text-data text-secondary">
               {t('rfqOrg.detail.readOnly', { name: row.trader.name })}
