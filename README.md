@@ -111,8 +111,8 @@ before upload.
 | SVT account type (fourth version), licensed SVTs, trader links            | Done; links confirmed on TRD, the traders written to on MSG    |
 | 22 · Government securities RFQ (RFQ)                                      | Done; ranked answers, the selection confirmed at its version   |
 | 27 · SVT approval (SVT)                                                   | Done; both SVTs approve, the ticket e-mailed to four           |
-| 23 · Agreements (RFQ AGR)                                                 | Done; tickets downloaded and resent, cancelled on two letters  |
-| 24 · Daily reporting to the BEAC (RFQ REP)                                | Done; PDF and Excel at 18:00, every send logged, kept 5 years  |
+| 23 · Agreements (RFQ AGR)                                                 | Done; tickets resent, cancelled on two letters, disputes       |
+| 24 · Daily reporting to the BEAC (RFQ REP)                                | Done; PDF and Excel (22 columns) at 18:00, kept 5 years        |
 | The CMarket curve fed by the RFQ agreements (ADMCFG, YCRV)                | Done; an Admin option, off, from XAF 250 million of face       |
 | CMarket.Api's messages in the page's language                             | Done; its errors in French on a French page, dates day first   |
 | 2 · Security profile at the BVMAC fixing (fifth version), descriptions    | Done; recent sessions, descriptions in versions, DES's Edit    |
@@ -255,7 +255,8 @@ src/
               screen-etfs, price-bond, manage-svt-links, decide-trader-link, publish-rfq, answer-rfq,
               confirm-rfq, dispute-rfq-case, decide-rfq-case, export-rfq-audit, send-daily-report,
               download-daily-report, edit-daily-report-settings, decide-svt-approval,
-              edit-svt-settings, cancel-rfq-agreement, resend-rfq-ticket, duplicate-rfq,
+              edit-svt-settings, cancel-rfq-agreement, resend-rfq-ticket, dispute-rfq-agreement,
+              duplicate-rfq,
               manage-portfolios, record-transaction, generate-portfolio-report, import-opt-universe,
               run-optimization, save-opt-scenario, create-portfolio-from-allocation,
               rebalance-portfolio, export-opt-scenario, buy-publication, view-as-role,

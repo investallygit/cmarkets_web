@@ -15,6 +15,7 @@ import type {
   RfqBlotterDto,
   RfqBoardDto,
   RfqCancelAgreementInput,
+  RfqCloseAgreementDisputeInput,
   RfqCompletionDetailDto,
   RfqCompletionQuery,
   RfqConfirmInput,
@@ -28,6 +29,7 @@ import type {
   RfqOrgByTraderDto,
   RfqOrgCriteria,
   RfqOrgPageDto,
+  RfqRaiseAgreementDisputeInput,
   RfqOrgSummaryDto,
   RfqPricingDto,
   RfqPublicationDto,
@@ -169,6 +171,12 @@ export const rfqRoutes = {
   agreementTicket: route('GET', '/rfq/agreements/{id}/ticket.pdf', answer<Blob>()),
   resendTicket: route('POST', '/rfq/agreements/{id}/resend', answer<RfqTicketResendDto>()),
   cancelAgreement: route('POST', '/rfq/agreements/{id}/cancel', answer<RfqAgreementDetailsDto>()),
+  disputeAgreement: route('POST', '/rfq/agreements/{id}/dispute', answer<RfqAgreementDetailsDto>()),
+  closeAgreementDispute: route(
+    'POST',
+    '/rfq/agreements/{id}/dispute/close',
+    answer<RfqAgreementDetailsDto>(),
+  ),
   agreementFilters: route('GET', '/rfq/agreement-filters', answer<RfqAgreementFilterDto[]>()),
   saveAgreementFilter: route('POST', '/rfq/agreement-filters', answer<RfqAgreementFilterDto>()),
   deleteAgreementFilter: route('DELETE', '/rfq/agreement-filters/{id}'),
@@ -314,6 +322,16 @@ export const rfqApi = {
     form.append('responderLetter', input.responderLetter)
     return sendForm(rfqRoutes.cancelAgreement, form, { params: { id } })
   },
+  /** Raises a dispute of a concluded agreement: a reason and up to three documents. */
+  disputeAgreement: (id: string, input: RfqRaiseAgreementDisputeInput) => {
+    const form = new FormData()
+    form.append('reason', input.reason)
+    for (const file of input.files) form.append('files', file)
+    return sendForm(rfqRoutes.disputeAgreement, form, { params: { id } })
+  },
+  /** Closes the open dispute: settled amicably or referred to the regulator, with a note. */
+  closeAgreementDispute: (id: string, input: RfqCloseAgreementDisputeInput) =>
+    send(rfqRoutes.closeAgreementDispute, { params: { id }, body: input }),
   agreementFilters: (signal?: AbortSignal) => send(rfqRoutes.agreementFilters, { signal }),
   saveAgreementFilter: (input: RfqAgreementFilterInput) =>
     send(rfqRoutes.saveAgreementFilter, { body: input }),

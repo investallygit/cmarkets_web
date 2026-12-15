@@ -162,6 +162,44 @@
       "done": "Agreement {{number}} cancelled.",
       "reasonRequired": "Enter the reason for the cancellation.",
       "letterRequired": "Attach the written request."
+    },
+    "dispute": {
+      "short": "DISPUTE",
+      "badge": {
+        "open": "DISPUTE · open",
+        "settledAmicably": "Dispute settled",
+        "referredToRegulator": "DISPUTE · referred to the regulator"
+      },
+      "status": {
+        "open": "Open",
+        "settledAmicably": "Settled amicably",
+        "referredToRegulator": "Referred to the regulator"
+      },
+      "section": "Disputes",
+      "raisedBy": "Raised by {{who}} ({{role}}), {{date}}",
+      "closedBy": "{{status}}: closed by {{who}}, {{date}}",
+      "attached": "Documents attached",
+      "raise": "Raise a dispute",
+      "rule": "Either party raises one: the counterparty and both SVTs are told. It neither cancels nor stops the settlement; failing an amicable settlement it goes to the regulator (Market Convention, art. 32).",
+      "close": "Close the dispute",
+      "raiseTitle": "Raise a dispute on {{number}}",
+      "raiseIntro": "The counterparty and both SVTs are told, and the agreement shows a DISPUTE badge. CMarket keeps the timestamps, the ticket and the audit log as evidence.",
+      "reason": "Reason",
+      "reasonRequired": "Say what the dispute is about.",
+      "documents": "Documents ({{count}} at most)",
+      "full": "{{count}} documents attached: the most a dispute takes.",
+      "remove": "Remove {{name}}",
+      "raiseSubmit": "Raise the dispute",
+      "raised": "Dispute raised on {{number}}: the counterparty and both SVTs are told.",
+      "closeTitle": "Close the dispute on {{number}}",
+      "closeIntro": "How did it end? The other party and both SVTs are told.",
+      "outcome": "Outcome",
+      "outcomeRequired": "Choose how it ended.",
+      "note": "Note",
+      "noteHint": "The settlement's terms, or the referral to the regulator.",
+      "noteRequired": "Say how the dispute ended.",
+      "closeSubmit": "Close the dispute",
+      "closed": "Dispute on {{number}} closed."
     }
   }
 }

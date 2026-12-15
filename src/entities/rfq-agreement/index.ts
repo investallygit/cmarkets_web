@@ -2,17 +2,20 @@ export {
   rfqAgreementKeys,
   useAgreementFilters,
   useCancelRfqAgreement,
+  useCloseAgreementDispute,
   useDeleteAgreementFilter,
   useDownloadRfqTicket,
   useExportRfqAgreements,
   useRfqAgreement,
   useRfqAgreementOptions,
+  useRaiseAgreementDispute,
   useRfqAgreements,
   useResendRfqTicket,
   useSaveAgreementFilter,
 } from './api/queries'
 export { useRfqAgreementSync } from './api/useRfqAgreementSync'
 export {
+  disputeBadge,
   oneSvt,
   recipientLabelKey,
   recipientName,

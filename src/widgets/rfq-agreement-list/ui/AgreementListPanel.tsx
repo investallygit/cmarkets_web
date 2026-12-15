@@ -3,6 +3,7 @@ import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AGREEMENT_TONES, formatFace, formatQuote, shortNumber } from '@/entities/rfq'
 import {
+  disputeBadge,
   EMAIL_TONES,
   useExportRfqAgreements,
   useRfqAgreements,
@@ -82,12 +83,27 @@ export function AgreementListPanel({
     return helper.columns([
       helper.accessor('number', {
         header: t('rfqAgreements.list.columns.number'),
-        meta: { width: '80px' },
-        cell: ({ getValue }) => (
-          <span className="text-info" title={getValue()}>
-            {shortNumber(getValue())}
-          </span>
-        ),
+        // The number, and the DISPUTE badge beside it (eighth version).
+        meta: { width: '136px' },
+        cell: ({ getValue, row }) => {
+          const tone = disputeBadge(row.original.dispute)
+          return (
+            <span className="flex items-center gap-1">
+              <span className="text-info" title={getValue()}>
+                {shortNumber(getValue())}
+              </span>
+              {/* As text, as the statuses: a badge's colours fail on a selected row. */}
+              {tone && row.original.dispute && (
+                <span
+                  className={`text-label font-semibold ${TONE_TEXT[tone]}`}
+                  title={t(`rfqAgreements.dispute.badge.${row.original.dispute}`)}
+                >
+                  {t('rfqAgreements.dispute.short')}
+                </span>
+              )}
+            </span>
+          )
+        },
       }),
       helper.accessor('createdAt', {
         header: t('rfqAgreements.list.columns.createdAt'),

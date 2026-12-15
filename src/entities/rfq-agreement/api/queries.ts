@@ -3,6 +3,8 @@ import type {
   AgreementRecipient,
   RfqAgreementFilterInput,
   RfqCancelAgreementInput,
+  RfqCloseAgreementDisputeInput,
+  RfqRaiseAgreementDisputeInput,
 } from '@/shared/api/contracts'
 import { rfqApi, type RfqAgreementQuery } from '@/shared/api/endpoints'
 
@@ -83,6 +85,29 @@ export function useCancelRfqAgreement() {
     mutationFn: ({ id, input }: { id: string; input: RfqCancelAgreementInput }) =>
       rfqApi.cancelAgreement(id, input),
     onSettled: () => void queryClient.invalidateQueries({ queryKey: ['rfq'] }),
+  })
+}
+
+/**
+ * POST /rfq/agreements/{id}/dispute: a dispute of a concluded agreement (ROADMAP decision 110);
+ * the list (its badge) and the detail read again, a 409 included.
+ */
+export function useRaiseAgreementDispute() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, input }: { id: string; input: RfqRaiseAgreementDisputeInput }) =>
+      rfqApi.disputeAgreement(id, input),
+    onSettled: () => void queryClient.invalidateQueries({ queryKey: rfqAgreementKeys.all }),
+  })
+}
+
+/** POST /rfq/agreements/{id}/dispute/close: settled amicably or referred to the regulator. */
+export function useCloseAgreementDispute() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, input }: { id: string; input: RfqCloseAgreementDisputeInput }) =>
+      rfqApi.closeAgreementDispute(id, input),
+    onSettled: () => void queryClient.invalidateQueries({ queryKey: rfqAgreementKeys.all }),
   })
 }
 

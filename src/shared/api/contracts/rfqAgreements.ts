@@ -16,6 +16,12 @@ export type RfqEmailStatus = 'sent' | 'failed' | 'resent'
 export type RfqAgreementRole = 'requester' | 'responder'
 
 /**
+ * A dispute's states (screen 23, eighth version; ROADMAP decision 110): open, then settled
+ * amicably or referred to the regulator (Market Convention, art. 32).
+ */
+export type RfqDisputeOutcome = 'open' | 'settledAmicably' | 'referredToRegulator'
+
+/**
  * The filters of RFQ AGR (spec section 10, GET /rfq/agreements): absent for every agreement. The
  * side, the role and the trader are the reader's (ROADMAP decision 26); the period is the day of
  * the agreement in Douala; the face amounts are in XAF.
@@ -60,7 +66,8 @@ export type RfqAgreementSortKey =
 /**
  * An agreement as the list shows it (spec, screen 23): the side, the role and the counterparty
  * are the reader's: its organisation's; an SVT's, its client's; the Admin's, the requester's.
- * Both parties and their SVTs come too, for the Admin's list.
+ * Both parties and their SVTs come too, for the Admin's list. The latest dispute's status gives
+ * the DISPUTE badge (eighth version, decision 110); null for one never disputed.
  */
 export interface RfqAgreementRowDto {
   id: string
@@ -88,6 +95,7 @@ export interface RfqAgreementRowDto {
   /** (clean price + accrued interest) / 100 × face amount, XAF: for information. */
   settlementAmount: number
   settlementDate: IsoDate
+  dispute: RfqDisputeOutcome | null
 }
 
 /** GET /rfq/agreements: a page, with the count and total face of every agreement kept. */
@@ -134,6 +142,24 @@ export interface RfqAgreementCancellationDto {
   responderLetter: RfqLetterDto
 }
 
+/**
+ * A dispute of the agreement (decision 110): the party that raised it, who and when, its reason
+ * and its documents (names and sizes: the files stay in CMarket's records), its status, who
+ * closed it, when, and the note.
+ */
+export interface RfqAgreementDisputeDto {
+  id: string
+  role: RfqAgreementRole
+  raisedBy: RfqPartyDto
+  raisedAt: IsoDateTime
+  reason: string
+  files: RfqLetterDto[]
+  status: RfqDisputeOutcome
+  closedBy: RfqPartyDto | null
+  closedAt: IsoDateTime | null
+  note: string | null
+}
+
 /** What an agreement's e-mail carries: the ticket, or a notice without it. */
 export type AgreementEmailKind =
   'ticket' | 'rejectionNotice' | 'expiryNotice' | 'cancellationNotice'
@@ -172,6 +198,9 @@ export interface RfqTicketDto {
  * agreements, its end, both SVTs' approvals, its e-mails by recipient, its ticket once made, its
  * cancellation, and what the reader may do: download the ticket (a concluded or cancelled
  * agreement), resend it and cancel (a concluded one; a party's Trader or Manager, the Admin).
+ * Since the eighth version its disputes, oldest first, and whether the reader raises one (a
+ * concluded agreement, none open) or closes the open one (a party's Trader, Manager or Back
+ * Office; decision 110).
  */
 export interface RfqAgreementDetailsDto {
   agreement: RfqAgreementRowDto
@@ -185,6 +214,9 @@ export interface RfqAgreementDetailsDto {
   hasTicket: boolean
   canResend: boolean
   canCancel: boolean
+  disputes: RfqAgreementDisputeDto[]
+  canDispute: boolean
+  canCloseDispute: boolean
 }
 
 /** A send of the ticket again: to whom, and how it went. */
@@ -219,4 +251,17 @@ export interface RfqCancelAgreementInput {
   /** The requester's written request: a PDF, JPEG or PNG of 10 MB at most. */
   requesterLetter: File
   responderLetter: File
+}
+
+/** POST /rfq/agreements/{id}/dispute, sent as a multipart form. */
+export interface RfqRaiseAgreementDisputeInput {
+  reason: string
+  /** Up to three documents: a PDF, JPEG or PNG of 10 MB each. */
+  files: File[]
+}
+
+/** POST /rfq/agreements/{id}/dispute/close. */
+export interface RfqCloseAgreementDisputeInput {
+  outcome: Exclude<RfqDisputeOutcome, 'open'>
+  note: string
 }
