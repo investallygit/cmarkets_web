@@ -34,6 +34,7 @@ import rfqCompletion from './fr/rfqCompletion.json'
 import rfqCriteria from './fr/rfqCriteria.json'
 import rfqEntry from './fr/rfqEntry.json'
 import rfqOrg from './fr/rfqOrg.json'
+import rfqRules from './fr/rfqRules.json'
 import subscriptions from './fr/subscriptions.json'
 import wallet from './fr/wallet.json'
 
@@ -67,6 +68,7 @@ const fr = {
   ...rfqCriteria,
   ...rfqEntry,
   ...rfqOrg,
+  ...rfqRules,
   ...network,
   ...newsStudio,
   ...newsAdmin,

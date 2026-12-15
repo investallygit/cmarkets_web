@@ -76,7 +76,13 @@ export function BondProfileHeader({ profile }: { profile: SecurityProfileDto }) 
         </h1>
         <div className="min-w-0 basis-60 grow">
           <p className="truncate font-sans text-label font-semibold">
-            {[profile.issuer, bond?.isin ?? profile.isin].filter(Boolean).join(' · ')}
+            {[
+              profile.issuer,
+              bond?.isin ?? profile.isin,
+              bond?.ciu && `${t('rfqRules.ciu')} ${bond.ciu}`,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
           </p>
           <p className="truncate font-sans text-data text-secondary">
             {bond ? words.description(bond) : profile.name}

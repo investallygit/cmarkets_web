@@ -1,3 +1,4 @@
+import { chooseEndClient } from './rfqWindows.js'
 import { panel } from './msg.js'
 import { apiAs, expect, test } from './people.js'
 
@@ -27,6 +28,7 @@ test('a request in progress: nothing publishes it but window ②, leaving keeps 
   await security.selectOption(ota!)
   const face = form.getByRole('textbox', { name: 'Face amount requested (XAF)' })
   await face.fill(String(FACE))
+  await chooseEndClient(form)
 
   // Enter in a field: nothing sent, no window.
   await face.press('Enter')
@@ -40,7 +42,7 @@ test('a request in progress: nothing publishes it but window ②, leaving keeps 
   await expect(leave).toContainText('RFQ request not published')
   await expect(leave).toContainText('You are about to leave RFQ Trading for EQS Analysis.')
   await expect(leave).toContainText(/BUY · 123,000,000 XAF · OTA CMR 3 yr \d{4}/)
-  await expect(leave).toContainText(/Entry started at \d\d:\d\d:\d\d · 9 of 9 fields filled/)
+  await expect(leave).toContainText(/Entry started at \d\d:\d\d:\d\d · 12 of 12 fields filled/)
   await expect(leave.getByRole('button', { name: 'Stay on the request' })).toBeFocused()
   await bekale.keyboard.press('Escape')
   await expect(leave).toBeHidden()

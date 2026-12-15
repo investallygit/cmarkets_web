@@ -2,12 +2,18 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   answerSide,
+  EndClientFields,
+  endClientOf,
+  fitsLot,
   formatFace,
+  lotOf,
+  type EndClientEntry,
   formatQuote,
   quoteDecimals,
   quotedValue,
   RESPONSE_TONES,
   tradingClosedNote,
+  useDescribeEndClient,
   useRfqPricing,
   useServerNow,
 } from '@/entities/rfq'
@@ -79,6 +85,7 @@ function SecurityAnswerForm({
   const format = useFormat()
   const locale = useLocale()
   const now = useServerNow()
+  const describeClient = useDescribeEndClient()
   const [submitted, setSubmitted] = useState(false)
   const answer = useAnswerWindow(request, () => setSubmitted(false))
   const mine = request.myResponse
@@ -91,6 +98,13 @@ function SecurityAnswerForm({
   )
   const [quantity, setQuantity] = useState<number | null>(mine?.quantity ?? null)
   const [svtId, setSvtId] = useState(mine?.svt.id ?? svts[0]?.id ?? '')
+  // The end client (eighth version, ROADMAP decision 100): chosen for a new answer, kept by an
+  // improvement.
+  const [client, setClient] = useState<EndClientEntry>({
+    account: mine?.endClient?.account ?? '',
+    clientCategory: mine?.endClient?.category ?? '',
+    clientResidence: mine?.endClient?.residence ?? '',
+  })
   // The answer's validity among the choices: the nearest above, 30 minutes at most.
   const [validity, setValidity] = useState(() => {
     const minutes = mine ? Math.round(mine.validitySeconds / 60) : 5
@@ -119,11 +133,16 @@ function SecurityAnswerForm({
   const blocked =
     !canAnswer || request.ownOrganization || (live ? !confirmable : !open || belowThreshold)
   const least = Math.min(minimumTradingAmount, request.faceAmount)
+  // The security's lots (eighth version, ROADMAP decision 98).
+  const instrument = request.security?.instrument ?? null
+  const lot = lotOf(instrument)
   const quantityInvalid =
     quantity === null ||
     quantity < least ||
     quantity > request.faceAmount ||
     !Number.isInteger(quantity)
+  const offLot = !quantityInvalid && !fitsLot(quantity, lot)
+  const endClient = endClientOf(client)
   const pending = answer.busy
   const error = answer.error
   const serverErrors = isApiError(error, 400) ? error.problem.errors : undefined
@@ -137,7 +156,14 @@ function SecurityAnswerForm({
           minimum: format.number(least, 0),
           face: format.number(request.faceAmount, 0),
         })
-      : undefined) ?? serverErrors?.quantity?.[0]
+      : undefined) ??
+    (submitted && offLot
+      ? t('rfqRules.lot.error', { instrument: instrument ?? 'BTA', lot: format.number(lot, 0) })
+      : undefined) ??
+    serverErrors?.quantity?.[0]
+  const needed = (chosen: string, field: string) =>
+    (submitted && !live && !chosen ? t('rfqRules.endClient.required') : undefined) ??
+    serverErrors?.[field]?.[0]
   const otherError = error && !isApiError(error, 400) ? error.message : undefined
 
   const quoted = request.quoteType
@@ -151,10 +177,23 @@ function SecurityAnswerForm({
   // "Send my answer" sends nothing: window ② shows the answer, its own button sends it.
   const check = () => {
     setSubmitted(true)
-    if (blocked || value === null || value <= 0 || quantityInvalid || !svtId) return
+    if (blocked || value === null || value <= 0 || quantityInvalid || offLot || !svtId) return
+    if (!live && !endClient) return
     const svt = svts.find((candidate) => candidate.id === svtId)
     answer.open({
-      input: { value, quantity: quantity!, svtId, validitySeconds: Number(validity) * 60 },
+      input: {
+        value,
+        quantity: quantity!,
+        svtId,
+        validitySeconds: Number(validity) * 60,
+        ...(!live && endClient
+          ? {
+              account: endClient.account,
+              clientCategory: endClient.category,
+              clientResidence: endClient.residence,
+            }
+          : {}),
+      },
       responseId: live && mine ? mine.id : null,
       rows: [
         { label: t('rfqEntry.answer.request'), value: request.number },
@@ -174,6 +213,9 @@ function SecurityAnswerForm({
           : []),
         { label: t('rfqEntry.answer.quantity'), value: `${format.number(quantity!, 0)} XAF` },
         { label: t('rfqEntry.answer.svt'), value: svt ? `${svt.name} (SVT)` : '' },
+        ...(endClient
+          ? [{ label: t('rfqRules.endClient.title'), value: describeClient(endClient) }]
+          : []),
         {
           label: t('rfqEntry.answer.validity'),
           value: t('rfqTrading.newRequest.minutes', { count: Number(validity) }),
@@ -239,6 +281,7 @@ function SecurityAnswerForm({
         </Field>
         <Field
           label={t('rfqTrading.answer.quantity', { face: formatFace(request.faceAmount, locale) })}
+          hint={t('rfqRules.lot.hint', { lot: format.number(lot, 0) })}
           error={quantityError}
         >
           <NumberInput value={quantity} onChange={setQuantity} decimals={0} disabled={blocked} />
@@ -270,6 +313,17 @@ function SecurityAnswerForm({
           />
         </Field>
       </div>
+      <EndClientFields
+        row
+        value={client}
+        onChange={(change) => setClient((current) => ({ ...current, ...change }))}
+        disabled={blocked || live}
+        errors={{
+          account: needed(client.account, 'account'),
+          clientCategory: needed(client.clientCategory, 'clientCategory'),
+          clientResidence: needed(client.clientResidence, 'clientResidence'),
+        }}
+      />
       <p className="font-sans text-label text-secondary">
         {reference &&
           `${t('rfqTrading.answer.reference', { value: quoted === 'price' ? formatQuote(reference.price, locale) : `${format.number(reference.ratePct, 2)}%` })} · `}

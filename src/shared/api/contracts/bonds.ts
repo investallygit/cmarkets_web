@@ -49,6 +49,8 @@ export interface BondSummaryDto {
  */
 export interface BondDto extends BondSummaryDto {
   isin: string | null
+  /** A BTA's or an OTA's CRCT code (eighth version, ROADMAP decision 101). */
+  ciu: string | null
   issuerCategory: BondIssuerCategory
   /** A company's: financials, utilities or industrials. */
   sector: BondSector | null

@@ -761,10 +761,9 @@ the plan's choices meanwhile.
 The spec of 14 December 2026 and the client's note `changes.pdf`; each question has the
 [decision](eighth-version.md#decisions-taken) taken meanwhile.
 
-- **The BTA convention**: "interest paid in advance, 360-day basis": is the price
-  100 × (1 − r × d / 360), a discount (the plan, decision 97), d counted from the value date? Do
-  the agreements concluded before the change keep their amounts (the plan: yes)? Section 14.1
-  still gives only the OTA's formulas.
+- **The BTA convention**: "interest paid in advance, 360-day basis": is a BTA still bought at
+  100 / (1 + r × d / 360), as section 14 converts an auction's rate (4.95 %, 182 days, 5.0819 %),
+  the plan (decision 97, nothing changed), or at a true discount, 100 × (1 − r × d / 360)?
 - **Lots and the value date**: do open requests and drafts below a lot stay (the plan, decision
   98)? T+2 among the business days CMarket already offers (decision 99)?
 - **The end client**: who reads its three fields: the author, the Back Office and Middle Office,

@@ -695,10 +695,14 @@ what is still to do. The Data admin's and the Admin's screens are in
   New request's title bar, kept 24 hours; the server publishes only with the window's token
   (decisions 66 to 68). See [step 71](steps/step-71-rfq-drafts-and-confirmations.md).
 
-- **Eighth version, to do**: the value date T+2, the lots (BTA by XAF 1,000,000, OTA by XAF 10,000),
-  the end client (account, category, residence), the CIU beside the ISIN and the BTA priced as a
-  discount (decisions 97 to 101) in [step 91](steps/step-91-government-securities-rules.md); the
-  Middle Office's limits in [step 92](steps/step-92-back-office-and-middle-office.md).
+- **Built in step 91 (eighth version)**: New request starts on T+2; the face amount, an answer's
+  quantity and the selection in whole lots (BTA by XAF 1,000,000, OTA by XAF 10,000, the hint
+  under the field); the end client (account, category, residence) chosen on the request and the
+  answer, shown in window ②, read by the author alone; the CIU beside the ISIN in window ②, the
+  agreements and SVT's detail; the BTA's convention kept (decisions 97 to 101). See
+  [step 91](steps/step-91-government-securities-rules.md).
+- **Eighth version, to do**: the Middle Office's limits in
+  [step 92](steps/step-92-back-office-and-middle-office.md).
 
 ## RFQ ORG · Company requests (screen 22c): done
 

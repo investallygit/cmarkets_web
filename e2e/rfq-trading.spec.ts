@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 import { panel } from './msg.js'
 import { expect, test } from './people.js'
-import { confirmInWindow } from './rfqWindows.js'
+import { chooseEndClient, confirmInWindow } from './rfqWindows.js'
 
 // The RFQ's trading (screen 22), ROADMAP step 44, on the demo's day: T. Bekale (Bank C) publishes,
 // B. Ngoma (Pension fund G) answers on the board through Bank E and improves his price, T. Bekale
@@ -53,10 +53,12 @@ test('T. Bekale publishes, B. Ngoma answers on the board and improves, T. Bekale
     'Bank D (SVT)',
   )
   await expect(form).toContainText(/CMarket curve reference\s*\d+\.\d{2,4} · \d+\.\d\d%/)
+  // The end client (eighth version): its own account.
+  await chooseEndClient(form, 'en', { account: 'own', category: 'bank', residence: 'CM' })
   // Window ② first (seventh version): the request as it will be published, who will see it.
   await form.getByRole('button', { name: 'Publish request' }).click()
   await expect(page.getByRole('dialog')).toContainText(
-    /Nominal requested\s*300,000,000 XAF[\s\S]*Visible to\s*\d+ traders? from \d+ organisations?/,
+    /Nominal requested\s*300,000,000 XAF[\s\S]*End client\s*Own account · Bank · CEMAC resident · Cameroon[\s\S]*Visible to\s*\d+ traders? from \d+ organisations?/,
   )
   await confirmInWindow(page, 'Publish request')
   const toast = page.getByText(/RFQ-\d{6}-\d{4} published: on the board for 10 min\./)
@@ -84,6 +86,7 @@ test('T. Bekale publishes, B. Ngoma answers on the board and improves, T. Bekale
   await answer.getByRole('textbox', { name: 'Prix pied de coupon (vente)' }).fill('100,2')
   await expect(answer.getByRole('textbox', { name: 'Rendement' })).toHaveValue(/\d+,\d{4}/)
   await answer.getByRole('textbox', { name: /^Quantité/ }).fill('300000000')
+  await chooseEndClient(answer, 'fr')
   await answer.getByRole('button', { name: 'Envoyer ma réponse' }).click()
   await confirmInWindow(ngoma, 'Envoyer ma réponse')
   await expect(ngoma.getByText(`Réponse envoyée à ${number}.`)).toBeVisible()

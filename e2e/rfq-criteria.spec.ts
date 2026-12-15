@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 import { panel } from './msg.js'
 import { expect, test } from './people.js'
-import { confirmInWindow } from './rfqWindows.js'
+import { chooseEndClient, confirmInWindow } from './rfqWindows.js'
 
 // A request by criteria (screen 22, sixth version), ROADMAP step 61: T. Bekale (Bank C) buys an
 // amount within criteria, the eligible securities beside it in the place of "My SVTs"; B. Ngoma
@@ -55,6 +55,7 @@ test('T. Bekale buys by criteria, B. Ngoma offers an eligible security, T. Bekal
 
   // Highest yield first; none under the minimum nor past the maximum.
   await form.getByRole('combobox', { name: 'Request duration' }).selectOption('10')
+  await chooseEndClient(form)
   await form.getByRole('button', { name: 'Publish request' }).click()
   await confirmInWindow(page, 'Publish request')
   const toast = page.getByText(/RFQ-\d{6}-\d{4} published: on the board for 10 min\./)
@@ -87,6 +88,7 @@ test('T. Bekale buys by criteria, B. Ngoma offers an eligible security, T. Bekal
   const bill = offered!.startsWith('BTA')
   const value = answer.getByRole('textbox', { name: bill ? 'Taux (BTA)' : 'Prix' })
   await answer.getByRole('textbox', { name: /^Quantité/ }).fill('400000000')
+  await chooseEndClient(answer, 'fr')
 
   // Too dear: its yield under 6.00 %, shown in red and refused by CMarket.
   await value.fill(bill ? '1' : '115')
