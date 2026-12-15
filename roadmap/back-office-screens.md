@@ -120,6 +120,11 @@ by which step, and what is still to do. The terminal's screens are in
 - **Built in step 78**: `CEMAC_BOND_INDEX` (a month, OTA CEMAC's value at its end, rebuilt or
   not), the history BT tests on (decision 75). See [step 78](steps/step-78-backtesting.md).
 
+- **Eighth version, to do**: the securities file's `ciu` column (decision 101) in
+  [step 91](steps/step-91-government-securities-rules.md); `AUCTION_NONCOMP` and
+  `PAYMENT_INCIDENTS` (decision 112) in
+  [step 98](steps/step-98-noncompetitive-bids-and-payment-incidents.md).
+
 ## CORR · Data corrections (no mockup): done
 
 - **Built**: a security and a session (or a click on one of the two months of stored sessions,
@@ -228,6 +233,9 @@ by which step, and what is still to do. The terminal's screens are in
   money has moved to the Payment Hub, the Payment admin keeps confirming the bank transfers in
   CMarkets Payments, whose phones forward no SMS any more (decision 94).
 
+- **Eighth version, to do**: an organisation's AML check (licence, managers, beneficial owners;
+  decision 113) in [step 92](steps/step-92-back-office-and-middle-office.md).
+
 ## ADMCFG · Platform settings (no mockup): done
 
 - **Built**: quotas of portfolios and alerts by client type (empty for unlimited), the price
@@ -305,6 +313,11 @@ by which step, and what is still to do. The terminal's screens are in
   what the clients pay to: CMarkets' mobile money numbers (five at most) and its bank account for
   the invoices due by transfer, the settings' named until one is entered; saved together, audited
   (decision 83).
+
+- **Eighth version, to do**: the licensed SVTs as banks or brokerage firms with their States
+  (decision 104) in [step 92](steps/step-92-back-office-and-middle-office.md); the SVT criteria's
+  thresholds and the reports' addresses per State (decision 109) in
+  [step 97](steps/step-97-svt-compliance.md).
 
 ## AUDT · Audit log (no mockup): done
 
@@ -390,6 +403,9 @@ by which step, and what is still to do. The terminal's screens are in
   nil report). CMarket.Api's job makes and e-mails each report at the send time.
 - **To do**: the content and the BEAC's business days, once agreed with the BEAC. The agreements
   concluded by the SVTs (step 45) and cancelled on RFQ AGR (step 46) reach it with nothing more.
+
+- **Eighth version, to do**: the Excel's 22 columns and the PDF's "4. By holder category"
+  (decision 111) in [step 93](steps/step-93-agreement-disputes-and-beac-report.md).
 
 ## ME · An employee's own settings (no mockup): done
 

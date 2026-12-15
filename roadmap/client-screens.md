@@ -695,6 +695,11 @@ what is still to do. The Data admin's and the Admin's screens are in
   New request's title bar, kept 24 hours; the server publishes only with the window's token
   (decisions 66 to 68). See [step 71](steps/step-71-rfq-drafts-and-confirmations.md).
 
+- **Eighth version, to do**: the value date T+2, the lots (BTA by XAF 1,000,000, OTA by XAF 10,000),
+  the end client (account, category, residence), the CIU beside the ISIN and the BTA priced as a
+  discount (decisions 97 to 101) in [step 91](steps/step-91-government-securities-rules.md); the
+  Middle Office's limits in [step 92](steps/step-92-back-office-and-middle-office.md).
+
 ## RFQ ORG · Company requests (screen 22c): done
 
 - **Built in step 72 (seventh version)**: the RFQ's tab between Trading and Agreements: every
@@ -722,6 +727,23 @@ what is still to do. The Data admin's and the Admin's screens are in
   a third click on a sorted column sorts the other way (B81), a filter refused is said (B82), Reset
   clears what was typed (B83), a page past the last goes to the last (B66); the cancellation's
   letters are scanned (B102).
+
+- **Eighth version, to do**: "Raise a dispute" and the DISPUTE badge (decision 110) in
+  [step 93](steps/step-93-agreement-disputes-and-beac-report.md); a cancellation only before
+  settlement, and the agreements made on a firm quote, in steps
+  [94](steps/step-94-svt-quotes.md) and [95](steps/step-95-post-trade-confirmations.md).
+
+## RFQ QTE · SVT quotes (screen 45): to do
+
+- **Eighth version**: the SVTs' firm and indicative quotes, dealing on a firm quote, the depth,
+  "My quotes" (decisions 104 to 106), in [step 94](steps/step-94-svt-quotes.md).
+
+## RFQ PTM · Post-trade (screen 46): to do
+
+- **Eighth version**: the back offices' confirmations, the CRCT matching instruction, the CRCT
+  statuses (decision 107), in [step 95](steps/step-95-post-trade-confirmations.md); the
+  reconciliation of the CRCT statements and the contract notes (decision 108), in
+  [step 96](steps/step-96-post-trade-reconciliation.md).
 
 ## ECO · Macroeconomic dashboard (screen 25): done
 
@@ -779,6 +801,16 @@ what is still to do. The Data admin's and the Admin's screens are in
   32); TRD exports its linked traders in XLSX and CSV (B86, decision 34).
 - **Built in step 62 (sixth version)**: each linked trader's organisation's completion (decision
   53).
+
+- **Eighth version, to do**: open to the back offices of brokerage firms licensed as SVT, the
+  States that licensed each (decision 104), in
+  [step 92](steps/step-92-back-office-and-middle-office.md); the menu's Compliance (screen 47).
+
+## SVT REP · SVT compliance (screen 47): to do
+
+- **Eighth version**: the assessment criteria by State, the weekly and quarterly reports approved
+  by two people and sent, the contacts and the code of conduct (decisions 109 and 112), in
+  [step 97](steps/step-97-svt-compliance.md).
 
 ## OPT / OPT RES · Portfolio optimisation (screens 28 and 29): done
 
@@ -849,6 +881,9 @@ what is still to do. The Data admin's and the Admin's screens are in
 - **Mockup**: its values are fictitious (it says so); the demo keeps screen 4's auctions as the
   latest and adds two years before them.
 
+- **Eighth version, to do**: the non-competitive bids (ONC) from `AUCTION_NONCOMP`, in
+  [step 98](steps/step-98-noncompetitive-bids-and-payment-incidents.md).
+
 ## BEAC · Monetary policy and liquidity (screen 34): done
 
 - **Built in step 65 (sixth version)**: the six indicators (the policy rate, the two facilities,
@@ -871,6 +906,10 @@ what is still to do. The Data admin's and the Admin's screens are in
   Download; computed from the auctions and the master (decision 60). The ratings show behind
   ADMCFG's switch, "(example)" in the demo. ECO's rates and a state's bond profile open it. See
   [step 66](steps/step-66-sovereign-debt.md).
+
+- **Eighth version, to do**: the Treasury's payment incidents in the payment history, on the
+  security profile and in CAL (decision 112), in
+  [step 98](steps/step-98-noncompetitive-bids-and-payment-incidents.md).
 
 ## FA · Financial analysis (screens 36 and 37): done
 
