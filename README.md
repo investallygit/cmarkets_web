@@ -141,6 +141,12 @@ before upload.
 | The bank transfer kept once CMarkets moves to the hub                     | Done; beside the balance, the Payment admin's (step 87)        |
 | Plans and notes paid by card, through the balance                         | Done; Stripe's page, back on the screen left (step 88)         |
 | The Admin and the Data admin view CMarkets as another account type        | Done; read only, under a banner leading back (step 89)         |
+| Government securities (eighth version): CIU, BTA, T+2, lots, client       | To do (steps 91 to 93)                                         |
+| Back Office and Middle Office roles, SVT brokerage firms                  | To do (step 92)                                                |
+| 45 · SVT quotes (RFQ QTE)                                                 | To do (step 94)                                                |
+| 46 · Post-trade (RFQ PTM)                                                 | To do (steps 95 and 96)                                        |
+| 47 · SVT compliance (SVT REP)                                             | To do (step 97)                                                |
+| 33, 35 · Non-competitive bids, Treasury payment incidents                 | To do (step 98)                                                |
 
 How the screens were built, step by step, what the second version of the spec added (the
 Journalist and CEO account types, screens 10 to 12 and what they change on screen 9), what the
@@ -150,8 +156,10 @@ government securities, screens 21 to 29), what the fifth changes (the BVMAC equi
 fixing, screen 2 redrawn, bonds priced from a yield curve, screens 30 and 31), what the sixth adds
 (a request by criteria and a completion ratio on the RFQ, BP's entry panel, screens 32 to 35),
 what the seventh adds (every Trader's full menu, the RFQ's drafts and confirmation windows, the
-company's requests, the ETFs' prices in XAF, screens 36 to 39) and the open questions for the
-spec author are in the roadmap: [ROADMAP.md](ROADMAP.md) gives the order of the steps and their
+company's requests, the ETFs' prices in XAF, screens 36 to 39), what the eighth adds (the
+government securities under the CEMAC texts: the SVTs' quotes, the post-trade and the SVT's
+compliance, screens 45 to 47, the Back Office and Middle Office roles) and the open questions for
+the spec author are in the roadmap: [ROADMAP.md](ROADMAP.md) gives the order of the steps and their
 status, and leads to the files of [`roadmap/`](roadmap): one per version of the spec, one per
 step, the state of each screen and the open questions. The screens follow WCAG 2.2 AA: axe finds
 nothing on any of them for any account type, and each works from the keyboard and in a window

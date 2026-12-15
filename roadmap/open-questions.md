@@ -755,3 +755,52 @@ the client deploys the hub itself; it sends Stripe's keys later; the bank transf
 (decision 94); Investally's routes are the client's, later, and Investally and Citea come after
 CMarkets. The automatic levels, finding the client, the balance and the dashboard's users wait,
 the plan's choices meanwhile.
+
+## Eighth version
+
+The spec of 14 December 2026 and the client's note `changes.pdf`; each question has the
+[decision](eighth-version.md#decisions-taken) taken meanwhile.
+
+- **The BTA convention**: "interest paid in advance, 360-day basis": is the price
+  100 × (1 − r × d / 360), a discount (the plan, decision 97), d counted from the value date? Do
+  the agreements concluded before the change keep their amounts (the plan: yes)? Section 14.1
+  still gives only the OTA's formulas.
+- **Lots and the value date**: do open requests and drafts below a lot stay (the plan, decision
+  98)? T+2 among the business days CMarket already offers (decision 99)?
+- **The end client**: who reads its three fields: the author, the Back Office and Middle Office,
+  the party's SVT (the plan, decision 100)? Is "residence" a CEMAC country or "non-resident" only,
+  or also a country outside CEMAC?
+- **The roles**: who is "the organisation's administrator" (the plan: CFG's existing
+  administrator, decision 102)? May one account hold both roles? What are the Middle Office's
+  "trader limits" beside the organisation's limits and the SVT's daily limit per client (the plan,
+  decision 103)?
+- **Who quotes**: "traders of an organisation licensed as SVT": the bank's Trader and Manager
+  accounts, while the SVT account type stays its back office (the plan, decision 104)? Where does
+  the list of licences by State come from?
+- **Firm quotes**: is the quoting SVT asked anything once its quote is hit (the plan: no, decision
+  105)? What is "CMarket fair value" (the plan: BS's daily price on the curve, decision 106)?
+  Where does the BEAC publish the reference spread, and who enters it (the plan: the Admin, per
+  State)?
+- **The CRCT**: the formats of its statement and of a status import (the plan: a CMarket template,
+  decision 107); the instruction's layout the CRCT accepts; who in an organisation declares the
+  signatories.
+- **Contract notes**: CMarket has no end client's address; the Back Office downloads or e-mails
+  the PDF (the plan, decision 108)? A signature on it?
+- **The SVT reports**: the format and the addresses of the weekly and quarterly reports, which the
+  spec says are to be agreed with the BEAC and each Treasury (the plan: e-mail to the Admin's
+  addresses, the mockup's layout, decision 109); who are the "two authorised users" in an SVT
+  account's organisation?
+- **Screen 23's dispute**: its states and who closes it (the plan, decision 110); does it stop the
+  post-trade?
+- **Screen 24**: "own or third-party account (for each party)" and the end client's category and
+  residence when both parties act for clients (the plan, decision 111).
+- **The new files**: the columns of `AUCTION_NONCOMP` and `SVT_TRADES`, and whether payment
+  incidents come by file (the plan: `PAYMENT_INCIDENTS` and entry by hand, decision 112).
+- **The texts to obtain** (section 17): the SVT Association's code of conduct (screen 47 cannot
+  ask its acceptance without it), the CRCT membership agreement, the SVT specifications of the
+  States other than Cameroon (thresholds per State).
+- **The status of the platform**: section 17 says CMarket asks the BEAC to recognise it; do the
+  new screens wait for that answer, behind the RFQ's switch (the plan: built now, opened by the
+  Admin's switch as the RFQ is)?
+- **The mockup's tabs**: screens 45 and 46 show "RFQ REP BEAC reporting" in a trader's tab bar,
+  while screen 24 is the Admin's (the plan: the tab shows only to whom may open it, as today).

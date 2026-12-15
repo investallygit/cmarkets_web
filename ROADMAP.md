@@ -1,10 +1,11 @@
 # Roadmap
 
 Screen-by-screen plan to finish the front end of `CMarket-developer-spec-EN.pdf`, the version of
-7 December 2026; the earlier versions are kept as `CMarket-developer-spec-EN-v1.pdf` (29 October),
+14 December 2026; the earlier versions are kept as `CMarket-developer-spec-EN-v1.pdf` (29 October),
 `CMarket-developer-spec-EN-v2.pdf` (2 November), `CMarket-developer-spec-EN-v3.pdf` (10 November),
 `CMarket-developer-spec-EN-v4.pdf` (13 November), `CMarket-developer-spec-EN-v5.pdf`
-(21 November) and `CMarket-developer-spec-EN-v6.pdf` (26 November). This file is the entry point:
+(21 November), `CMarket-developer-spec-EN-v6.pdf` (26 November) and
+`CMarket-developer-spec-EN-v7.pdf` (7 December). This file is the entry point:
 what is built, the order of the steps and their status; the rest is in the [`roadmap/`](roadmap)
 folder, listed under [Where things are](#where-things-are).
 
@@ -33,8 +34,12 @@ the menu to every Trader, keeps a request for quotes as a draft until two confir
 publish it, lists the company's requests (screen 22c), shows the ETFs' prices in XAF and adds the
 financial analysis of a company and of a bank, the securities' liquidity and backtesting (screens
 36 to 39): steps 69 to 79, under [Seventh version of the spec](roadmap/seventh-version.md), built
-on the `pre-product` branch. What remains is listed
-under "Still to do" for each screen and for the [shared groundwork](roadmap/shared-groundwork.md),
+on the `pre-product` branch. The eighth version brings the government securities in line with
+the CEMAC texts: the SVTs' quotes (screen 45), the post-trade (screen 46), the SVT's compliance
+(screen 47), the Back Office and Middle Office roles and a section of regulatory requirements:
+steps 90 to 99, under [Eighth version of the spec](roadmap/eighth-version.md). What
+remains is listed under "Still to do" for each screen and for the
+[shared groundwork](roadmap/shared-groundwork.md),
 in those steps and in the [open questions for the spec author](roadmap/open-questions.md).
 
 ANLY and MOD were built with USER: in the mockups they are panels of the same screen. Sizes are
@@ -50,6 +55,7 @@ relative: S < M < L < XL.
 | [Fifth version of the spec](roadmap/fifth-version.md)     | What the spec of 21 November 2026 changed, the decisions taken (38 to 48)                                              |
 | [Sixth version of the spec](roadmap/sixth-version.md)     | What the spec of 26 November 2026 changed, the decisions taken (49 to 61)                                              |
 | [Seventh version of the spec](roadmap/seventh-version.md) | What the spec of 7 December 2026 changes, the answers of 7 December, the decisions taken (from 62)                     |
+| [Eighth version of the spec](roadmap/eighth-version.md)   | What the spec of 14 December 2026 changes, the decisions taken (from 97)                                               |
 | [Steps](roadmap/steps)                                    | A file per step from step 11, named after its number: what it built, checked, fixed and left to do                     |
 | [Client screens](roadmap/client-screens.md)               | Each screen of the terminal: what is built, by which step, what is still to do                                         |
 | [Back-office screens](roadmap/back-office-screens.md)     | The same for the screens of the Data admin and of the Admin                                                            |
@@ -62,8 +68,9 @@ The code's comments cite a step or a decision by its number ("ROADMAP step 27", 
 [third version](roadmap/third-version.md#decisions-taken), 14 to 37 in the
 [fourth](roadmap/fourth-version.md#decisions-taken), 38 to 48 in the
 [fifth](roadmap/fifth-version.md#decisions-taken), 49 to 61 in the
-[sixth](roadmap/sixth-version.md#decisions-taken) and those from 62 in the
-[seventh](roadmap/seventh-version.md#decisions-taken).
+[sixth](roadmap/sixth-version.md#decisions-taken), 62 to 96 in the
+[seventh](roadmap/seventh-version.md#decisions-taken) and those from 97 in the
+[eighth](roadmap/eighth-version.md#decisions-taken).
 
 A step has its file from the day it is planned. When it is done, its title says so, and its line
 in the order below, the screens it touched and the README's status are brought up to date.
@@ -161,6 +168,16 @@ in the order below, the screens it touched and the README's status are brought u
 | 87   | [The bank transfer kept once CMarkets moves to the hub](roadmap/steps/step-87-bank-transfer-kept.md)                 | Done   |
 | 88   | [Plans and notes paid by card, through the balance](roadmap/steps/step-88-card-payments.md)                          | Done   |
 | 89   | [The Admin and the Data admin view CMarkets as another type](roadmap/steps/step-89-view-as-account-type.md)          | Done   |
+| 90   | [Eighth version of the spec: the plan, its decisions, questions](roadmap/steps/step-90-eighth-version-plan.md)       | Done   |
+| 91   | [Government securities: CIU, BTA, T+2, lots, end client](roadmap/steps/step-91-government-securities-rules.md)       | To do  |
+| 92   | [Back Office, Middle Office, SVT firms, AML check](roadmap/steps/step-92-back-office-and-middle-office.md)           | To do  |
+| 93   | [Screen 23's dispute, screen 24's 22 columns](roadmap/steps/step-93-agreement-disputes-and-beac-report.md)           | To do  |
+| 94   | [RFQ QTE: the SVTs' quotes (screen 45)](roadmap/steps/step-94-svt-quotes.md)                                         | To do  |
+| 95   | [RFQ PTM: confirmations, CRCT instruction (screen 46)](roadmap/steps/step-95-post-trade-confirmations.md)            | To do  |
+| 96   | [RFQ PTM: reconciliation, contract notes (screen 46)](roadmap/steps/step-96-post-trade-reconciliation.md)            | To do  |
+| 97   | [SVT REP: the SVT's compliance (screen 47)](roadmap/steps/step-97-svt-compliance.md)                                 | To do  |
+| 98   | [ONC and payment incidents (screens 33, 35)](roadmap/steps/step-98-noncompetitive-bids-and-payment-incidents.md)     | To do  |
+| 99   | [Eighth version done: section 17, README, every flow](roadmap/steps/step-99-eighth-version-done.md)                  | To do  |
 
 Steps 41 to 48 run in three lanes at once, each with its own steps: see [Lanes](roadmap/lanes.md),
 which also says what waits for what. Step 49 came after them, on a rule step 48 had left open.
@@ -188,7 +205,9 @@ money to the hub, behind a setting turned on with the hub's deployment. Step 87,
 answers of 11 December, keeps the bank transfer beside the balance once CMarkets has moved. Step
 88, asked on 13 December, offers the card at CFG's checkout and PUB's purchase, through the
 balance. Step 89, asked on 14 December, lets the Admin and the Data admin view CMarkets as another
-account type, read only.
+account type, read only. Steps 90 to 99 are the eighth version, in one lane on `main`: the
+government securities' ground rules first (steps 91 to 93), then the three new screens (steps 94
+to 97); step 98 depends on nothing and may move ahead.
 
 Steps 1 to 10 built the first version, screen by screen, and have no file of their own: their
 record is under each screen in [Client screens](roadmap/client-screens.md) and

@@ -1,0 +1,186 @@
+# Eighth version of the spec
+
+Planned as steps 90 to 99: see the [order of the roadmap](../ROADMAP.md#order) and the files of
+[`steps/`](steps).
+
+The version of 14 December 2026 (178 pages, against 177), received on 15 December as
+`CMarket-developer-spec-EN 11.pdf` (now `CMarket-developer-spec-EN.pdf`, the seventh `-v7`) with the
+client's note `changes.pdf`, compared sentence by sentence with the seventh (the page headers taken
+out) and image by image. It brings the government securities in line with the CEMAC texts:
+Regulation No. 03/19/CEMAC/UMAC/CM, the CRCT General Rules, the Market Convention, the SVT
+specifications and the CRCT instructions (001/CRCT/2024, 002/CRCT/2023, 01/CRCT/2021). Section 9
+gains screens 45 to 47 and changes screens 22, 23, 24, 27, 33 and 35; section 8 their codes; section
+10 their routes and the schemas `pt` and `svt`; section 12 the Back Office and Middle Office roles;
+a new section 17 maps each requirement to its text and its screen, and the V2 enhancements become
+section 18. Screens 40 to 44 are reserved for an EMS module, "removed for now": nothing to build. Of
+the mockups, one new image (1600 × 2740) stacks screens 45, 46 and 47; screens 3 and 4, 5 and 6, 7
+and 8 now share an image ("bottom half"), their pictures unchanged; screens 22 to 27 keep the
+seventh version's images, which therefore do not show the new fields.
+
+The client's note gives no order of priority.
+
+- **Screen 45, RFQ QTE** (a new tab of the RFQ, "SVT quotes"): the traders of an organisation
+  licensed as SVT post a bid and an offer, each with its size, on BTA and OTA lines, firm or
+  indicative, valid until the end of the session (16:00 at the latest). Any trader with a confirmed
+  SVT deals on a firm quote at the posted price, up to the posted size: `POST /quotes/{id}/hit`
+  creates the agreement (origin "firm quote"), 409 when the size is gone, first come first served;
+  the quoting SVT is bound, no approval of its price; the agreement then follows the normal flow
+  (the other party's settlement SVT on screen 27, then the back offices on screen 46). An
+  indicative quote's RFQ button opens a prefilled request (screen 22). The counters (lines quoted,
+  firm, indicative, contributing SVTs, average spread of the firm quotes against the reference
+  spread, amount dealt today); the filters (type, country, SVT, quote type, "Firm only"); the
+  quotes; the deal panel (side, face amount checked against the lot and the size, number of
+  securities, value date T+2, own or third-party account, end client category and residence,
+  settlement SVT; clean price, accrued interest, dirty price, yield, settlement amount); the depth
+  (every quote on the line, CMarket's fair value, the last three agreements); "My quotes" (post,
+  amend, withdraw, bulk update by file). Quotes only on the securities of the States that licensed
+  the SVT, a list the Admin keeps. Spread in bp for a BTA, in price cents for an OTA; each SVT's
+  weighted average spread against the BEAC's reference spread feeds screen 47. Every quote and
+  change kept 5 years. Tables `rfq.Quotes`, `rfq.QuoteEvents`; on `/hubs/rfq` `QuotePosted`,
+  `QuoteUpdated`, `QuoteWithdrawn`, `QuoteHit`.
+- **Screen 46, RFQ PTM** (a new tab of the RFQ, "Post-trade", the organisation's Back Office and
+  Middle Office; read only for the CEO and the traders): every concluded agreement from the back
+  office's confirmation to settlement. Two confirmations per party (Market Convention, art. 10):
+  the trader's by dealing, then the back office's after the SVTs' approval, within 30 minutes of
+  conclusion and before 16:00 (settings); only back-office users declared signatories confirm, two
+  signatures above XAF 1 bn (setting). Once both back offices have confirmed, CMarket generates the
+  CRCT matching instruction (the fields of article 17-2 of the CRCT General Rules, PDF and XLSX,
+  versioned with a SHA-256 hash), which the SVT sends to the CRCT through its own channels. The
+  CRCT statuses (issued, matched, unmatched, settled, rejected, fail) are keyed in or imported:
+  CMarket is not connected to the CRCT. A delivery fail is notified to both parties and their SVTs
+  and counts in the failing party's completion ratio and, for an SVT, in its incidents. A confirmed
+  agreement is cancelled only by both parties before settlement. Reconciliation: the CRCT statement
+  the account keeper sends is imported and matched by security and date; a break must be reported
+  within 7 days (art. 16-4), a reminder 2 days before. Contract notes: a PDF in the end client's
+  name for every third-party agreement (Regulation 03/19, art. 16). Schema `pt` (`Confirmations`,
+  `Instructions`, `SettlementStatus`, `Statements`, `StatementLines`, `Breaks`, `ContractNotes`),
+  routes `/posttrade/*`, on `/hubs/rfq` `BackOfficeConfirmed`, `InstructionIssued`,
+  `SettlementUpdated`, `BreakDetected`.
+- **Screen 47, SVT REP** (a new "Compliance" entry of the SVT's menu): the SVT's assessment
+  criteria by State and period (auction attendance ≥ 60%, share of amounts awarded ≥ 5%, resale
+  of subscriptions ≥ 30%, secondary market share ≥ 2%, average posted spread against the reference
+  spread, incidents over 12 months with suspension at 3), thresholds set by the Admin per State; an
+  alert when a criterion is below its threshold, with the volume still needed before 31 December;
+  the weekly report (each BTA and OTA line: trades, buys, sells, average price or rate, low, high),
+  sent on Monday at 12:00 to the central bank and each State's Treasury after two people approved
+  it; the quarterly report (secondary activity by residual maturity, client type and geographic
+  zone), within 10 days of the quarter's end; the submission history; the contacts (front office,
+  back office, risk control, compliance and AML), due to the regulator before 31 January with a
+  reminder on 15 January; the acceptance of the SVT Association's code of conduct at activation and
+  at each new version. Sources: CMarket's agreements and quotes, the off-platform trades the SVT
+  imports (`SVT_TRADES`), auction results (screen 33) and the allocations the SVT keys in. An SVT
+  sees its own figures only; no ranking is published. Schema `svt`, routes `/svt/compliance`,
+  `/svt/reports/*`, `/svt/external-trades/import`, `/svt/primary-allocations`, `/svt/contacts`,
+  `/svt/code-of-conduct/accept`.
+- **Screen 22, the RFQ's rules**: the value date T+2 business days of the BEAC payment system by
+  default, editable; lots, a BTA's face amount a multiple of XAF 1,000,000 and an OTA's of XAF
+  10,000, other amounts refused; every request and answer states the account (own or third party),
+  the end client's category (bank, insurer, fund, pension fund, company, individual) and residence
+  (a CEMAC country or non-resident), seen only by the back office and the SVT of the party
+  concerned; every security carries its CRCT code (CIU) and, where there is one, its ISIN, both on
+  the agreement PDF and the instruction; the BTA convention is fixed: "interest paid in advance,
+  360-day basis" (Regulation 03/19, art. 5), where the seventh version said "to be confirmed". The
+  Back Office and Middle Office roles complete the profiles (section 12): granted by the
+  organisation's administrator to an existing account, the Back Office has the whole Post-trade
+  tab and reads the organisation's agreements; the Middle Office sets the traders' limits, receives
+  the breach alerts and reads requests, agreements and post-trade; neither publishes requests or
+  quotes.
+- **Screen 23**: "Raise a dispute" on a concluded agreement (a reason, documents): the
+  counterparty and both SVTs are notified and the agreement shows a DISPUTE badge; failing an
+  amicable settlement the dispute goes to the regulator (Market Convention, art. 32).
+  `POST /rfq/agreements/{id}/dispute`.
+- **Screen 24**: the Excel file goes from 17 to 22 columns (origin RFQ or firm quote, CIU and ISIN
+  apart, value date, own or third-party account for each party, the end client's category and
+  residence) and the PDF gains a part "4. By holder category" (face amount by category and
+  residence, Instruction 002/CRCT/2023, art. 17).
+- **Screen 27**: the SVT profile is open to the back-office officers of a bank or a brokerage firm
+  licensed as SVT; the SVT's menu gains Compliance (screen 47).
+- **Screens 33 and 35**: non-competitive bids (ONC, Instruction 01/CRCT/2021): an ONC badge on the
+  auction's result with its deadline, its cap (50% of the amount accepted) and its rate or price,
+  then the amount raised and the total, from a new `AUCTION_NONCOMP` file; Treasury payment
+  incidents (art. 10), a redemption or coupon paid late or pro rata, recorded by the Data admin and
+  shown on the security profile, screen 35's payment history and the calendar.
+- **Section 17, regulatory requirements**: the table of requirements, their texts and their
+  screens, and CMarket's governance: CMarket never quotes, is never counterparty, holds no
+  securities or funds and settles nothing; an information barrier between organisations (none,
+  even one linked to CMarket's founders, reads another's requests, answers, end clients or SVT
+  reports), CMarket's staff access named and logged; AML checks of each organisation at
+  registration (licence, managers, beneficial owners), a non-resident end client flagged to the
+  back office; disputes; CMarket's request to the BEAC to be recognised as a display and trading
+  platform. The texts still to obtain: the SVT Association's code of conduct, the CRCT membership
+  agreement, the format of the weekly report and of trade declarations, the SVT specifications of
+  the States other than Cameroon.
+
+## What is there already
+
+- The RFQ module and its tabs (`widgets/rfq-tabs`: Trading, RFQ ORG, Agreements, and the Admin's
+  BEAC reporting, RFQ REP), its hub `/hubs/rfq`, drafts and confirmation windows (step 71), the
+  agreements' PDF and their cancellation (step 46), screen 27 and the trader links with a daily
+  limit per client (step 44), the BEAC daily report with its 17 columns (step 47), the completion
+  ratio and its disputes (step 62, a different thing from screen 23's new dispute).
+- The organisation's members with an administrator role (CFG), the organisation's limits per
+  request and per day, the Admin's list of licensed SVTs, each a bank (ADMCFG).
+- CMarket.Api's `RfqPricing` prices a BTA as simple interest on 360 days,
+  `price = 100 / (1 + r × d / 360)`: the convention now fixed is another (decision 97).
+- AUC (screen 33), DEBT (screen 35) and CAL (screen 32), fed by the Data admin's files.
+
+## Decisions taken
+
+Numbered after the seventh version's (62 to 96). Each is also an
+[open question](open-questions.md#eighth-version) until the client confirms it.
+
+97. **The BTA convention**: "interest paid in advance, 360-day basis" is a discount: price =
+    100 × (1 − r × d / 360), d the days from the value date to maturity, no accrued interest. It
+    replaces the simple interest of `RfqPricing` for the RFQ, the quotes, BP on a BTA and the
+    curve fed by agreements; agreements already concluded keep their stored price and amount.
+98. **Lots and existing requests**: the lot rule applies to new requests, answers, quotes and
+    drafts being published; open requests and drafts that break it stay as they are, a draft
+    asking for a valid amount before window ②.
+99. **The value date**: the second of the business days the RFQ already offers (the home
+    calendar's next sessions), preselected; the requester may choose another of them, never one on
+    or after maturity.
+100.  **The end client**: three required fields on a request, an answer, a deal on a firm quote and
+      a draft before publishing; they are shown to their author, the author's organisation's Back
+      Office and Middle Office, and the settlement SVT of that party, never to the counterparty nor
+      to the other traders of the board.
+101.  **CIU and ISIN**: the securities file gains a `ciu` column, required for a BTA and an OTA; the
+      ISIN becomes optional for them; DES, the RFQ, the quotes, the PDFs and the reports show both.
+102.  **Back Office and Middle Office** are two flags of an organisation's member, which its
+      administrator sets in CFG's members, added to the account type's permissions (an account may
+      hold both); "signatory" is a third flag, for the Back Office only, which the CRCT's authorised
+      signatures need. `/me` lists them and the menu follows.
+103.  **The Middle Office's limits**: the organisation's limits (per request, per day) become the
+      Middle Office's to set, per trader as well as for the organisation; a breach refuses the
+      request as today and alerts the Middle Office. The SVT's daily limit per client stays on
+      screen 27.
+104.  **Who quotes**: an SVT of the Admin's list becomes an organisation, a bank or a brokerage
+      firm, with the States that licensed it; its Trader and Manager accounts post quotes, on the
+      securities of those States only. The SVT account type stays the back office that approves.
+105.  **A deal on a firm quote**: one transaction takes the size from the quote (409 if too little
+      is left) and creates the agreement at the posted price, awaiting the dealer's settlement SVT;
+      the quoting side's SVT is not asked, the quote binding it. A quote ends at its validity, at
+      16:00 Douala time at the latest, or when its size is used.
+106.  **CMarket's fair value** in the depth: the security's price from BS's daily calculation on
+      the CEMAC curve (section 14.4), the last one before the session.
+107.  **The CRCT files** CMarket cannot read yet: the statement and the status import take a
+      CMarket template (CSV or XLSX) until the CRCT's format is obtained.
+108.  **Contract notes**: the Back Office downloads the PDF or sends it to an e-mail address it
+      enters; CMarket keeps the end client's name and address for that note only, and records the
+      status (to send, sent).
+109.  **The reports' sending**: the weekly and quarterly reports go by e-mail, as the BEAC daily
+      report does, to the addresses the Admin sets per State (the central bank, the Treasury),
+      XLSX and PDF, once two different authorised users of the SVT's organisation approved; the
+      format follows the mockup until the BEAC gives its own.
+110.  **Screen 23's dispute**: either party raises it, once per agreement while one is open; its
+      states are Open, Settled amicably, Referred to the regulator; both parties close it, the Admin
+      reads every one. It neither cancels nor stops the agreement's settlement.
+111.  **The BEAC report's account columns**: "own or third-party account (for each party)" is one
+      column per party; the end client's category and residence are those of the third-party side,
+      both sides joined by " / " when both are.
+112.  **Payment incidents**: a new `PAYMENT_INCIDENTS` file of the Data admin and the same entry by
+      hand, like the calendar's events; `AUCTION_NONCOMP` and `SVT_TRADES`, whose columns section 11
+      does not give, take the columns the screens show, with a template each.
+113.  **Section 17's governance**: the Admin's organisation record gains the AML check (licence,
+      managers, beneficial owners, checked by whom and when); the information barrier is a test of
+      every new route (another organisation's data answers 404); CMarket's staff reading another
+      organisation's post-trade or SVT reports is logged in the audit log.
