@@ -130,6 +130,9 @@ const SvtApprovalPage = lazyPage(() =>
 const RfqOrgPage = lazyPage(() =>
   import('@/pages/rfq-org').then((module) => ({ default: module.RfqOrgPage })),
 )
+const RfqQuotesPage = lazyPage(() =>
+  import('@/pages/rfq-quotes').then((module) => ({ default: module.RfqQuotesPage })),
+)
 const RfqLimitsPage = lazyPage(() =>
   import('@/pages/rfq-limits').then((module) => ({ default: module.RfqLimitsPage })),
 )
@@ -204,6 +207,7 @@ const PAGES: Record<ScreenTextKey, Page> = {
   TRD: SvtTradersPage,
   // Screen 23 for a party, an SVT and the Admin: one page, the API deciding what each reads.
   RFQORG: RfqOrgPage,
+  RFQQTE: RfqQuotesPage,
   RFQLIM: RfqLimitsPage,
   RFQAGR: RfqAgreementsPage,
   AGR: RfqAgreementsPage,

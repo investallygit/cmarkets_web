@@ -54,10 +54,11 @@ function CancelForm({
   const [requesterLetter, setRequesterLetter] = useState<File | null>(null)
   const [responderLetter, setResponderLetter] = useState<File | null>(null)
   const [submitted, setSubmitted] = useState(false)
-  const { agreement, request } = details
-  // The requester is the buyer of a purchase, the seller of a sale.
+  const { agreement, request, quote } = details
+  // The requester is the buyer of a purchase, the seller of a sale; on a deal on a firm quote, the
+  // dealer (screen 45).
   const [requester, responder] =
-    request.side === 'buy'
+    (request?.side ?? quote?.dealerSide) === 'buy'
       ? [agreement.buyer, agreement.seller]
       : [agreement.seller, agreement.buyer]
   const serverErrors = isApiError(cancel.error, 400) ? cancel.error.problem.errors : undefined

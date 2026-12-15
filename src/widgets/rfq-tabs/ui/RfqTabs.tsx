@@ -8,6 +8,7 @@ import { ScreenTabs } from '@/shared/ui/ScreenTabs'
 const TABS: readonly (readonly [code: string, label: TranslationKey])[] = [
   ['RFQ', 'rfqTrading.tabs.trading'],
   ['RFQ ORG', 'rfqTrading.tabs.organization'],
+  ['RFQ QTE', 'rfqTrading.tabs.quotes'],
   ['RFQ AGR', 'rfqTrading.tabs.agreements'],
   ['RFQ LIM', 'rfqTrading.tabs.limits'],
   ['RFQ REP', 'rfqTrading.tabs.reporting'],

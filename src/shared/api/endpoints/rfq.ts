@@ -49,6 +49,16 @@ import type {
   SvtLinksDto,
   SvtSettingsDto,
   SvtSettingsInput,
+  SvtQuoteDealDto,
+  SvtQuoteDepthDto,
+  SvtQuoteDeskDto,
+  SvtQuoteDto,
+  SvtQuoteHitInput,
+  SvtQuoteImportDto,
+  SvtQuoteInput,
+  SvtQuotePostInput,
+  SvtQuoteQuery,
+  SvtQuoteSummaryDto,
   SvtSummaryDto,
   TraderLinkDto,
 } from '../contracts'
@@ -180,6 +190,18 @@ export const rfqRoutes = {
   agreementFilters: route('GET', '/rfq/agreement-filters', answer<RfqAgreementFilterDto[]>()),
   saveAgreementFilter: route('POST', '/rfq/agreement-filters', answer<RfqAgreementFilterDto>()),
   deleteAgreementFilter: route('DELETE', '/rfq/agreement-filters/{id}'),
+  // RFQ QTE (screen 45, eighth version; ROADMAP step 94): the SVTs' quotes, at /quotes as the spec names them.
+  quotes: route('GET', '/quotes', answer<SvtQuoteDto[]>()),
+  quoteSummary: route('GET', '/quotes/summary', answer<SvtQuoteSummaryDto>()),
+  quoteDepth: route('GET', '/quotes/depth', answer<SvtQuoteDepthDto>()),
+  quoteDesk: route('GET', '/quotes/desk', answer<SvtQuoteDeskDto>()),
+  myQuotes: route('GET', '/quotes/mine', answer<SvtQuoteDto[]>()),
+  postQuote: route('POST', '/quotes', answer<SvtQuoteDto>()),
+  amendQuote: route('PUT', '/quotes/{id}', answer<SvtQuoteDto>()),
+  withdrawQuote: route('DELETE', '/quotes/{id}', answer<SvtQuoteDto>()),
+  hitQuote: route('POST', '/quotes/{id}/hit', answer<SvtQuoteDealDto>()),
+  importQuotes: route('POST', '/quotes/import', answer<SvtQuoteImportDto>()),
+  quoteTemplate: route('GET', '/quotes/import/template', answer<Blob>()),
 }
 
 export const rfqApi = {
@@ -332,6 +354,32 @@ export const rfqApi = {
   /** Closes the open dispute: settled amicably or referred to the regulator, with a note. */
   closeAgreementDispute: (id: string, input: RfqCloseAgreementDisputeInput) =>
     send(rfqRoutes.closeAgreementDispute, { params: { id }, body: input }),
+  /** The live quotes, by security then best price, filtered. */
+  quotes: (query: SvtQuoteQuery, signal?: AbortSignal) =>
+    send(rfqRoutes.quotes, { query: { ...query }, signal }),
+  quoteSummary: (signal?: AbortSignal) => send(rfqRoutes.quoteSummary, { signal }),
+  /** A line's quotes, CMarket's fair value at T+2, its last three agreements. */
+  quoteDepth: (securityId: string, signal?: AbortSignal) =>
+    send(rfqRoutes.quoteDepth, { query: { securityId }, signal }),
+  /** What the reader may do: quote (its SVT, the lines of its States), deal (its SVTs). */
+  quoteDesk: (signal?: AbortSignal) => send(rfqRoutes.quoteDesk, { signal }),
+  /** "My quotes": the quotes of the trader's SVT, live or of today. */
+  myQuotes: (signal?: AbortSignal) => send(rfqRoutes.myQuotes, { signal }),
+  postQuote: (input: SvtQuotePostInput) => send(rfqRoutes.postQuote, { body: input }),
+  amendQuote: (id: string, input: SvtQuoteInput) =>
+    send(rfqRoutes.amendQuote, { params: { id }, body: input }),
+  withdrawQuote: (id: string) => send(rfqRoutes.withdrawQuote, { params: { id } }),
+  /** Deals at the posted price: 409 when the size is no longer available. */
+  hitQuote: (id: string, input: SvtQuoteHitInput, idempotencyKey: string) =>
+    send(rfqRoutes.hitQuote, { params: { id }, body: input, idempotencyKey }),
+  /** A CSV or Excel file of the template: all rows or none. */
+  importQuotes: (file: File) => {
+    const form = new FormData()
+    form.append('file', file)
+    return sendForm(rfqRoutes.importQuotes, form)
+  },
+  quoteTemplate: (format: 'csv' | 'xlsx') =>
+    sendBlob(rfqRoutes.quoteTemplate, { query: { format } }),
   agreementFilters: (signal?: AbortSignal) => send(rfqRoutes.agreementFilters, { signal }),
   saveAgreementFilter: (input: RfqAgreementFilterInput) =>
     send(rfqRoutes.saveAgreementFilter, { body: input }),

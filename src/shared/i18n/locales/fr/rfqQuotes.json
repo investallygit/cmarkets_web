@@ -1,0 +1,158 @@
+{
+  "rfqQuotes": {
+    "counters": {
+      "lines": "Lignes cotées",
+      "ofLive": "sur {{count}} vivantes",
+      "firm": "Cotations fermes",
+      "indicative": "Indicatives",
+      "svts": "SVT contributeurs",
+      "brokers_one": "dont {{count}} société de bourse",
+      "brokers_other": "dont {{count}} sociétés de bourse",
+      "spread": "Écart moyen (ferme)",
+      "reference": "réf. {{bp}} pb · {{cents}} c",
+      "dealt": "Traité sur cotations ce jour"
+    },
+    "filters": {
+      "type": "Type",
+      "both": "BTA + OTA",
+      "country": "Pays",
+      "all": "Tous",
+      "svt": "SVT",
+      "kind": "Cotation",
+      "firmAndIndicative": "Ferme + indic.",
+      "firmOnly": "Fermes seulement"
+    },
+    "columns": {
+      "security": "Titre",
+      "maturity": "Échéance",
+      "ciu": "CIU",
+      "svt": "SVT",
+      "type": "Type",
+      "bid": "Demande SVT",
+      "size": "Taille",
+      "ask": "Offre SVT",
+      "spread": "Écart",
+      "updated": "MàJ",
+      "action": "Action"
+    },
+    "type": {
+      "firm": "Ferme",
+      "indicative": "Indicative",
+      "firmShort": "FERME",
+      "indicativeShort": "INDIC."
+    },
+    "status": {
+      "live": "En cours",
+      "withdrawn": "Retirée",
+      "expired": "Expirée",
+      "filled": "Servie"
+    },
+    "empty": "Aucune cotation en cours pour ces filtres.",
+    "note": "Ferme : le SVT traite au prix affiché jusqu'à la taille affichée (cahier des charges des SVT, II-2-b). Indicative : pour information ; son bouton RFQ ouvre une demande préremplie. Lots : BTA par 1 000 000 XAF, OTA par 10 000 XAF (Règl. 03/19, art. 4). Un BTA se cote en taux, une OTA en prix pied de coupon.",
+    "rfq": "RFQ",
+    "deal": {
+      "button": "Traiter",
+      "pick": "Choisissez une cotation ferme dans la liste, d'un clic ou avec les flèches, pour la traiter au prix affiché.",
+      "indicative": "Une cotation indicative ne se traite pas : demandez plutôt des cotations sur sa ligne.",
+      "requestQuotes": "Demander des cotations sur {{security}}",
+      "mine": "Votre organisation a publié cette cotation : ses propres traders ne la traitent pas.",
+      "readOnly": "Seul un Trader ou un Manager ayant un SVT confirmé traite sur une cotation ferme.",
+      "headline": {
+        "buy": "{{security}} · {{svt}} offre à {{value}}",
+        "sell": "{{security}} · {{svt}} demande à {{value}}"
+      },
+      "side": "Sens",
+      "buy": "Achat",
+      "sell": "Vente",
+      "face": "Nominal (XAF)",
+      "faceHint": "Lots de {{lot}} XAF · {{size}} restant de ce côté · {{securities}} titres",
+      "faceRequired": "Saisissez le nominal.",
+      "beyondSize": "Il reste au plus {{size}} de ce côté de la cotation.",
+      "valueDate": "Date de valeur",
+      "defaultDate": "{{date}} · J+2 (par défaut)",
+      "svt": "Mon SVT de règlement",
+      "cleanPrice": "Prix pied de coupon",
+      "accrued": "Coupon couru",
+      "dirtyPrice": "Prix plein coupon",
+      "rate": "Taux",
+      "yield": "Rendement",
+      "settlementAmount": "Montant de règlement",
+      "submit": "Traiter au prix affiché",
+      "done": "Accord {{number}} conclu au prix affiché : il attend votre SVT, puis les back-offices.",
+      "window": {
+        "title": "Traiter sur une cotation ferme",
+        "intro": "Vérifiez l'opération avant qu'elle ne vous engage au prix affiché.",
+        "security": "Titre",
+        "side": "Sens",
+        "sides": {
+          "buy": "Acheter à {{svt}}, à son offre",
+          "sell": "Vendre à {{svt}}, à sa demande"
+        },
+        "price": "Prix affiché",
+        "notice": "L'accord est créé aussitôt au prix affiché, le SVT qui a coté étant engagé par sa cotation ; il attend ensuite l'approbation de votre SVT de règlement.",
+        "back": "Modifier l'opération",
+        "confirm": "Traiter"
+      }
+    },
+    "depth": {
+      "pick": "Choisissez une cotation pour voir toutes les cotations de sa ligne.",
+      "title": "Profondeur · {{security}}",
+      "fairValue": "Juste valeur CMarket {{value}}",
+      "quotes": "Les cotations de la ligne",
+      "yield": "Rdt",
+      "last": "Derniers accords sur cette ligne",
+      "none": "Aucun accord sur cette ligne pour l'instant.",
+      "origin": {
+        "rfq": "RFQ",
+        "firmQuote": "cotation ferme"
+      }
+    },
+    "mine": {
+      "button": "Mes cotations",
+      "title": "Mes cotations · {{svt}}",
+      "states": "Votre SVT cote les lignes des États qui l'ont agréé : {{states}}.",
+      "empty": "Votre SVT n'a aucune cotation aujourd'hui.",
+      "validUntil": "Valable jusqu'à",
+      "status": "Statut",
+      "actions": "Actions",
+      "amend": "Modifier",
+      "withdraw": "Retirer",
+      "post": "Publier une cotation",
+      "posted": "Cotation publiée.",
+      "amended": "Cotation modifiée.",
+      "withdrawn": "Cotation retirée.",
+      "withdrawTitle": "Retirer la cotation",
+      "withdrawMessage": "Retirer votre cotation sur {{security}} ? Les accords déjà conclus dessus sont maintenus.",
+      "form": {
+        "postTitle": "Publier une cotation",
+        "amendTitle": "Modifier la cotation",
+        "security": "Titre",
+        "btaNote": "Un BTA se cote en taux : le taux demandé égal ou supérieur au taux offert.",
+        "otaNote": "Une OTA se cote en prix pied de coupon : le prix demandé égal ou inférieur au prix offert.",
+        "kind": "Cotation",
+        "bid": "Demande",
+        "ask": "Offre",
+        "bidSize": "Taille demande (XAF)",
+        "askSize": "Taille offre (XAF)",
+        "sizeOptional": "Facultative sur une cotation indicative",
+        "required": "Obligatoire.",
+        "spread": "Écart {{spread}} {{unit}}",
+        "validUntil": "Valable jusqu'à",
+        "sessionEnd": "Fin de la séance · {{time}}",
+        "cancel": "Annuler",
+        "post": "Publier",
+        "amend": "Modifier"
+      },
+      "import": {
+        "button": "Mise à jour par fichier",
+        "title": "Mise à jour par fichier",
+        "intro": "Une ligne par titre : son ISIN, son CIU ou son code, la demande et l'offre, les tailles, firm ou indicative, la validité (vide pour la fin de séance). Chaque ligne publie votre cotation sur le titre ou modifie celle en cours ; toutes les lignes ou aucune.",
+        "templateCsv": "Modèle CSV",
+        "templateXlsx": "Modèle Excel",
+        "submit": "Envoyer le fichier",
+        "rowError": "Ligne {{row}} : {{message}}",
+        "done": "{{posted}} cotations publiées, {{amended}} modifiées."
+      }
+    }
+  }
+}

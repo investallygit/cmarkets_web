@@ -168,12 +168,22 @@ Numbered after the seventh version's (62 to 96). Each is also an
 104.  **Who quotes**: an SVT of the Admin's list becomes an organisation, a bank or a brokerage
       firm, with the States that licensed it; its Trader and Manager accounts post quotes, on the
       securities of those States only. The SVT account type stays the back office that approves.
+      Refined in step 94: a desk role (Back Office, Middle Office) neither quotes nor deals, as it
+      neither publishes nor answers; an SVT quotes a line once at a time and amends it; the demo
+      gives Bank D, Bank E and Bank F a trader each.
 105.  **A deal on a firm quote**: one transaction takes the size from the quote (409 if too little
       is left) and creates the agreement at the posted price, awaiting the dealer's settlement SVT;
       the quoting side's SVT is not asked, the quote binding it. A quote ends at its validity, at
-      16:00 Douala time at the latest, or when its size is used.
+      16:00 Douala time at the latest, or when its size is used. Refined in step 94: the dealer
+      approves on its leg alone, also when it settles through the quoting SVT; the quoting side
+      trades for its own account, a bank as a bank and a brokerage firm as a company, resident in
+      the first State that licensed it, which the BEAC report reads; after the cut-off a quote is
+      posted for the next business day's session; the deals count in the Middle Office's limits
+      and in the SVT's daily limit of the dealer; an organisation's traders do not deal on its own
+      quotes. The reference spreads are 25 bp and 50 cents until screen 47 lets the Admin set them.
 106.  **CMarket's fair value** in the depth: the security's price from BS's daily calculation on
-      the CEMAC curve (section 14.4), the last one before the session.
+      the CEMAC curve (section 14.4), the last one before the session. Refined in step 94: at the
+      value date by default, T+2, as the RFQ's reference.
 107.  **The CRCT files** CMarket cannot read yet: the statement and the status import take a
       CMarket template (CSV or XLSX) until the CRCT's format is obtained.
 108.  **Contract notes**: the Back Office downloads the PDF or sends it to an e-mail address it

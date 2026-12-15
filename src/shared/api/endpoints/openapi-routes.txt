@@ -456,6 +456,17 @@ PUT /publications/{id}/pricing
 POST /publications/{id}/submit
 POST /publications/{id}/versions
 GET /publications/rules
+GET /quotes
+POST /quotes
+DELETE /quotes/{id}
+PUT /quotes/{id}
+POST /quotes/{id}/hit
+GET /quotes/depth
+GET /quotes/desk
+POST /quotes/import
+GET /quotes/import/template
+GET /quotes/mine
+GET /quotes/summary
 GET /rates/{code}/history
 GET /rates/policy
 GET /rates/series

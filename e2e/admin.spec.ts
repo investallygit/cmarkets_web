@@ -44,7 +44,8 @@ test('USER counts the accounts by type, filters them and opens the audit log of 
     ['Student', '1,284'],
     ['Analyst', '97'],
     ['Portfolio manager', '212'],
-    ['Trader', '348'],
+    // R. Tsimi, J. Ondzie and P. Bitang, the SVTs' quoters of RFQ QTE (ROADMAP step 94), make 351.
+    ['Trader', '351'],
     ['Journalist', '37'],
     ['CEO', '58'],
     ['News provider', '14'],

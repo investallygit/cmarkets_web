@@ -93,6 +93,7 @@
     "TRD": { "title": "Trader links", "menu": "Traders" },
     "RFQAGR": { "title": "RFQ agreements", "menu": "Agreements" },
     "RFQORG": { "title": "RFQ — company requests", "menu": "Company" },
+    "RFQQTE": { "title": "RFQ — SVT quotes", "menu": "Quotes" },
     "RFQLIM": { "title": "RFQ — the Middle Office's limits", "menu": "Limits" },
     "AGR": { "title": "Agreements naming the firm", "menu": "Agreements" },
     "ETFS": { "title": "Fund screener", "menu": "Funds" },
@@ -429,6 +430,10 @@
     "rfqOrgRequests": "Company requests",
     "rfqOrgDetail": "Detail",
     "rfqOrgByTrader": "By trader",
+    "rfqQuoteCounters": "Quotes today",
+    "rfqQuotes": "Quotes posted by the SVTs",
+    "rfqQuoteDeal": "Deal on a firm quote",
+    "rfqQuoteDepth": "Depth",
     "rfqLimits": "Limits",
     "rfqLimitBreaches": "Breaches"
   },

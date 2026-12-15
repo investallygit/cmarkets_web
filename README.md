@@ -143,7 +143,7 @@ before upload.
 | The Admin and the Data admin view CMarkets as another account type        | Done; read only, under a banner leading back (step 89)         |
 | Government securities (eighth version): CIU, BTA, T+2, lots, client       | Done; chosen on request and answer, author reads it (step 91)  |
 | Back Office and Middle Office roles, SVT brokerage firms                  | Done; CFG's roles, RFQ LIM's limits, USER's AML (step 92)      |
-| 45 · SVT quotes (RFQ QTE)                                                 | To do (step 94)                                                |
+| 45 · SVT quotes (RFQ QTE)                                                 | Done (step 94)                                                 |
 | 46 · Post-trade (RFQ PTM)                                                 | To do (steps 95 and 96)                                        |
 | 47 · SVT compliance (SVT REP)                                             | To do (step 97)                                                |
 | 33, 35 · Non-competitive bids, Treasury payment incidents                 | To do (step 98)                                                |
@@ -222,7 +222,7 @@ src/
               (SRC), media-payments (MPAY),
               analyst-requests (ANLY),
               moderation (MOD), payouts (PAY), rfq-reporting (RFQ REP), rfq-completion (RFQ CPL),
-              rfq-limits (RFQ LIM), platform-settings (ADMCFG),
+              rfq-limits (RFQ LIM), rfq-quotes (RFQ QTE), platform-settings (ADMCFG),
               auction-market (AUC, AUC NEXT, APE), beac-monetary-policy (BEAC), sovereign-debt (DEBT),
               security-liquidity (LIQ), backtesting (BT),
               audit-log (AUDT), account-settings (ME), home,
@@ -247,6 +247,7 @@ src/
               rfq-tabs, rfq-report-panels, svt-approval-panels, rfq-agreement-filters,
               rfq-agreement-list, rfq-agreement-detail, rfq-org-indicators, rfq-org-list,
               rfq-org-detail, rfq-org-by-trader, rfq-limits-panels (RFQ LIM's limits and breaches),
+              rfq-quotes-panels (RFQ QTE's counters, quotes, deal and depth),
               opt-setup-panels, opt-result-panels...),
               the security header and the shell bars (top-bar, side-menu, status-bar, ticker-tape)
   features/   user actions: log-in, sign-up, reset-password, log-out, command-bar, download-data,
@@ -256,7 +257,8 @@ src/
               confirm-rfq, dispute-rfq-case, decide-rfq-case, export-rfq-audit, send-daily-report,
               download-daily-report, edit-daily-report-settings, decide-svt-approval,
               edit-svt-settings, cancel-rfq-agreement, resend-rfq-ticket, dispute-rfq-agreement,
-              duplicate-rfq,
+              duplicate-rfq, deal-svt-quote (RFQ QTE's deal and its window ②), manage-svt-quotes
+              ("My quotes": post, amend, withdraw, the file),
               manage-portfolios, record-transaction, generate-portfolio-report, import-opt-universe,
               run-optimization, save-opt-scenario, create-portfolio-from-allocation,
               rebalance-portfolio, export-opt-scenario, buy-publication, view-as-role,
@@ -297,7 +299,8 @@ src/
               selection, the agreements of a request, the blotter, the SVT's approvals and
               settings), rfq-report (RFQ REP's daily reports to the BEAC and their settings),
               rfq-agreement (RFQ AGR's agreements, their filters in the address, the saved
-              filters, the ticket), news, news-source
+              filters, the ticket), svt-quote (RFQ QTE's quotes, counters, depth and the reader's
+              desk, their hub events), news, news-source
               (SRC's newspapers, the publishers, CMarket AI's settings and clients), news-statement
               (MPAY's statements, click anomalies and payment settings),
               calendar-event (CAL's events, agenda by day, words and badges), notification, data-import, data-provider (EODHD), stored-price,

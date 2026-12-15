@@ -96,6 +96,21 @@ export interface RfqAgreementRowDto {
   settlementAmount: number
   settlementDate: IsoDate
   dispute: RfqDisputeOutcome | null
+  /** A request's agreement, or a deal on an SVT's firm quote (eighth version, screen 45). */
+  origin: RfqAgreementOrigin
+}
+
+/** Where an agreement comes from (spec, screen 24, eighth version: "origin RFQ or firm quote"). */
+export type RfqAgreementOrigin = 'rfq' | 'firmQuote'
+
+/** The firm quote a deal was made on (screen 45): its number, the SVT that posted it, when. */
+export interface RfqAgreementQuoteDto {
+  id: string
+  number: string
+  svt: LicensedSvtDto
+  postedAt: IsoDateTime
+  /** The dealer's side: the dealer stands as the requester, the quoting SVT's trader as the responder. */
+  dealerSide: RfqSide
 }
 
 /** GET /rfq/agreements: a page, with the count and total face of every agreement kept. */
@@ -204,7 +219,9 @@ export interface RfqTicketDto {
  */
 export interface RfqAgreementDetailsDto {
   agreement: RfqAgreementRowDto
-  request: RfqAgreementRequestDto
+  /** The request confirmed; null on a deal on a firm quote, which names its quote instead. */
+  request: RfqAgreementRequestDto | null
+  quote: RfqAgreementQuoteDto | null
   rank: number
   endedAt: IsoDateTime | null
   approvals: AgreementApprovalDto[]

@@ -37,6 +37,7 @@ import rfqEntry from './en/rfqEntry.json'
 import rfqOrg from './en/rfqOrg.json'
 import permissions from './en/permissions.json'
 import rfqRules from './en/rfqRules.json'
+import rfqQuotes from './en/rfqQuotes.json'
 import subscriptions from './en/subscriptions.json'
 import wallet from './en/wallet.json'
 
@@ -75,6 +76,7 @@ const en = {
   ...rfqEntry,
   ...rfqOrg,
   ...rfqRules,
+  ...rfqQuotes,
   ...deskRoles,
   ...permissions,
   ...network,

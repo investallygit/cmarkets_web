@@ -82,6 +82,8 @@
       "title": "Accord {{number}}",
       "empty": "Choisissez un accord dans la liste.",
       "request": "Demande",
+      "firmQuote": "Cotation ferme",
+      "firmQuoteOf": "{{number}} de {{svt}}, traitée au prix affiché",
       "rank": "accord {{rank}} / {{count}}",
       "anonymous": "anonyme",
       "buyer": "Acheteur",

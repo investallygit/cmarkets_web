@@ -1,5 +1,6 @@
 import {
   ArrowRightLeft,
+  ListOrdered,
   BadgeCheck,
   Banknote,
   Bell,
@@ -160,6 +161,9 @@ export const SCREENS: readonly ScreenDefinition[] = [
   // RFQ ORG (screen 22c, ROADMAP step 72): the organisation's requests under RFQ's tabs, between Trading and Agreements, for
   // every reader of the RFQ (decision 76); RFQ's entry lights it.
   screen('RFQORG', 'RFQ ORG', routes.rfqOrg, 'client', ClipboardList, { permission: 'rfq:read', menuCode: 'RFQ' }),
+  // RFQ QTE (screen 45, eighth version, ROADMAP step 94): the SVTs' quotes under RFQ's tabs, between
+  // RFQ ORG and Agreements as the mockup orders them, for every reader of the RFQ.
+  screen('RFQQTE', 'RFQ QTE', routes.rfqQuotes, 'client', ListOrdered, { permission: 'rfq:read', menuCode: 'RFQ' }),
   // RFQ AGR (screen 23, ROADMAP step 46): the organisation's agreements under RFQ's tabs, which RFQ's entry lights; AGR in
   // the SVT's menu, the agreements that name its bank (decision 16); the Admin's under its RFQ entry (decision 17).
   screen('RFQAGR', 'RFQ AGR', routes.rfqAgreements, 'client', FileCheck2, { permission: 'rfq:read', menuCode: 'RFQ' }),
