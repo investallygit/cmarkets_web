@@ -86,3 +86,68 @@ test(
     await expect(list(ngono).getByRole('row').filter({ hasText: number })).toContainText('Settled')
   },
 )
+
+// ROADMAP step 96 (decisions 107 and 108; CMarket.Api's phase 76): S. Ondoa imports a CRCT
+// statement with a movement CMarket has no agreement for, reports the break to the account keeper,
+// then resolves it; she writes a third-party agreement's contract note, downloads it and sends it.
+// The statement's security is new on each run: the same file is imported once.
+test('a back office reconciles a CRCT statement and sends a contract note', async ({ person }) => {
+  test.setTimeout(90_000)
+  const ondoa = await person('s.ondoa@bank.example')
+  await ondoa.goto('/rfq/post-trade')
+  const reconciliation = panel(ondoa, 'Reconciliation')
+  await expect(panel(ondoa, /^Post-trade$/)).toContainText('Statement breaks')
+
+  const security = `XS${String(Date.now()).slice(-10)}`
+  await reconciliation.getByRole('button', { name: 'Import statement' }).click()
+  const importing = ondoa.getByRole('dialog', { name: 'Import a CRCT statement' })
+  await importing.getByLabel('Account keeper').fill('Bank C custody')
+  await importing.locator('input[type=file]').setInputFiles({
+    name: 'statement.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from(
+      `date;security;direction;faceAmount;amount;reference\r\n2026-01-05;${security};Received;20000000;;E2E\r\n`,
+    ),
+  })
+  await importing.getByRole('button', { name: 'Import', exact: true }).click()
+  await expect(
+    ondoa.getByText(/Statement imported: 1 movements, 0 matched, 1 breaks/),
+  ).toBeVisible()
+  const row = reconciliation.getByRole('row').filter({ hasText: security })
+  await expect(row).toContainText('Not in CMarket')
+  await expect(row).toContainText('To report')
+
+  // Reported by e-mail to the account keeper, then resolved: it leaves the breaks to resolve.
+  await row.click()
+  const item = ondoa.getByRole('dialog', { name: 'Break · Not in CMarket' })
+  await expect(item).toContainText('Bank C custody')
+  await item.getByRole('button', { name: 'Report the break' }).click()
+  await item.getByLabel("Account keeper's e-mail").fill('custody@bank.example')
+  await item.getByLabel('Message').fill('Please check the movement E2E.')
+  await item.getByRole('button', { name: 'Send the e-mail' }).click()
+  await expect(ondoa.getByText('Break reported to custody@bank.example.')).toBeVisible()
+  await expect(row).toContainText('Reported')
+  await row.click()
+  await expect(item).toContainText('Reported to custody@bank.example')
+  await item.getByRole('button', { name: 'Mark resolved' }).click()
+  await item.getByLabel('How it was resolved').fill('A custody transfer, not a trade.')
+  await item.getByRole('button', { name: 'Mark resolved' }).click()
+  await expect(ondoa.getByText('Break resolved.')).toBeVisible()
+  await expect(row).toHaveCount(0)
+
+  // A third-party agreement's contract note: written, downloaded, then sent.
+  const notes = panel(ondoa, 'Contract notes')
+  const note = notes.getByRole('row').filter({ hasText: 'To send' }).first()
+  const number = (await note.getByRole('cell').first().innerText()).trim()
+  await note.click()
+  const dialog = ondoa.getByRole('dialog', { name: `Contract note · ${number}` })
+  await dialog.getByLabel('End client').fill('Mutuelle du Littoral')
+  await dialog.getByLabel('Address').fill('BP 1234\nDouala')
+  const download = ondoa.waitForEvent('download')
+  await dialog.getByRole('button', { name: 'Save and download PDF' }).click()
+  expect((await download).suggestedFilename()).toBe(`${number}-contract-note.pdf`)
+  await dialog.getByLabel('Send to (e-mail)').fill('client@example.cm')
+  await dialog.getByRole('button', { name: 'Send by e-mail' }).click()
+  await expect(ondoa.getByText('Contract note sent to client@example.cm.')).toBeVisible()
+  await expect(notes.getByRole('row').filter({ hasText: number })).toContainText('Sent')
+})

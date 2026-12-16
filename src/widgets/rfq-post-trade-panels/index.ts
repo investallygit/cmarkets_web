@@ -1,4 +1,6 @@
 export { NO_POST_TRADE_FILTERS, type PostTradeFilters } from './model/filters'
 export { PostTradeAgreementsPanel } from './ui/PostTradeAgreementsPanel'
+export { PostTradeContractNotesPanel } from './ui/PostTradeContractNotesPanel'
 export { PostTradeCountersPanel } from './ui/PostTradeCountersPanel'
 export { PostTradeDetailPanel } from './ui/PostTradeDetailPanel'
+export { PostTradeReconciliationPanel } from './ui/PostTradeReconciliationPanel'

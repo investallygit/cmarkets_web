@@ -6,8 +6,10 @@ import type { ScreenProps } from '@/shared/routes/screens'
 import { useSearchParamsUpdate, withParams } from '@/shared/routes/useSearchParamsUpdate'
 import {
   PostTradeAgreementsPanel,
+  PostTradeContractNotesPanel,
   PostTradeCountersPanel,
   PostTradeDetailPanel,
+  PostTradeReconciliationPanel,
   type PostTradeFilters,
 } from '@/widgets/rfq-post-trade-panels'
 import { RfqTabs } from '@/widgets/rfq-tabs'
@@ -16,9 +18,9 @@ import { RFQ_POST_TRADE_LAYOUT } from '../config/layout'
 const DAY = /^\d{4}-\d{2}-\d{2}$/
 
 /**
- * Screen 46, RFQ PTM (spec section 9, eighth version; ROADMAP step 95): the organisation's
- * concluded agreements from its back offices' confirmations to their settlement at the CRCT, live
- * on /hubs/rfq. The filters and the agreement picked live in the address, so that a reload or a
+ * Screen 46, RFQ PTM (spec section 9, eighth version; ROADMAP steps 95 and 96): the organisation's
+ * concluded agreements from its back offices' confirmations to their settlement at the CRCT, the
+ * reconciliation of its CRCT statements and its contract notes, live on /hubs/rfq. The filters and the agreement picked live in the address, so that a reload or a
  * link shows the same.
  */
 export function RfqPostTradePage({ screenId }: ScreenProps) {
@@ -52,6 +54,8 @@ export function RfqPostTradePage({ screenId }: ScreenProps) {
       />
     ),
     instruction: <PostTradeDetailPanel id={selectedId} />,
+    reconciliation: <PostTradeReconciliationPanel />,
+    notes: <PostTradeContractNotesPanel onSelect={select} />,
   }
 
   return (

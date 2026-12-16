@@ -190,10 +190,18 @@ Numbered after the seventh version's (62 to 96). Each is also an
       party that failed on a fail, a note), all rows or none, a row at its current status left
       unchanged; a status only moves forward (issued; matched, unmatched or rejected; then settled
       or failed, from the settlement date; a fail settled late), keyed in by either party's Back
-      Office, signatory or not.
+      Office, signatory or not. Refined in step 96: the statement's file has a row per movement
+      (date, security by its ISIN, CIU or code, Received or Delivered, face amount, amount and
+      reference optional), the day it was received given on import (today by default, 30 days
+      back at most), the same file once; its movements match the agreements of their days that
+      the CRCT matched or settled, by security, day and direction, the same face amount first, a
+      cash amount within 1 XAF; each break is reported once and resolved with a note.
 108.  **Contract notes**: the Back Office downloads the PDF or sends it to an e-mail address it
       enters; CMarket keeps the end client's name and address for that note only, and records the
-      status (to send, sent).
+      status (to send, sent). Refined in step 96: a note per party of a live third-party
+      agreement, in the writer's language; a corrected note may be sent again and stays sent;
+      only the Back Office reads the client's name and address, and the RFQ's audit log keeps
+      the address it went to, never the name; the counter counts the last 90 days' notes.
 109.  **The reports' sending**: the weekly and quarterly reports go by e-mail, as the BEAC daily
       report does, to the addresses the Admin sets per State (the central bank, the Treasury),
       XLSX and PDF, once two different authorised users of the SVT's organisation approved; the

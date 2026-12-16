@@ -1,5 +1,8 @@
 import type {
   BackOfficeStatus,
+  BreakDto,
+  BreakFilter,
+  ContractNoteStatus,
   CrctStatus,
   PostTradeDetailsDto,
   PostTradePartyDto,
@@ -79,4 +82,25 @@ export function partiesOf(details: PostTradeDetailsDto): {
   return details.party === 'buyer'
     ? { own: details.buyer, other: details.seller }
     : { own: details.seller, other: details.buyer }
+}
+
+/** The reconciliation's filters, those not resolved first (ROADMAP step 96). */
+export const BREAK_FILTERS: readonly BreakFilter[] = ['unresolved', 'open', 'reported', 'resolved']
+
+/** A break's tone: to report amber, past its deadline down, reported info, resolved up. */
+export function breakTone(item: Pick<BreakDto, 'status' | 'overdue'>): string {
+  if (item.status === 'resolved') return 'text-up'
+  if (item.status === 'reported') return 'text-info'
+  return item.overdue ? 'text-down' : 'text-accent-amber'
+}
+
+/** The days left before a deadline, from today in the market's time zone; negative once past. */
+export function daysLeft(deadline: string, today: string): number {
+  return Math.round(
+    (Date.parse(`${deadline}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000,
+  )
+}
+
+export function contractNoteTone(status: ContractNoteStatus): string {
+  return status === 'sent' ? 'text-up' : 'text-accent-amber'
 }

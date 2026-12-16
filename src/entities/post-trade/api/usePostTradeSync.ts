@@ -3,9 +3,10 @@ import { useRfqEvent } from '@/shared/realtime'
 import { postTradeKeys } from './queries'
 
 /**
- * RFQ PTM's events of /hubs/rfq (screen 46, ROADMAP step 95), which reach both parties'
+ * RFQ PTM's events of /hubs/rfq (screen 46, ROADMAP steps 95 and 96), which reach both parties'
  * organisations: a back office's decision, an instruction issued, a CRCT status read the tab again;
- * an agreement concluded or rejected adds or leaves a row. Mounted once by the app shell.
+ * an agreement concluded or rejected adds or leaves a row; a statement imported with breaks reads
+ * the reconciliation again. Mounted once by the app shell.
  */
 export function usePostTradeSync() {
   const queryClient = useQueryClient()
@@ -14,4 +15,5 @@ export function usePostTradeSync() {
   useRfqEvent('InstructionIssued', refresh)
   useRfqEvent('SettlementUpdated', refresh)
   useRfqEvent('AgreementConcluded', refresh)
+  useRfqEvent('BreakDetected', refresh)
 }
