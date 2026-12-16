@@ -746,9 +746,11 @@ what is still to do. The Data admin's and the Admin's screens are in
   and both SVTs told, and either party closes it, settled amicably or referred to the regulator;
   the DISPUTE badge in the list and the detail (decision 110). See
   [step 93](steps/step-93-agreement-disputes-and-beac-report.md).
-- **Eighth version, to do**: a cancellation only before settlement, and the agreements made on a
-  firm quote, in steps
-  [94](steps/step-94-svt-quotes.md) and [95](steps/step-95-post-trade-confirmations.md).
+- **Built in step 95 (eighth version)**: a settled agreement is no longer cancelled (its Cancel
+  hidden, the server's 409), and the cancellation of one matched at the CRCT says that both
+  instructions must also be cancelled with the CRCT. The agreements made on a firm quote came
+  with [step 94](steps/step-94-svt-quotes.md). See
+  [step 95](steps/step-95-post-trade-confirmations.md).
 
 ## RFQ QTE · SVT quotes (screen 45): done
 
@@ -764,12 +766,20 @@ what is still to do. The Data admin's and the Admin's screens are in
 - **Still to do**: each SVT's weighted spread against the reference and the Admin's reference
   spreads (screen 47, step 97).
 
-## RFQ PTM · Post-trade (screen 46): to do
+## RFQ PTM · Post-trade (screen 46): part 1 done
 
-- **Eighth version**: the back offices' confirmations, the CRCT matching instruction, the CRCT
-  statuses (decision 107), in [step 95](steps/step-95-post-trade-confirmations.md); the
-  reconciliation of the CRCT statements and the contract notes (decision 108), in
-  [step 96](steps/step-96-post-trade-reconciliation.md).
+- **Built in step 95** ([step 95](steps/step-95-post-trade-confirmations.md), decisions 107 and
+  114): a tab of the RFQ after Agreements, for an organisation's members. The counters (awaiting
+  our confirmation and past the deadline, instructions to issue, unmatched, delivery fails,
+  settled over 7 days); the agreements in post-trade from the reader's side (front, our and
+  their back office, instruction, matching, settlement; a stage and the conclusion's days as
+  filters; XLSX); the detail: the four confirmations, Confirm and Reject with a reason for a
+  signatory, the CRCT status keyed in, the fields of article 17-2 and the instruction as PDF and
+  XLSX with its version and SHA-256. The Back Office imports the CRCT's statuses by file. Live on
+  `/hubs/rfq`.
+- **Still to do**: the reconciliation of the CRCT statements and the contract notes (decision
+  108), in [step 96](steps/step-96-post-trade-reconciliation.md); the Admin's reading of the
+  post-trade, logged (decision 113).
 
 ## ECO · Macroeconomic dashboard (screen 25): done
 

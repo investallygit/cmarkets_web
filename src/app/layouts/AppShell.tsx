@@ -21,6 +21,7 @@ import { useQuoteRealtimeSync } from '@/entities/quote'
 import { usePolicyRateRealtimeSync } from '@/entities/rate'
 import { useRfqTradingSync } from '@/entities/rfq'
 import { useRfqAgreementSync } from '@/entities/rfq-agreement'
+import { usePostTradeSync } from '@/entities/post-trade'
 import { useSvtQuoteSync } from '@/entities/svt-quote'
 import { useSecurityRealtimeSync } from '@/entities/security'
 import { mayWriteMessages, useMe, useProfilePreferences } from '@/entities/session'
@@ -80,6 +81,7 @@ export function AppShell() {
   useRfqTradingSync()
   useRfqAgreementSync()
   useSvtQuoteSync()
+  usePostTradeSync()
   // The terminal speaks French and English itself (spec section 7), and its live figures must not
   // freeze under a translation of the browser.
   useNoBrowserTranslation()

@@ -1,11 +1,14 @@
 import type {
   AccountType,
+  BackOfficeDecision,
+  CrctStatus,
   IsoDate,
   IsoDateTime,
   MarketSessionStatus,
   MessageDto,
   NewsChannel,
   NewsType,
+  PostTradeParty,
   RfqAgreementStatus,
   RfqRequestStatus,
   RfqResponseStatus,
@@ -139,6 +142,14 @@ export interface RfqEventMap {
   QuoteUpdated: { quoteId: string; securityId: string; status: SvtQuoteStatus }
   QuoteWithdrawn: { quoteId: string; securityId: string }
   QuoteHit: { quoteId: string; securityId: string; status: SvtQuoteStatus }
+  /** RFQ PTM (screen 46, ROADMAP step 95): a back office's decision, an instruction, a status. */
+  BackOfficeConfirmed: {
+    agreementId: string
+    party: PostTradeParty
+    decision: BackOfficeDecision
+  }
+  InstructionIssued: { agreementId: string; version: number }
+  SettlementUpdated: { agreementId: string; status: CrctStatus }
 }
 
 export type RfqEventName = keyof RfqEventMap

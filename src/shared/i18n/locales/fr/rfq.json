@@ -126,11 +126,17 @@
       "cutOff": "De 08:00 à 20:00.",
       "nextDay": "À partir de 07:00, avant l'heure limite.",
       "curveFeedMinimum": "De 1 million à 10 milliards de XAF, en francs entiers.",
-      "completionWindow": "De 1 à 24 mois."
+      "completionWindow": "De 1 à 24 mois.",
+      "confirmationWindow": "De 5 à 240 minutes.",
+      "twoSignatures": "De 10 millions à 100 milliards de XAF, en francs entiers."
     },
     "completion": "Taux de complétion",
     "completionWindow": "Période glissante (mois)",
-    "completionHint": "Les taux de complétion des demandeurs et des répondants comptent les cas de ces derniers mois, de 1 à 24 (6 par défaut)."
+    "completionHint": "Les taux de complétion des demandeurs et des répondants comptent les cas de ces derniers mois, de 1 à 24 (6 par défaut).",
+    "backOffices": "Back-offices (RFQ PTM)",
+    "confirmationWindow": "Délai de confirmation (minutes)",
+    "twoSignaturesAbove": "Deux signatures au-delà de",
+    "backOfficesHint": "Le back-office de chaque partie confirme un accord conclu dans ce délai, avant l'heure limite au plus tard (30 minutes par défaut) ; au-delà de ce montant de règlement, deux de ses signataires signent (1 milliard de XAF par défaut)."
   },
   "rfqTrading": {
     "tabs": {
@@ -139,6 +145,7 @@
       "organization": "Demandes de l'entreprise",
       "quotes": "Cotations SVT",
       "agreements": "Accords",
+      "postTrade": "Post-marché",
       "reporting": "Reporting BEAC",
       "completion": "Complétion",
       "limits": "Limites"

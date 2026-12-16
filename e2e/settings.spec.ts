@@ -66,7 +66,8 @@ test("a Trader without the Portfolio module upgrades with the days left of the b
   await page.getByRole('link', { name: 'See the plans' }).click()
 
   const subscription = panel(page, 'Subscription')
-  await expect(subscription).toContainText('Paid by your organisation for 3 users')
+  // S. Ondoa, Bank C's Back Office on RFQ PTM (ROADMAP step 95), makes 4.
+  await expect(subscription).toContainText('Paid by your organisation for 4 users')
   await subscription.getByRole('button', { name: 'Choose Professional' }).click()
   const dialog = page.getByRole('dialog', { name: 'Professional plan' })
   // Bank C's Analysis year buys days of Professional, as SUBS prorates (ROADMAP decision 7; B73:

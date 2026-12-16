@@ -173,7 +173,7 @@ in the order below, the screens it touched and the README's status are brought u
 | 92   | [Back Office, Middle Office, SVT firms, AML check](roadmap/steps/step-92-back-office-and-middle-office.md)           | Done   |
 | 93   | [Screen 23's dispute, screen 24's 22 columns](roadmap/steps/step-93-agreement-disputes-and-beac-report.md)           | Done   |
 | 94   | [RFQ QTE: the SVTs' quotes (screen 45)](roadmap/steps/step-94-svt-quotes.md)                                         | Done   |
-| 95   | [RFQ PTM: confirmations, CRCT instruction (screen 46)](roadmap/steps/step-95-post-trade-confirmations.md)            | To do  |
+| 95   | [RFQ PTM: confirmations, CRCT instruction (screen 46)](roadmap/steps/step-95-post-trade-confirmations.md)            | Done   |
 | 96   | [RFQ PTM: reconciliation, contract notes (screen 46)](roadmap/steps/step-96-post-trade-reconciliation.md)            | To do  |
 | 97   | [SVT REP: the SVT's compliance (screen 47)](roadmap/steps/step-97-svt-compliance.md)                                 | To do  |
 | 98   | [ONC and payment incidents (screens 33, 35)](roadmap/steps/step-98-noncompetitive-bids-and-payment-incidents.md)     | To do  |

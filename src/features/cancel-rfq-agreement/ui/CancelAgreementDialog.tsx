@@ -92,6 +92,12 @@ function CancelForm({
     >
       <DialogBody>
         <p className="font-sans text-data text-secondary">{t('rfqAgreements.cancel.intro')}</p>
+        {/* "once matched, both instructions must also be cancelled with the CRCT" (screen 46). */}
+        {(details.settlement === 'matched' || details.settlement === 'fail') && (
+          <p role="note" className="font-sans text-data text-accent-amber">
+            {t('rfqAgreements.cancel.matched')}
+          </p>
+        )}
         <Field label={t('rfqAgreements.cancel.reason')} error={reasonError}>
           <Textarea value={reason} onChange={setReason} rows={3} maxLength={REASON_MAX_LENGTH} />
         </Field>

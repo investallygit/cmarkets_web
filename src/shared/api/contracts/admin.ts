@@ -577,6 +577,8 @@ export const AUDIT_FIELDS = [
   'curveFeedMinimum',
   /** The completion ratios' window, in months (ROADMAP step 62). */
   'completionWindow',
+  /** The back offices' window and the two signatures' threshold (ROADMAP step 95). */
+  'backOfficeRules',
   'sovereignRatings',
   'internationalEvents',
   /** CMarkets Payments' rule (ROADMAP step 81): its threshold, its total over its window, active. */

@@ -185,7 +185,12 @@ Numbered after the seventh version's (62 to 96). Each is also an
       the CEMAC curve (section 14.4), the last one before the session. Refined in step 94: at the
       value date by default, T+2, as the RFQ's reference.
 107.  **The CRCT files** CMarket cannot read yet: the statement and the status import take a
-      CMarket template (CSV or XLSX) until the CRCT's format is obtained.
+      CMarket template (CSV or XLSX) until the CRCT's format is obtained. Refined in step 95: the
+      statuses' file has a row per agreement (its number, the status in English or French, the
+      party that failed on a fail, a note), all rows or none, a row at its current status left
+      unchanged; a status only moves forward (issued; matched, unmatched or rejected; then settled
+      or failed, from the settlement date; a fail settled late), keyed in by either party's Back
+      Office, signatory or not.
 108.  **Contract notes**: the Back Office downloads the PDF or sends it to an e-mail address it
       enters; CMarket keeps the end client's name and address for that note only, and records the
       status (to send, sent).
@@ -211,3 +216,16 @@ Numbered after the seventh version's (62 to 96). Each is also an
       each of its members, the managers and owners required, each record audited; the information
       barrier is a test of every new route (another organisation's data answers 404); CMarket's
       staff reading another organisation's post-trade or SVT reports is logged in the audit log.
+114.  **The back offices' confirmations** (taken in step 95): a party is confirmed once the
+      confirmations of different signatories of its Back Office, since its last rejection, reach
+      the signatures its settlement amount needs (two above the Admin's threshold, XAF 1 billion);
+      a rejection, with its reason, voids the signatures before it and the party may confirm
+      afterwards. The deadline (30 minutes from the conclusion, the cut-off at the latest, both
+      the Admin's) is shown, and a late confirmation is taken, the list marking it: refusing it
+      would leave the agreement stuck. The instruction is issued by the confirmation that
+      completes both parties, version 1; a new version only after the CRCT rejected it. Each party
+      reads its own end client on the instruction, the other's left out (decision 100). A
+      delivery fail adds a failure to the failing party's completion ratio, in its role on the
+      agreement, beside the success of its conclusion; the Admin may neutralise it (decision 54).
+      A settled agreement is no longer cancelled. The CEO and the traders read the tab; the Admin
+      and the SVT accounts do not read it yet.

@@ -1,0 +1,149 @@
+{
+  "rfqPostTrade": {
+    "counters": {
+      "awaiting": "En attente de notre confirmation",
+      "overdue": "{{count}} hors délai",
+      "toIssue": "Instructions à émettre",
+      "unmatched": "Non appariées",
+      "failed": "Défauts de livraison",
+      "settled": "Dénoués, 7 jours"
+    },
+    "filters": {
+      "stage": "Étape",
+      "allStages": "Toutes",
+      "from": "Conclus du",
+      "to": "au",
+      "export": "Exporter XLSX",
+      "import": "Importer des statuts"
+    },
+    "stages": {
+      "awaitingConfirmation": "En attente des back-offices",
+      "backOfficeRejected": "Rejeté par un back-office",
+      "toIssue": "Instruction à émettre",
+      "issued": "Émise",
+      "matched": "Appariée",
+      "unmatched": "Non appariée",
+      "settled": "Dénoué",
+      "crctRejected": "Rejetée par le CRCT",
+      "fail": "Défaut de livraison",
+      "cancelled": "Annulé"
+    },
+    "columns": {
+      "agreement": "Accord",
+      "security": "Titre",
+      "side": "Sens",
+      "counterparty": "Contrepartie",
+      "face": "Nominal",
+      "price": "Prix / taux",
+      "valueDate": "Date de valeur",
+      "account": "Compte",
+      "front": "Front",
+      "ownBackOffice": "Notre BO",
+      "otherBackOffice": "Leur BO",
+      "instruction": "Instruction",
+      "matching": "Appariement",
+      "settlement": "Dénouement"
+    },
+    "account": {
+      "own": "Propre",
+      "thirdParty": "Tiers"
+    },
+    "confirmation": {
+      "pending": "En attente",
+      "confirmed": "Confirmé",
+      "rejected": "Rejeté",
+      "signatures": "{{count}} signature(s) sur {{required}}"
+    },
+    "crct": {
+      "issued": "Émise",
+      "matched": "Appariée",
+      "unmatched": "Non appariée",
+      "settled": "Dénouée",
+      "rejected": "Rejetée",
+      "fail": "Défaut de livraison"
+    },
+    "empty": "Aucun accord en post-marché pour ces filtres.",
+    "note": "CMarket n'est pas connecté au CRCT : le SVT transmet l'instruction par ses propres canaux ; les statuts sont saisis ou importés.",
+    "detail": {
+      "pick": "Choisissez un accord dans la liste.",
+      "deadline": "Délai des back-offices {{time}}",
+      "overdue": "dépassé",
+      "confirmations": "Confirmations (Convention de place, art. 10)",
+      "front": "Front : négocié {{time}}",
+      "backOffice": "Back-office",
+      "decision": {
+        "confirmed": "{{user}} a confirmé {{time}}",
+        "rejected": "{{user}} a rejeté {{time}} : {{reason}}"
+      },
+      "fields": "Champs de l'article 17-2",
+      "preview": "Tels que l'instruction les portera une fois les deux back-offices confirmés."
+    },
+    "fields": {
+      "transactionType": "Type d'opération",
+      "outright": "Achat-vente ferme",
+      "security": "Titre",
+      "ciu": "CIU",
+      "isin": "ISIN",
+      "nominal": "Valeur nominale",
+      "numberOfSecurities": "Nombre de titres",
+      "face": "Montant nominal",
+      "cleanPrice": "Prix pied de coupon",
+      "accrued": "Coupon couru",
+      "dirtyPrice": "Prix coupon couru inclus",
+      "rate": "Taux ou rendement",
+      "amount": "Montant",
+      "tradeDate": "Date de négociation",
+      "settlementDate": "Date de règlement",
+      "buyer": "Acheteur",
+      "seller": "Vendeur",
+      "crctMember": "Adhérent CRCT",
+      "endClient": "Client final",
+      "signatories": "Signataires"
+    },
+    "instruction": {
+      "issued": "Instruction v{{version}}, émise {{time}} par {{user}}",
+      "fingerprint": "SHA-256 {{hash}}",
+      "pending": "L'instruction est émise une fois les deux back-offices confirmés.",
+      "pdf": "Instruction PDF",
+      "xlsx": "Instruction XLSX",
+      "reissue": "L'émettre à nouveau",
+      "reissued": "Instruction v{{version}} émise."
+    },
+    "actions": {
+      "confirm": "Confirmer",
+      "reject": "Rejeter",
+      "confirmed": "La confirmation de votre back-office est enregistrée.",
+      "rejected": "Le rejet est enregistré ; le back-office de la contrepartie est prévenu.",
+      "rejectTitle": "Rejeter les termes de {{number}}",
+      "reason": "Motif",
+      "reasonHint": "Le back-office de la contrepartie le lit. 500 caractères au plus.",
+      "rejectSubmit": "Rejeter les termes",
+      "cancel": "Annuler",
+      "signatoryOnly": "Un signataire de votre back-office confirme ou rejette."
+    },
+    "settlement": {
+      "title": "Statut CRCT",
+      "none": "Instruction à émettre au CRCT.",
+      "last": "{{status}} · {{time}} · {{user}}",
+      "failedBy": "Défaut de livraison : {{party}}",
+      "update": "Saisir un statut",
+      "dialogTitle": "Statut CRCT de {{number}}",
+      "status": "Statut",
+      "failedParty": "Partie défaillante",
+      "buyer": "Acheteur",
+      "seller": "Vendeur",
+      "note": "Note",
+      "submit": "Enregistrer le statut",
+      "saved": "Statut enregistré."
+    },
+    "import": {
+      "title": "Importer des statuts CRCT",
+      "intro": "Une ligne par accord : son numéro, le statut (Issued, Matched, Unmatched, Settled, Rejected, Fail), la partie défaillante en cas de défaut, une note. Toutes les lignes ou aucune.",
+      "templateCsv": "Modèle CSV",
+      "templateXlsx": "Modèle XLSX",
+      "submit": "Importer",
+      "done": "{{updated}} statuts enregistrés, {{unchanged}} inchangés.",
+      "rowError": "Ligne {{row}} : {{message}}"
+    }
+  }
+}

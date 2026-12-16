@@ -24,7 +24,8 @@
       "svtRejected": "agreement rejected by its SVT",
       "svtExpired": "agreement expired, its SVT not deciding",
       "counterparty": "failure of the counterparty or its SVT",
-      "mutualCancellation": "cancelled by mutual consent"
+      "mutualCancellation": "cancelled by mutual consent",
+      "deliveryFail": "delivery fail at the CRCT"
     },
     "disputeStatus": {
       "open": "Disputed",

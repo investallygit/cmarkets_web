@@ -1,0 +1,149 @@
+{
+  "rfqPostTrade": {
+    "counters": {
+      "awaiting": "Awaiting our confirmation",
+      "overdue": "{{count}} past the deadline",
+      "toIssue": "Instructions to issue",
+      "unmatched": "Unmatched",
+      "failed": "Delivery fails",
+      "settled": "Settled, 7 days"
+    },
+    "filters": {
+      "stage": "Stage",
+      "allStages": "All",
+      "from": "Concluded from",
+      "to": "to",
+      "export": "Export XLSX",
+      "import": "Import statuses"
+    },
+    "stages": {
+      "awaitingConfirmation": "Awaiting back offices",
+      "backOfficeRejected": "Rejected by a back office",
+      "toIssue": "Instruction to issue",
+      "issued": "Issued",
+      "matched": "Matched",
+      "unmatched": "Unmatched",
+      "settled": "Settled",
+      "crctRejected": "Rejected by the CRCT",
+      "fail": "Delivery fail",
+      "cancelled": "Cancelled"
+    },
+    "columns": {
+      "agreement": "Agreement",
+      "security": "Security",
+      "side": "Side",
+      "counterparty": "Counterparty",
+      "face": "Face",
+      "price": "Price / rate",
+      "valueDate": "Value date",
+      "account": "Account",
+      "front": "Front",
+      "ownBackOffice": "Our BO",
+      "otherBackOffice": "Their BO",
+      "instruction": "Instruction",
+      "matching": "Matching",
+      "settlement": "Settlement"
+    },
+    "account": {
+      "own": "Own",
+      "thirdParty": "Third party"
+    },
+    "confirmation": {
+      "pending": "Pending",
+      "confirmed": "Confirmed",
+      "rejected": "Rejected",
+      "signatures": "{{count}} of {{required}} signatures"
+    },
+    "crct": {
+      "issued": "Issued",
+      "matched": "Matched",
+      "unmatched": "Unmatched",
+      "settled": "Settled",
+      "rejected": "Rejected",
+      "fail": "Delivery fail"
+    },
+    "empty": "No agreement in post-trade for these filters.",
+    "note": "CMarket is not connected to the CRCT: the SVT sends the instruction through its own channels; the statuses are keyed in or imported.",
+    "detail": {
+      "pick": "Pick an agreement in the list.",
+      "deadline": "Back offices' deadline {{time}}",
+      "overdue": "past",
+      "confirmations": "Confirmations (Market Convention, art. 10)",
+      "front": "Front: dealt {{time}}",
+      "backOffice": "Back office",
+      "decision": {
+        "confirmed": "{{user}} confirmed {{time}}",
+        "rejected": "{{user}} rejected {{time}}: {{reason}}"
+      },
+      "fields": "Fields of article 17-2",
+      "preview": "As the instruction will read once both back offices have confirmed."
+    },
+    "fields": {
+      "transactionType": "Type of transaction",
+      "outright": "Outright purchase and sale",
+      "security": "Security",
+      "ciu": "CIU",
+      "isin": "ISIN",
+      "nominal": "Nominal value",
+      "numberOfSecurities": "Number of securities",
+      "face": "Face amount",
+      "cleanPrice": "Clean price",
+      "accrued": "Accrued interest",
+      "dirtyPrice": "Dirty price",
+      "rate": "Rate or yield",
+      "amount": "Amount",
+      "tradeDate": "Trade date",
+      "settlementDate": "Settlement date",
+      "buyer": "Buyer",
+      "seller": "Seller",
+      "crctMember": "CRCT member",
+      "endClient": "End client",
+      "signatories": "Signatories"
+    },
+    "instruction": {
+      "issued": "Instruction v{{version}}, issued {{time}} by {{user}}",
+      "fingerprint": "SHA-256 {{hash}}",
+      "pending": "The instruction is issued once both back offices have confirmed.",
+      "pdf": "Instruction PDF",
+      "xlsx": "Instruction XLSX",
+      "reissue": "Issue it again",
+      "reissued": "Instruction v{{version}} issued."
+    },
+    "actions": {
+      "confirm": "Confirm",
+      "reject": "Reject",
+      "confirmed": "Your back office's confirmation is recorded.",
+      "rejected": "The rejection is recorded; the counterparty's back office is told.",
+      "rejectTitle": "Reject the terms of {{number}}",
+      "reason": "Reason",
+      "reasonHint": "The counterparty's back office reads it. 500 characters at most.",
+      "rejectSubmit": "Reject the terms",
+      "cancel": "Cancel",
+      "signatoryOnly": "A signatory of your Back Office confirms or rejects."
+    },
+    "settlement": {
+      "title": "CRCT status",
+      "none": "Instruction to issue at the CRCT.",
+      "last": "{{status}} · {{time}} · {{user}}",
+      "failedBy": "Delivery fail: {{party}}",
+      "update": "Key in a status",
+      "dialogTitle": "CRCT status of {{number}}",
+      "status": "Status",
+      "failedParty": "Party that failed",
+      "buyer": "Buyer",
+      "seller": "Seller",
+      "note": "Note",
+      "submit": "Save the status",
+      "saved": "Status saved."
+    },
+    "import": {
+      "title": "Import CRCT statuses",
+      "intro": "A row per agreement: its number, the status (Issued, Matched, Unmatched, Settled, Rejected, Fail), the party that failed on a fail, a note. All rows or none.",
+      "templateCsv": "Template CSV",
+      "templateXlsx": "Template XLSX",
+      "submit": "Import",
+      "done": "{{updated}} statuses saved, {{unchanged}} unchanged.",
+      "rowError": "Row {{row}}: {{message}}"
+    }
+  }
+}

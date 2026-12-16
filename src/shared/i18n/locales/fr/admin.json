@@ -518,6 +518,7 @@
       "curveFeed": "Les accords RFQ alimentent la courbe",
       "curveFeedMinimum": "Courbe alimentée à partir d'un nominal de",
       "completionWindow": "Période de complétion (mois)",
+      "backOfficeRules": "Règles de confirmation du back-office",
       "sovereignRatings": "Notations souveraines sur DEBT",
       "internationalEvents": "Événements internationaux sur CAL",
       "liquidWithinSessions": "Horizon LIQ (séances)",

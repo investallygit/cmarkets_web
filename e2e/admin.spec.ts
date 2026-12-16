@@ -43,9 +43,11 @@ test('USER counts the accounts by type, filters them and opens the audit log of 
   for (const [type, count] of [
     ['Student', '1,284'],
     ['Analyst', '97'],
-    ['Portfolio manager', '212'],
-    // R. Tsimi, J. Ondzie and P. Bitang, the SVTs' quoters of RFQ QTE (ROADMAP step 94), make 351.
-    ['Trader', '351'],
+    // G. Mendo, Pension fund G's Back Office on RFQ PTM (ROADMAP step 95), makes 213.
+    ['Portfolio manager', '213'],
+    // R. Tsimi, J. Ondzie and P. Bitang, the SVTs' quoters of RFQ QTE (ROADMAP step 94), and
+    // S. Ondoa, Bank C's Back Office on RFQ PTM (step 95), make 352.
+    ['Trader', '352'],
     ['Journalist', '37'],
     ['CEO', '58'],
     ['News provider', '14'],

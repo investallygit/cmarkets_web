@@ -288,6 +288,9 @@ by which step, and what is still to do. The terminal's screens are in
   download limits (decision 41).
 - **Built in step 62 (sixth version)**: under "RFQ", the completion's window (6 months, 1 to 24,
   decision 52).
+- **Built in step 95 (eighth version)**: under "RFQ", "Back offices (RFQ PTM)": the confirmation
+  window (30 minutes, 5 to 240) and the amount above which two signatories sign (XAF 1 billion,
+  10 million to 100 billion), audited together as "Back-office confirmation rules" (decision 114).
 - **Sixth version (steps 66 and 67)**: the switches of the agencies' ratings (decision 60) and of EODHD's
   international events (decision 57).
 - **Built in step 66**: under Bonds, "Show the agencies' sovereign ratings on DEBT", off until
