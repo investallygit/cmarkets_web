@@ -26,6 +26,8 @@ export type RfqCompletionCause =
   | 'svtExpired'
   | 'counterparty'
   | 'mutualCancellation'
+  /** A delivery fail keyed in on RFQ PTM (screen 46, ROADMAP step 95): the failing party's. */
+  | 'deliveryFail'
 export type RfqDisputeStatus = 'open' | 'upheld' | 'rejected'
 
 export interface RfqCompletionCauseDto {

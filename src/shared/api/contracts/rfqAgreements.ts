@@ -1,4 +1,5 @@
 import type { IsoDate, IsoDateTime } from './common'
+import type { CrctStatus } from './postTrade'
 import type { LicensedSvtDto } from './rfq'
 import type {
   RfqAgreementStatus,
@@ -234,6 +235,11 @@ export interface RfqAgreementDetailsDto {
   disputes: RfqAgreementDisputeDto[]
   canDispute: boolean
   canCloseDispute: boolean
+  /**
+   * Its CRCT status on RFQ PTM (screen 46, ROADMAP step 95): a settled agreement is not cancelled
+   * (canCancel false); a matched one is cancelled with the CRCT too.
+   */
+  settlement: CrctStatus | null
 }
 
 /** A send of the ticket again: to whom, and how it went. */

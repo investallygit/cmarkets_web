@@ -25,6 +25,11 @@ const MAX_MONTHS = 36
 const MAX_COMPLETION_MONTHS = 24
 /** The SVTs' window (RfqSettings.SetApprovalWindow): 15 to 240 minutes, a cut-off from 08:00 to 20:00. */
 const MIN_WINDOW = 15
+/** The back offices' window (RFQ PTM, ROADMAP step 95) and the two signatures' threshold. */
+const MIN_CONFIRMATION = 5
+const MAX_CONFIRMATION = 240
+const MIN_TWO_SIGNATURES = 10_000_000
+const MAX_TWO_SIGNATURES = 100_000_000_000
 const MAX_WINDOW = 240
 
 /** A face amount the API takes (RfqSettings): XAF 1 million to 10 billion, in whole francs. */
@@ -77,6 +82,10 @@ export function RfqSettingsForm({ settings }: { settings: RfqAdminSettingsDto })
   const [completionMonths, setCompletionMonths] = useState<number | null>(
     settings.completionWindowMonths,
   )
+  const [confirmation, setConfirmation] = useState<number | null>(
+    settings.confirmationWindowMinutes,
+  )
+  const [twoSignatures, setTwoSignatures] = useState<number | null>(settings.twoSignaturesAbove)
   const [rows, setRows] = useState<SvtRow[]>(initial)
   const [newName, setNewName] = useState('')
   const [newEmail, setNewEmail] = useState('')
@@ -115,6 +124,20 @@ export function RfqSettingsForm({ settings }: { settings: RfqAdminSettingsDto })
       !Number.isInteger(completionMonths)
         ? t('rfqSettings.errors.completionWindow')
         : null,
+    confirmationWindowMinutes:
+      confirmation === null ||
+      confirmation < MIN_CONFIRMATION ||
+      confirmation > MAX_CONFIRMATION ||
+      !Number.isInteger(confirmation)
+        ? t('rfqSettings.errors.confirmationWindow')
+        : null,
+    twoSignaturesAbove:
+      twoSignatures === null ||
+      twoSignatures < MIN_TWO_SIGNATURES ||
+      twoSignatures > MAX_TWO_SIGNATURES ||
+      !Number.isInteger(twoSignatures)
+        ? t('rfqSettings.errors.twoSignatures')
+        : null,
     svts: rows.some((row) => !isEmailAddress(row.backOfficeEmail))
       ? t('rfqSettings.errors.email')
       : null,
@@ -131,6 +154,8 @@ export function RfqSettingsForm({ settings }: { settings: RfqAdminSettingsDto })
     feedsCurve !== settings.curveFeedEnabled ||
     curveMinimum !== settings.curveFeedMinimum ||
     completionMonths !== settings.completionWindowMonths ||
+    confirmation !== settings.confirmationWindowMinutes ||
+    twoSignatures !== settings.twoSignaturesAbove ||
     JSON.stringify(
       rows.map(({ id, backOfficeEmail, active, kind, states }) => [
         id,
@@ -184,6 +209,8 @@ export function RfqSettingsForm({ settings }: { settings: RfqAdminSettingsDto })
     setFeedsCurve(settings.curveFeedEnabled)
     setCurveMinimum(settings.curveFeedMinimum)
     setCompletionMonths(settings.completionWindowMonths)
+    setConfirmation(settings.confirmationWindowMinutes)
+    setTwoSignatures(settings.twoSignaturesAbove)
     setRows(initial())
   }
 
@@ -206,6 +233,8 @@ export function RfqSettingsForm({ settings }: { settings: RfqAdminSettingsDto })
             curveFeedEnabled: feedsCurve,
             curveFeedMinimum: curveMinimum ?? 0,
             completionWindowMonths: completionMonths ?? 0,
+            confirmationWindowMinutes: confirmation ?? 0,
+            twoSignaturesAbove: twoSignatures ?? 0,
             svts: rows.map(({ id, name, backOfficeEmail, active, kind, states }) => ({
               id,
               name: id ? null : name,
@@ -302,6 +331,26 @@ export function RfqSettingsForm({ settings }: { settings: RfqAdminSettingsDto })
             </Field>
           </div>
           <p className="font-sans text-data text-secondary">{t('rfqSettings.completionHint')}</p>
+        </Section>
+        <Section title={t('rfqSettings.backOffices')}>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <Field
+              label={t('rfqSettings.confirmationWindow')}
+              error={error('confirmationWindowMinutes')}
+            >
+              <NumberInput value={confirmation} onChange={setConfirmation} decimals={0} highlight />
+            </Field>
+            <Field label={t('rfqSettings.twoSignaturesAbove')} error={error('twoSignaturesAbove')}>
+              <NumberInput
+                value={twoSignatures}
+                onChange={setTwoSignatures}
+                decimals={0}
+                suffix="XAF"
+                highlight
+              />
+            </Field>
+          </div>
+          <p className="font-sans text-data text-secondary">{t('rfqSettings.backOfficesHint')}</p>
         </Section>
         <Section title={t('rfqSettings.svts')}>
           <p className="font-sans text-data text-secondary">{t('rfqSettings.svtsHint')}</p>

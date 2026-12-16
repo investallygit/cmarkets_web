@@ -42,6 +42,7 @@ import {
   ScrollText,
   Server,
   SquarePen,
+  Stamp,
   Settings,
   ShieldCheck,
   Upload,
@@ -167,6 +168,9 @@ export const SCREENS: readonly ScreenDefinition[] = [
   // RFQ AGR (screen 23, ROADMAP step 46): the organisation's agreements under RFQ's tabs, which RFQ's entry lights; AGR in
   // the SVT's menu, the agreements that name its bank (decision 16); the Admin's under its RFQ entry (decision 17).
   screen('RFQAGR', 'RFQ AGR', routes.rfqAgreements, 'client', FileCheck2, { permission: 'rfq:read', menuCode: 'RFQ' }),
+  // RFQ PTM (screen 46, eighth version, ROADMAP step 95): the post-trade under RFQ's tabs after Agreements, for the
+  // organisation's members, its Back Office and Middle Office acting (posttrade:write), its CEO and traders reading.
+  screen('RFQPTM', 'RFQ PTM', routes.rfqPostTrade, 'client', Stamp, { permission: 'rfq:read', menuCode: 'RFQ' }),
   // RFQ LIM (eighth version, ROADMAP step 92, decision 103): the Middle Office's limits and their breaches under RFQ's tabs.
   screen('RFQLIM', 'RFQ LIM', routes.rfqLimits, 'client', Gauge, { permission: 'limits:write', menuCode: 'RFQ' }),
   screen('AGR', 'RFQ AGR', routes.svtAgreements, 'client', FileCheck2, { permission: 'svt:approve', inMenu: true, menuCode: 'AGR' }),

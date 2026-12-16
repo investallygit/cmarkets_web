@@ -10,6 +10,7 @@ const TABS: readonly (readonly [code: string, label: TranslationKey])[] = [
   ['RFQ ORG', 'rfqTrading.tabs.organization'],
   ['RFQ QTE', 'rfqTrading.tabs.quotes'],
   ['RFQ AGR', 'rfqTrading.tabs.agreements'],
+  ['RFQ PTM', 'rfqTrading.tabs.postTrade'],
   ['RFQ LIM', 'rfqTrading.tabs.limits'],
   ['RFQ REP', 'rfqTrading.tabs.reporting'],
   ['RFQ CPL', 'rfqTrading.tabs.completion'],

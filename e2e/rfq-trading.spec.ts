@@ -40,6 +40,7 @@ test('T. Bekale publishes, B. Ngoma answers on the board and improves, T. Bekale
     /RFQ ORG\s*Company requests/,
     /RFQ QTE\s*SVT quotes/,
     /RFQ AGR\s*Agreements/,
+    /RFQ PTM\s*Post-trade/,
   ])
 
   // A purchase of 300 million of the demo's OTA, quoted in clean price, open 10 minutes, anonymous.

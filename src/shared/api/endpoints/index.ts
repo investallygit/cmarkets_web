@@ -23,6 +23,7 @@ import { networkRoutes } from './network'
 import { optimizerRoutes } from './optimizer'
 import { organizationRoutes } from './organization'
 import { portfoliosRoutes } from './portfolios'
+import { postTradeRoutes } from './postTrade'
 import { providerRoutes } from './provider'
 import { researchRoutes } from './research'
 import { rfqRoutes } from './rfq'
@@ -79,6 +80,7 @@ export { networkApi, networkRoutes } from './network'
 export { optimizerApi, optimizerRoutes } from './optimizer'
 export { organizationApi, organizationRoutes } from './organization'
 export { backtestsApi, portfoliosApi, portfoliosRoutes, type PerformanceQuery } from './portfolios'
+export { postTradeApi, postTradeRoutes } from './postTrade'
 export { providerApi, providerRoutes, type ProviderNewsQuery } from './provider'
 export { researchApi, researchRoutes, type LibraryFilters, type PublicationStep } from './research'
 export {
@@ -128,6 +130,7 @@ export const ROUTE_TABLES: Readonly<Record<string, RouteTable>> = {
   Optimizer: optimizerRoutes,
   Organization: organizationRoutes,
   Portfolios: portfoliosRoutes,
+  PostTrade: postTradeRoutes,
   Provider: providerRoutes,
   Research: researchRoutes,
   Rfq: rfqRoutes,

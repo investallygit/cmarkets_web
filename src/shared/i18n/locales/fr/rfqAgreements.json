@@ -161,6 +161,7 @@
       "letterHint": "PDF, JPEG ou PNG, 10 Mo au plus.",
       "submit": "Annuler l'accord",
       "keep": "Le garder",
+      "matched": "Le CRCT a apparié les deux instructions : elles doivent aussi être annulées auprès du CRCT, par votre SVT.",
       "done": "Accord {{number}} annulé.",
       "reasonRequired": "Indiquez le motif de l'annulation.",
       "letterRequired": "Joignez la demande écrite."

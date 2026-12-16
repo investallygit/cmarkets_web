@@ -94,6 +94,7 @@
     "RFQAGR": { "title": "RFQ agreements", "menu": "Agreements" },
     "RFQORG": { "title": "RFQ — company requests", "menu": "Company" },
     "RFQQTE": { "title": "RFQ — SVT quotes", "menu": "Quotes" },
+    "RFQPTM": { "title": "RFQ — Post-trade", "menu": "Post-trade" },
     "RFQLIM": { "title": "RFQ — the Middle Office's limits", "menu": "Limits" },
     "AGR": { "title": "Agreements naming the firm", "menu": "Agreements" },
     "ETFS": { "title": "Fund screener", "menu": "Funds" },
@@ -434,6 +435,9 @@
     "rfqQuotes": "Quotes posted by the SVTs",
     "rfqQuoteDeal": "Deal on a firm quote",
     "rfqQuoteDepth": "Depth",
+    "rfqPostTradeCounters": "Post-trade",
+    "rfqPostTradeAgreements": "Agreements in post-trade",
+    "rfqPostTradeInstruction": "CRCT matching instruction",
     "rfqLimits": "Limits",
     "rfqLimitBreaches": "Breaches"
   },

@@ -161,6 +161,7 @@
       "letterHint": "PDF, JPEG or PNG, 10 MB at most.",
       "submit": "Cancel the agreement",
       "keep": "Keep it",
+      "matched": "The CRCT has matched both instructions: they must also be cancelled with the CRCT, through your SVT.",
       "done": "Agreement {{number}} cancelled.",
       "reasonRequired": "Enter the reason for the cancellation.",
       "letterRequired": "Attach the written request."

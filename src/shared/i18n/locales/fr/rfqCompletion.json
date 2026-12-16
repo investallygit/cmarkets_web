@@ -24,7 +24,8 @@
       "svtRejected": "accord rejeté par son SVT",
       "svtExpired": "accord expiré faute de décision de son SVT",
       "counterparty": "échec de la contrepartie ou de son SVT",
-      "mutualCancellation": "annulé d'un commun accord"
+      "mutualCancellation": "annulé d'un commun accord",
+      "deliveryFail": "défaut de règlement-livraison au CRCT"
     },
     "disputeStatus": {
       "open": "Contesté",

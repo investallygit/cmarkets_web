@@ -127,6 +127,10 @@ export interface RfqAdminSettingsDto {
   updatedBy: string | null
   /** The completion ratios' rolling window, 1 to 24 months (sixth version, decision 52). */
   completionWindowMonths: number
+  /** RFQ PTM (screen 46, ROADMAP step 95): the back offices' window, 5 to 240 minutes (30). */
+  confirmationWindowMinutes: number
+  /** The settlement amount, in XAF, above which a party's confirmation takes two signatories. */
+  twoSignaturesAbove: number
 }
 
 /** A licensed SVT as ADMCFG sends it: its id once on the list, a bank's name to add one. */
@@ -151,4 +155,6 @@ export interface RfqAdminSettingsInput {
   curveFeedMinimum: number
   svts: LicensedSvtInput[]
   completionWindowMonths: number
+  confirmationWindowMinutes: number
+  twoSignaturesAbove: number
 }

@@ -144,7 +144,7 @@ before upload.
 | Government securities (eighth version): CIU, BTA, T+2, lots, client       | Done; chosen on request and answer, author reads it (step 91)  |
 | Back Office and Middle Office roles, SVT brokerage firms                  | Done; CFG's roles, RFQ LIM's limits, USER's AML (step 92)      |
 | 45 · SVT quotes (RFQ QTE)                                                 | Done (step 94)                                                 |
-| 46 · Post-trade (RFQ PTM)                                                 | To do (steps 95 and 96)                                        |
+| 46 · Post-trade (RFQ PTM)                                                 | Confirmations, instruction, statuses (step 95); step 96 to do  |
 | 47 · SVT compliance (SVT REP)                                             | To do (step 97)                                                |
 | 33, 35 · Non-competitive bids, Treasury payment incidents                 | To do (step 98)                                                |
 

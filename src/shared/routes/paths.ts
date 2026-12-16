@@ -59,6 +59,8 @@ export const routes = {
   rfqAgreements: '/rfq/agreements',
   /** RFQ LIM: the Middle Office's limits and their breaches, under RFQ's tabs (ROADMAP step 92). */
   rfqLimits: '/rfq/limits',
+  /** RFQ PTM (screen 46): the post-trade, under RFQ's tabs (ROADMAP step 95). */
+  rfqPostTrade: '/rfq/post-trade',
   /** AGR: the agreements that name an SVT's bank, in its menu (ROADMAP decision 16). */
   svtAgreements: '/svt/agreements',
   portfolio: '/port',

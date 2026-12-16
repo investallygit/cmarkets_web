@@ -126,11 +126,17 @@
       "cutOff": "From 08:00 to 20:00.",
       "nextDay": "From 07:00, before the cut-off.",
       "curveFeedMinimum": "From XAF 1 million to 10 billion, in whole francs.",
-      "completionWindow": "From 1 to 24 months."
+      "completionWindow": "From 1 to 24 months.",
+      "confirmationWindow": "From 5 to 240 minutes.",
+      "twoSignatures": "From XAF 10 million to 100 billion, in whole francs."
     },
     "completion": "Completion ratio",
     "completionWindow": "Rolling window (months)",
-    "completionHint": "The requesters' and responders' completion ratios count the cases of this many months, from 1 to 24 (6 by default)."
+    "completionHint": "The requesters' and responders' completion ratios count the cases of this many months, from 1 to 24 (6 by default).",
+    "backOffices": "Back offices (RFQ PTM)",
+    "confirmationWindow": "Confirmation window (minutes)",
+    "twoSignaturesAbove": "Two signatures above",
+    "backOfficesHint": "Each party's Back Office confirms a concluded agreement within this window, before the cut-off at the latest (30 minutes by default); above this settlement amount, two of its signatories sign (XAF 1 billion by default)."
   },
   "rfqTrading": {
     "tabs": {
@@ -139,6 +145,7 @@
       "organization": "Company requests",
       "quotes": "SVT quotes",
       "agreements": "Agreements",
+      "postTrade": "Post-trade",
       "reporting": "BEAC reporting",
       "completion": "Completion",
       "limits": "Limits"

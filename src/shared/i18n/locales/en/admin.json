@@ -518,6 +518,7 @@
       "curveFeed": "RFQ agreements feed the curve",
       "curveFeedMinimum": "Curve feed from a face of",
       "completionWindow": "Completion window (months)",
+      "backOfficeRules": "Back-office confirmation rules",
       "sovereignRatings": "Sovereign ratings on DEBT",
       "internationalEvents": "International events on CAL",
       "liquidWithinSessions": "LIQ horizon (sessions)",
