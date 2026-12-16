@@ -126,10 +126,22 @@ export function PostTradeAgreementsPanel({
       }),
       helper.accessor('account', {
         header: t('rfqPostTrade.columns.account'),
-        meta: { width: '76px' },
-        cell: ({ getValue }) => {
+        meta: { width: '96px' },
+        cell: ({ getValue, row }) => {
           const account = getValue()
-          return account ? t(`rfqPostTrade.account.${account}`) : '—'
+          return (
+            <>
+              {account ? t(`rfqPostTrade.account.${account}`) : '—'}
+              {row.original.nonResident && (
+                <abbr
+                  title={t('rfqPostTrade.nonResident.label')}
+                  className="ml-1 text-warning no-underline"
+                >
+                  {t('rfqPostTrade.nonResident.short')}
+                </abbr>
+              )}
+            </>
+          )
         },
       }),
       helper.accessor('concludedAt', {

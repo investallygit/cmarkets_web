@@ -439,6 +439,20 @@ export const AUDIT_ACTIONS = [
   'bank-transfer-confirm',
   /** An organisation's AML check recorded by the Admin on USER (ROADMAP decision 113). */
   'organization-aml-check',
+  /** A public bond issue of APE and a calendar event entered in CORR (sixth version). */
+  'public-offer-save',
+  'public-offer-delete',
+  'calendar-event-save',
+  'calendar-event-delete',
+  /** A Treasury's payment incident entered, corrected or removed in CORR (ROADMAP step 98). */
+  'payment-incident-save',
+  'payment-incident-delete',
+  /**
+   * CMarket's staff reading an organisation's agreement (once a day) or downloading an SVT's report
+   * (spec section 17; ROADMAP decision 113, step 99).
+   */
+  'agreement-read',
+  'svt-report-read',
 ] as const
 export type AuditAction = (typeof AUDIT_ACTIONS)[number]
 
@@ -477,6 +491,13 @@ export type AuditTargetType =
   | 'payment'
   /** A client organisation, by its id (its AML check, ROADMAP decision 113). */
   | 'organization'
+  /** A public bond issue, a calendar event, a payment incident, by its id (CORR). */
+  | 'publicOffer'
+  | 'calendarEvent'
+  | 'paymentIncident'
+  /** An RFQ agreement, an SVT's report, read by CMarket's staff (step 99). */
+  | 'agreement'
+  | 'svtReport'
 
 /** What a change is about; `scope` says which account type, permission or security. */
 export const AUDIT_FIELDS = [
@@ -579,6 +600,9 @@ export const AUDIT_FIELDS = [
   'completionWindow',
   /** The back offices' window and the two signatures' threshold (ROADMAP step 95). */
   'backOfficeRules',
+  /** A State's SVT criteria and the code of conduct's version (ROADMAP step 97). */
+  'svtCriteria',
+  'svtCodeOfConduct',
   'sovereignRatings',
   'internationalEvents',
   /** CMarkets Payments' rule (ROADMAP step 81): its threshold, its total over its window, active. */

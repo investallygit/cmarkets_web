@@ -29,7 +29,7 @@ import { researchRoutes } from './research'
 import { rfqRoutes } from './rfq'
 import { securitiesRoutes } from './securities'
 import { subscriptionsRoutes } from './subscriptions'
-import { adminSvtComplianceRoutes, svtRoutes } from './svt'
+import { adminSvtComplianceRoutes, adminSvtReportRoutes, svtRoutes } from './svt'
 import { walletsRoutes } from './wallets'
 import { watchlistsRoutes } from './watchlists'
 
@@ -82,7 +82,7 @@ export { optimizerApi, optimizerRoutes } from './optimizer'
 export { organizationApi, organizationRoutes } from './organization'
 export { backtestsApi, portfoliosApi, portfoliosRoutes, type PerformanceQuery } from './portfolios'
 export { postTradeApi, postTradeRoutes } from './postTrade'
-export { adminSvtComplianceRoutes, svtApi, svtRoutes } from './svt'
+export { adminSvtComplianceRoutes, adminSvtReportRoutes, svtApi, svtRoutes } from './svt'
 export { providerApi, providerRoutes, type ProviderNewsQuery } from './provider'
 export { researchApi, researchRoutes, type LibraryFilters, type PublicationStep } from './research'
 export {
@@ -114,7 +114,7 @@ export {
 
 /** The route table of each area, by the name of its controller folder. */
 export const ROUTE_TABLES: Readonly<Record<string, RouteTable>> = {
-  Admin: { ...adminRoutes, ...adminSvtComplianceRoutes },
+  Admin: { ...adminRoutes, ...adminSvtComplianceRoutes, ...adminSvtReportRoutes },
   Alerts: alertsRoutes,
   Analysis: analysisRoutes,
   Auth: authRoutes,

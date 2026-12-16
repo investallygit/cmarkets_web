@@ -108,6 +108,8 @@ GET /admin/subscriptions/stats
 GET /admin/svt-compliance
 POST /admin/svt-compliance/code-of-conduct
 PUT /admin/svt-compliance/states/{state}
+GET /admin/svt-reports
+GET /admin/svt-reports/{id}/file
 GET /admin/users
 POST /admin/users
 GET /admin/users/{id}

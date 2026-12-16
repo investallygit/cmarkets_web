@@ -144,6 +144,11 @@
       "submit": "Import",
       "done": "{{updated}} statuses saved, {{unchanged}} unchanged.",
       "rowError": "Row {{row}}: {{message}}"
+    },
+    "nonResident": {
+      "label": "Non-resident",
+      "short": "NR",
+      "check": "Non-resident end client: check the exchange control before the settlement (Regulation 03/19, art. 32)."
     }
   }
 }

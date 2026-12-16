@@ -11,6 +11,8 @@ export {
   useQuarterlyReport,
   useRemoveAllocation,
   useSendSvtReport,
+  useStaffSvtReportFile,
+  useStaffSvtReports,
   useSvtCommitments,
   useSvtCompliance,
   useSvtComplianceSettings,

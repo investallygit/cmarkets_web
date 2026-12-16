@@ -144,6 +144,11 @@
       "submit": "Importer",
       "done": "{{updated}} statuts enregistrés, {{unchanged}} inchangés.",
       "rowError": "Ligne {{row}} : {{message}}"
+    },
+    "nonResident": {
+      "label": "Non-résident",
+      "short": "NR",
+      "check": "Client final non-résident : vérifiez le contrôle des changes avant le règlement (Règlement 03/19, art. 32)."
     }
   }
 }

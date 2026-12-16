@@ -141,6 +141,21 @@
         "duplicate": "Each address once, the BEAC's in To.",
         "tooMany": "Up to 10 addresses in copy."
       }
+    },
+    "svt": {
+      "table": "Reports sent by the SVTs",
+      "svt": "SVT",
+      "report": "Report",
+      "state": "State",
+      "sentAt": "Sent",
+      "weekly": "Week {{period}}",
+      "quarterly": "Quarter {{period}}",
+      "resent": "sent {{count}} times",
+      "download": "Download {{report}} of {{svt}} (Excel)",
+      "logged": "Each download is recorded in the audit log, under your name.",
+      "empty": "No SVT has sent a report yet.",
+      "failed": "The file could not be downloaded. Try again.",
+      "downloadColumn": "Download"
     }
   }
 }

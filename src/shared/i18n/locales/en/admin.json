@@ -366,7 +366,8 @@
       "data": "Data",
       "content": "News and documents",
       "payments": "Media payments",
-      "mobileMoney": "Mobile money and bank transfers (CMarkets Payments)"
+      "mobileMoney": "Mobile money and bank transfers (CMarkets Payments)",
+      "staffReads": "Reads by CMarket staff"
     },
     "actions": {
       "user-create": "Account created",
@@ -435,7 +436,15 @@
       "payment-device-revoke": "Payments phone revoked",
       "payment-bank-save": "Bank account saved",
       "bank-transfer-confirm": "Bank transfer confirmed",
-      "organization-aml-check": "Organisation AML check"
+      "organization-aml-check": "Organisation AML check",
+      "public-offer-save": "Public bond issue saved",
+      "public-offer-delete": "Public bond issue removed",
+      "calendar-event-save": "Calendar event saved",
+      "calendar-event-delete": "Calendar event removed",
+      "payment-incident-save": "Payment incident saved",
+      "payment-incident-delete": "Payment incident removed",
+      "agreement-read": "Agreement read by CMarket staff",
+      "svt-report-read": "SVT report downloaded by CMarket staff"
     },
     "fields": {
       "accountType": "Type",
@@ -529,7 +538,9 @@
       "active": "Active",
       "receivingNumbers": "Payment numbers",
       "payment": "Payment",
-      "bankAccount": "Bank account"
+      "bankAccount": "Bank account",
+      "svtCriteria": "SVT criteria",
+      "svtCodeOfConduct": "SVT code of conduct"
     },
     "targetTypes": {
       "user": "Account",
@@ -558,7 +569,12 @@
       "mobileMoneyRule": "Automatic rule",
       "paymentDevice": "Payments phone",
       "payment": "Payment",
-      "organization": "Organisation"
+      "organization": "Organisation",
+      "publicOffer": "Public bond issue",
+      "calendarEvent": "Calendar event",
+      "paymentIncident": "Payment incident",
+      "agreement": "RFQ agreement",
+      "svtReport": "SVT report"
     },
     "quotaOf": "{{quota}}, {{type}}",
     "fieldOf": "{{field}}, {{type}}",

@@ -69,6 +69,11 @@ function Details({ details }: { details: PostTradeDetailsDto }) {
         </div>
         <BackOfficeActions details={details} />
       </div>
+      {agreement.nonResident && (
+        <p className="border-l-2 border-warning pl-2 text-warning">
+          {t('rfqPostTrade.nonResident.check')}
+        </p>
+      )}
 
       <section aria-label={t('rfqPostTrade.detail.confirmations')} className="flex flex-col gap-1">
         <h3 className="text-title text-secondary uppercase">

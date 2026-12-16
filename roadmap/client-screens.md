@@ -783,8 +783,12 @@ what is still to do. The Data admin's and the Admin's screens are in
   keeper and resolved, a reminder 2 days before; the contract notes of the third-party
   agreements, the end client written, the PDF downloaded or sent. The counters show the breaks
   and the notes to send.
-- **Still to do**: the CRCT's own statement format once obtained; the Admin's reading of the
-  post-trade, logged (decision 113).
+- **Built in step 99** ([step 99](steps/step-99-eighth-version-done.md), decision 113): the
+  agreements of a non-resident end client of the reader's organisation marked NR in the list, the
+  detail asking the Back Office to check the exchange control before the settlement; every route
+  tested against another organisation (404). The tab stays its members' only: CMarket's staff
+  reads no organisation's post-trade.
+- **Still to do**: the CRCT's own statement format once obtained.
 
 ## ECO · Macroeconomic dashboard (screen 25): done
 

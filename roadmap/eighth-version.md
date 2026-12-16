@@ -237,6 +237,11 @@ Numbered after the seventh version's (62 to 96). Each is also an
       each of its members, the managers and owners required, each record audited; the information
       barrier is a test of every new route (another organisation's data answers 404); CMarket's
       staff reading another organisation's post-trade or SVT reports is logged in the audit log.
+      Refined in step 99: the staff reads no organisation's post-trade (RFQ PTM is its members'
+      only); what it reads, an agreement on RFQ AGR (once a day per agreement and reader) and an
+      SVT's report as sent, downloaded from RFQ REP (each time), is written to AUDT under "CMarket
+      staff reads". A non-resident end client is flagged NR to its own Back Office on RFQ PTM, with
+      the exchange-control check (Regulation 03/19, art. 32).
 114.  **The back offices' confirmations** (taken in step 95): a party is confirmed once the
       confirmations of different signatories of its Back Office, since its last rejection, reach
       the signatures its settlement amount needs (two above the Admin's threshold, XAF 1 billion);
