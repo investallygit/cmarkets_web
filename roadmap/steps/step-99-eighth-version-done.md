@@ -102,9 +102,12 @@ The live demo has no data of the eighth version: since 28 November its start-up 
 and the one it has predates steps 92 to 99 (no Back Office or Middle Office, no G. Mendo or
 C. Ebanda, no quote). Restoring the demo on ADMCFG writes it, the Admin's decision.
 
+The fixes pushed and deployed the same day: the API's CI green, its SQL Server suite included
+(the demo restored whole after its removal), and the site checked again, read only: AUC whole in
+French at 1,600 px, SVT REP whole at 390 and 320 px.
+
 ## Still to do
 
-- The SQL Server suite of the fix, on the API's CI (Colima's virtual machine did not answer).
 - Showing the eighth version on the live demo: the Admin restores the demo on ADMCFG, or gives
   the roles on USER.
 - The texts section 17 still lists to obtain: the SVT Association's code of conduct, the CRCT's
