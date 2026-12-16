@@ -126,7 +126,7 @@ function Members({ organization }: { organization: OrganizationDto }) {
               columns={columns}
               getRowId={getMemberId}
               rowMenu={admin ? menuOf : undefined}
-              exportName="cmarket-members"
+              exportName="cmarkets-members"
             />
           )}
         </QueryView>

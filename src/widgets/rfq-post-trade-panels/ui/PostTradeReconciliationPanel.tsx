@@ -139,7 +139,7 @@ export function PostTradeReconciliationPanel() {
                 getRowId={getId}
                 selectedRowId={openId}
                 onRowClick={(row) => setOpenId(row.id)}
-                exportName="cmarket-rfq-breaks"
+                exportName="cmarkets-rfq-breaks"
                 enableSorting={false}
               />
             )}

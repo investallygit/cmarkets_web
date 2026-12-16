@@ -63,7 +63,7 @@
       "fail": "Delivery fail"
     },
     "empty": "No agreement in post-trade for these filters.",
-    "note": "CMarket is not connected to the CRCT: the SVT sends the instruction through its own channels; the statuses are keyed in or imported.",
+    "note": "CMarkets is not connected to the CRCT: the SVT sends the instruction through its own channels; the statuses are keyed in or imported.",
     "detail": {
       "pick": "Pick an agreement in the list.",
       "deadline": "Back offices' deadline {{time}}",

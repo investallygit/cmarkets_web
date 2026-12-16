@@ -76,7 +76,7 @@
       "sortedBy": "Tri : {{column}}, {{direction}} · cliquez un en-tête pour trier",
       "ascending": "croissant",
       "descending": "décroissant",
-      "note": "Un accord est conclu une fois approuvé par les deux SVT ; le PDF part alors aux traders et aux SVT. Le règlement est assuré par les SVT, hors de CMarket."
+      "note": "Un accord est conclu une fois approuvé par les deux SVT ; le PDF part alors aux traders et aux SVT. Le règlement est assuré par les SVT, hors de CMarkets."
     },
     "detail": {
       "title": "Accord {{number}}",
@@ -186,7 +186,7 @@
       "rule": "Chaque partie peut en ouvrir un : la contrepartie et les deux SVT sont prévenues. Il n'annule ni ne suspend le règlement ; à défaut de règlement amiable, il est porté devant le régulateur (Convention de place, art. 32).",
       "close": "Clore le litige",
       "raiseTitle": "Ouvrir un litige sur {{number}}",
-      "raiseIntro": "La contrepartie et les deux SVT sont prévenues, et l'accord porte un badge LITIGE. CMarket conserve les horodatages, le ticket et le journal d'audit comme preuves.",
+      "raiseIntro": "La contrepartie et les deux SVT sont prévenues, et l'accord porte un badge LITIGE. CMarkets conserve les horodatages, le ticket et le journal d'audit comme preuves.",
       "reason": "Motif",
       "reasonRequired": "Dites sur quoi porte le litige.",
       "documents": "Documents ({{count}} au plus)",

@@ -65,7 +65,7 @@
       "done": "{{name}} : compte créé, une invitation a été envoyée par e-mail.",
       "chooseBank": "Choisir son établissement",
       "svtNote": "Un SVT travaille pour une banque ou une société de bourse des SVT agréés (ADMCFG, RFQ) : choisissez-la. Son code arrive à chaque connexion.",
-      "employeeNote": "Les comptes Admin données et Admin appartiennent à CMarket et se connectent chaque fois avec un code envoyé par e-mail.",
+      "employeeNote": "Les comptes Admin données et Admin appartiennent à CMarkets et se connectent chaque fois avec un code envoyé par e-mail.",
       "trialNote": "Un compte client démarre l'essai d'une inscription, sauf si la formule de son organisation le couvre ; SUBS le prolonge ou change sa formule.",
       "verifiedNote": "Créé par un Admin, le statut {{type}} n'a pas besoin d'une autre approbation.",
       "invitationNote": "Un e-mail invite l'utilisateur à choisir un mot de passe. Dans le prototype, le mot de passe de démonstration fonctionne.",
@@ -250,7 +250,7 @@
     "allMonths": "Tous",
     "allStatuses": "Tous",
     "allAnalysts": "Tous",
-    "commissionNote": "XAF. Net à verser : le chiffre d'affaires moins la commission de CMarket, versé le mois suivant.",
+    "commissionNote": "XAF. Net à verser : le chiffre d'affaires moins la commission de CMarkets, versé le mois suivant.",
     "dueTotal_one": "{{amount}} XAF à verser · {{count}} versement",
     "dueTotal_other": "{{amount}} XAF à verser · {{count}} versements",
     "none": "Aucun versement ne correspond.",
@@ -271,7 +271,7 @@
     "research": "Recherche",
     "minPrice": "Prix minimum",
     "maxPrice": "Prix maximum",
-    "commission": "Commission de CMarket",
+    "commission": "Commission de CMarkets",
     "moderationMode": "Modération",
     "moderation": {
       "before": "Avant publication",
@@ -367,7 +367,7 @@
       "content": "Actualités et documents",
       "payments": "Paiements aux médias",
       "mobileMoney": "Mobile money et virements (CMarkets Payments)",
-      "staffReads": "Consultations par CMarket"
+      "staffReads": "Consultations par CMarkets"
     },
     "actions": {
       "user-create": "Compte créé",
@@ -443,8 +443,8 @@
       "calendar-event-delete": "Événement du calendrier supprimé",
       "payment-incident-save": "Incident de paiement enregistré",
       "payment-incident-delete": "Incident de paiement supprimé",
-      "agreement-read": "Accord consulté par CMarket",
-      "svt-report-read": "Rapport SVT téléchargé par CMarket"
+      "agreement-read": "Accord consulté par CMarkets",
+      "svt-report-read": "Rapport SVT téléchargé par CMarkets"
     },
     "fields": {
       "accountType": "Type",
@@ -539,6 +539,8 @@
       "receivingNumbers": "Numéros de paiement",
       "payment": "Paiement",
       "bankAccount": "Compte bancaire",
+      "termsOfUse": "Conditions d'utilisation (caractères HTML)",
+      "privacyPolicy": "Politique de confidentialité (caractères HTML)",
       "svtCriteria": "Critères SVT",
       "svtCodeOfConduct": "Code de conduite des SVT"
     },
@@ -625,7 +627,7 @@
     "restoreTitle": "Restaurer les données de démonstration",
     "restoreMessage": "La démonstration est recréée aux dates d'aujourd'hui, à côté des données réelles. Ce qu'il en reste est d'abord retiré, avec les conversations, notes de recherche et demandes RFQ de tous les comptes. Cela prend quelques minutes.",
     "removeTitle": "Retirer les données de démonstration",
-    "removeMessage": "Les lignes de la démonstration partent : titres et cours BVMAC et BEAC, indices CMarket, courbes, BEAC, adjudications, notations, calendrier, recherche, RFQ, actualités partenaires, conversations, portefeuilles, alertes et comptes de démonstration. Les conversations, notes de recherche et demandes RFQ des comptes réels partent aussi. Cela prend environ une minute.",
+    "removeMessage": "Les lignes de la démonstration partent : titres et cours BVMAC et BEAC, indices CMarkets, courbes, BEAC, adjudications, notations, calendrier, recherche, RFQ, actualités partenaires, conversations, portefeuilles, alertes et comptes de démonstration. Les conversations, notes de recherche et demandes RFQ des comptes réels partent aussi. Cela prend environ une minute.",
     "running": {
       "restore": "Restauration de la démonstration, commencée à {{time}}…",
       "remove": "Retrait de la démonstration, commencé à {{time}}…"

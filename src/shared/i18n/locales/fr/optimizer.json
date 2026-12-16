@@ -312,7 +312,7 @@
     "rebalance": {
       "title": "Opérations pour ajuster un portefeuille",
       "portfolio": "Portefeuille",
-      "info": "À titre indicatif : CMarket ne transmet aucun ordre.",
+      "info": "À titre indicatif : CMarkets ne transmet aucun ordre.",
       "value": "Valeur du portefeuille : XAF {{value}}, aux cours du {{date}}",
       "columns": {
         "security": "Titre",

@@ -20,8 +20,8 @@ export function DownloadDailyReport({ date, hasList }: { date: string; hasList: 
           saveBlob(
             blob,
             kind === 'summary'
-              ? `CMarket_BEAC_synthese_${compactDate(date)}.pdf`
-              : `CMarket_BEAC_transactions_${compactDate(date)}.xlsx`,
+              ? `CMarkets_BEAC_synthese_${compactDate(date)}.pdf`
+              : `CMarkets_BEAC_transactions_${compactDate(date)}.xlsx`,
           ),
         onError: (error) => toast.error(error.message),
       },

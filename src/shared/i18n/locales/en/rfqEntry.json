@@ -49,7 +49,7 @@
       "organizations_one": "from {{count}} organisation",
       "organizations_other": "from {{count}} organisations",
       "nobody": "No trader may answer it now",
-      "reference": "CMarket curve reference",
+      "reference": "CMarkets curve reference",
       "notice": "Once published, the request is visible at once to the traders above. You can cancel it as long as no selection is confirmed.",
       "edit": "Edit the request",
       "confirm": "Publish request",

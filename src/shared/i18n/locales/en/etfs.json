@@ -246,7 +246,7 @@
         "5Y": "5 years",
         "SI": "Since inception"
       },
-      "noIndex": "No index of this fund in CMarket's data: no gap."
+      "noIndex": "No index of this fund in CMarkets' data: no gap."
     },
     "risk": {
       "window": "1 year",

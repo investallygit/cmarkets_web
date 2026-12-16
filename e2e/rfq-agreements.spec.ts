@@ -101,7 +101,7 @@ test(
 
     const download = page.waitForEvent('download')
     await list(page).getByRole('button', { name: /^csv$/i }).click()
-    expect((await download).suggestedFilename()).toBe('cmarket-agreements.csv')
+    expect((await download).suggestedFilename()).toBe('cmarkets-agreements.csv')
 
     // E. Fouda, C. Abena's CEO: Asset manager A's six (ACC-0013 by criteria), read only.
     await switchAccount(page, /trader/i, 'CEO', /ceo/i)

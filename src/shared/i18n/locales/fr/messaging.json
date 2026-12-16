@@ -165,7 +165,7 @@
     },
     "report": {
       "title": "Signaler une conversation",
-      "intro": "L'équipe CMarket pourra alors lire cette conversation, et cette lecture est journalisée.",
+      "intro": "L'équipe CMarkets pourra alors lire cette conversation, et cette lecture est journalisée.",
       "reasons": {
         "spam": "Spam ou démarchage",
         "harassment": "Harcèlement",
@@ -173,7 +173,7 @@
         "inappropriate": "Contenu inapproprié",
         "other": "Autre"
       },
-      "sent": "Signalement envoyé : l'équipe CMarket va l'examiner.",
+      "sent": "Signalement envoyé : l'équipe CMarkets va l'examiner.",
       "already": "Vous avez déjà signalé cette conversation."
     },
     "blocked": {

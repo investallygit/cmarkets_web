@@ -56,7 +56,7 @@ test('DES shows a BVMAC equity at its fixing, with its recent sessions', async (
   await expect(full.getByRole('tab', { name: /^1D$/ })).toHaveCount(0)
 })
 
-test.describe('an Analyst of CMarket', () => {
+test.describe('an Analyst of CMarkets', () => {
   test.use({ storageState: NO_SESSION })
 
   test('edits a description from DES, a new version the readers see at once', async ({ page }) => {
@@ -81,7 +81,7 @@ test.describe('an Analyst of CMarket', () => {
     await expect(description).toContainText(
       'SIAT Gabon grows rubber and oil palm and runs a cattle ranch.',
     )
-    await expect(description).toContainText('Source: Annual report 2025 · written by CMarket')
+    await expect(description).toContainText('Source: Annual report 2025 · written by CMarkets')
 
     // Back to the demo's text, a third version; the earlier ones listed.
     await description.getByRole('button', { name: 'Edit the description of SIAT' }).click()
@@ -127,7 +127,7 @@ test('IMP loads descriptions by the DESCRIPTIONS file, which a rollback takes ba
     "La SCG-Ré réassure les compagnies d'assurances du Gabon.",
   )
   await expect(description).toContainText(
-    'Source: Rapport annuel 2025 · written by CMarket · updated 02/11/2026',
+    'Source: Rapport annuel 2025 · written by CMarkets · updated 02/11/2026',
   )
 
   await switchAccount(page, /analyst/i, 'Data admin', /data admin/i)

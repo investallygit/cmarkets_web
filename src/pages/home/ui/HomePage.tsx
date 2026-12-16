@@ -32,7 +32,7 @@ export function HomePage() {
   const visitor = useVisitorStatus()
   const [scrolled, setScrolled] = useState(false)
   const [paused, setPaused] = useState(false)
-  useDocumentTitle(`CMarket — ${t('home.hero.title')}`)
+  useDocumentTitle(`CMarkets — ${t('home.hero.title')}`)
   return (
     <div
       onScroll={(event) => setScrolled(event.currentTarget.scrollTop > 8)}

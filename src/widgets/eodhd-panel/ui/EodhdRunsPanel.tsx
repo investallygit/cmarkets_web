@@ -118,7 +118,7 @@ export function EodhdRunsPanel() {
             )}
             columns={columns}
             getRowId={getRunId}
-            exportName="cmarket-eodhd-loads"
+            exportName="cmarkets-eodhd-loads"
             emptyMessage={t('eodhd.runs.none')}
           />
         )}

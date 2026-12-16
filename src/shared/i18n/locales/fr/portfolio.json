@@ -22,7 +22,7 @@
       "student": "Aucun portefeuille pour l'instant. Un compte Étudiant simule des allocations : créez un portefeuille modèle.",
       "readOnly": "Aucun portefeuille à consulter pour l'instant : les gérants de votre organisation partagent les leurs avec elle.",
       "pending": "Votre statut attend l'approbation d'un administrateur. Une fois le statut approuvé, les portefeuilles que les gérants de votre organisation partagent avec elle s'affichent ici.",
-      "rejected": "Un administrateur a refusé votre demande de statut : les portefeuilles de votre organisation ne s'affichent pas. Contactez CMarket pour en connaître la raison ou envoyer de nouveaux documents."
+      "rejected": "Un administrateur a refusé votre demande de statut : les portefeuilles de votre organisation ne s'affichent pas. Contactez CMarkets pour en connaître la raison ou envoyer de nouveaux documents."
     },
     "selector": {
       "label": "Portefeuille",

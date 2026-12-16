@@ -14,7 +14,7 @@
         "size": "2 MB at most."
       },
       "accountType": "Account type:",
-      "typeNote": "The type is assigned by CMarket and cannot be changed here.",
+      "typeNote": "The type is assigned by CMarkets and cannot be changed here.",
       "displayName": "Display name",
       "jobTitle": "Job title",
       "organization": "Organisation",
@@ -24,7 +24,7 @@
       "about": "About ({{max}} characters max.)",
       "aboutCount": "{{count}} / {{max}}",
       "specialties": "Specialties",
-      "specialtiesHint": "Up to {{max}}, from the list CMarket keeps.",
+      "specialtiesHint": "Up to {{max}}, from the list CMarkets keeps.",
       "addSpecialty": "Add",
       "removeSpecialty": "Remove {{name}}",
       "specialtiesFull": "{{max}} at most",
@@ -84,7 +84,7 @@
           "hint": "Not in the directory; only existing contacts can message you"
         },
         "members": {
-          "label": "CMarket members",
+          "label": "CMarkets members",
           "hint": "Visible to all logged-in users"
         },
         "public": {
@@ -150,7 +150,7 @@
       "optionCount": "{{label}} ({{count}})",
       "contactable": "Only profiles I can contact",
       "recent": "Analysts who published in the last 90 days",
-      "listNote": "Hidden profiles and CMarket staff do not appear in the directory.",
+      "listNote": "Hidden profiles and CMarkets staff do not appear in the directory.",
       "results_one": "Professionals: {{total}} result",
       "results_other": "Professionals: {{total}} results",
       "sort": "Sort the results",
@@ -193,7 +193,7 @@
     },
     "report": {
       "title": "Report a profile",
-      "intro": "The CMarket team reviews every report; {{name}} is not told who sent it.",
+      "intro": "The CMarkets team reviews every report; {{name}} is not told who sent it.",
       "reasons": {
         "fake": "Fake profile or identity",
         "spam": "Spam or solicitation",
@@ -201,15 +201,15 @@
         "harassment": "Harassment",
         "other": "Other"
       },
-      "sent": "Report sent: the CMarket team will review it.",
+      "sent": "Report sent: the CMarkets team will review it.",
       "already": "You already reported this profile."
     },
     "publicPage": {
-      "kicker": "CMarket professional directory",
+      "kicker": "CMarkets professional directory",
       "logInToContact": "Log in to contact",
-      "open": "Open in CMarket",
+      "open": "Open in CMarkets",
       "notFound": "This profile is not public, or no longer exists.",
-      "home": "Go to the CMarket home page"
+      "home": "Go to the CMarkets home page"
     }
   }
 }

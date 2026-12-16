@@ -228,7 +228,7 @@ test('MPAY records a payment, gives the transfer file and keeps a newspaper’s 
 
   const transfer = page.waitForEvent('download')
   await statements.getByRole('button', { name: 'XLSX', exact: true }).click()
-  expect((await transfer).suggestedFilename()).toBe(`cmarket-transfers-${MONTH}.xlsx`)
+  expect((await transfer).suggestedFilename()).toBe(`cmarkets-transfers-${MONTH}.xlsx`)
 
   await statements.getByRole('row', { name: /ÉCO HEBDO/ }).click()
   const statement = panel(page, 'Statement · ÉCO HEBDO')

@@ -61,7 +61,7 @@ describe('SecurityDescriptionPanel (screens 2 and 3)', () => {
     expect(screen.getByText(/Mineral water\./)).toHaveAttribute('lang', 'en')
     expect(
       screen.getByText(
-        "Source: Issuer's 2025 annual report · written by CMarket · updated 15/06/2026",
+        "Source: Issuer's 2025 annual report · written by CMarkets · updated 15/06/2026",
       ),
     ).toBeInTheDocument()
 

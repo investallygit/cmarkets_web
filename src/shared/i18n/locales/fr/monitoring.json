@@ -172,8 +172,8 @@
     "channels": {
       "partner": "Journal partenaire",
       "api": "API internationale",
-      "ai": "Traité par l'IA de CMarket",
-      "cmarket": "CMarket"
+      "ai": "Traité par l'IA de CMarkets",
+      "cmarket": "CMarkets"
     },
     "categories": {
       "all": "Toutes les catégories",

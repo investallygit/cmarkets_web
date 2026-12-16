@@ -172,8 +172,8 @@
     "channels": {
       "partner": "Partner newspaper",
       "api": "International API",
-      "ai": "Processed by CMarket AI",
-      "cmarket": "CMarket"
+      "ai": "Processed by CMarkets AI",
+      "cmarket": "CMarkets"
     },
     "categories": {
       "all": "All categories",

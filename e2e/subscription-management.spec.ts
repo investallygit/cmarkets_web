@@ -180,5 +180,5 @@ test('The counters filter the list; a declined card tried again, a media by agre
 
   const download = page.waitForEvent('download')
   await list.getByRole('button', { name: 'Export CSV' }).click()
-  expect((await download).suggestedFilename()).toBe('cmarket-subscriptions.csv')
+  expect((await download).suggestedFilename()).toBe('cmarkets-subscriptions.csv')
 })

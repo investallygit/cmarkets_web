@@ -4,22 +4,22 @@
     "password": "Password",
     "confirmPassword": "Confirm the password",
     "passwordRule": "At least 8 characters, with a letter and a digit.",
-    "footer": "© CMarket · Douala · CEMAC markets",
+    "footer": "© CMarkets · Douala · CEMAC markets",
     "ended": {
       "logout": "You are logged out.",
       "expired": "Your session has expired: log in again.",
       "inactivity": "You were logged out after 30 minutes without activity.",
-      "suspended": "This account is suspended. Contact CMarket."
+      "suspended": "This account is suspended. Contact CMarkets."
     },
     "login": {
-      "title": "Log in to CMarket",
+      "title": "Log in to CMarkets",
       "subtitle": "Prices, analysis and research on the CEMAC markets.",
       "submit": "Log in",
       "forgot": "Forgot your password?",
-      "noAccount": "New to CMarket?",
+      "noAccount": "New to CMarkets?",
       "signUp": "Create an account",
       "wrongCredentials": "Wrong e-mail address or password.",
-      "suspended": "This account is suspended. Contact CMarket.",
+      "suspended": "This account is suspended. Contact CMarkets.",
       "locked_one": "Too many wrong passwords: try again in {{count}} minute.",
       "locked_other": "Too many wrong passwords: try again in {{count}} minutes.",
       "tooManyAttempts": "Too many attempts: try again later."
@@ -53,7 +53,7 @@
         "trader": "Real-time prices, order book, intraday charts and alerts.",
         "journalist": "Markets, research and the directory, to contact professionals for a story.",
         "ceo": "Markets and, read only, your organisation's portfolios; exchanges with professionals.",
-        "newsProvider": "Flashes and articles under your newspaper's name in the CMarket feed, paid per unique click."
+        "newsProvider": "Flashes and articles under your newspaper's name in the CMarkets feed, paid per unique click."
       },
       "name": "Full name",
       "phone": "Mobile phone",
@@ -63,10 +63,10 @@
       "organizationHintCeo": "The organisation you head; an account opens for your colleagues too.",
       "organizationHintNewsProvider": "The media you publish for; an account opens for your colleagues too.",
       "studentNote": "With a school e-mail address, no proof is needed; otherwise add a proof of enrolment.",
-      "analystNote": "An Admin checks these documents before your first publication; CMarket is yours meanwhile.",
-      "journalistNote": "An Admin checks your press card or the letter of your employer, then gives you the VERIFIED badge; CMarket is yours meanwhile.",
-      "ceoNote": "Name the organisation you head: an Admin checks your position before the VERIFIED badge; CMarket is yours meanwhile.",
-      "newsProviderNote": "An Admin checks the letter of your media and the signed content agreement, then gives you the VERIFIED badge; CMarket is yours meanwhile.",
+      "analystNote": "An Admin checks these documents before your first publication; CMarkets is yours meanwhile.",
+      "journalistNote": "An Admin checks your press card or the letter of your employer, then gives you the VERIFIED badge; CMarkets is yours meanwhile.",
+      "ceoNote": "Name the organisation you head: an Admin checks your position before the VERIFIED badge; CMarkets is yours meanwhile.",
+      "newsProviderNote": "An Admin checks the letter of your media and the signed content agreement, then gives you the VERIFIED badge; CMarkets is yours meanwhile.",
       "documents": {
         "proofOfEnrolment": "Proof of enrolment",
         "identityDocument": "Identity document",
@@ -78,7 +78,7 @@
         "contentAgreement": "Signed content agreement"
       },
       "optional": "{{label}} (optional)",
-      "terms": "I accept the terms of use and the privacy policy.",
+      "terms": "I accept the <terms>terms of use</terms> and the <privacy>privacy policy</privacy>.",
       "submit": "Create the account",
       "haveAccount": "Already have an account?",
       "logIn": "Log in",
@@ -139,8 +139,8 @@
       "codesByEmail": "Each login asks for a code sent to {{email}}.",
       "codesBySms": "Each login asks for a code sent by SMS to {{phone}}.",
       "smsNeedsPhone": "SMS needs a mobile phone in the profile.",
-      "inactivity_one": "CMarket logs you out after {{count}} minute without activity. A new password closes your sessions on other devices.",
-      "inactivity_other": "CMarket logs you out after {{count}} minutes without activity. A new password closes your sessions on other devices."
+      "inactivity_one": "CMarkets logs you out after {{count}} minute without activity. A new password closes your sessions on other devices.",
+      "inactivity_other": "CMarkets logs you out after {{count}} minutes without activity. A new password closes your sessions on other devices."
     }
   },
   "subscription": {
@@ -153,7 +153,7 @@
       "active": "Paid {{cycle}}, renews on {{date}}",
       "expired": "Ended on {{date}}",
       "paymentFailed": "Payment failed: your card or number is tried again for 7 days, the plan in force meanwhile",
-      "suspended": "Suspended by CMarket: its modules are closed until the suspension is lifted"
+      "suspended": "Suspended by CMarkets: its modules are closed until the suspension is lifted"
     },
     "cycles": {
       "monthly": "monthly",

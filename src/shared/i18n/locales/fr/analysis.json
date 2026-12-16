@@ -115,8 +115,8 @@
     "fallback": "Pas encore rédigée en français : le texte en {{language}}.",
     "none": "Pas encore de description de {{code}}.",
     "noSecurity": "Sélectionnez un titre dans les résultats.",
-    "footer": "Source : {{source}} · rédigée par CMarket · mise à jour le {{date}}",
-    "footerNoSource": "Rédigée par CMarket · mise à jour le {{date}}",
+    "footer": "Source : {{source}} · rédigée par CMarkets · mise à jour le {{date}}",
+    "footerNoSource": "Rédigée par CMarkets · mise à jour le {{date}}",
     "eodhd": "Description en anglais, source EODHD · mise à jour le {{date}}",
     "edit": "Modifier",
     "editLabel": "Modifier la description de {{code}}",
@@ -159,7 +159,7 @@
       "crct": "CRCT",
       "svt": "SVT",
       "bvmac": "BVMAC",
-      "cmarket": "CMarket"
+      "cmarket": "CMarkets"
     },
     "rfqAgreements_one": "Accord RFQ",
     "rfqAgreements_other": "{{count}} accords RFQ",

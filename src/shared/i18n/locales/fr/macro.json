@@ -58,7 +58,7 @@
     "remove": "Retirer {{currency}}",
     "moveUp": "Monter {{currency}}",
     "moveDown": "Descendre {{currency}}",
-    "loadNote": "Une devise ajoutée reçoit ses taux de référence, avec leur historique, au prochain chargement de CMarket depuis EODHD.",
+    "loadNote": "Une devise ajoutée reçoit ses taux de référence, avec leur historique, au prochain chargement de CMarkets depuis EODHD.",
     "errors": {
       "fxCurrencies": "De 1 à 20 devises.",
       "matrixCurrencies": "De 2 à 8 devises.",
@@ -73,7 +73,7 @@
     "tileIndicators": "Tuiles des indicateurs clés",
     "tileIndicatorsHint": "Les six tuiles d’ECO, dans leur ordre.",
     "tile": "Tuile {{position}}",
-    "countryLoadNote": "Un pays ajouté reçoit ses chiffres, toutes années comprises, au prochain chargement de CMarket depuis EODHD.",
+    "countryLoadNote": "Un pays ajouté reçoit ses chiffres, toutes années comprises, au prochain chargement de CMarkets depuis EODHD.",
     "currenciesTitle": "FX, le tableau de bord des changes",
     "saveAll": "Enregistrer les réglages",
     "savedAll": "Réglages enregistrés."

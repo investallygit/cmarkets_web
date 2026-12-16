@@ -63,7 +63,7 @@
       "fail": "Défaut de livraison"
     },
     "empty": "Aucun accord en post-marché pour ces filtres.",
-    "note": "CMarket n'est pas connecté au CRCT : le SVT transmet l'instruction par ses propres canaux ; les statuts sont saisis ou importés.",
+    "note": "CMarkets n'est pas connecté au CRCT : le SVT transmet l'instruction par ses propres canaux ; les statuts sont saisis ou importés.",
     "detail": {
       "pick": "Choisissez un accord dans la liste.",
       "deadline": "Délai des back-offices {{time}}",

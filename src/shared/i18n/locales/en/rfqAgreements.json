@@ -76,7 +76,7 @@
       "sortedBy": "Sort: {{column}}, {{direction}} · click a header to sort",
       "ascending": "ascending",
       "descending": "descending",
-      "note": "An agreement is concluded once both SVTs have approved it; the PDF then goes to the traders and SVTs. Settlement is handled by the SVTs, outside CMarket."
+      "note": "An agreement is concluded once both SVTs have approved it; the PDF then goes to the traders and SVTs. Settlement is handled by the SVTs, outside CMarkets."
     },
     "detail": {
       "title": "Agreement {{number}}",
@@ -186,7 +186,7 @@
       "rule": "Either party raises one: the counterparty and both SVTs are told. It neither cancels nor stops the settlement; failing an amicable settlement it goes to the regulator (Market Convention, art. 32).",
       "close": "Close the dispute",
       "raiseTitle": "Raise a dispute on {{number}}",
-      "raiseIntro": "The counterparty and both SVTs are told, and the agreement shows a DISPUTE badge. CMarket keeps the timestamps, the ticket and the audit log as evidence.",
+      "raiseIntro": "The counterparty and both SVTs are told, and the agreement shows a DISPUTE badge. CMarkets keeps the timestamps, the ticket and the audit log as evidence.",
       "reason": "Reason",
       "reasonRequired": "Say what the dispute is about.",
       "documents": "Documents ({{count}} at most)",

@@ -37,7 +37,8 @@ financial analysis of a company and of a bank, the securities' liquidity and bac
 on the `pre-product` branch. The eighth version brings the government securities in line with
 the CEMAC texts: the SVTs' quotes (screen 45), the post-trade (screen 46), the SVT's compliance
 (screen 47), the Back Office and Middle Office roles and a section of regulatory requirements:
-steps 90 to 99, under [Eighth version of the spec](roadmap/eighth-version.md). What
+steps 90 to 99, under [Eighth version of the spec](roadmap/eighth-version.md). Step 100 adds
+the terms of use and the privacy policy, which the Admin writes in ADMCFG. What
 remains is listed under "Still to do" for each screen and for the
 [shared groundwork](roadmap/shared-groundwork.md),
 in those steps and in the [open questions for the spec author](roadmap/open-questions.md).
@@ -178,6 +179,7 @@ in the order below, the screens it touched and the README's status are brought u
 | 97   | [SVT REP: the SVT's compliance (screen 47)](roadmap/steps/step-97-svt-compliance.md)                                 | Done   |
 | 98   | [ONC and payment incidents (screens 33, 35)](roadmap/steps/step-98-noncompetitive-bids-and-payment-incidents.md)     | Done   |
 | 99   | [Eighth version done: section 17, README, every flow](roadmap/steps/step-99-eighth-version-done.md)                  | Done   |
+| 100  | [The terms of use and the privacy policy, written in ADMCFG](roadmap/steps/step-100-terms-and-privacy.md)            | Done   |
 
 Steps 41 to 48 run in three lanes at once, each with its own steps: see [Lanes](roadmap/lanes.md),
 which also says what waits for what. Step 49 came after them, on a rule step 48 had left open.
@@ -207,7 +209,10 @@ answers of 11 December, keeps the bank transfer beside the balance once CMarkets
 balance. Step 89, asked on 14 December, lets the Admin and the Data admin view CMarkets as another
 account type, read only. Steps 90 to 99 are the eighth version, in one lane on `main`: the
 government securities' ground rules first (steps 91 to 93), then the three new screens (steps 94
-to 97); step 98 depends on nothing and may move ahead.
+to 97); step 98 depends on nothing and may move ahead. Step 100, asked on 17 December, lets the
+Admin write the terms of use and the privacy policy in ADMCFG, as HTML in French and in English,
+which visitors read on `/terms` and `/privacy` before signing up, and names the product CMarkets wherever a user
+meets it.
 
 Steps 1 to 10 built the first version, screen by screen, and have no file of their own: their
 record is under each screen in [Client screens](roadmap/client-screens.md) and

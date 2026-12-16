@@ -138,7 +138,7 @@ test('a profile is reported once', async ({ page }) => {
   await expect(dialog.getByText('Choose a reason.')).toBeVisible()
   await dialog.getByLabel('Reason').selectOption('fake')
   await dialog.getByRole('button', { name: 'Send the report' }).click()
-  await expect(page.getByText('Report sent: the CMarket team will review it.')).toBeVisible()
+  await expect(page.getByText('Report sent: the CMarkets team will review it.')).toBeVisible()
   await expect(dialog).toBeHidden()
 
   await profile.getByRole('button', { name: 'Report this profile' }).click()
@@ -157,7 +157,7 @@ test.describe('a visitor', () => {
     async ({ page }) => {
       await page.goto('/p/k-atangana')
       await expect(page.getByText('This profile is not public, or no longer exists.')).toBeVisible()
-      await expect(page).toHaveTitle('This profile is not public, or no longer exists. · CMarket')
+      await expect(page).toHaveTitle('This profile is not public, or no longer exists. · CMarkets')
 
       await page.goto('/p/m-ndong')
       await expect(page.getByRole('heading', { level: 1, name: 'M. Ndong' })).toBeVisible()

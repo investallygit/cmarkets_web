@@ -207,7 +207,7 @@ export function PayoutsPanel() {
                 if (payout.status === 'due') ask(payout)
               }}
               rowMenu={rowMenu}
-              exportName="cmarket-payouts"
+              exportName="cmarkets-payouts"
               emptyMessage={t('payouts.none')}
               footer={
                 items.length > 0

@@ -97,7 +97,7 @@
     "depth": {
       "pick": "Pick a quote to see every quote on its line.",
       "title": "Depth · {{security}}",
-      "fairValue": "CMarket fair value {{value}}",
+      "fairValue": "CMarkets fair value {{value}}",
       "quotes": "The quotes on the line",
       "yield": "Yld",
       "last": "Last agreements on this line",

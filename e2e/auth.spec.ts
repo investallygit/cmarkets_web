@@ -69,7 +69,7 @@ test('a Student signs up with a school address and starts the free trial', async
   await page.getByLabel('E-mail address').fill('n.ewane@mail.example')
   await page.getByLabel('Password', { exact: true }).fill('etudiant2026')
   await page.getByLabel('Confirm the password').fill('etudiant2026')
-  await page.getByText('I accept the terms of use').click()
+  await page.getByRole('checkbox', { name: /^I accept the terms of use/ }).check({ force: true })
   await page.getByRole('button', { name: 'Create the account' }).click()
   // Without a school address, the server asks for a proof of enrolment.
   await expect(
@@ -106,7 +106,7 @@ test('a password is reset with the code sent by e-mail', async ({ page }) => {
   await expect(page.getByText('Your password is changed')).toBeVisible()
 
   await page.getByRole('link', { name: 'Back to the login' }).click()
-  await expect(page.getByRole('heading', { name: 'Log in to CMarket' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Log in to CMarkets' })).toBeVisible()
   await page.getByLabel('E-mail address').fill('p.owona@asset-manager.example')
   await page.getByLabel('Password', { exact: true }).fill('cmarket2026')
   await page.getByRole('button', { name: 'Log in' }).click()

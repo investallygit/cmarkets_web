@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDocumentTitle } from '@/shared/lib/useDocumentTitle'
 import { LanguageSwitch } from '@/shared/ui/LanguageSwitch'
+import { LegalLinks } from '@/shared/ui/LegalLinks'
 import { Logo } from '@/shared/ui/Logo'
 
 interface AuthLayoutProps {
@@ -40,8 +41,9 @@ export function AuthLayout({ title, subtitle, width = 400, children }: AuthLayou
           {children}
         </section>
       </main>
-      <footer className="shrink-0 px-6 py-3 font-sans text-data text-secondary">
-        {t('auth.footer')}
+      <footer className="flex shrink-0 flex-wrap items-center justify-between gap-x-6 gap-y-1 px-6 py-3 font-sans text-data text-secondary">
+        <span>{t('auth.footer')}</span>
+        <LegalLinks linkClassName="hover:text-primary" />
       </footer>
     </div>
   )

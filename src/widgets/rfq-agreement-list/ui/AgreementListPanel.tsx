@@ -207,7 +207,7 @@ export function AgreementListPanel({
     exportList.mutate(
       { query: { ...query, page: undefined, pageSize: undefined }, format: kind },
       {
-        onSuccess: (blob) => saveBlob(blob, `cmarket-agreements.${kind}`),
+        onSuccess: (blob) => saveBlob(blob, `cmarkets-agreements.${kind}`),
         onError: (error) =>
           toast.error(t('rfqAgreements.list.exportFailed', { message: error.message })),
       },

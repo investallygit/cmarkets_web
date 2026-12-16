@@ -26,7 +26,7 @@ test('a non-resident end client is flagged to the back office on RFQ PTM', async
   await expect(detail).toContainText('Client final non-résident : vérifiez le contrôle des changes')
 })
 
-test("CMarket's staff reading an SVT report and an agreement is written to the audit log", async ({
+test("CMarkets' staff reading an SVT report and an agreement is written to the audit log", async ({
   person,
 }) => {
   test.setTimeout(60_000)
@@ -59,10 +59,10 @@ test("CMarket's staff reading an SVT report and an agreement is written to the a
   await expect(
     log
       .getByRole('row')
-      .filter({ hasText: 'Agreement read by CMarket staff' })
+      .filter({ hasText: 'Agreement read by CMarkets staff' })
       .filter({ hasText: new RegExp(`ACC-\\d{6}-${opened.slice(-4)}`) }),
   ).toHaveCount(1)
   await expect(
-    log.getByRole('row').filter({ hasText: 'SVT report downloaded by CMarket staff' }).first(),
+    log.getByRole('row').filter({ hasText: 'SVT report downloaded by CMarkets staff' }).first(),
   ).toContainText('Bank E')
 })

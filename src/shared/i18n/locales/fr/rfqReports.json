@@ -31,7 +31,7 @@
       "caption": "Rapports quotidiens de {{month}}"
     },
     "preview": {
-      "title": "CMarket — Marché secondaire des titres publics BTA / OTA",
+      "title": "CMarkets — Marché secondaire des titres publics BTA / OTA",
       "subtitle": "Synthèse des transactions du {{day}} · accords conclus sur la plateforme, hors annulations",
       "pages_one": "{{count}} page",
       "pages_other": "{{count}} pages",
@@ -74,8 +74,8 @@
       "notStated": "Non renseigné",
       "notStatedNote": "Non renseigné : accords conclus avant que le client final ne soit demandé (15 décembre 2026).",
       "nil": "Rapport néant : aucun accord conclu ni annulé sur la plateforme pendant la période ; aucun fichier Excel n'est joint.",
-      "generated": "Généré automatiquement par CMarket le {{date}} à {{time}}",
-      "generatedByAdmin": "Généré par CMarket le {{date}} à {{time}}, à la demande de l'équipe conformité",
+      "generated": "Généré automatiquement par CMarkets le {{date}} à {{time}}",
+      "generatedByAdmin": "Généré par CMarkets le {{date}} à {{time}}, à la demande de l'équipe conformité",
       "fingerprint": "Empreinte SHA-256 du fichier Excel : {{sha}}",
       "noFingerprint": "Les empreintes sont calculées quand le rapport est établi.",
       "nilFingerprint": "Rapport néant : aucun fichier Excel joint.",

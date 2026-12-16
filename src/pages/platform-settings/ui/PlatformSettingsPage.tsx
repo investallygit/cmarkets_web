@@ -2,6 +2,7 @@ import { ScreenWorkspace, type ScreenPanel } from '@/features/workspace-layout'
 import {
   DemoDataPanel,
   DirectorySettingsPanel,
+  LegalDocumentsPanel,
   MacroSettingsPanel,
   PaymentInformationPanel,
   PermissionsPanel,
@@ -51,6 +52,8 @@ const LAYOUT: readonly ScreenPanel[] = [
     minW: 6,
     minH: 8,
   },
+  // The terms of use and the privacy policy (ROADMAP step 100): HTML, in French and in English.
+  { i: 'legal', name: 'legalDocuments', x: 0, y: 96, w: 12, h: 30, minW: 6, minH: 12 },
 ]
 
 /**
@@ -58,7 +61,7 @@ const LAYOUT: readonly ScreenPanel[] = [
  * moderation mode of research, the risk-free rate, the permissions of each account type, the
  * defaults and limits of the directory and the messaging, the list of specialties, and the
  * currencies FX shows (spec section 10, /admin/macro/settings), the RFQ's switch and licensed SVTs
- * (/admin/rfq/svt).
+ * (/admin/rfq/svt), the terms of use and the privacy policy (ROADMAP step 100).
  */
 export function PlatformSettingsPage() {
   const panels = {
@@ -72,6 +75,7 @@ export function PlatformSettingsPage() {
     demoData: <DemoDataPanel />,
     paymentInformation: <PaymentInformationPanel />,
     svtCompliance: <SvtComplianceSettingsPanel />,
+    legal: <LegalDocumentsPanel />,
   }
   return <ScreenWorkspace screenId="ADMCFG" defaultLayout={LAYOUT} panels={panels} />
 }

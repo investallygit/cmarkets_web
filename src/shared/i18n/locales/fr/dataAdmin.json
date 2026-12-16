@@ -281,7 +281,7 @@
       "monetary-aggregates": "les bulletins et rapports de politique monétaire de la BEAC",
       "sovereign-ratings": "les actions de notation des agences (S&P, Moody's, Fitch), à chaque changement",
       "corporate-events": "les avis d'assemblée et les dates de publication des émetteurs, au fil de l'eau",
-      "cemac-bond-index": "l'indice obligataire OTA de CMarket à chaque fin de mois, reconstitué avant 2019, pour le backtest",
+      "cemac-bond-index": "l'indice obligataire OTA de CMarkets à chaque fin de mois, reconstitué avant 2019, pour le backtest",
       "auction-noncomp": "la séance d'offres non compétitives ouverte par le Trésor après une adjudication : sa date limite, son plafond, son taux ou son prix, puis le montant levé",
       "payment-incidents": "les coupons et remboursements des Trésors payés en retard ou au prorata"
     },

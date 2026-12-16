@@ -120,7 +120,7 @@ export function InvoicesPanel() {
             selectedRowId={selectedId}
             onRowClick={(invoice) => setSelectedId(invoice.id)}
             onRowDoubleClick={download}
-            exportName="cmarket-invoices"
+            exportName="cmarkets-invoices"
             emptyMessage={t('invoices.none')}
           />
         )}

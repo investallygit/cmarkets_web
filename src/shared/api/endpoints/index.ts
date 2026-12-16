@@ -16,6 +16,7 @@ import type { RouteTable } from './define'
 import { devToolsRoutes } from './devTools'
 import { etfsRoutes } from './etfs'
 import { exportsRoutes } from './exports'
+import { adminLegalRoutes, legalRoutes } from './legal'
 import { marketRoutes } from './market'
 import { meRoutes } from './me'
 import { messagingRoutes } from './messaging'
@@ -74,6 +75,7 @@ export {
 export { devToolsApi, devToolsRoutes, type DemoAccountsDto, type SentCodeQuery } from './devTools'
 export { etfsApi, etfsRoutes, type EtfHistoryQuery } from './etfs'
 export { exportsApi, exportsRoutes } from './exports'
+export { adminLegalRoutes, legalApi, legalRoutes } from './legal'
 export { marketApi, marketRoutes, type HistoryRange } from './market'
 export { meApi, meRoutes } from './me'
 export { messagingApi, messagingRoutes } from './messaging'
@@ -114,13 +116,18 @@ export {
 
 /** The route table of each area, by the name of its controller folder. */
 export const ROUTE_TABLES: Readonly<Record<string, RouteTable>> = {
-  Admin: { ...adminRoutes, ...adminSvtComplianceRoutes, ...adminSvtReportRoutes },
+  Admin: {
+    ...adminRoutes,
+    ...adminLegalRoutes,
+    ...adminSvtComplianceRoutes,
+    ...adminSvtReportRoutes,
+  },
   Alerts: alertsRoutes,
   Analysis: analysisRoutes,
   Auth: authRoutes,
   Bonds: bondsRoutes,
   Charts: chartsRoutes,
-  Content: contentRoutes,
+  Content: { ...contentRoutes, ...legalRoutes },
   DataAdmin: { ...dataAdminRoutes, ...financialEntryRoutes },
   DevTools: devToolsRoutes,
   Etfs: etfsRoutes,

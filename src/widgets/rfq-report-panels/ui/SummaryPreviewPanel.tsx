@@ -221,7 +221,7 @@ function SummaryPage({ report }: { report: DailyReportDto }) {
             ? t('rfqReports.preview.nil')
             : t('rfqReports.preview.tradesFile', {
                 count: figures.agreementCount + figures.cancellations.agreementCount,
-                file: `CMarket_BEAC_transactions_${report.date.replaceAll('-', '')}.xlsx`,
+                file: `CMarkets_BEAC_transactions_${report.date.replaceAll('-', '')}.xlsx`,
               })}
         </p>
       </section>

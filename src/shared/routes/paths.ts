@@ -9,6 +9,9 @@ export const routes = {
   signUp: '/signup',
   resetPassword: '/reset-password',
   publicProfile: '/p/:handle',
+  /** The terms of use and the privacy policy, as the Admin writes them in ADMCFG (step 100). */
+  terms: '/terms',
+  privacy: '/privacy',
   /** The home screen of the user's account type: MKT, IMP or USER. */
   app: '/app',
   market: '/mkt',

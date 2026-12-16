@@ -115,7 +115,7 @@ export function StatementsPanel({ month, selectedId, onSelect }: StatementsPanel
   const transfer = (fileFormat: 'xlsx' | 'csv') =>
     adminApi
       .transferFile(month, fileFormat)
-      .then((blob) => saveBlob(blob, `cmarket-transfers-${month}.${fileFormat}`))
+      .then((blob) => saveBlob(blob, `cmarkets-transfers-${month}.${fileFormat}`))
       .catch((error: unknown) =>
         toast.error(error instanceof Error ? error.message : String(error)),
       )

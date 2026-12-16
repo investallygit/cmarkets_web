@@ -40,7 +40,7 @@ function ImportForm({ onDone }: { onDone: () => void }) {
   const otherError = upload.error && !isApiError(upload.error, 400) ? upload.error.message : null
 
   const download = (format: 'csv' | 'xlsx') =>
-    template.mutate(format, { onSuccess: (blob) => saveBlob(blob, `cmarket_quotes.${format}`) })
+    template.mutate(format, { onSuccess: (blob) => saveBlob(blob, `cmarkets_quotes.${format}`) })
 
   return (
     <form

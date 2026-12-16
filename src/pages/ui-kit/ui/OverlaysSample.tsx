@@ -44,7 +44,7 @@ export function OverlaysSample() {
       <div className="flex flex-col gap-3 p-2">
         <SampleRow label="Dialogs">
           <Button variant="info" icon={ChartCandlestick} onClick={() => setOpen('chart')}>
-            CMarket chart
+            CMarkets chart
           </Button>
           <Button variant="primary" icon={Plus} onClick={() => setOpen('transaction')}>
             New transaction
@@ -67,7 +67,7 @@ export function OverlaysSample() {
         </Field>
       </div>
 
-      <Dialog open={open === 'chart'} onClose={close} title="Insert a CMarket chart">
+      <Dialog open={open === 'chart'} onClose={close} title="Insert a CMarkets chart">
         <ChartForm onClose={close} />
       </Dialog>
       <Dialog

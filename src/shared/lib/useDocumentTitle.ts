@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-const PRODUCT = 'CMarket'
+const PRODUCT = 'CMarkets'
 
 /**
  * The title of the browser tab, which screen readers announce and the history and bookmarks keep

@@ -54,7 +54,7 @@ test('CAL shows the agenda by day with its filters, an event’s detail and ICS,
   await expect(detail).toContainText(/Previous comparable\s*\d{2}\/\d{2}\/\d{4} · \d\.\d\d%/)
   const ics = page.waitForEvent('download')
   await detail.getByRole('button', { name: 'Add to my calendar (ICS)' }).click()
-  expect((await ics).suggestedFilename()).toMatch(/^cmarket-auction-\d{4}-\d{2}-\d{2}\.ics$/)
+  expect((await ics).suggestedFilename()).toMatch(/^cmarkets-auction-\d{4}-\d{2}-\d{2}\.ics$/)
 
   // The types and the states narrow the agenda; the counts stay those of every type.
   await filters.getByText('BTA / OTA auctions', { exact: true }).click()
@@ -76,7 +76,7 @@ test('CAL shows the agenda by day with its filters, an event’s detail and ICS,
 
   const xlsx = page.waitForEvent('download')
   await filters.getByRole('button', { name: 'Export the events shown as XLSX' }).click()
-  expect((await xlsx).suggestedFilename()).toMatch(/^cmarket-calendar-.*\.xlsx$/)
+  expect((await xlsx).suggestedFilename()).toMatch(/^cmarkets-calendar-.*\.xlsx$/)
 
   // The month view; an auction opens AUC on its state with a double click.
   await filters.getByText('Month', { exact: true }).click()

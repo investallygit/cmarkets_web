@@ -48,7 +48,7 @@
       "counter": "{{count}}/{{max}}",
       "body": "Corps de l'article",
       "bodyCount": "{{count}} caractères sur {{max}}",
-      "placeholder": "Rédigez l'article : intertitres, listes, citations, tableaux, images et fiches de titres CMarket.",
+      "placeholder": "Rédigez l'article : intertitres, listes, citations, tableaux, images et fiches de titres CMarkets.",
       "attachment": "Pièce jointe : {{name}} ({{size}})",
       "addPdf": "Joindre un PDF",
       "addPdfHint": "Un PDF de 10 Mo au plus, affiché sous l'article",
@@ -66,7 +66,7 @@
       }
     },
     "toolbar": {
-      "security": "Titre CMarket",
+      "security": "Titre CMarkets",
       "securityHint": "Insérer la fiche d'un titre : le lecteur voit son cours en direct",
       "imageHint": "Insérer une image : JPEG ou PNG, 2 Mo au plus, avec son crédit"
     },
@@ -80,13 +80,13 @@
       "fileRequired": "Choisissez une image."
     },
     "security": {
-      "title": "Fiche de titre CMarket",
+      "title": "Fiche de titre CMarkets",
       "pick": "Titre",
       "insert": "Insérer la fiche"
     },
     "card": {
       "related": "Lié",
-      "label": "Titre CMarket {{code}}",
+      "label": "Titre CMarkets {{code}}",
       "unavailable": "Cours indisponible"
     },
     "publishing": {
@@ -112,7 +112,7 @@
       "schedule": "Programmer",
       "update": "Mettre à jour",
       "review": "Envoyer en revue",
-      "reviewNote": "CMarket relit les actualités de {{name}} avant leur parution.",
+      "reviewNote": "CMarkets relit les actualités de {{name}} avant leur parution.",
       "missing": "Pour publier : {{fields}}.",
       "fields": {
         "headline": "le titre",
@@ -126,8 +126,8 @@
       },
       "published": "Publié : le fil l'affiche.",
       "scheduledFor": "Programmé pour le {{when}}.",
-      "sentForReview": "Envoyée en revue : CMarket la publie une fois approuvée.",
-      "pendingNote": "En attente de la revue de CMarket depuis le {{date}} : elle ne change plus, et peut encore être retirée.",
+      "sentForReview": "Envoyée en revue : CMarkets la publie une fois approuvée.",
+      "pendingNote": "En attente de la revue de CMarkets depuis le {{date}} : elle ne change plus, et peut encore être retirée.",
       "updated": "Mis à jour : les lecteurs voient « Mis à jour le … ».",
       "quota": "Les {{quota}} FLASH du jour du journal sont atteints.",
       "flashesToday": "FLASH aujourd'hui : {{count}} sur {{quota}}",

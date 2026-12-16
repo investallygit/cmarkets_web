@@ -129,7 +129,7 @@ test('a bond entered by hand gives the figures of case A, the mockup of screen 1
   await expect(form.getByRole('alert')).toHaveText('The principal is repaid on payment dates.')
 })
 
-test("the CMarket curve of the bond's country discounts each cash flow at its own rate", async ({
+test("the CMarkets curve of the bond's country discounts each cash flow at its own rate", async ({
   page,
 }) => {
   await page.goto('/bp/ECMR-6.25-2029')
@@ -206,7 +206,7 @@ test('rates entered by date give cases B and C, saved as a curve, reused and del
   await expect(status).toContainText('All rates between 0 and 30%')
   // The reference is CMarket's curve at the settlement date (the mockup's +17.5 bp is over case B).
   await expect(status).toContainText(/Average spread to curve: [+−-]?\d+\.\d bp/)
-  await expect(status).toContainText(/Starting point: CMarket Cameroon · zero · .+, modified\./)
+  await expect(status).toContainText(/Starting point: CMarkets Cameroon · zero · .+, modified\./)
   await expect(results.getByRole('region', { name: 'A. Pricing' })).toContainText(
     /Clean price\s*100\.7410%/,
   )

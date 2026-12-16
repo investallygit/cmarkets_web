@@ -49,7 +49,7 @@
       "organizations_one": "de {{count}} organisation",
       "organizations_other": "de {{count}} organisations",
       "nobody": "Aucun trader ne peut y répondre pour l'instant",
-      "reference": "Référence courbe CMarket",
+      "reference": "Référence courbe CMarkets",
       "notice": "Une fois publiée, la demande est aussitôt visible des traders ci-dessus. Vous pouvez l'annuler tant qu'aucune sélection n'est confirmée.",
       "edit": "Modifier la demande",
       "confirm": "Publier la demande",

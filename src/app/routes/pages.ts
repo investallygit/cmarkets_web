@@ -272,6 +272,11 @@ export const PublicProfilePage = lazyPage(() =>
   import('@/pages/public-profile').then((module) => ({ default: module.PublicProfilePage })),
 )
 
+/** /terms and /privacy (ROADMAP step 100): the legal documents, open to visitors. */
+export const LegalPage = lazyPage(() =>
+  import('@/pages/legal').then((module) => ({ default: module.LegalPage })),
+)
+
 // The login pages share a chunk, loaded before the session.
 export const LoginPage = lazyPage(() =>
   import('@/pages/auth').then((module) => ({ default: module.LoginPage })),

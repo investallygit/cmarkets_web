@@ -98,7 +98,7 @@
       },
       "exclusions": {
         "ownAccount": "Compte du journal",
-        "employee": "CMarket",
+        "employee": "CMarkets",
         "suspendedAccount": "Suspendu",
         "newAccount": "Nouveau compte",
         "automated": "Automatisé",

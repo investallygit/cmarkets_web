@@ -93,7 +93,7 @@ export function StoredPricesPanel({
               getRowId={getDate}
               selectedRowId={date}
               onRowClick={(row) => onDateChange(row.date)}
-              exportName={`cmarket-prices-${securityId}`}
+              exportName={`cmarkets-prices-${securityId}`}
               emptyMessage={t('corrections.noSessions')}
             />
           )}

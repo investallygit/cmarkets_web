@@ -115,8 +115,8 @@
     "fallback": "Not written in English yet: the text in {{language}}.",
     "none": "No description of {{code}} yet.",
     "noSecurity": "Select a security in the results.",
-    "footer": "Source: {{source}} · written by CMarket · updated {{date}}",
-    "footerNoSource": "Written by CMarket · updated {{date}}",
+    "footer": "Source: {{source}} · written by CMarkets · updated {{date}}",
+    "footerNoSource": "Written by CMarkets · updated {{date}}",
     "eodhd": "Description in English, source EODHD · updated {{date}}",
     "edit": "Edit",
     "editLabel": "Edit the description of {{code}}",
@@ -159,7 +159,7 @@
       "crct": "CRCT",
       "svt": "SVT",
       "bvmac": "BVMAC",
-      "cmarket": "CMarket"
+      "cmarket": "CMarkets"
     },
     "rfqAgreements_one": "RFQ agreement",
     "rfqAgreements_other": "{{count}} RFQ agreements",

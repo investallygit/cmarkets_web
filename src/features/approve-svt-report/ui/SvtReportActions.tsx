@@ -93,7 +93,7 @@ export function SvtReportActions({ kind, period, state, report, before }: SvtRep
           busy={file.isPending}
           onClick={() =>
             file.mutate(input, {
-              onSuccess: (blob) => saveBlob(blob, `CMarket_SVT_${state}_${period}.xlsx`),
+              onSuccess: (blob) => saveBlob(blob, `CMarkets_SVT_${state}_${period}.xlsx`),
             })
           }
         >

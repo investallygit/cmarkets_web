@@ -14,7 +14,8 @@ all: neither the login nor the way to the terminal.
 ## Built
 
 - **The logo** reads "CMarkets" (`shared/ui/Logo.tsx`), its link named so. The rest of the product
-  keeps the name CMarket (the tabs' titles, the texts, the e-mails) until the client asks.
+  keeps the name CMarket (the tabs' titles, the texts, the e-mails) until the client asks; step
+  100 renames them too (decision 116).
 - **FS, the fund screener** (screen 15): the code ETFS becomes FS, in the menu, the command bar and
   the panels' headers; its title "Fund screener" ("Filtre de fonds"), its entry "Funds"
   ("Fonds"). The screen's id stays `ETFS`, so that the layouts the users saved and the ETF

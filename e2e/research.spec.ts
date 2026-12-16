@@ -251,25 +251,25 @@ test('a new note is saved, checked, then submitted to the library', async ({ pag
   await expect(first).toContainText('Free')
 })
 
-test('a CMarket chart is frozen into the text and the reader preview shows the draft', async ({
+test('a CMarkets chart is frozen into the text and the reader preview shows the draft', async ({
   page,
 }) => {
   await page.goto(`/pub/new?id=${demoId('pub-semc-volumes')}`)
   const editor = panel(page, 'Editor')
   await editor.getByRole('textbox', { name: 'Text of the publication' }).click()
-  await editor.getByRole('button', { name: /Insert a CMarket chart/ }).click()
+  await editor.getByRole('button', { name: /Insert a CMarkets chart/ }).click()
   const dialog = page.getByRole('dialog')
   await dialog.getByText('6M', { exact: true }).click()
   await dialog.getByRole('button', { name: 'Insert the chart' }).click()
   await expect(dialog).toBeHidden()
-  await expect(editor.getByText(/^CMarket chart · SEMC · 6M price · frozen at/)).toBeVisible()
+  await expect(editor.getByText(/^CMarkets chart · SEMC · 6M price · frozen at/)).toBeVisible()
 
   await editor.getByRole('button', { name: 'Reader preview' }).click()
   await expect(
     dialog.getByRole('listitem').filter({ hasText: '1. Growth driven by volumes' }),
   ).toContainText('locked')
   await dialog.getByText('After purchase', { exact: true }).click()
-  await expect(dialog.getByText(/^CMarket chart · SEMC · 6M price/)).toBeVisible()
+  await expect(dialog.getByText(/^CMarkets chart · SEMC · 6M price/)).toBeVisible()
   await expect(dialog.getByTestId('watermark')).toBeAttached()
 })
 

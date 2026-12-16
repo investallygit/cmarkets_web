@@ -74,7 +74,7 @@ export function CorrectionsLogPanel({
               columns={columns}
               getRowId={getCorrectionId}
               onRowClick={onOpen}
-              exportName="cmarket-corrections"
+              exportName="cmarkets-corrections"
               emptyMessage={t('corrections.none')}
             />
           )}

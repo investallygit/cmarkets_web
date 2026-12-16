@@ -165,7 +165,7 @@
     },
     "report": {
       "title": "Report a conversation",
-      "intro": "The CMarket team may then read this conversation, and that reading is logged.",
+      "intro": "The CMarkets team may then read this conversation, and that reading is logged.",
       "reasons": {
         "spam": "Spam or solicitation",
         "harassment": "Harassment",
@@ -173,7 +173,7 @@
         "inappropriate": "Inappropriate content",
         "other": "Other"
       },
-      "sent": "Report sent: the CMarket team will review it.",
+      "sent": "Report sent: the CMarkets team will review it.",
       "already": "You already reported this conversation."
     },
     "blocked": {

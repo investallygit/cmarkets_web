@@ -1,9 +1,9 @@
 {
   "app": {
-    "connecting": "Connexion à CMarket",
+    "connecting": "Connexion à CMarkets",
     "sessionError": "Impossible de charger votre session.",
     "retry": "Réessayer",
-    "startError": "CMarket n'a pas pu démarrer."
+    "startError": "CMarkets n'a pas pu démarrer."
   },
   "common": {
     "loading": "Chargement",
@@ -14,7 +14,7 @@
     "cancel": "Annuler",
     "save": "Enregistrer",
     "done": "Terminé",
-    "networkError": "CMarket est injoignable : vérifiez votre connexion, puis réessayez."
+    "networkError": "CMarkets est injoignable : vérifiez votre connexion, puis réessayez."
   },
   "shell": {
     "commandLabel": "Barre de commande",
@@ -167,7 +167,7 @@
   },
   "status": {
     "notFound": "Cet écran n'existe pas.",
-    "forbidden": "Cet écran n'est pas ouvert à votre compte : son type, ou un réglage de CMarket, le tient fermé.",
+    "forbidden": "Cet écran n'est pas ouvert à votre compte : son type, ou un réglage de CMarkets, le tient fermé.",
     "unexpected": "Une erreur est survenue sur cet écran.",
     "notLoaded": "Cet écran n'a pas pu être chargé : vérifiez votre connexion, puis rechargez la page.",
     "reload": "Recharger la page",
@@ -214,6 +214,7 @@
     "rfqSettings": "RFQ",
     "svtComplianceSettings": "Conformité des SVT",
     "paymentInformation": "Informations de paiement",
+    "legalDocuments": "Conditions et confidentialité",
     "wallet": "Solde",
     "indices": "Indices",
     "indexChart": "Graphique d'indice",
@@ -321,7 +322,7 @@
     "mediaStatement": "Relevé",
     "newsStatements": "Relevés",
     "newsSource": "Journal",
-    "newsSettings": "IA de CMarket et clics",
+    "newsSettings": "IA de CMarkets et clics",
     "ingestClients": "Clients d'ingestion",
     "payouts": "Versements aux analystes",
     "platformSettings": "Paramètres de la plateforme",

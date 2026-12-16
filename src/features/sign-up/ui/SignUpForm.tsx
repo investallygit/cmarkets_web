@@ -1,6 +1,6 @@
 import { clsx } from 'clsx'
 import { useState } from 'react'
-import { useTranslation } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
 import { OtpForm, useLogin, useRegister } from '@/entities/session'
 import { isApiError } from '@/shared/api'
@@ -219,7 +219,7 @@ export function SignUpForm({ accountType }: { accountType?: ClientAccountType })
         <Checkbox
           checked={form.acceptTerms}
           onChange={(acceptTerms) => set({ acceptTerms })}
-          label={t('auth.signUp.terms')}
+          label={<TermsLabel />}
           highlight={submitted && !form.acceptTerms}
         />
         {errorOf('acceptTerms') && (
@@ -241,5 +241,33 @@ export function SignUpForm({ accountType }: { accountType?: ClientAccountType })
         </Link>
       </p>
     </form>
+  )
+}
+
+/**
+ * "I accept the terms of use and the privacy policy", each named a link to its page (step 100), in
+ * a new tab so that the form keeps what is entered. A click on a link opens it without ticking.
+ */
+function TermsLabel() {
+  const { t } = useTranslation()
+  const link = (to: string) => (
+    <Link
+      to={to}
+      target="_blank"
+      rel="noopener"
+      className="text-info underline underline-offset-2"
+      aria-describedby="terms-new-tab"
+    />
+  )
+  return (
+    <span>
+      <Trans
+        i18nKey="auth.signUp.terms"
+        components={{ terms: link(routes.terms), privacy: link(routes.privacy) }}
+      />
+      <span id="terms-new-tab" className="sr-only">
+        {t('legal.newTab')}
+      </span>
+    </span>
   )
 }

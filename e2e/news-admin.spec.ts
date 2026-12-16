@@ -53,7 +53,7 @@ test('NEWS lists the items reported then those waiting, approves one, and names 
     '2 reports',
   )
   const kribi = queue.getByRole('button', { name: /Kribi port: container traffic up 12%/ })
-  await expect(kribi).toContainText('CMarket AI is less sure than the threshold')
+  await expect(kribi).toContainText('CMarkets AI is less sure than the threshold')
   await expect(kribi).toContainText('Confidence 0.58')
 
   // The item waiting, as readers will see it once approved, then approved.
@@ -119,7 +119,7 @@ test('MOD keeps a reported item and takes down a newspaper item that waited', as
   await expect(reader).toContainText(/Withdrawn on .*: The council has not voted the issue yet\./)
 })
 
-test('SRC keeps a newspaper’s contract and logo, CMarket AI and its clients', async ({ page }) => {
+test('SRC keeps a newspaper’s contract and logo, CMarkets AI and its clients', async ({ page }) => {
   await as(page, 'Admin', /^admin$/i)
   const menu = page.getByRole('navigation', { name: 'Main menu' })
   await menu.getByRole('link', { name: /^SRC/ }).click()
@@ -144,7 +144,7 @@ test('SRC keeps a newspaper’s contract and logo, CMarket AI and its clients', 
   await expect(source.getByRole('img', { name: 'Logo of Daily K' })).toBeVisible()
 
   // CMarket AI: a higher threshold.
-  const settings = panel(page, 'CMarket AI and clicks')
+  const settings = panel(page, 'CMarkets AI and clicks')
   await expect(settings.getByLabel('Confidence threshold')).toHaveValue('0.70')
   await settings.getByLabel('Confidence threshold').fill('0.75')
   await settings.getByRole('button', { name: 'Save' }).click()
@@ -155,20 +155,20 @@ test('SRC keeps a newspaper’s contract and logo, CMarket AI and its clients', 
   await expect(clients).toContainText('cmk_demoaicmarket2026news')
   await clients.getByRole('button', { name: 'Client' }).click()
   const create = page.getByRole('dialog', { name: 'A new ingestion client' })
-  await create.getByLabel('Name').fill('CMarket AI · e2e')
+  await create.getByLabel('Name').fill('CMarkets AI · e2e')
   await create.getByLabel('Allowed addresses').fill('203.0.113.7\n10.0.0.0/8')
   await create.getByRole('button', { name: 'Create' }).click()
-  const created = page.getByRole('dialog', { name: 'CMarket AI · e2e created' })
+  const created = page.getByRole('dialog', { name: 'CMarkets AI · e2e created' })
   await expect(created.getByRole('textbox', { name: 'Signing secret' })).not.toHaveValue('')
   await created.getByRole('button', { name: 'Done' }).click()
   // Kept as CIDR ranges, in order.
   await expect(clients).toContainText('10.0.0.0/8, 203.0.113.7/32')
-  await clients.getByRole('button', { name: 'Revoke · CMarket AI · e2e' }).click()
+  await clients.getByRole('button', { name: 'Revoke · CMarkets AI · e2e' }).click()
   await page
-    .getByRole('dialog', { name: 'Revoke CMarket AI · e2e?' })
+    .getByRole('dialog', { name: 'Revoke CMarkets AI · e2e?' })
     .getByRole('button', { name: 'Revoke' })
     .click()
-  await expect(page.getByText('CMarket AI · e2e revoked.')).toBeVisible()
+  await expect(page.getByText('CMarkets AI · e2e revoked.')).toBeVisible()
 })
 
 test('a newspaper reviewed before publication sends its FLASH for review', async ({ page }) => {
@@ -196,15 +196,15 @@ test('a newspaper reviewed before publication sends its FLASH for review', async
     await editor
       .getByRole('checkbox', { name: 'I certify I hold the rights to this text and its images' })
       .check({ force: true })
-    await expect(publishing).toContainText("CMarket reviews Media I's items before they go live.")
+    await expect(publishing).toContainText("CMarkets reviews Media I's items before they go live.")
     await publishing.getByRole('button', { name: 'Send for review' }).click()
     await expect(
-      page.getByText('Sent for review: CMarket publishes it once approved.'),
+      page.getByText('Sent for review: CMarkets publishes it once approved.'),
     ).toBeVisible()
     await expect(panel(page, 'My news').getByRole('button', { name: headline })).toContainText(
       'In review',
     )
-    await expect(publishing).toContainText(/Waiting for CMarket's review since/)
+    await expect(publishing).toContainText(/Waiting for CMarkets' review since/)
   } finally {
     await page.goto('/cfg')
     await switchAccount(page, /news provider/i, 'Admin', /^admin$/i)

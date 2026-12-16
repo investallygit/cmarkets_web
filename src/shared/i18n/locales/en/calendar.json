@@ -82,7 +82,7 @@
         "file": "Data admin file",
         "entry": "Entered by the Data admin",
         "eodhd": "EODHD",
-        "cmarket": "CMarket"
+        "cmarket": "CMarkets"
       },
       "createAlert": "Create an alert on this event",
       "addIcs": "Add to my calendar (ICS)",

@@ -14,7 +14,7 @@
         "size": "2 Mo au plus."
       },
       "accountType": "Type de compte :",
-      "typeNote": "Le type est attribué par CMarket et ne se change pas ici.",
+      "typeNote": "Le type est attribué par CMarkets et ne se change pas ici.",
       "displayName": "Nom affiché",
       "jobTitle": "Fonction",
       "organization": "Organisation",
@@ -24,7 +24,7 @@
       "about": "À propos ({{max}} caractères max.)",
       "aboutCount": "{{count}} / {{max}}",
       "specialties": "Spécialités",
-      "specialtiesHint": "Jusqu'à {{max}}, dans la liste tenue par CMarket.",
+      "specialtiesHint": "Jusqu'à {{max}}, dans la liste tenue par CMarkets.",
       "addSpecialty": "Ajouter",
       "removeSpecialty": "Retirer {{name}}",
       "specialtiesFull": "{{max}} au plus",
@@ -84,7 +84,7 @@
           "hint": "Absent de l'annuaire ; seuls vos contacts existants peuvent vous écrire"
         },
         "members": {
-          "label": "Membres CMarket",
+          "label": "Membres CMarkets",
           "hint": "Visible par tous les utilisateurs connectés"
         },
         "public": {
@@ -150,7 +150,7 @@
       "optionCount": "{{label}} ({{count}})",
       "contactable": "Seulement les profils que je peux contacter",
       "recent": "Analystes ayant publié ces 90 derniers jours",
-      "listNote": "Les profils masqués et le personnel de CMarket n'apparaissent pas dans l'annuaire.",
+      "listNote": "Les profils masqués et le personnel de CMarkets n'apparaissent pas dans l'annuaire.",
       "results_one": "Professionnels : {{total}} résultat",
       "results_other": "Professionnels : {{total}} résultats",
       "sort": "Trier les résultats",
@@ -193,7 +193,7 @@
     },
     "report": {
       "title": "Signaler un profil",
-      "intro": "L'équipe CMarket examine chaque signalement ; {{name}} ne saura pas qui l'a envoyé.",
+      "intro": "L'équipe CMarkets examine chaque signalement ; {{name}} ne saura pas qui l'a envoyé.",
       "reasons": {
         "fake": "Faux profil ou usurpation d'identité",
         "spam": "Spam ou démarchage",
@@ -201,15 +201,15 @@
         "harassment": "Harcèlement",
         "other": "Autre"
       },
-      "sent": "Signalement envoyé : l'équipe CMarket va l'examiner.",
+      "sent": "Signalement envoyé : l'équipe CMarkets va l'examiner.",
       "already": "Vous avez déjà signalé ce profil."
     },
     "publicPage": {
-      "kicker": "Annuaire professionnel CMarket",
+      "kicker": "Annuaire professionnel CMarkets",
       "logInToContact": "Se connecter pour contacter",
-      "open": "Ouvrir dans CMarket",
+      "open": "Ouvrir dans CMarkets",
       "notFound": "Ce profil n'est pas public, ou n'existe plus.",
-      "home": "Aller à l'accueil de CMarket"
+      "home": "Aller à l'accueil de CMarkets"
     }
   }
 }

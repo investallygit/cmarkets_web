@@ -104,6 +104,9 @@ export const VISITOR = [
   // Not public: "This profile is not public, or no longer exists." (e2e/directory.spec.ts).
   { path: '/p/k-atangana', expect: 'missing' },
   { path: '/p/nobody-at-all', expect: 'missing' },
+  // The legal documents (ROADMAP step 100): as the Admin wrote them, or "not published yet".
+  { path: '/terms' },
+  { path: '/privacy' },
   { path: '/app', expect: 'redirect' },
   { path: '/mkt', expect: 'redirect' },
 ]
@@ -264,6 +267,8 @@ export const ROUTES = [
   '/signup',
   '/reset-password',
   '/p/[^/]+',
+  '/terms',
+  '/privacy',
   '/app',
   '/_kit',
   '/securities/[^/]+/(des|gp|fa|liq|dvd|n|doc|hds|ana|bp|cf|rat|hld|perf|dist|cmp)',

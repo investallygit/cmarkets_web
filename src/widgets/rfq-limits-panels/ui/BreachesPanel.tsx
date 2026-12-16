@@ -76,7 +76,7 @@ export function BreachesPanel() {
               data={data.breaches}
               columns={columns}
               getRowId={getBreachId}
-              exportName="cmarket-rfq-limit-breaches"
+              exportName="cmarkets-rfq-limit-breaches"
             />
           )
         }

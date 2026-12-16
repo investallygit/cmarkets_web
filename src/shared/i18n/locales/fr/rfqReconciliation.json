@@ -17,7 +17,7 @@
       "deadline": "Délai",
       "kind": "Écart",
       "movement": "Relevé",
-      "agreement": "CMarket",
+      "agreement": "CMarkets",
       "status": "Statut",
       "security": "Titre",
       "side": "Sens",
@@ -26,7 +26,7 @@
       "note": "Avis"
     },
     "kind": {
-      "notInCmarket": "Absent de CMarket",
+      "notInCmarket": "Absent de CMarkets",
       "missingFromStatement": "Absent du relevé",
       "quantityDiffers": "Nominal différent",
       "amountDiffers": "Montant différent"
@@ -43,12 +43,12 @@
     "daysLeft": "{{count}} j",
     "dueToday": "aujourd'hui",
     "overdue": "{{count}} j de retard",
-    "empty": "Aucun écart : les relevés concordent avec CMarket.",
-    "note": "Un écart est signalé au teneur de compte dans les 7 jours suivant la réception du relevé (Règlement général du CRCT, art. 16-4) ; CMarket le rappelle au back-office 2 jours avant.",
+    "empty": "Aucun écart : les relevés concordent avec CMarkets.",
+    "note": "Un écart est signalé au teneur de compte dans les 7 jours suivant la réception du relevé (Règlement général du CRCT, art. 16-4) ; CMarkets le rappelle au back-office 2 jours avant.",
     "import": {
       "button": "Importer un relevé",
       "title": "Importer un relevé du CRCT",
-      "intro": "Le modèle de CMarket, CSV ou Excel, en attendant le format du CRCT : un mouvement par ligne (date, titre par son ISIN, son CIU ou son code, Received ou Delivered, nominal, montant, référence). CMarket rapproche chaque mouvement de vos accords du jour que le CRCT a appariés ou dénoués.",
+      "intro": "Le modèle de CMarkets, CSV ou Excel, en attendant le format du CRCT : un mouvement par ligne (date, titre par son ISIN, son CIU ou son code, Received ou Delivered, nominal, montant, référence). CMarkets rapproche chaque mouvement de vos accords du jour que le CRCT a appariés ou dénoués.",
       "templateCsv": "Modèle CSV",
       "templateXlsx": "Modèle XLSX",
       "receivedOn": "Reçu le",
@@ -66,7 +66,7 @@
       "movement": "Mouvement (ligne {{row}})",
       "agreement": "Accord",
       "noMovement": "Aucun mouvement au relevé",
-      "noAgreement": "Aucun accord dans CMarket",
+      "noAgreement": "Aucun accord dans CMarkets",
       "deadline": "À signaler avant le",
       "reportedLine": "Signalé à {{to}} le {{date}} par {{by}}",
       "resolvedLine": "Résolu le {{date}} par {{by}}",
@@ -83,7 +83,7 @@
     },
     "notes": {
       "empty": "Aucun accord pour compte de tiers sur la période.",
-      "intro": "Un avis d'opéré au nom du client final pour chaque accord pour compte de tiers (Règlement n° 03/19, art. 16). CMarket ne conserve le nom et l'adresse du client que pour cet avis.",
+      "intro": "Un avis d'opéré au nom du client final pour chaque accord pour compte de tiers (Règlement n° 03/19, art. 16). CMarkets ne conserve le nom et l'adresse du client que pour cet avis.",
       "open": "Avis d'opéré",
       "toSend": "À envoyer",
       "sent": "Envoyé",

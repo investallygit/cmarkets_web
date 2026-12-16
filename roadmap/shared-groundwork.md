@@ -246,6 +246,10 @@ Done in step 50, the shared causes of its bugs ([step 50](steps/step-50-page-bug
 - **Names**: a button's visible text starts its accessible name (B05); the sectors and the plans
   in the page's language (B17); a small `storedValue` keeps what a panel shows in the browser
   (B46).
+- **HTML written in CMarket** (step 100): `shared/lib/sanitizeHtml` (DOMPurify, the elements and
+  links CMarket.Api keeps) and `shared/ui/HtmlContent` draw the legal documents; `LegalLinks` leads
+  to them from every page outside the shell; the rich text's styles moved to
+  `app/styles/index/rich-text.css`.
 
 Still to do, with the first screen that needs it:
 

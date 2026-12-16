@@ -54,9 +54,9 @@
         "security": "Security",
         "country": "Country",
         "maturity": "Maturity",
-        "yield": "CMarket yield"
+        "yield": "CMarkets yield"
       },
-      "note": "Outstanding securities meeting the criteria, with the last yield computed by CMarket. List visible to the requester and to responders.",
+      "note": "Outstanding securities meeting the criteria, with the last yield computed by CMarkets. List visible to the requester and to responders.",
       "preview": "Preview of the new request: the list is drawn again at its publication.",
       "for": "For {{number}}",
       "close": "Back to my SVTs",

@@ -1,9 +1,9 @@
 {
   "app": {
-    "connecting": "Connecting to CMarket",
+    "connecting": "Connecting to CMarkets",
     "sessionError": "Your session could not be loaded.",
     "retry": "Retry",
-    "startError": "CMarket could not start."
+    "startError": "CMarkets could not start."
   },
   "common": {
     "loading": "Loading",
@@ -14,7 +14,7 @@
     "cancel": "Cancel",
     "save": "Save",
     "done": "Done",
-    "networkError": "CMarket cannot be reached: check your connection, then retry."
+    "networkError": "CMarkets cannot be reached: check your connection, then retry."
   },
   "shell": {
     "commandLabel": "Command bar",
@@ -167,7 +167,7 @@
   },
   "status": {
     "notFound": "This screen does not exist.",
-    "forbidden": "This screen is not open to your account: its type, or a setting of CMarket's, keeps it closed.",
+    "forbidden": "This screen is not open to your account: its type, or a setting of CMarkets', keeps it closed.",
     "unexpected": "Something went wrong on this screen.",
     "notLoaded": "This screen could not be loaded: check your connection, then reload the page.",
     "reload": "Reload the page",
@@ -214,6 +214,7 @@
     "rfqSettings": "RFQ",
     "svtComplianceSettings": "SVT compliance",
     "paymentInformation": "Payment information",
+    "legalDocuments": "Terms and privacy",
     "wallet": "Balance",
     "indices": "Indices",
     "indexChart": "Index chart",
@@ -321,7 +322,7 @@
     "mediaStatement": "Statement",
     "newsStatements": "Statements",
     "newsSource": "Newspaper",
-    "newsSettings": "CMarket AI and clicks",
+    "newsSettings": "CMarkets AI and clicks",
     "ingestClients": "Ingestion clients",
     "payouts": "Analyst payouts",
     "platformSettings": "Platform settings",

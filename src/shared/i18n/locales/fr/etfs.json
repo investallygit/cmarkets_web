@@ -246,7 +246,7 @@
         "5Y": "5 ans",
         "SI": "Depuis la création"
       },
-      "noIndex": "L'indice de ce fonds n'est pas dans les données de CMarket : pas d'écart."
+      "noIndex": "L'indice de ce fonds n'est pas dans les données de CMarkets : pas d'écart."
     },
     "risk": {
       "window": "1 an",

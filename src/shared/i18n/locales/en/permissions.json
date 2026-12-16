@@ -34,7 +34,7 @@
       "newsWrite": "Write a partner newspaper's news (NEWS NEW)",
       "newsStats": "Unique clicks and earnings of the news",
       "newsModerate": "Moderate the news; name the publishers (NEWS, MOD)",
-      "newsPayments": "Newspapers, CMarket AI, ingestion clients (SRC); media payments",
+      "newsPayments": "Newspapers, CMarkets AI, ingestion clients (SRC); media payments",
       "dataImport": "Upload data files, correct data",
       "contentPublish": "Publish news and issuer documents",
       "descriptionsWrite": "Write the descriptions of securities and indices",

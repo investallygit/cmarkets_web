@@ -105,7 +105,7 @@ export function PostTradeContractNotesPanel({
                 getRowId={getId}
                 selectedRowId={openId}
                 onRowClick={(row) => (mayKey ? setOpenId(row.id) : onSelect(row))}
-                exportName="cmarket-rfq-contract-notes"
+                exportName="cmarkets-rfq-contract-notes"
                 enableSorting={false}
               />
             )}

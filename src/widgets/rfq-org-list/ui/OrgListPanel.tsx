@@ -203,7 +203,7 @@ export function OrgListPanel({
     exportList.mutate(
       { ...query, page: undefined, pageSize: undefined },
       {
-        onSuccess: (blob) => saveBlob(blob, `cmarket-rfq-org-${query.from}-${query.to}.xlsx`),
+        onSuccess: (blob) => saveBlob(blob, `cmarkets-rfq-org-${query.from}-${query.to}.xlsx`),
         onError: (error) =>
           toast.error(t('rfqOrg.filters.exportFailed', { message: error.message })),
       },

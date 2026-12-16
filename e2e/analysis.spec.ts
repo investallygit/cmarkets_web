@@ -50,7 +50,7 @@ test("the selected security's description shows under the results, in English or
   // The Data admin's text of the screen 3 mockup, in the screen's language first.
   const description = panel(page, 'SEMC — Description')
   await expect(description).toContainText(
-    "Source: Issuer's 2025 annual report · written by CMarket · updated",
+    "Source: Issuer's 2025 annual report · written by CMarkets · updated",
   )
   await expect(description.getByRole('tab', { name: '[EN]' })).toHaveAttribute(
     'aria-selected',
