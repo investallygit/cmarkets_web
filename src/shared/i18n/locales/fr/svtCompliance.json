@@ -1,0 +1,191 @@
+{
+  "svtCompliance": {
+    "filters": {
+      "state": "État",
+      "period": "Période",
+      "periodValue": "{{year}}, au {{date}}",
+      "criteria": "Critères : cahier des charges des SVT (II-2) et Instruction 002/CRCT/2023",
+      "allocations": "Allocations primaires"
+    },
+    "criteria": {
+      "attendance": "Présence aux adjudications",
+      "awardShare": "Part des montants servis",
+      "resale": "Revente des souscriptions",
+      "secondaryShare": "Part du marché secondaire",
+      "spread": "Écart moyen affiché",
+      "incidents": "Incidents (12 mois)"
+    },
+    "threshold": {
+      "min": "min {{value}}",
+      "reference": "réf. {{value}}",
+      "suspension": "suspension à {{value}}",
+      "none": "rien à mesurer encore"
+    },
+    "unit": {
+      "bp": "{{value}} pb",
+      "cents": "{{value}} ct"
+    },
+    "alert": {
+      "label": "Alerte :",
+      "attendance_one": "présence aux adjudications à {{value}} pour un minimum de {{threshold}} : encore {{count}} adjudication à suivre d'ici le 31/12.",
+      "attendance_other": "présence aux adjudications à {{value}} pour un minimum de {{threshold}} : encore {{count}} adjudications à suivre d'ici le 31/12.",
+      "awardShare": "part des montants servis à {{value}} pour un minimum de {{threshold}} : environ {{amount}} XAF de plus à obtenir d'ici le 31/12.",
+      "resale": "revente des souscriptions à {{value}} pour un minimum annuel de {{threshold}}. Il manque environ {{amount}} XAF de ventes sur le secondaire d'ici le 31/12.",
+      "secondaryShare": "part du marché secondaire à {{value}} pour un minimum de {{threshold}} : environ {{amount}} XAF de transactions de plus d'ici le 31/12 (une estimation : la part trimestrielle du Trésor fait foi).",
+      "spread": "écart moyen affiché de {{value}}, au-dessus de la référence de {{threshold}}."
+    },
+    "weekly": {
+      "title": "Rapport hebdomadaire · semaine {{week}} ({{from}} – {{to}})",
+      "recipients": "Trésor {{state}} + BEAC",
+      "noRecipients": "Aucune adresse saisie par l'administrateur",
+      "previous": "Semaine précédente",
+      "next": "Semaine suivante",
+      "line": "Ligne",
+      "ciu": "CIU",
+      "trades": "Transactions",
+      "buys": "Achats",
+      "sells": "Ventes",
+      "average": "Prix/taux moy.",
+      "low": "Bas",
+      "high": "Haut",
+      "total": "Total",
+      "empty": "Aucune transaction sur les lignes de cet État dans la semaine : un rapport néant.",
+      "sources": "Sources : {{agreements}} accords CMarket (RFQ et cotations fermes) + {{declared}} transactions hors plateforme importées (modèle SVT_TRADES).",
+      "rule": "Format et destinataires à convenir avec la BEAC et le Trésor. Envoyé le lundi à 12:00 après l'approbation de deux utilisateurs habilités.",
+      "table": "Lignes du rapport hebdomadaire"
+    },
+    "quarterly": {
+      "title": "Rapport trimestriel · {{quarter}} {{year}} (au {{date}})",
+      "subtitle": "Activité secondaire",
+      "byMaturity": "Par maturité résiduelle",
+      "byClientType": "Par type de client",
+      "byZone": "Par zone géographique",
+      "basis": "Base : {{count}} transactions dans le trimestre, en valeur nominale. À remettre au Trésor le {{date}}.",
+      "empty": "Aucune transaction dans le trimestre pour l'instant.",
+      "previous": "Trimestre précédent",
+      "next": "Trimestre suivant",
+      "keys": {
+        "upTo1Year": "≤ 1 an",
+        "1To3Years": "1 – 3 ans",
+        "3To5Years": "3 – 5 ans",
+        "over5Years": "> 5 ans",
+        "bank": "Banques",
+        "insurer": "Assureurs",
+        "fund": "Fonds d'investissement",
+        "pensionFund": "Caisses de retraite",
+        "company": "Entreprises",
+        "individual": "Particuliers",
+        "otherCemac": "Autres États de la CEMAC",
+        "outsideCemac": "Hors CEMAC",
+        "notStated": "Non renseigné"
+      }
+    },
+    "actions": {
+      "approve": "Approuver ({{count}}/{{needed}})",
+      "approved": "Approuvé par vous",
+      "send": "Envoyer",
+      "download": "Télécharger XLSX",
+      "approvedBy": "Approuvé par {{names}}",
+      "due": "Échéance {{date}}",
+      "late": "En retard : échéance {{date}}",
+      "sentAt": "Envoyé le {{date}}",
+      "approvedToast": "Rapport approuvé : encore une approbation avant son envoi.",
+      "readyToast": "Rapport approuvé par deux utilisateurs : il peut être envoyé.",
+      "sentToast": "Rapport envoyé à {{recipients}}."
+    },
+    "status": {
+      "draft": "Brouillon",
+      "approving": "En approbation",
+      "approved": "Approuvé",
+      "sent": "Envoyé",
+      "resent": "Renvoyé (correction)",
+      "changed": "Modifié depuis l'envoi"
+    },
+    "history": {
+      "report": "Rapport",
+      "date": "Date",
+      "status": "Statut",
+      "approvals": "Approbations",
+      "weekly": "Hebdomadaire {{period}}",
+      "quarterly": "Trimestriel {{period}}",
+      "empty": "Aucun rapport approuvé ni envoyé pour l'instant.",
+      "table": "Historique des envois"
+    },
+    "contacts": {
+      "frontOffice": "Front-office",
+      "backOffice": "Back-office",
+      "riskControl": "Contrôle des risques",
+      "compliance": "Conformité / LBC",
+      "none": "Aucun contact déclaré pour l'instant.",
+      "due": "Liste à transmettre au régulateur avant le {{date}} : à faire",
+      "sent": "Liste transmise au régulateur le {{date}} (échéance {{due}})",
+      "edit": "Modifier les contacts",
+      "markSent": "Marquer comme transmise",
+      "markedToast": "La liste de l'année est marquée comme transmise au régulateur.",
+      "dialog": "Contacts déclarés",
+      "intro": "Les quatre contacts que le SVT déclare au régulateur avant le 31 janvier (Instruction 001/CRCT/2024, art. 22).",
+      "name": "Nom",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "save": "Enregistrer",
+      "savedToast": "Contacts enregistrés."
+    },
+    "code": {
+      "accepted": "Code de déontologie de l'association des SVT ({{version}}) : accepté le {{date}} par {{name}}",
+      "toAccept": "Code de déontologie de l'association des SVT ({{version}}) : à accepter",
+      "none": "Aucun code de déontologie publié pour l'instant.",
+      "read": "Lire et accepter",
+      "view": "Lire le code",
+      "dialog": "Code de déontologie de l'association des SVT · {{version}}",
+      "published": "Publié le {{date}}. Chaque SVT accepte la version en vigueur à son activation et à chaque nouvelle version.",
+      "accept": "Accepter au nom de mon SVT",
+      "acceptedToast": "Code de déontologie accepté."
+    },
+    "allocations": {
+      "dialog": "Allocations primaires · {{state}} {{year}}",
+      "intro": "Ce que votre SVT a soumissionné et obtenu à chaque adjudication de l'écran 33 : la présence, la part des montants servis et la revente en dépendent.",
+      "date": "Date",
+      "auction": "Adjudication",
+      "allotted": "Alloué",
+      "bid": "Soumis (XAF)",
+      "awarded": "Servi (XAF)",
+      "save": "Enregistrer",
+      "remove": "Retirer",
+      "empty": "Aucune adjudication de cet État dans l'année.",
+      "savedToast": "Allocation enregistrée.",
+      "removedToast": "Allocation retirée.",
+      "table": "Adjudications et allocations"
+    },
+    "import": {
+      "button": "Importer hors plateforme",
+      "title": "Transactions hors plateforme (SVT_TRADES)",
+      "intro": "Vos transactions conclues hors de CMarket, au modèle de CMarket : toutes les lignes ou aucune ; une ligne d'une référence déjà déclarée corrige cette transaction.",
+      "templateCsv": "Modèle (CSV)",
+      "templateXlsx": "Modèle (Excel)",
+      "submit": "Importer",
+      "rowError": "Ligne {{row}} : {{message}}",
+      "done": "{{added}} transaction(s) ajoutée(s), {{corrected}} corrigée(s)."
+    },
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "admin": {
+      "criteria": "Critères d'évaluation par État",
+      "criteriaIntro": "Les minimums du cahier des charges des SVT (II-2-a et II-2-b), les incidents qui suspendent (Instruction 002/CRCT/2023, art. 19 à 23) et les adresses auxquelles vont les rapports hebdomadaires et trimestriels de chaque État.",
+      "attendancePct": "Présence min",
+      "awardSharePct": "Part servie min",
+      "resalePct": "Revente min",
+      "secondarySharePct": "Part secondaire min",
+      "suspensionIncidents": "Suspension à (incidents)",
+      "treasuryEmail": "Adresse du Trésor",
+      "centralBankEmail": "Adresse de la banque centrale",
+      "save": "Enregistrer {{state}}",
+      "savedToast": "Critères de {{state}} enregistrés.",
+      "code": "Code de déontologie de l'association des SVT",
+      "codeCurrent": "Version en vigueur {{version}}, publiée le {{date}} : acceptée par {{accepted}} SVT sur {{svts}}.",
+      "version": "Nouvelle version",
+      "text": "Texte du code",
+      "publish": "Publier la nouvelle version",
+      "publishedToast": "Nouvelle version publiée : chaque SVT l'accepte à nouveau."
+    }
+  }
+}

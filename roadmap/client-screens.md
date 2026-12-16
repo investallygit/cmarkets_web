@@ -763,8 +763,8 @@ what is still to do. The Data admin's and the Admin's screens are in
   its line, the depth (each quote's yields, CMarket's fair value, the last three agreements).
   "My quotes" for the traders of an SVT: post, amend, withdraw, bulk update by file. Live on
   `/hubs/rfq`. A row, 22 px high, is the target rather than a button in it (WCAG 2.5.8).
-- **Still to do**: each SVT's weighted spread against the reference and the Admin's reference
-  spreads (screen 47, step 97).
+- **Built in step 97**: the spread each SVT posted against the BEAC's reference, a criterion of
+  SVT REP (screen 47); see [step 97](steps/step-97-svt-compliance.md).
 
 ## RFQ PTM · Post-trade (screen 46): done
 
@@ -846,14 +846,26 @@ what is still to do. The Data admin's and the Admin's screens are in
 - **Built in step 92 (eighth version)**: the Admin's list names banks and brokerage firms, with
   the States that licensed each, and an SVT account belongs to either; the strings say "your
   firm" (decision 104). See [step 92](steps/step-92-back-office-and-middle-office.md).
-- **Eighth version, to do**: the menu's Compliance (screen 47), in
+- **Built in step 97 (eighth version)**: the menu's REP, Compliance (screen 47), after AGR; Bank
+  E's second SVT account, C. Ebanda, the reports' second approver. See
   [step 97](steps/step-97-svt-compliance.md).
 
-## SVT REP · SVT compliance (screen 47): to do
+## SVT REP · SVT compliance (screen 47): done
 
-- **Eighth version**: the assessment criteria by State, the weekly and quarterly reports approved
-  by two people and sent, the contacts and the code of conduct (decisions 109 and 112), in
-  [step 97](steps/step-97-svt-compliance.md).
+- **Built in step 97 (eighth version)**: the State and the period, which the address keeps; the
+  six criteria against the State's thresholds, the alert with what is still needed by 31
+  December; the sources: CMarket's agreements and firm quotes, the off-platform trades imported
+  in `SVT_TRADES` (decision 112), the primary allocations keyed against screen 33's auctions, the
+  delivery fails of screen 46; the weekly report by BTA and OTA line and the quarterly one by
+  residual maturity, client type and zone, each approved by two users of the SVT and sent by
+  e-mail to the State's Treasury and central bank, the SVT's back office in copy, by hand or on
+  Monday at 12:00, a change after a sending going as a correction (decision 109); the XLSX
+  download; the submission history; the four contacts due by 31 January, reminded on 15
+  January; the code of conduct accepted at each version. ADMCFG's "SVT compliance": each State's
+  minimums and addresses, the code's versions. See [step 97](steps/step-97-svt-compliance.md).
+- **Still to do**: the BEAC's and the Treasuries' formats and addresses, the code's text (open
+  questions); the share awarded per category of security; CMarket's staff reading an SVT's
+  reports (decision 113).
 
 ## OPT / OPT RES · Portfolio optimisation (screens 28 and 29): done
 

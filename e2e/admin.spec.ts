@@ -51,7 +51,8 @@ test('USER counts the accounts by type, filters them and opens the audit log of 
     ['Journalist', '37'],
     ['CEO', '58'],
     ['News provider', '14'],
-    ['SVT', '3'],
+    // C. Ebanda, Bank E's second SVT account, the reports' second approver on SVT REP (step 97).
+    ['SVT', '4'],
     ['Data admin', '4'],
     // The payments team (ROADMAP step 81): none in the demo, the Admin creates them.
     ['Payment admin', '0'],

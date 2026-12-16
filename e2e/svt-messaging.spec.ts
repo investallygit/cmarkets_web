@@ -19,7 +19,15 @@ test('B. Sima writes to T. Bekale from TRD, who answers live', async ({ person }
   // B. Sima: MSG in the menu; TRD's linked trader picked, "Write to T. Bekale".
   const sima = await person(SIMA)
   const menu = sima.getByRole('navigation', { name: 'Main menu' })
-  await expect(menu.getByRole('link')).toHaveText([/^SVT/, /^TRD/, /^AGR/, /^MSG/, /^N/, /^CFG/])
+  await expect(menu.getByRole('link')).toHaveText([
+    /^SVT/,
+    /^TRD/,
+    /^AGR/,
+    /^REP/,
+    /^MSG/,
+    /^N/,
+    /^CFG/,
+  ])
   await menu.getByRole('link', { name: /^TRD/ }).click()
   const linked = panel(sima, /^Trader links/).getByRole('region', { name: 'Linked traders' })
   await linked.getByRole('row', { name: /T\. Bekale/ }).click()

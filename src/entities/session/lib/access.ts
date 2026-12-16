@@ -58,10 +58,11 @@ const HOME_SCREEN: Record<AccountType, string> = {
 
 /**
  * The SVT's menu, the screen 27 mockup's (SVT, TRD, AGR, N, CFG) with MSG for its linked traders
- * (ROADMAP decision 16): the market screens a CEO reads stay open to it from the command bar, out
- * of its menu. Each entry shows once its screen exists.
+ * (ROADMAP decision 16) and REP, its compliance, after AGR as the screen 47 mockup (step 97): the
+ * market screens a CEO reads stay open to it from the command bar, out of its menu. Each entry
+ * shows once its screen exists.
  */
-const SVT_MENU: ReadonlySet<string> = new Set(['SVT', 'TRD', 'AGR', 'MSG', 'N', 'CFG'])
+const SVT_MENU: ReadonlySet<string> = new Set(['SVT', 'TRD', 'AGR', 'SVTREP', 'MSG', 'N', 'CFG'])
 
 /** The left menu's entries for the user: the screens it opens that the menu lists. */
 export function isInMenuOf(

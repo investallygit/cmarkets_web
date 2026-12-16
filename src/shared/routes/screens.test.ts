@@ -13,7 +13,8 @@ describe('the left menu (spec section 9)', () => {
     // CMDTY (screen 21), ECO (screen 25) and FX (screen 26) after MKT, RFQ (screen 22) after BS,
     // OPT (screens 28 and 29) after PORT, ROADMAP decision 15; TRD, the SVT's trader links, and AGR,
     // the agreements that name its bank, in the SVT's own menu (decisions 16 and 26); CAL after FX,
-    // LIQ after EQS and BT after OPT at the client's request of 8 December (decision 78).
+    // LIQ after EQS and BT after OPT at the client's request of 8 December (decision 78); REP, the
+    // SVT's compliance (screen 47, ROADMAP step 97), after AGR as its mockup.
     expect(menu('client')).toEqual([
       'MKT',
       'CMDTY',
@@ -30,6 +31,7 @@ describe('the left menu (spec section 9)', () => {
       'SVT',
       'TRD',
       'AGR',
+      'REP',
       'PORT',
       'OPT',
       'BT',
