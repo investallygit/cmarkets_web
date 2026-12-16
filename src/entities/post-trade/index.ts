@@ -1,8 +1,13 @@
 export {
   postTradeKeys,
+  useBreak,
+  useBreaks,
   useConfirmPostTrade,
+  useContractNote,
+  useContractNoteFile,
   useExportPostTrade,
   useImportSettlement,
+  useImportStatement,
   useInstructionFile,
   useKeySettlement,
   usePostTradeAgreement,
@@ -11,11 +16,17 @@ export {
   useReissueInstruction,
   useRejectPostTrade,
   useSettlementTemplate,
+  useStatementTemplate,
+  useUpdateBreak,
 } from './api/queries'
 export { usePostTradeSync } from './api/usePostTradeSync'
 export {
+  BREAK_FILTERS,
+  breakTone,
   confirmationTone,
+  contractNoteTone,
   crctTone,
+  daysLeft,
   matchingOf,
   partiesOf,
   POST_TRADE_STAGES,

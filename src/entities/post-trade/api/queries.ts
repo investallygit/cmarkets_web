@@ -1,5 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import type { PostTradeQuery, PostTradeSettlementInput } from '@/shared/api/contracts'
+import type {
+  BreakFilter,
+  BreakUpdateInput,
+  ContractNoteInput,
+  PostTradeQuery,
+  PostTradeSettlementInput,
+} from '@/shared/api/contracts'
 import { postTradeApi } from '@/shared/api/endpoints'
 
 /**
@@ -11,6 +17,8 @@ export const postTradeKeys = {
   summary: () => ['rfq', 'post-trade', 'summary'] as const,
   list: (query: PostTradeQuery) => ['rfq', 'post-trade', 'list', query] as const,
   detail: (id: string) => ['rfq', 'post-trade', 'detail', id] as const,
+  breaks: (status: BreakFilter | null) => ['rfq', 'post-trade', 'breaks', status] as const,
+  break: (id: string) => ['rfq', 'post-trade', 'break', id] as const,
 }
 
 /** RFQ AGR's keys, which a status keyed in changes too (its detail's CRCT status). */
@@ -115,5 +123,66 @@ export function useInstructionFile() {
 export function useExportPostTrade() {
   return useMutation({
     mutationFn: (query: PostTradeQuery) => postTradeApi.exportAgreements(query),
+  })
+}
+
+/** GET /posttrade/breaks: the statements' breaks, one status or those not resolved. */
+export function useBreaks(status: BreakFilter | null) {
+  return useQuery({
+    queryKey: postTradeKeys.breaks(status),
+    queryFn: ({ signal }) => postTradeApi.breaks(status, signal),
+  })
+}
+
+/** GET /posttrade/breaks/{id}: a break, the address last reported to, what the reader may do. */
+export function useBreak(id: string | null) {
+  return useQuery({
+    queryKey: postTradeKeys.break(id ?? ''),
+    queryFn: ({ signal }) => postTradeApi.break(id!, signal),
+    enabled: id !== null,
+  })
+}
+
+/** POST /posttrade/statements: a statement imported, matched, its breaks found. */
+export function useImportStatement() {
+  const refresh = useRefresh()
+  return useMutation({
+    mutationFn: (input: { file: File; receivedOn: string | null; accountKeeper: string | null }) =>
+      postTradeApi.importStatement(input.file, input.receivedOn, input.accountKeeper),
+    onSuccess: refresh,
+  })
+}
+
+/** GET /posttrade/statements/template: the statement's template, a Blob. */
+export function useStatementTemplate() {
+  return useMutation({
+    mutationFn: (format: 'csv' | 'xlsx') => postTradeApi.statementTemplate(format),
+  })
+}
+
+/** PUT /posttrade/breaks/{id}: a break reported to the account keeper, or resolved. */
+export function useUpdateBreak() {
+  const refresh = useRefresh()
+  return useMutation({
+    mutationFn: ({ id, input }: { id: string; input: BreakUpdateInput }) =>
+      postTradeApi.updateBreak(id, input),
+    onSettled: refresh,
+  })
+}
+
+/** POST /posttrade/agreements/{id}/contract-note: the end client written, the note sent. */
+export function useContractNote() {
+  const refresh = useRefresh()
+  return useMutation({
+    mutationFn: ({ id, input }: { id: string; input: ContractNoteInput }) =>
+      postTradeApi.contractNote(id, input),
+    onSettled: refresh,
+  })
+}
+
+/** GET /posttrade/agreements/{id}/contract-note.pdf: the note, a Blob. */
+export function useContractNoteFile() {
+  return useMutation({
+    mutationFn: (id: string) => postTradeApi.contractNotePdf(id),
   })
 }

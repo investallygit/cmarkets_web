@@ -150,6 +150,8 @@ export interface RfqEventMap {
   }
   InstructionIssued: { agreementId: string; version: number }
   SettlementUpdated: { agreementId: string; status: CrctStatus }
+  /** A CRCT statement imported with breaks, to its organisation (ROADMAP step 96). */
+  BreakDetected: { statementId: string; breaks: number }
 }
 
 export type RfqEventName = keyof RfqEventMap

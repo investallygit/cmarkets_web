@@ -174,7 +174,7 @@ in the order below, the screens it touched and the README's status are brought u
 | 93   | [Screen 23's dispute, screen 24's 22 columns](roadmap/steps/step-93-agreement-disputes-and-beac-report.md)           | Done   |
 | 94   | [RFQ QTE: the SVTs' quotes (screen 45)](roadmap/steps/step-94-svt-quotes.md)                                         | Done   |
 | 95   | [RFQ PTM: confirmations, CRCT instruction (screen 46)](roadmap/steps/step-95-post-trade-confirmations.md)            | Done   |
-| 96   | [RFQ PTM: reconciliation, contract notes (screen 46)](roadmap/steps/step-96-post-trade-reconciliation.md)            | To do  |
+| 96   | [RFQ PTM: reconciliation, contract notes (screen 46)](roadmap/steps/step-96-post-trade-reconciliation.md)            | Done   |
 | 97   | [SVT REP: the SVT's compliance (screen 47)](roadmap/steps/step-97-svt-compliance.md)                                 | To do  |
 | 98   | [ONC and payment incidents (screens 33, 35)](roadmap/steps/step-98-noncompetitive-bids-and-payment-incidents.md)     | To do  |
 | 99   | [Eighth version done: section 17, README, every flow](roadmap/steps/step-99-eighth-version-done.md)                  | To do  |

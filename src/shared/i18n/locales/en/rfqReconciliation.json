@@ -1,0 +1,104 @@
+{
+  "rfqReconciliation": {
+    "counters": {
+      "breaks": "Statement breaks",
+      "nextDeadline": "report by {{date}}",
+      "overdueBreaks": "{{count}} past the deadline",
+      "notes": "Contract notes to send"
+    },
+    "filters": {
+      "status": "Breaks",
+      "unresolved": "To resolve",
+      "open": "To report",
+      "reported": "Reported",
+      "resolved": "Resolved"
+    },
+    "columns": {
+      "deadline": "Deadline",
+      "kind": "Break",
+      "movement": "Statement",
+      "agreement": "CMarket",
+      "status": "Status",
+      "security": "Security",
+      "side": "Side",
+      "face": "Face",
+      "valueDate": "Value date",
+      "note": "Note"
+    },
+    "kind": {
+      "notInCmarket": "Not in CMarket",
+      "missingFromStatement": "Missing from the statement",
+      "quantityDiffers": "Face amount differs",
+      "amountDiffers": "Amount differs"
+    },
+    "status": {
+      "open": "To report",
+      "reported": "Reported",
+      "resolved": "Resolved"
+    },
+    "direction": {
+      "received": "Received",
+      "delivered": "Delivered"
+    },
+    "daysLeft": "{{count}} d",
+    "dueToday": "today",
+    "overdue": "{{count}} d late",
+    "empty": "No break: the statements match CMarket.",
+    "note": "A break is reported to the account keeper within 7 days of receiving the statement (CRCT General Rules, art. 16-4); CMarket reminds the Back Office 2 days before.",
+    "import": {
+      "button": "Import statement",
+      "title": "Import a CRCT statement",
+      "intro": "CMarket's template, CSV or Excel, until the CRCT's own format: a movement a row (date, security by its ISIN, CIU or code, Received or Delivered, face amount, amount, reference). CMarket matches each movement with your agreements of its day that the CRCT matched or settled.",
+      "templateCsv": "Template CSV",
+      "templateXlsx": "Template XLSX",
+      "receivedOn": "Received on",
+      "accountKeeper": "Account keeper",
+      "submit": "Import",
+      "rowError": "Row {{row}}: {{message}}",
+      "done": "Statement imported: {{lines}} movements, {{matched}} matched, {{breaks}} breaks to report by {{date}}.",
+      "clean": "Statement imported: {{lines}} movements, all matched."
+    },
+    "break": {
+      "title": "Break · {{kind}}",
+      "statement": "Statement",
+      "received": "{{file}}, received on {{date}}",
+      "keeper": "Account keeper",
+      "movement": "Movement (row {{row}})",
+      "agreement": "Agreement",
+      "noMovement": "No movement on the statement",
+      "noAgreement": "No agreement in CMarket",
+      "deadline": "Report by",
+      "reportedLine": "Reported to {{to}} on {{date}} by {{by}}",
+      "resolvedLine": "Resolved on {{date}} by {{by}}",
+      "report": "Report the break",
+      "resolve": "Mark resolved",
+      "email": "Account keeper's e-mail",
+      "message": "Message",
+      "resolution": "How it was resolved",
+      "send": "Send the e-mail",
+      "save": "Mark resolved",
+      "reported": "Break reported to {{to}}.",
+      "resolvedToast": "Break resolved.",
+      "readOnly": "Your Back Office reports and resolves the breaks."
+    },
+    "notes": {
+      "empty": "No third-party agreement in the period.",
+      "intro": "A contract note in the end client's name for each third-party agreement (Regulation No. 03/19, art. 16). CMarket keeps the client's name and address for this note only.",
+      "open": "Contract note",
+      "toSend": "To send",
+      "sent": "Sent",
+      "title": "Contract note · {{number}}",
+      "clientName": "End client",
+      "clientAddress": "Address",
+      "email": "Send to (e-mail)",
+      "emailHint": "Leave empty to download the PDF only.",
+      "download": "Save and download PDF",
+      "send": "Send by e-mail",
+      "sentLine": "Sent to {{to}} on {{date}} by {{by}}",
+      "sentToast": "Contract note sent to {{to}}.",
+      "readOnly": "Your Back Office writes and sends the contract notes."
+    },
+    "cancel": "Cancel",
+    "close": "Close"
+  }
+}

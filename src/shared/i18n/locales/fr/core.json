@@ -438,6 +438,8 @@
     "rfqPostTradeCounters": "Post-marché",
     "rfqPostTradeAgreements": "Accords en post-marché",
     "rfqPostTradeInstruction": "Instruction d'appariement CRCT",
+    "rfqPostTradeReconciliation": "Rapprochement",
+    "rfqPostTradeNotes": "Avis d'opéré",
     "rfqLimits": "Limites",
     "rfqLimitBreaches": "Dépassements"
   },

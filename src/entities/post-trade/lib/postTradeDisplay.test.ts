@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import type { PostTradeDetailsDto, PostTradePartyDto } from '@/shared/api/contracts'
 import {
+  breakTone,
   confirmationTone,
+  contractNoteTone,
   crctTone,
+  daysLeft,
   matchingOf,
   partiesOf,
   POST_TRADE_STAGES,
@@ -72,5 +75,27 @@ describe('postTradeDisplay', () => {
     } as PostTradeDetailsDto
     expect(partiesOf(details).own.organization).toBe('Asset manager A')
     expect(partiesOf(details).other.organization).toBe('Bank C')
+  })
+})
+
+describe('the reconciliation and the contract notes (ROADMAP step 96)', () => {
+  it('tones a break by its course: to report, past its deadline, reported, resolved', () => {
+    expect(breakTone({ status: 'open', overdue: false })).toBe('text-accent-amber')
+    expect(breakTone({ status: 'open', overdue: true })).toBe('text-down')
+    expect(breakTone({ status: 'reported', overdue: false })).toBe('text-info')
+    expect(breakTone({ status: 'resolved', overdue: false })).toBe('text-up')
+  })
+
+  it('counts the days left before a deadline, negative once past', () => {
+    expect(daysLeft('2026-12-23', '2026-12-16')).toBe(7)
+    expect(daysLeft('2026-12-16', '2026-12-16')).toBe(0)
+    expect(daysLeft('2026-12-15', '2026-12-16')).toBe(-1)
+    // Across the change of month and year.
+    expect(daysLeft('2027-01-02', '2026-12-30')).toBe(3)
+  })
+
+  it('tones a contract note to send amber and a sent one up', () => {
+    expect(contractNoteTone('toSend')).toBe('text-accent-amber')
+    expect(contractNoteTone('sent')).toBe('text-up')
   })
 })

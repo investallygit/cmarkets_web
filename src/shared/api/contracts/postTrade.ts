@@ -31,7 +31,10 @@ export type PostTradeStage =
   | 'fail'
   | 'cancelled'
 
-/** GET /posttrade/summary: the reader's side awaiting its confirmation, then the CRCT's work. */
+/**
+ * GET /posttrade/summary: the reader's side awaiting its confirmation, then the CRCT's work, the
+ * statements' breaks not resolved and the contract notes to send (ROADMAP step 96).
+ */
 export interface PostTradeSummaryDto {
   awaitingConfirmation: number
   overdue: number
@@ -39,7 +42,16 @@ export interface PostTradeSummaryDto {
   unmatched: number
   failed: number
   settledLast7Days: number
+  openBreaks: number
+  /** Breaks still to report past their deadline. */
+  overdueBreaks: number
+  /** The next deadline of the breaks to report. */
+  nextBreakDeadline: IsoDate | null
+  contractNotesToSend: number
 }
+
+/** A contract note's status (decision 108). */
+export type ContractNoteStatus = 'toSend' | 'sent'
 
 /** A row of the list, from the reader's side. */
 export interface PostTradeRowDto {
@@ -66,6 +78,8 @@ export interface PostTradeRowDto {
   instructionVersion: number | null
   crct: CrctStatus | null
   stage: PostTradeStage
+  /** The reader's party's note on a live third-party agreement; null otherwise. */
+  contractNote: ContractNoteStatus | null
 }
 
 export interface PostTradeDecisionDto {
@@ -143,6 +157,26 @@ export interface PostTradeActionsDto {
   reissue: boolean
   /** The statuses the reader may key in now, in the CRCT's order. */
   statuses: CrctStatus[]
+  /** Write or send the party's contract note: its Back Office, on a live third-party agreement. */
+  contractNote: boolean
+}
+
+/** The party's contract note; the end client's name and address for its Back Office alone. */
+export interface ContractNoteDto {
+  status: ContractNoteStatus
+  clientName: string | null
+  clientAddress: string | null
+  preparedAt: IsoDateTime | null
+  sentTo: string | null
+  sentAt: IsoDateTime | null
+  sentBy: string | null
+}
+
+/** POST /posttrade/agreements/{id}/contract-note: with an e-mail, the PDF is sent there. */
+export interface ContractNoteInput {
+  clientName: string
+  clientAddress: string
+  email: string | null
 }
 
 /** GET /posttrade/agreements/{id}. */
@@ -154,6 +188,7 @@ export interface PostTradeDetailsDto {
   fields: CrctInstructionDto
   instruction: PostTradeInstructionDto | null
   settlement: PostTradeSettlementDto | null
+  contractNote: ContractNoteDto | null
   actions: PostTradeActionsDto
 }
 
@@ -175,3 +210,88 @@ export interface PostTradeImportDto {
   updated: number
   unchanged: number
 }
+
+/**
+ * The reconciliation (spec, screen 46; ROADMAP step 96): the CRCT statements a Back Office imports
+ * in CMarket's template (decision 107), matched by security and date, and their breaks, each to
+ * report to the account keeper within 7 days of the statement's receipt.
+ */
+export type StatementDirection = 'received' | 'delivered'
+export type BreakKind =
+  'notInCmarket' | 'missingFromStatement' | 'quantityDiffers' | 'amountDiffers'
+export type BreakStatus = 'open' | 'reported' | 'resolved'
+/** GET /posttrade/breaks?status=: one status, or those not resolved. */
+export type BreakFilter = BreakStatus | 'unresolved'
+
+/** POST /posttrade/statements. */
+export interface StatementImportDto {
+  statementId: string
+  lines: number
+  matched: number
+  breaks: number
+  periodFrom: IsoDate
+  periodTo: IsoDate
+  deadline: IsoDate
+}
+
+export interface BreakStatementDto {
+  id: string
+  fileName: string
+  accountKeeper: string | null
+  receivedOn: IsoDate
+}
+
+/** The statement's movement, as written. */
+export interface BreakLineDto {
+  row: number
+  date: IsoDate
+  security: string
+  direction: StatementDirection
+  faceAmount: number
+  amount: number | null
+  reference: string | null
+}
+
+/** The agreement, from the reader's side. */
+export interface BreakAgreementDto {
+  id: string
+  number: string
+  security: string
+  side: RfqSide
+  faceAmount: number
+  settlementAmount: number
+  settlementDate: IsoDate
+  crct: CrctStatus | null
+}
+
+export interface BreakDto {
+  id: string
+  kind: BreakKind
+  status: BreakStatus
+  deadline: IsoDate
+  /** Still to report, past its deadline. */
+  overdue: boolean
+  statement: BreakStatementDto
+  line: BreakLineDto | null
+  agreement: BreakAgreementDto | null
+  reportedAt: IsoDateTime | null
+  reportedBy: string | null
+  reportedTo: string | null
+  resolvedAt: IsoDateTime | null
+  resolvedBy: string | null
+  resolution: string | null
+}
+
+/** GET /posttrade/breaks/{id}. */
+export interface BreakDetailsDto {
+  break: BreakDto
+  /** The address the organisation last reported a break to. */
+  suggestedEmail: string | null
+  mayReport: boolean
+  mayResolve: boolean
+}
+
+/** PUT /posttrade/breaks/{id}: reported by e-mail, or resolved with how. */
+export type BreakUpdateInput =
+  | { status: 'reported'; email: string; message: string | null }
+  | { status: 'resolved'; resolution: string }

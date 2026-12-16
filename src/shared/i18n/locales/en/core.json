@@ -438,6 +438,8 @@
     "rfqPostTradeCounters": "Post-trade",
     "rfqPostTradeAgreements": "Agreements in post-trade",
     "rfqPostTradeInstruction": "CRCT matching instruction",
+    "rfqPostTradeReconciliation": "Reconciliation",
+    "rfqPostTradeNotes": "Contract notes",
     "rfqLimits": "Limits",
     "rfqLimitBreaches": "Breaches"
   },

@@ -766,7 +766,7 @@ what is still to do. The Data admin's and the Admin's screens are in
 - **Still to do**: each SVT's weighted spread against the reference and the Admin's reference
   spreads (screen 47, step 97).
 
-## RFQ PTM · Post-trade (screen 46): part 1 done
+## RFQ PTM · Post-trade (screen 46): done
 
 - **Built in step 95** ([step 95](steps/step-95-post-trade-confirmations.md), decisions 107 and
   114): a tab of the RFQ after Agreements, for an organisation's members. The counters (awaiting
@@ -777,8 +777,13 @@ what is still to do. The Data admin's and the Admin's screens are in
   signatory, the CRCT status keyed in, the fields of article 17-2 and the instruction as PDF and
   XLSX with its version and SHA-256. The Back Office imports the CRCT's statuses by file. Live on
   `/hubs/rfq`.
-- **Still to do**: the reconciliation of the CRCT statements and the contract notes (decision
-  108), in [step 96](steps/step-96-post-trade-reconciliation.md); the Admin's reading of the
+- **Built in step 96** ([step 96](steps/step-96-post-trade-reconciliation.md), decisions 107 and
+  108): the reconciliation, a CRCT statement imported in CMarket's template and matched by
+  security and date, its breaks with their 7-day deadline, reported by e-mail to the account
+  keeper and resolved, a reminder 2 days before; the contract notes of the third-party
+  agreements, the end client written, the PDF downloaded or sent. The counters show the breaks
+  and the notes to send.
+- **Still to do**: the CRCT's own statement format once obtained; the Admin's reading of the
   post-trade, logged (decision 113).
 
 ## ECO · Macroeconomic dashboard (screen 25): done
