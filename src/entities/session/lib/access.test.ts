@@ -74,7 +74,7 @@ describe('the SVT and the RFQ (ROADMAP decisions 15, 16 and 18)', () => {
   it('gives the SVT its own menu, the market screens a CEO reads open from the command bar only', () => {
     // SVT its home, TRD, AGR, the agreements that name its bank, by the code each opens (ROADMAP
     // steps 45, 46), and MSG, its messages with its linked traders (step 48).
-    expect(menuOf(svt)).toEqual(['SVT', 'TRD', 'RFQ AGR', 'MSG', 'N', 'CFG'])
+    expect(menuOf(svt)).toEqual(['SVT', 'TRD', 'RFQ AGR', 'SVT REP', 'MSG', 'N', 'CFG'])
     expect(canAccessScreen(svt, screenById('MKT'))).toBe(true)
     expect(canAccessScreen(svt, screenById('RFQ'))).toBe(false)
   })

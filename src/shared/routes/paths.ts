@@ -63,6 +63,8 @@ export const routes = {
   rfqPostTrade: '/rfq/post-trade',
   /** AGR: the agreements that name an SVT's bank, in its menu (ROADMAP decision 16). */
   svtAgreements: '/svt/agreements',
+  /** SVT REP (screen 47): the SVT's compliance, in its menu (ROADMAP step 97). */
+  svtCompliance: '/svt/compliance',
   portfolio: '/port',
   /** A portfolio and one of its tabs: /port/{id} (positions), /port/{id}/risk... */
   portfolioTabs: '/port/:portfolioId?/:tab?',

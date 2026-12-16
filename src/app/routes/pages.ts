@@ -136,6 +136,9 @@ const RfqQuotesPage = lazyPage(() =>
 const RfqPostTradePage = lazyPage(() =>
   import('@/pages/rfq-post-trade').then((module) => ({ default: module.RfqPostTradePage })),
 )
+const SvtCompliancePage = lazyPage(() =>
+  import('@/pages/svt-compliance').then((module) => ({ default: module.SvtCompliancePage })),
+)
 const RfqLimitsPage = lazyPage(() =>
   import('@/pages/rfq-limits').then((module) => ({ default: module.RfqLimitsPage })),
 )
@@ -215,6 +218,7 @@ const PAGES: Record<ScreenTextKey, Page> = {
   RFQLIM: RfqLimitsPage,
   RFQAGR: RfqAgreementsPage,
   AGR: RfqAgreementsPage,
+  SVTREP: SvtCompliancePage,
   ADMAGR: RfqAgreementsPage,
   ETFS: EtfScreenerPage,
   PORT: PortfolioPage,

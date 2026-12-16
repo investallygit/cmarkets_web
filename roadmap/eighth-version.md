@@ -205,7 +205,11 @@ Numbered after the seventh version's (62 to 96). Each is also an
 109.  **The reports' sending**: the weekly and quarterly reports go by e-mail, as the BEAC daily
       report does, to the addresses the Admin sets per State (the central bank, the Treasury),
       XLSX and PDF, once two different authorised users of the SVT's organisation approved; the
-      format follows the mockup until the BEAC gives its own.
+      format follows the mockup until the BEAC gives its own. Refined in step 97: the users are
+      the SVT's accounts, each approving the figures once, by their fingerprint; the SVT's back
+      office is in copy; the Monday 12:00 job sends the last week's reports two approved; figures
+      that change after a sending need two approvals again and go as a correction ("Resent");
+      the quarter's report is due on the tenth day after its end.
 110.  **Screen 23's dispute**: either party raises it, once per agreement while one is open; its
       states are Open, Settled amicably, Referred to the regulator; either party closes it (refined
       in step 93: a party's Trader, Manager or Back Office raises and closes it, its CEO and Middle
@@ -218,7 +222,10 @@ Numbered after the seventh version's (62 to 96). Each is also an
       agreement once, bought and sold.
 112.  **Payment incidents**: a new `PAYMENT_INCIDENTS` file of the Data admin and the same entry by
       hand, like the calendar's events; `AUCTION_NONCOMP` and `SVT_TRADES`, whose columns section 11
-      does not give, take the columns the screens show, with a template each.
+      does not give, take the columns the screens show, with a template each. Refined in step 97:
+      `SVT_TRADES` is reference, date, security (ISIN, CIU or code), side, face, price (an OTA)
+      or rate (a BTA), the client's category and residence; all rows or none, the errors by row,
+      a reference already declared corrects its trade.
 113.  **Section 17's governance**: the Admin's organisation record gains the AML check (licence,
       managers, beneficial owners, checked by whom and when), shown in USER's account details of
       each of its members, the managers and owners required, each record audited; the information

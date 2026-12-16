@@ -1,0 +1,191 @@
+{
+  "svtCompliance": {
+    "filters": {
+      "state": "State",
+      "period": "Period",
+      "periodValue": "{{year}}, to {{date}}",
+      "criteria": "Criteria: SVT specifications (II-2) and Instruction 002/CRCT/2023",
+      "allocations": "Primary allocations"
+    },
+    "criteria": {
+      "attendance": "Auction attendance",
+      "awardShare": "Share of amounts awarded",
+      "resale": "Resale of subscriptions",
+      "secondaryShare": "Secondary market share",
+      "spread": "Avg posted spread",
+      "incidents": "Incidents (12 months)"
+    },
+    "threshold": {
+      "min": "min {{value}}",
+      "reference": "ref. {{value}}",
+      "suspension": "suspension at {{value}}",
+      "none": "nothing to measure yet"
+    },
+    "unit": {
+      "bp": "{{value}} bp",
+      "cents": "{{value}} ct"
+    },
+    "alert": {
+      "label": "Alert:",
+      "attendance_one": "auction attendance at {{value}} against a minimum of {{threshold}}: {{count}} more auction to attend by 31/12.",
+      "attendance_other": "auction attendance at {{value}} against a minimum of {{threshold}}: {{count}} more auctions to attend by 31/12.",
+      "awardShare": "share of amounts awarded at {{value}} against a minimum of {{threshold}}: about XAF {{amount}} more to be awarded by 31/12.",
+      "resale": "resale of subscriptions at {{value}} against an annual minimum of {{threshold}}. About XAF {{amount}} of secondary sales is still needed by 31/12.",
+      "secondaryShare": "secondary market share at {{value}} against a minimum of {{threshold}}: about XAF {{amount}} more trades by 31/12 (an estimate: the Treasury's quarterly share is the reference).",
+      "spread": "average posted spread of {{value}} above the reference of {{threshold}}."
+    },
+    "weekly": {
+      "title": "Weekly report · week {{week}} ({{from}} – {{to}})",
+      "recipients": "{{state}} Treasury + BEAC",
+      "noRecipients": "No address set by the Admin",
+      "previous": "Previous week",
+      "next": "Next week",
+      "line": "Line",
+      "ciu": "CIU",
+      "trades": "Trades",
+      "buys": "Buys",
+      "sells": "Sells",
+      "average": "Avg px/yld",
+      "low": "Low",
+      "high": "High",
+      "total": "Total",
+      "empty": "No trade on this State's lines in the week: a nil report.",
+      "sources": "Sources: {{agreements}} CMarket agreements (RFQ and firm quotes) + {{declared}} off-platform trades imported (SVT_TRADES template).",
+      "rule": "Format and recipients to be agreed with the BEAC and the Treasury. Sent Monday 12:00 after approval by two authorised users.",
+      "table": "Weekly report lines"
+    },
+    "quarterly": {
+      "title": "Quarterly report · {{quarter}} {{year}} (to {{date}})",
+      "subtitle": "Secondary activity",
+      "byMaturity": "By residual maturity",
+      "byClientType": "By client type",
+      "byZone": "By geographic zone",
+      "basis": "Basis: {{count}} trades in the quarter, by face amount. Due to the Treasury on {{date}}.",
+      "empty": "No trade in the quarter yet.",
+      "previous": "Previous quarter",
+      "next": "Next quarter",
+      "keys": {
+        "upTo1Year": "≤ 1 year",
+        "1To3Years": "1 – 3 years",
+        "3To5Years": "3 – 5 years",
+        "over5Years": "> 5 years",
+        "bank": "Banks",
+        "insurer": "Insurers",
+        "fund": "Investment funds",
+        "pensionFund": "Pension funds",
+        "company": "Companies",
+        "individual": "Individuals",
+        "otherCemac": "Other CEMAC states",
+        "outsideCemac": "Outside CEMAC",
+        "notStated": "Not stated"
+      }
+    },
+    "actions": {
+      "approve": "Approve ({{count}}/{{needed}})",
+      "approved": "Approved by you",
+      "send": "Send",
+      "download": "Download XLSX",
+      "approvedBy": "Approved by {{names}}",
+      "due": "Due {{date}}",
+      "late": "Late: due {{date}}",
+      "sentAt": "Sent {{date}}",
+      "approvedToast": "Report approved: one more approval before it is sent.",
+      "readyToast": "Report approved by two users: it can be sent.",
+      "sentToast": "Report sent to {{recipients}}."
+    },
+    "status": {
+      "draft": "Draft",
+      "approving": "Approving",
+      "approved": "Approved",
+      "sent": "Sent",
+      "resent": "Resent (correction)",
+      "changed": "Changed since sent"
+    },
+    "history": {
+      "report": "Report",
+      "date": "Date",
+      "status": "Status",
+      "approvals": "Approvals",
+      "weekly": "Weekly {{period}}",
+      "quarterly": "Quarterly {{period}}",
+      "empty": "No report approved or sent yet.",
+      "table": "Submission history"
+    },
+    "contacts": {
+      "frontOffice": "Front office",
+      "backOffice": "Back office",
+      "riskControl": "Risk control",
+      "compliance": "Compliance / AML",
+      "none": "No contact declared yet.",
+      "due": "List due to the regulator by {{date}}: to do",
+      "sent": "List sent to the regulator on {{date}} (due {{due}})",
+      "edit": "Edit the contacts",
+      "markSent": "Mark as sent",
+      "markedToast": "This year's list is marked as sent to the regulator.",
+      "dialog": "Declared contacts",
+      "intro": "The four contacts the SVT declares to the regulator before 31 January (Instruction 001/CRCT/2024, art. 22).",
+      "name": "Name",
+      "email": "E-mail",
+      "phone": "Phone",
+      "save": "Save",
+      "savedToast": "Contacts saved."
+    },
+    "code": {
+      "accepted": "SVT association code of conduct ({{version}}): accepted {{date}} by {{name}}",
+      "toAccept": "SVT association code of conduct ({{version}}): to accept",
+      "none": "No code of conduct published yet.",
+      "read": "Read and accept",
+      "view": "Read the code",
+      "dialog": "SVT Association code of conduct · {{version}}",
+      "published": "Published {{date}}. Each SVT accepts the current version at activation and at each new version.",
+      "accept": "Accept on behalf of my SVT",
+      "acceptedToast": "Code of conduct accepted."
+    },
+    "allocations": {
+      "dialog": "Primary allocations · {{state}} {{year}}",
+      "intro": "What your SVT bid and was awarded at each auction of screen 33: the attendance, the share of amounts awarded and the resale read it.",
+      "date": "Date",
+      "auction": "Auction",
+      "allotted": "Allotted",
+      "bid": "Bid (XAF)",
+      "awarded": "Awarded (XAF)",
+      "save": "Save",
+      "remove": "Remove",
+      "empty": "No auction of this State in the year.",
+      "savedToast": "Allocation saved.",
+      "removedToast": "Allocation removed.",
+      "table": "Auctions and allocations"
+    },
+    "import": {
+      "button": "Import off-platform",
+      "title": "Off-platform trades (SVT_TRADES)",
+      "intro": "Your trades made off CMarket, in CMarket's template: all rows or none; a row of a reference already declared corrects that trade.",
+      "templateCsv": "Template (CSV)",
+      "templateXlsx": "Template (Excel)",
+      "submit": "Import",
+      "rowError": "Row {{row}}: {{message}}",
+      "done": "{{added}} trade(s) added, {{corrected}} corrected."
+    },
+    "cancel": "Cancel",
+    "close": "Close",
+    "admin": {
+      "criteria": "Assessment criteria by State",
+      "criteriaIntro": "The minimums of the SVT specifications (II-2-a and II-2-b), the incidents that suspend (Instruction 002/CRCT/2023, art. 19 to 23) and the addresses each State's weekly and quarterly reports go to.",
+      "attendancePct": "Attendance min",
+      "awardSharePct": "Award share min",
+      "resalePct": "Resale min",
+      "secondarySharePct": "Secondary share min",
+      "suspensionIncidents": "Suspension at (incidents)",
+      "treasuryEmail": "Treasury address",
+      "centralBankEmail": "Central bank address",
+      "save": "Save {{state}}",
+      "savedToast": "{{state}}'s criteria saved.",
+      "code": "SVT Association code of conduct",
+      "codeCurrent": "Current version {{version}}, published {{date}}: accepted by {{accepted}} of {{svts}} SVTs.",
+      "version": "New version",
+      "text": "Text of the code",
+      "publish": "Publish the new version",
+      "publishedToast": "New version published: each SVT accepts it again."
+    }
+  }
+}

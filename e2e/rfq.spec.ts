@@ -66,7 +66,15 @@ test(
     // (step 48), its two requests on TRD, P. Owona confirmed with a limit.
     await switchAccount(page, /trader/i, 'SVT', /svt/i)
     await expect(page).toHaveURL(/\/svt$/)
-    await expect(menu.getByRole('link')).toHaveText([/^SVT/, /^TRD/, /^AGR/, /^MSG/, /^N/, /^CFG/])
+    await expect(menu.getByRole('link')).toHaveText([
+      /^SVT/,
+      /^TRD/,
+      /^AGR/,
+      /^REP/,
+      /^MSG/,
+      /^N/,
+      /^CFG/,
+    ])
     await menu.getByRole('link', { name: /^TRD/ }).click()
     await expect(page).toHaveURL(/\/svt\/traders$/)
     const links = panel(page, /^Trader links/)
@@ -159,8 +167,8 @@ test(
     await expect(open).toBeChecked()
     // Bank F's new SVT account, no link in force.
     const bankF = rfq.getByRole('row', { name: /^Bank F/ })
-    await expect(bankF.getByRole('cell').nth(3)).toHaveText('1')
-    await expect(bankF.getByRole('cell').nth(4)).toHaveText('0')
+    await expect(bankF.getByRole('cell').nth(5)).toHaveText('1')
+    await expect(bankF.getByRole('cell').nth(6)).toHaveText('0')
     await rfq.getByRole('textbox', { name: 'New SVT' }).fill('Bank K')
     await rfq
       .getByRole('textbox', { name: "Back office's e-mail", exact: true })
@@ -168,7 +176,8 @@ test(
     await rfq.getByRole('button', { name: 'Add the SVT' }).click()
     await rfq.getByRole('checkbox', { name: 'On the list · Bank H' }).uncheck({ force: true })
     // The SVTs' window (ROADMAP step 45): 45 minutes, the cut-off at 15:30, 09:30 the next day.
-    await rfq.getByRole('textbox', { name: 'Window (minutes)' }).fill('45')
+    // The first of the two windows: the confirmation's follows it (ROADMAP step 95).
+    await rfq.getByRole('textbox', { name: 'Window (minutes)' }).first().fill('45')
     await rfq.getByLabel('Cut-off', { exact: true }).fill('15:30')
     await rfq.getByLabel("Next business day's deadline").fill('09:30')
     await rfq.getByRole('button', { name: 'Save the RFQ settings' }).click()

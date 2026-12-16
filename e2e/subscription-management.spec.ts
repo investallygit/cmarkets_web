@@ -1,11 +1,11 @@
 import { expect, test, type Page } from '@playwright/test'
 
 // SUBS, the subscription management of ROADMAP step 34 (spec screen 14): the counters of the
-// mockup (1,871 active, 143 expiring within 30 days, 62 expired, 9 failed payments, 48.6 M XAF
-// collected), the subscriptions sorted by expiry with a member's "via organisation", K. Atangana's
-// plan, payments and invoices; Extend, Suspend and lift, Change plan prorated by the day, Resend
-// last invoice and the CSV; Research house M's declined card tried again, Media I's plan by
-// agreement.
+// mockup (1,871 active, and C. Ebanda since step 97; 143 expiring within 30 days, 62 expired,
+// 9 failed payments, 48.6 M XAF collected), the subscriptions sorted by expiry with a member's
+// "via organisation", K. Atangana's plan, payments and invoices; Extend, Suspend and lift, Change
+// plan prorated by the day, Resend last invoice and the CSV; Research house M's declined card
+// tried again, Media I's plan by agreement.
 
 const panel = (page: Page, title: string | RegExp) =>
   page.locator('section', { has: page.getByRole('heading', { name: title, exact: true }) })
@@ -48,7 +48,8 @@ test(
     ).toHaveText(/^SUBS/)
 
     const counters = page.getByRole('group', { name: 'Subscription counters' })
-    await expect(counters).toContainText(/Active subscriptions\s*1,871/)
+    // The mockup's 1,871 and C. Ebanda, Bank E's second SVT account (ROADMAP step 97).
+    await expect(counters).toContainText(/Active subscriptions\s*1,872/)
     await expect(counters).toContainText(/Expiring within 30 days\s*143/)
     await expect(counters).toContainText(/Expired, not renewed\s*62/)
     await expect(counters).toContainText(/Failed payments \(30 d\)\s*9/)
@@ -56,7 +57,7 @@ test(
 
     // The failed charges first: Research house M's card is tried again, its analysts with it.
     const list = panel(page, 'Subscriptions')
-    await expect(list).toContainText('50 of 2,083 subscriptions · page 1 / 42 · sort: expiry date')
+    await expect(list).toContainText('50 of 2,084 subscriptions · page 1 / 42 · sort: expiry date')
     await expect(list.getByRole('row', { name: /^Research house M/ })).toContainText(
       /Analyst ×11\s*Professional annual\s*Payment failed/,
     )

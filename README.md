@@ -145,7 +145,7 @@ before upload.
 | Back Office and Middle Office roles, SVT brokerage firms                  | Done; CFG's roles, RFQ LIM's limits, USER's AML (step 92)      |
 | 45 · SVT quotes (RFQ QTE)                                                 | Done (step 94)                                                 |
 | 46 · Post-trade (RFQ PTM)                                                 | Done; reconciliation and contract notes (steps 95 and 96)      |
-| 47 · SVT compliance (SVT REP)                                             | To do (step 97)                                                |
+| 47 · SVT compliance (SVT REP)                                             | Done (step 97)                                                 |
 | 33, 35 · Non-competitive bids, Treasury payment incidents                 | To do (step 98)                                                |
 
 How the screens were built, step by step, what the second version of the spec added (the
@@ -248,6 +248,7 @@ src/
               rfq-agreement-list, rfq-agreement-detail, rfq-org-indicators, rfq-org-list,
               rfq-org-detail, rfq-org-by-trader, rfq-limits-panels (RFQ LIM's limits and breaches),
               rfq-quotes-panels (RFQ QTE's counters, quotes, deal and depth),
+              svt-compliance-panels (SVT REP's counters, reports, history and commitments),
               opt-setup-panels, opt-result-panels...),
               the security header and the shell bars (top-bar, side-menu, status-bar, ticker-tape)
   features/   user actions: log-in, sign-up, reset-password, log-out, command-bar, download-data,
@@ -258,7 +259,9 @@ src/
               download-daily-report, edit-daily-report-settings, decide-svt-approval,
               edit-svt-settings, cancel-rfq-agreement, resend-rfq-ticket, dispute-rfq-agreement,
               duplicate-rfq, deal-svt-quote (RFQ QTE's deal and its window ②), manage-svt-quotes
-              ("My quotes": post, amend, withdraw, the file),
+              ("My quotes": post, amend, withdraw, the file), approve-svt-report,
+              import-svt-trades, key-primary-allocations, edit-svt-contacts,
+              accept-code-of-conduct (SVT REP's actions),
               manage-portfolios, record-transaction, generate-portfolio-report, import-opt-universe,
               run-optimization, save-opt-scenario, create-portfolio-from-allocation,
               rebalance-portfolio, export-opt-scenario, buy-publication, view-as-role,
@@ -300,7 +303,9 @@ src/
               settings), rfq-report (RFQ REP's daily reports to the BEAC and their settings),
               rfq-agreement (RFQ AGR's agreements, their filters in the address, the saved
               filters, the ticket), svt-quote (RFQ QTE's quotes, counters, depth and the reader's
-              desk, their hub events), news, news-source
+              desk, their hub events), svt-compliance (SVT REP's criteria, reports, history,
+              trades, allocations, contacts and code of conduct; ADMCFG's settings), news,
+              news-source
               (SRC's newspapers, the publishers, CMarket AI's settings and clients), news-statement
               (MPAY's statements, click anomalies and payment settings),
               calendar-event (CAL's events, agenda by day, words and badges), notification, data-import, data-provider (EODHD), stored-price,

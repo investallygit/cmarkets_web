@@ -52,6 +52,10 @@ test('B. Sima approves one agreement and rejects the other, A. Okala concludes t
     durationSeconds: 300,
     svtId: setup.svts.find((svt) => svt.name === 'Bank D')!.id,
     anonymous: false,
+    // The end client, required since the eighth version (ROADMAP step 91).
+    account: 'own',
+    clientCategory: 'bank',
+    clientResidence: 'CM',
   })
   const { confirmationId } = await asBekale<{ confirmationId: string }>(
     'POST',
@@ -73,6 +77,9 @@ test('B. Sima approves one agreement and rejects the other, A. Okala concludes t
       quantity,
       svtId: theirs.svts.find((svt) => svt.name === 'Bank E')!.id,
       validitySeconds: 600,
+      account: 'own',
+      clientCategory: 'pensionFund',
+      clientResidence: 'GA',
     })
   }
   const { version } = await asBekale<{ version: number }>('GET', `/rfq/${request.id}/allocation`)
@@ -169,6 +176,6 @@ test('B. Sima approves one agreement and rejects the other, A. Okala concludes t
   await expect(settings).toContainText(/Four-eyes approval\s*above XAF 2\sBn/)
   // Bank E has one SVT account: its approval is the bank's, whatever the amount (B84).
   await expect(settings).toContainText(
-    "With one account that approves, its approval is the bank's: no second one is asked.",
+    "With one account that approves, its approval is the firm's: no second one is asked.",
   )
 })

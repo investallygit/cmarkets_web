@@ -33,12 +33,13 @@ test(
     await expect(filters.getByRole('checkbox', { name: /^News provider/ })).toHaveAccessibleName(
       /14/,
     )
-    // The mockup's 1,177 and 96 Analysts, and R. Biyiti, CMarket's Analyst (decision 40).
-    await expect(panel(page, /^Professionals: 1,178 results$/)).toBeVisible()
+    // The mockup's 1,177 and 96 Analysts, R. Biyiti, CMarket's Analyst (decision 40), the SVTs'
+    // three quoters of RFQ QTE (ROADMAP step 94) and the two Back Offices of RFQ PTM (step 95).
+    await expect(panel(page, /^Professionals: 1,183 results$/)).toBeVisible()
 
     // The URL holds the filters: a box shows ticked once the address changed.
     await tick(filters, 'Analyst 97')
-    await tick(filters, 'Manager 212')
+    await tick(filters, 'Manager 213')
     await filters.getByLabel('Specialty', { exact: true }).selectOption('sovereign-bonds')
     await tick(filters, 'Only profiles I can contact')
     const results = panel(page, 'Professionals: 64 results')

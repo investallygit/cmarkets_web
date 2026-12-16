@@ -8,6 +8,7 @@ import {
   PlatformSettingsPanel,
   RfqSettingsPanel,
   SpecialtiesPanel,
+  SvtComplianceSettingsPanel,
 } from '@/widgets/platform-settings-panels'
 import { ExportSettingsPanel } from '@/widgets/export-admin-panels'
 
@@ -38,6 +39,18 @@ const LAYOUT: readonly ScreenPanel[] = [
     minW: 5,
     minH: 8,
   },
+  // The SVTs' compliance (screen 47, ROADMAP step 97): the criteria and report addresses by
+  // State, the code of conduct.
+  {
+    i: 'svtCompliance',
+    name: 'svtComplianceSettings',
+    x: 0,
+    y: 76,
+    w: 12,
+    h: 20,
+    minW: 6,
+    minH: 8,
+  },
 ]
 
 /**
@@ -58,6 +71,7 @@ export function PlatformSettingsPage() {
     exports: <ExportSettingsPanel />,
     demoData: <DemoDataPanel />,
     paymentInformation: <PaymentInformationPanel />,
+    svtCompliance: <SvtComplianceSettingsPanel />,
   }
   return <ScreenWorkspace screenId="ADMCFG" defaultLayout={LAYOUT} panels={panels} />
 }
