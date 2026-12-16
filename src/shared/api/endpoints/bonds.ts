@@ -10,6 +10,7 @@ import type {
   BondAnalyticsDayDto,
   BondAnalyticsDto,
   BondCashFlowsDto,
+  PaymentIncidentDto,
   BondCalculationDto,
   BondCalculationRequestDto,
   BondDto,
@@ -100,6 +101,7 @@ export const bondsRoutes = {
   analyticsHistory: route('GET', '/bonds/{id}/analytics/history', answer<BondAnalyticsDayDto[]>()),
   ratings: route('GET', '/bonds/{id}/ratings', answer<BondRatingsDto>()),
   cashFlows: route('GET', '/bonds/{id}/cashflows', answer<BondCashFlowsDto>()),
+  incidents: route('GET', '/bonds/{id}/incidents', answer<PaymentIncidentDto[]>()),
   curves: route('GET', '/curves', answer<CurveSummaryDto[]>()),
   curve: route('GET', '/curves/{id}/points', answer<CurveDto>()),
 }
@@ -163,6 +165,9 @@ export const bondsApi = {
   /** The payments from today and the days to the next coupon (screen 20). */
   cashFlows: (id: string, signal?: AbortSignal) =>
     send(bondsRoutes.cashFlows, { params: { id }, signal }),
+  /** The bond's payment incidents, the latest due first (eighth version, ROADMAP decision 112). */
+  incidents: (id: string, signal?: AbortSignal) =>
+    send(bondsRoutes.incidents, { params: { id }, signal }),
   /** BP's curves: CMarket's of the country, then the custom curves the user may use (ROADMAP decision 45). */
   curves: (query: CurveQuery, signal?: AbortSignal) =>
     send(bondsRoutes.curves, { query: { ...query }, signal }),

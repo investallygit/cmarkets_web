@@ -19,11 +19,13 @@ import { useChartTheme } from '@/shared/ui/charts/chartTheme'
 import { Panel } from '@/shared/ui/Panel'
 import { QueryView } from '@/shared/ui/QueryView'
 import { billions } from '../lib/amounts'
+import { NonCompetitiveFigures } from './NonCompetitiveFigures'
 
 /**
  * AUC's auction detail (screen 33): the bids by rate, those allotted in amber up to the marginal
  * rate's cut-off, others in grey ("bids by rate are shown only when the BEAC publishes them"); the
- * amounts, the cover, the average and marginal rates, the bidders, the value date and the security.
+ * amounts, the cover, the average and marginal rates, the bidders, the value date and the security;
+ * the non-competitive round opened after it, when there is one (eighth version, decision 112).
  * API /auctions/{id}.
  */
 export function AuctionDetailPanel({ auctionId }: { auctionId: string | null }) {
@@ -111,6 +113,7 @@ function Detail({ detail }: { detail: AuctionDetailDto }) {
           {auction.security?.code ?? '—'}
         </Figure>
       </dl>
+      <NonCompetitiveFigures auction={auction} />
     </div>
   )
 }

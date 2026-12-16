@@ -152,6 +152,22 @@
       "required": "Obligatoire.",
       "empty": "Aucun appel saisi."
     },
-    "bp": "pb"
+    "bp": "pb",
+    "onc": {
+      "badge": "ONC",
+      "title": "Offres non compétitives (ONC)",
+      "openUntil": "Offres non compétitives ouvertes jusqu'au {{date}}",
+      "closed": "Offres non compétitives closes",
+      "deadline": "Date limite",
+      "open": "ouvertes",
+      "closedShort": "closes",
+      "cap": "Plafond",
+      "servedAt": "Servies à",
+      "price": "{{price}} pour 100",
+      "raised": "Levé",
+      "total": "Total avec l'adjudication",
+      "toCome": "à venir",
+      "note": "Les SVT soumissionnent sur la plateforme de la BEAC, pas sur CMarket (Instruction 01/CRCT/2021)."
+    }
   }
 }

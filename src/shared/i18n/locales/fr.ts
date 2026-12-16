@@ -41,6 +41,7 @@ import rfqQuotes from './fr/rfqQuotes.json'
 import rfqPostTrade from './fr/rfqPostTrade.json'
 import rfqReconciliation from './fr/rfqReconciliation.json'
 import svtCompliance from './fr/svtCompliance.json'
+import paymentIncidents from './fr/paymentIncidents.json'
 import subscriptions from './fr/subscriptions.json'
 import wallet from './fr/wallet.json'
 
@@ -79,6 +80,7 @@ const fr = {
   ...rfqPostTrade,
   ...rfqReconciliation,
   ...svtCompliance,
+  ...paymentIncidents,
   ...deskRoles,
   ...permissions,
   ...network,

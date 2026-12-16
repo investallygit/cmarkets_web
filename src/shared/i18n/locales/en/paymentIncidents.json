@@ -1,0 +1,61 @@
+{
+  "paymentIncidents": {
+    "natures": {
+      "late": "Paid late ({{days}} d)",
+      "proRata": "Paid {{share}}% ({{days}} d late)",
+      "unpaid": "Unpaid ({{days}} d)"
+    },
+    "kinds": {
+      "coupon": "Coupon",
+      "redemption": "Redemption"
+    },
+    "columns": {
+      "due": "Due",
+      "security": "Security",
+      "country": "State",
+      "payment": "Payment",
+      "outcome": "Outcome",
+      "paidOn": "Paid on",
+      "note": "Note",
+      "source": "Source"
+    },
+    "history": {
+      "options": "{{late}} late · {{proRata}} pro rata · {{unpaid}} unpaid",
+      "empty": "No payment incident recorded for this state.",
+      "note": "Instruction 01/CRCT/2021, art. 10: a coupon or a redemption the Treasury paid late or pro rata to its funds, as the Data admin recorded it."
+    },
+    "bond": {
+      "empty": "No payment incident recorded for this security."
+    },
+    "corr": {
+      "add": "Enter an incident",
+      "empty": "No payment incident recorded.",
+      "formTitle": "A payment incident",
+      "edit": "Correct {{title}}",
+      "delete": "Delete {{title}}",
+      "confirmTitle": "Delete {{title}}?",
+      "confirmMessage": "The incident leaves the security's profile, DEBT and CAL. The deletion is kept in AUDT.",
+      "saved": "{{title}} saved.",
+      "deleted": "{{title}} deleted.",
+      "sources": {
+        "file": "file",
+        "entry": "entered"
+      },
+      "fields": {
+        "security": "Security",
+        "kind": "Payment",
+        "dueDate": "Due date",
+        "paidOn": "Paid on",
+        "paidPct": "Share paid (%)",
+        "note": "Note"
+      },
+      "paidOnHint": "Empty while unpaid",
+      "paidPctHint": "Empty: 100% once paid, 0 while unpaid",
+      "errors": {
+        "required": "Required",
+        "share": "Between 0 and 100",
+        "paidOn": "On or after the due date"
+      }
+    }
+  }
+}

@@ -225,7 +225,13 @@ Numbered after the seventh version's (62 to 96). Each is also an
       does not give, take the columns the screens show, with a template each. Refined in step 97:
       `SVT_TRADES` is reference, date, security (ISIN, CIU or code), side, face, price (an OTA)
       or rate (a BTA), the client's category and residence; all rows or none, the errors by row,
-      a reference already declared corrects its trade.
+      a reference already declared corrects its trade. Refined in step 98: `AUCTION_NONCOMP` is
+      date, country, security (the auction's, as `AUCTION_RESULTS`), deadline (the auction's day
+      to three days after), cap (half the allotment when empty, never more), rate or price (one of
+      the two), raised (within the cap); `PAYMENT_INCIDENTS` is code (a bond), type (coupon or
+      redemption), due date, paid date (empty while unpaid), share paid (100 once paid when
+      empty, 0 while unpaid), comment; one incident a security, payment and due date. CAL shows
+      an incident as a redemption event on its due date; the bond profile under DES and CF.
 113.  **Section 17's governance**: the Admin's organisation record gains the AML check (licence,
       managers, beneficial owners, checked by whom and when), shown in USER's account details of
       each of its members, the managers and owners required, each record audited; the information

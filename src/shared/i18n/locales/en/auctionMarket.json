@@ -152,6 +152,22 @@
       "required": "Required.",
       "empty": "No issue entered yet."
     },
-    "bp": "bp"
+    "bp": "bp",
+    "onc": {
+      "badge": "ONC",
+      "title": "Non-competitive bids (ONC)",
+      "openUntil": "Non-competitive bids open until {{date}}",
+      "closed": "Non-competitive bids closed",
+      "deadline": "Deadline",
+      "open": "open",
+      "closedShort": "closed",
+      "cap": "Cap",
+      "servedAt": "Served at",
+      "price": "{{price}} per 100",
+      "raised": "Raised",
+      "total": "Total with the auction",
+      "toCome": "to come",
+      "note": "The SVTs bid through the BEAC's platform, not CMarket (Instruction 01/CRCT/2021)."
+    }
   }
 }

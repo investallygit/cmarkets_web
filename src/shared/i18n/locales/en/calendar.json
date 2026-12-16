@@ -115,7 +115,13 @@
         "ex": "ex-dividend",
         "payment": "payment",
         "partial": "partial redemption",
-        "final": "maturity"
+        "final": "maturity",
+        "couponLate": "coupon paid late",
+        "couponProRata": "coupon paid pro rata",
+        "couponUnpaid": "coupon unpaid",
+        "redemptionLate": "redemption paid late",
+        "redemptionProRata": "redemption paid pro rata",
+        "redemptionUnpaid": "redemption unpaid"
       },
       "mpc": "Monetary Policy Committee",
       "offered": "Offered {{amount}} bn",
@@ -127,7 +133,9 @@
       "toBeConfirmed": "Amount to be confirmed",
       "policyRate": "Policy rate {{rate}}",
       "example": "(example)",
-      "announced": "announced date"
+      "announced": "announced date",
+      "paidOn": "Paid on {{date}} · {{share}}%",
+      "unpaid": "Not paid yet"
     },
     "corr": {
       "title": "Calendar events",

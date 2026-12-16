@@ -25,6 +25,8 @@ const event = (id: string, date: string, time: string | null = null): CalendarEv
     currency: null,
     policyRate: null,
     note: null,
+    paidOn: null,
+    paidPct: null,
   },
   announced: false,
   example: false,

@@ -40,6 +40,29 @@ export interface AuctionDto extends AuctionFields {
   bidders: number | null
   /** The average rate's change from the previous auction of the same state, instrument and term. */
   changeBp: number | null
+  /** The non-competitive round the Treasury opened after it (ONC, eighth version); null without one. */
+  nonCompetitive: AuctionNonCompetitiveDto | null
+}
+
+/**
+ * The non-competitive bids a Treasury opens after an auction (Instruction 01/CRCT/2021, ROADMAP
+ * decision 112), amounts in millions of XAF: the SVTs bid through the BEAC's platform, not CMarket,
+ * up to the cap, by the deadline, served at the auction's weighted average rate or price.
+ */
+export interface AuctionNonCompetitiveDto {
+  deadline: IsoDate
+  /** Half the amount allotted at most. */
+  cap: number
+  /** The rate it serves at (a BTA's); null when served at a price. */
+  ratePct: number | null
+  /** The price per 100 of face value (an OTA's); null when served at a rate. */
+  pricePct: number | null
+  /** The amount raised, once published; null while open or untold. */
+  raised: number | null
+  /** The amount allotted and the amount raised; null until the amount raised is told. */
+  total: number | null
+  /** Until the end of its deadline in Douala, while no amount raised is told. */
+  open: boolean
 }
 
 /** GET /auctions?status=planned: an auction of the Treasuries' calendars still to come. */
@@ -53,6 +76,7 @@ export interface PlannedAuctionDto extends AuctionFields {
   security: null
   bidders: null
   changeBp: null
+  nonCompetitive: null
 }
 
 /** A reference rate of AUC's indicators: the latest 52-week BTA or 5-year OTA. */

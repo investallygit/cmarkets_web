@@ -36,6 +36,10 @@ export type ImportType =
   | 'corporate-events'
   /** The history of CMarket's OTA bond index, rebuilt before 2019, for BT (CEMAC_BOND_INDEX, screen 39). */
   | 'cemac-bond-index'
+  /** The round of non-competitive bids after an auction (AUCTION_NONCOMP, eighth version, screen 33). */
+  | 'auction-noncomp'
+  /** A Treasury's coupon or redemption paid late or pro rata (PAYMENT_INCIDENTS, eighth version, screen 35). */
+  | 'payment-incidents'
 
 /** How often a file is expected: each session, each auction, weekly, or when there is news. */
 export type ImportFrequency = 'session' | 'auction' | 'weekly' | 'onDemand' | 'periodic' | 'once'

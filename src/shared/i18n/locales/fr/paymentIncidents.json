@@ -1,0 +1,61 @@
+{
+  "paymentIncidents": {
+    "natures": {
+      "late": "Payé en retard ({{days}} j)",
+      "proRata": "Payé à {{share}} % ({{days}} j de retard)",
+      "unpaid": "Impayé ({{days}} j)"
+    },
+    "kinds": {
+      "coupon": "Coupon",
+      "redemption": "Remboursement"
+    },
+    "columns": {
+      "due": "Échéance",
+      "security": "Titre",
+      "country": "État",
+      "payment": "Paiement",
+      "outcome": "Issue",
+      "paidOn": "Payé le",
+      "note": "Note",
+      "source": "Source"
+    },
+    "history": {
+      "options": "{{late}} en retard · {{proRata}} au prorata · {{unpaid}} impayé(s)",
+      "empty": "Aucun incident de paiement enregistré pour cet État.",
+      "note": "Instruction 01/CRCT/2021, art. 10 : un coupon ou un remboursement payé par le Trésor en retard ou au prorata de ses fonds, tel que l'a enregistré le Data admin."
+    },
+    "bond": {
+      "empty": "Aucun incident de paiement enregistré pour ce titre."
+    },
+    "corr": {
+      "add": "Saisir un incident",
+      "empty": "Aucun incident de paiement enregistré.",
+      "formTitle": "Un incident de paiement",
+      "edit": "Corriger {{title}}",
+      "delete": "Supprimer {{title}}",
+      "confirmTitle": "Supprimer {{title}} ?",
+      "confirmMessage": "L'incident quitte la fiche du titre, DEBT et CAL. La suppression reste dans AUDT.",
+      "saved": "{{title}} enregistré.",
+      "deleted": "{{title}} supprimé.",
+      "sources": {
+        "file": "fichier",
+        "entry": "saisi"
+      },
+      "fields": {
+        "security": "Titre",
+        "kind": "Paiement",
+        "dueDate": "Échéance",
+        "paidOn": "Payé le",
+        "paidPct": "Part payée (%)",
+        "note": "Note"
+      },
+      "paidOnHint": "Vide tant que rien n'est payé",
+      "paidPctHint": "Vide : 100 % une fois payé, 0 tant que rien n'est payé",
+      "errors": {
+        "required": "Obligatoire",
+        "share": "Entre 0 et 100",
+        "paidOn": "À l'échéance ou après"
+      }
+    }
+  }
+}

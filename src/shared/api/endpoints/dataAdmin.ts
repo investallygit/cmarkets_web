@@ -37,6 +37,8 @@ import type {
   PublicOfferDto,
   PublicOfferInput,
   StoredPriceDto,
+  PaymentIncidentDto,
+  PaymentIncidentInput,
 } from '../contracts'
 import { answer, route, send, sendBlob, sendForm } from './define'
 
@@ -91,6 +93,10 @@ export const dataAdminRoutes = {
   createCalendarEntry: route('POST', '/data/calendar', answer<CalendarEntryDto>()),
   updateCalendarEntry: route('PUT', '/data/calendar/{id}', answer<CalendarEntryDto>()),
   deleteCalendarEntry: route('DELETE', '/data/calendar/{id}'),
+  paymentIncidents: route('GET', '/data/payment-incidents', answer<PaymentIncidentDto[]>()),
+  createPaymentIncident: route('POST', '/data/payment-incidents', answer<PaymentIncidentDto>()),
+  updatePaymentIncident: route('PUT', '/data/payment-incidents/{id}', answer<PaymentIncidentDto>()),
+  deletePaymentIncident: route('DELETE', '/data/payment-incidents/{id}'),
   eodhdStatus: route('GET', '/data/providers/eodhd/status', answer<EodhdStatusDto>()),
   createNews: route('POST', '/data/news', answer<NewsArticleDto>()),
   updateNews: route('PUT', '/data/news/{id}', answer<NewsArticleDto>()),
@@ -265,6 +271,14 @@ export const dataAdminApi = {
       : send(dataAdminRoutes.createCalendarEntry, { body: entry }),
   deleteCalendarEntry: (id: string) =>
     send(dataAdminRoutes.deleteCalendarEntry, { params: { id } }),
+  /** CORR's payment incidents of the Treasuries (eighth version, ROADMAP decision 112). */
+  paymentIncidents: (signal?: AbortSignal) => send(dataAdminRoutes.paymentIncidents, { signal }),
+  savePaymentIncident: (id: string | null, incident: PaymentIncidentInput) =>
+    id
+      ? send(dataAdminRoutes.updatePaymentIncident, { params: { id }, body: incident })
+      : send(dataAdminRoutes.createPaymentIncident, { body: incident }),
+  deletePaymentIncident: (id: string) =>
+    send(dataAdminRoutes.deletePaymentIncident, { params: { id } }),
   eodhdStatus: (signal?: AbortSignal) => send(dataAdminRoutes.eodhdStatus, { signal }),
   /** News entered by the Data admin: a new item, or an edit of one. */
   saveNews: (id: string | null, news: NewsWriteDto) =>

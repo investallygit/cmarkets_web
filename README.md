@@ -146,7 +146,7 @@ before upload.
 | 45 · SVT quotes (RFQ QTE)                                                 | Done (step 94)                                                 |
 | 46 · Post-trade (RFQ PTM)                                                 | Done; reconciliation and contract notes (steps 95 and 96)      |
 | 47 · SVT compliance (SVT REP)                                             | Done (step 97)                                                 |
-| 33, 35 · Non-competitive bids, Treasury payment incidents                 | To do (step 98)                                                |
+| 33, 35 · Non-competitive bids, Treasury payment incidents                 | Done; ONC on AUC, payment history on DEBT, CAL (step 98)       |
 
 How the screens were built, step by step, what the second version of the spec added (the
 Journalist and CEO account types, screens 10 to 12 and what they change on screen 9), what the
@@ -243,7 +243,7 @@ src/
               trader-links-panel, rfq-new-request, rfq-my-request, rfq-board, rfq-blotter,
               rfq-eligible-securities, rfq-completion, auction-market, public-offer-editor-panel, beac-panels,
               calendar-panels (CAL's filters, agenda, event and alerts), calendar-editor-panel (CORR),
-              debt-panels,
+              debt-panels (with the payment history), payment-incident-editor-panel (CORR),
               rfq-tabs, rfq-report-panels, svt-approval-panels, rfq-agreement-filters,
               rfq-agreement-list, rfq-agreement-detail, rfq-org-indicators, rfq-org-list,
               rfq-org-detail, rfq-org-by-trader, rfq-limits-panels (RFQ LIM's limits and breaches),
@@ -253,7 +253,8 @@ src/
               the security header and the shell bars (top-bar, side-menu, status-bar, ticker-tape)
   features/   user actions: log-in, sign-up, reset-password, log-out, command-bar, download-data,
               security-actions, manage-watchlists, manage-alerts, edit-calendar-event (CORR's
-              calendar events), screen-equities, screen-bonds,
+              calendar events), edit-payment-incident (CORR's payment incidents), screen-equities,
+              screen-bonds,
               screen-etfs, price-bond, manage-svt-links, decide-trader-link, publish-rfq, answer-rfq,
               confirm-rfq, dispute-rfq-case, decide-rfq-case, export-rfq-audit, send-daily-report,
               download-daily-report, edit-daily-report-settings, decide-svt-approval,
@@ -295,7 +296,8 @@ src/
               calendar years, its labels), yield-curve, fundamentals,
               screener, portfolio, optimizer (OPT's setup, result and scenarios), publication,
               analyst, document, chart-drawing, watchlist, alert, auction, beac, debt (DEBT's
-              outstanding, schedule, securities, ratings and documents), rate, macro (ECO's
+              outstanding, schedule, securities, ratings and documents), payment-incident (the
+              Treasuries' incidents of DEBT, the bond profile and CORR), rate, macro (ECO's
               economies, indicators and figures), commodity (CMDTY's series, values and
               statistics), svt-link (a trader's links to the SVTs, a bank's requests and linked
               traders, the RFQ's hub), rfq (the requests for quotes, the board, the answers and the

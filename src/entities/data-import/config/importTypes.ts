@@ -26,6 +26,8 @@ export const IMPORT_TYPES: readonly ImportType[] = [
   'sovereign-ratings',
   'corporate-events',
   'cemac-bond-index',
+  'auction-noncomp',
+  'payment-incidents',
 ]
 
 /**
@@ -79,6 +81,7 @@ export const IMPORT_COLUMNS = [
   'hedged', 'etf', 'fund_currency', 'domicile', 'ter', 'aum', 'benchmark', 'benchmark_symbol', 'inception_date', 'nav',
   'bid', 'ask', 'holdings_count', 'holdings_date', 'top_holdings', 'sector_weights', 'region_weights',
   'tenor', 'yield', 'point_type', 'reference_security', 'source', 'comment', 'indicator', 'year',
+  'deadline', 'cap', 'price', 'raised', 'due_date', 'paid_date', 'paid_pct',
 ] as const
 export type ImportColumnName = (typeof IMPORT_COLUMNS)[number]
 

@@ -1,6 +1,7 @@
 export { BondCharacteristicsPanel } from './ui/BondCharacteristicsPanel'
 export { BondProfileHeader } from './ui/BondProfileHeader'
 export { BondRatingsPanel } from './ui/BondRatingsPanel'
+export { PaymentIncidentsPanel } from './ui/PaymentIncidentsPanel'
 export { PriceYieldHistoryPanel } from './ui/PriceYieldHistoryPanel'
 export { RatingHistoryPanel } from './ui/RatingHistoryPanel'
 export { TodayAnalyticsPanel } from './ui/TodayAnalyticsPanel'
