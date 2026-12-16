@@ -80,11 +80,33 @@ Step 99 of the [roadmap](../../ROADMAP.md#order), the last of the
   flows before them change) each run again on a fresh database, all pass.
 - Not checked on the live site: that needs the push and the deployment of steps 92 to 99.
 
+## Checked on the live site (16 December 2026)
+
+Steps 92 to 99 pushed and deployed (the site's build and the API's deployment green). Read only:
+the page sweep as the 11 demo logins and a visitor, 2,343 page visits, and each GET route without
+parameters as 8 account types, 1,392 calls: no 5xx. Found and fixed:
+
+- The API's SQL Server suite failed (1 of 56): ADMCFG's restore of the demo, after its removal,
+  left the eighth version's demo out (Bank E's SVT REP, Asset manager A's limits and desk roles,
+  the SVTs' States and so the quotes). The two seeds took what the removal keeps (the code of
+  conduct, Asset manager A's AML check) for a sign of having run; they now look at what it
+  empties (the reports, the limits). See the API's phase 79.
+- AUC's latest results cut the French names without an ellipsis ("BTA 26 se"): the ONC badge of
+  step 98 had put the name in a flex box. The name truncates itself again and takes the panel's
+  room left by the figures (`4fr`): whole at 1,600 px, the two names with a badge truncated.
+- SVT REP at 390 and 320 px: the weekly and quarterly reports' captions pushed the period's
+  buttons out of the bar, "Nothing to measure yet" ran out of its tile and the line ran into its
+  CIU. The captions truncate, the buttons never shrink, the CIU keeps one line.
+
+The live demo has no data of the eighth version: since 28 November its start-up seeds no demo,
+and the one it has predates steps 92 to 99 (no Back Office or Middle Office, no G. Mendo or
+C. Ebanda, no quote). Restoring the demo on ADMCFG writes it, the Admin's decision.
+
 ## Still to do
 
-- Deploying, then checking on the live site as each account type, the Back Office and the Middle
-  Office included: after the push of steps 92 to 99.
-- The SQL Server suite, once Docker runs: the migrations of steps 92 to 98 were tried on SQLite.
+- The SQL Server suite of the fix, on the API's CI (Colima's virtual machine did not answer).
+- Showing the eighth version on the live demo: the Admin restores the demo on ADMCFG, or gives
+  the roles on USER.
 - The texts section 17 still lists to obtain: the SVT Association's code of conduct, the CRCT's
   membership agreement, the format of the weekly report and of the trade declarations, the SVT
   specifications of the States other than Cameroon ([open questions](../open-questions.md)).
