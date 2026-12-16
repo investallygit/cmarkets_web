@@ -24,6 +24,11 @@ export const SCREENS = [
   ['/rfq/org', 'client', 'rfq:read'],
   ['/rfq/agreements', 'client', 'rfq:read'],
   ['/svt/agreements', 'client', 'svt:approve'],
+  // The eighth version's: RFQ QTE, RFQ PTM, RFQ LIM and SVT REP (ROADMAP steps 92 to 97).
+  ['/rfq/quotes', 'client', 'rfq:read'],
+  ['/rfq/post-trade', 'client', 'rfq:read'],
+  ['/rfq/limits', 'client', 'limits:write'],
+  ['/svt/compliance', 'client', 'svt:approve'],
   ['/port', 'client', 'portfolios:read', 'portfolio'],
   ['/opt', 'client', 'portfolios:optimize', 'portfolio'],
   ['/opt/result', 'client', 'portfolios:optimize', 'portfolio'],
@@ -61,6 +66,7 @@ export const SCREENS = [
   ['/admin/settings', 'backoffice', 'settings:manage'],
   ['/admin/audit', 'backoffice', 'audit:read'],
   ['/admin/dl', 'backoffice'],
+  ['/account', 'backoffice'],
 ].map(([path, audience, permission, module]) => ({ path, audience, permission, module }))
 
 /** What a screen shows the user of `/me`: entities/session's canAccessScreen and lockedModule. */
@@ -269,6 +275,9 @@ export const ROUTES = [
   '/auc/next',
   '/(rfq|svt)/agreements',
   '/rfq/org',
+  '/rfq/(quotes|limits|post-trade)',
+  '/svt/compliance',
+  '/account',
   '/imp/financials',
   '/svt/traders',
   '/opt/result',

@@ -124,3 +124,20 @@ test('CF lists the whole schedule, RAT the ratings given; COMPANY X is callable 
   await page.goto('/securities/COMPANY-X-7.00-2028/dvd')
   await expect(page.getByText('DVD does not apply to COMPANY X 7.00% 2028.')).toBeVisible()
 })
+
+test("an OTA's long code wraps on a phone rather than run past the screen", async ({ page }) => {
+  // "OTA TCD 7.50% 2024-2029" ran 33 px past a 320 px screen, its "29" cut (16 December 2026).
+  await page.setViewportSize({ width: 320, height: 800 })
+  await page.goto('/securities/OTA-TD-7.50-2029/des')
+  const code = page.getByRole('heading', { level: 1, name: 'OTA TCD 7.50% 2024-2029' })
+  await expect(code).toBeVisible()
+  await expect
+    .poll(() =>
+      code.evaluate(
+        (heading) =>
+          heading.getBoundingClientRect().right <= innerWidth &&
+          heading.scrollWidth <= heading.clientWidth + 1,
+      ),
+    )
+    .toBe(true)
+})

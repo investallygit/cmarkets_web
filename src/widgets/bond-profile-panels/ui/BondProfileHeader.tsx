@@ -63,7 +63,8 @@ export function BondProfileHeader({ profile }: { profile: SecurityProfileDto }) 
       aria-label={profile.code}
       className="flex min-h-14 shrink-0 flex-wrap items-center gap-x-10 gap-y-2 border bg-panel px-3 py-1.5"
     >
-      {/* On a narrow screen the issuer and the terms go below the code rather than cut short. */}
+      {/* On a narrow screen the issuer and the terms go below the code rather than cut short, and a
+          long code wraps rather than run past the screen ("OTA TCD 7.50% 2024-2029", 320 px). */}
       <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
         <span
           title={format.country(profile.country)}
@@ -71,7 +72,7 @@ export function BondProfileHeader({ profile }: { profile: SecurityProfileDto }) 
         >
           {profile.country}
         </span>
-        <h1 className="shrink-0 font-mono text-figure font-semibold text-accent-amber">
+        <h1 className="min-w-0 font-mono text-figure font-semibold break-words text-accent-amber">
           {profile.code}
         </h1>
         <div className="min-w-0 basis-60 grow">
