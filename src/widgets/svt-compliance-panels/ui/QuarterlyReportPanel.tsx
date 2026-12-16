@@ -41,23 +41,29 @@ export function QuarterlyReportPanel({ state }: { state: string | null }) {
       code="SVT REP"
       options={
         data && (
-          <div className="flex items-center gap-1">
-            <span className="font-mono text-caption whitespace-nowrap text-secondary uppercase">
+          // On a phone the caption gives way, never the buttons beside it (SVT REP at 320 px).
+          <div className="flex min-w-0 items-center gap-1">
+            <span
+              className="min-w-0 truncate font-mono text-caption text-secondary uppercase"
+              title={t('svtCompliance.quarterly.subtitle')}
+            >
               {t('svtCompliance.quarterly.subtitle')}
             </span>
-            <Button
-              size="sm"
-              icon={ChevronLeft}
-              aria-label={t('svtCompliance.quarterly.previous')}
-              onClick={() => setQuarter(data.previous)}
-            />
-            <Button
-              size="sm"
-              icon={ChevronRight}
-              aria-label={t('svtCompliance.quarterly.next')}
-              disabled={!data.next}
-              onClick={() => data.next && setQuarter(data.next)}
-            />
+            <span className="flex shrink-0 gap-1">
+              <Button
+                size="sm"
+                icon={ChevronLeft}
+                aria-label={t('svtCompliance.quarterly.previous')}
+                onClick={() => setQuarter(data.previous)}
+              />
+              <Button
+                size="sm"
+                icon={ChevronRight}
+                aria-label={t('svtCompliance.quarterly.next')}
+                disabled={!data.next}
+                onClick={() => data.next && setQuarter(data.next)}
+              />
+            </span>
           </div>
         )
       }

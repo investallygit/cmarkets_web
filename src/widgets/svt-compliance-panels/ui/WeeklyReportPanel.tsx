@@ -22,6 +22,11 @@ export function WeeklyReportPanel({ state }: { state: string | null }) {
   const [week, setWeek] = useState('current')
   const report = useWeeklyReport(week, state)
   const data = report.data
+  const recipients = data
+    ? data.report.recipients.length > 0
+      ? t('svtCompliance.weekly.recipients', { state: data.state })
+      : t('svtCompliance.weekly.noRecipients')
+    : ''
   return (
     <Panel
       title={
@@ -36,25 +41,29 @@ export function WeeklyReportPanel({ state }: { state: string | null }) {
       code="SVT REP"
       options={
         data && (
-          <div className="flex items-center gap-1">
-            <span className="font-mono text-caption whitespace-nowrap text-secondary uppercase">
-              {data.report.recipients.length > 0
-                ? t('svtCompliance.weekly.recipients', { state: data.state })
-                : t('svtCompliance.weekly.noRecipients')}
+          // On a phone the caption gives way, never the buttons beside it (SVT REP at 320 px).
+          <div className="flex min-w-0 items-center gap-1">
+            <span
+              className="min-w-0 truncate font-mono text-caption text-secondary uppercase"
+              title={recipients}
+            >
+              {recipients}
             </span>
-            <Button
-              size="sm"
-              icon={ChevronLeft}
-              aria-label={t('svtCompliance.weekly.previous')}
-              onClick={() => setWeek(data.previous)}
-            />
-            <Button
-              size="sm"
-              icon={ChevronRight}
-              aria-label={t('svtCompliance.weekly.next')}
-              disabled={!data.next}
-              onClick={() => data.next && setWeek(data.next)}
-            />
+            <span className="flex shrink-0 gap-1">
+              <Button
+                size="sm"
+                icon={ChevronLeft}
+                aria-label={t('svtCompliance.weekly.previous')}
+                onClick={() => setWeek(data.previous)}
+              />
+              <Button
+                size="sm"
+                icon={ChevronRight}
+                aria-label={t('svtCompliance.weekly.next')}
+                disabled={!data.next}
+                onClick={() => data.next && setWeek(data.next)}
+              />
+            </span>
           </div>
         )
       }
@@ -66,7 +75,9 @@ export function WeeklyReportPanel({ state }: { state: string | null }) {
               <table className="w-full text-data" aria-label={t('svtCompliance.weekly.table')}>
                 <thead className="sticky top-0 bg-panel text-secondary">
                   <tr className="text-right">
-                    <th className="py-1 text-left font-normal">{t('svtCompliance.weekly.line')}</th>
+                    <th className="py-1 pr-3 text-left font-normal">
+                      {t('svtCompliance.weekly.line')}
+                    </th>
                     <th className="text-left font-normal">{t('svtCompliance.weekly.ciu')}</th>
                     <th className="font-normal">{t('svtCompliance.weekly.trades')}</th>
                     <th className="font-normal">{t('svtCompliance.weekly.buys')}</th>
@@ -133,10 +144,10 @@ function Line({ line }: { line: SvtWeeklyLineDto }) {
     value === null ? '–' : line.byRate ? `${format.number(value, 2)}%` : format.number(value, 2)
   return (
     <tr className="border-t border-border/60 text-right font-mono">
-      <th scope="row" className="py-1 text-left font-normal whitespace-nowrap text-primary">
+      <th scope="row" className="py-1 pr-3 text-left font-normal whitespace-nowrap text-primary">
         {line.code}
       </th>
-      <td className="text-left text-secondary">{line.ciu ?? line.isin ?? ''}</td>
+      <td className="text-left whitespace-nowrap text-secondary">{line.ciu ?? line.isin ?? ''}</td>
       <td>{format.number(line.trades, 0)}</td>
       <td className={line.bought > 0 ? 'text-up' : 'text-secondary'}>
         {line.bought > 0 ? format.compact(line.bought) : '–'}

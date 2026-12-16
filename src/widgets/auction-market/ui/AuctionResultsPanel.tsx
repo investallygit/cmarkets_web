@@ -83,11 +83,21 @@ export function AuctionResultsPanel({
       helper.accessor((auction) => label(auction), {
         id: 'security',
         header: t('auctionMarket.results.columns.security'),
-        // The ONC badge of a round opened after the auction (eighth version, decision 112).
+        // The figures' columns keep the widths they need and the name takes most of what is left:
+        // the French names whole at 1,600 px ("BTA 26 sem."), which an equal share cut.
+        meta: { width: '4fr' },
+        // The ONC badge of a round opened after the auction (eighth version, decision 112). A flex
+        // box draws no ellipsis: the name truncates itself, the badge beside it never shrinks.
         cell: ({ row, getValue }) => (
-          <span className="inline-flex items-center gap-1.5">
-            {getValue()}
-            {row.original.nonCompetitive && <OncBadge round={row.original.nonCompetitive} />}
+          <span className="flex min-w-0 items-center gap-1.5">
+            <span className="truncate" title={getValue()}>
+              {getValue()}
+            </span>
+            {row.original.nonCompetitive && (
+              <span className="shrink-0">
+                <OncBadge round={row.original.nonCompetitive} />
+              </span>
+            )}
           </span>
         ),
       }),

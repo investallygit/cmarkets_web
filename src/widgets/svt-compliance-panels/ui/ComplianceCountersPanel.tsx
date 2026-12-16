@@ -60,7 +60,10 @@ function Counter({ criterion, unit }: { criterion: SvtCriterionDto; unit: 'bp' |
         >
           {criterion.value === null ? '–' : value(criterion.value, criterion, unit)}
         </span>
-        <span className="font-mono text-caption whitespace-nowrap text-secondary">
+        {/* "Nothing to measure yet" wraps in a tile of a phone's two columns (SVT REP at 320 px). */}
+        <span
+          className={`font-mono text-caption text-secondary ${criterion.value === null ? '' : 'whitespace-nowrap'}`}
+        >
           {criterion.value === null ? t('svtCompliance.threshold.none') : threshold}
         </span>
       </dd>
