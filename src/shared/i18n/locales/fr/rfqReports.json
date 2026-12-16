@@ -141,6 +141,21 @@
         "duplicate": "Chaque adresse une fois, celle de la BEAC en À.",
         "tooMany": "Jusqu'à 10 adresses en copie."
       }
+    },
+    "svt": {
+      "table": "Rapports envoyés par les SVT",
+      "svt": "SVT",
+      "report": "Rapport",
+      "state": "État",
+      "sentAt": "Envoyé",
+      "weekly": "Semaine {{period}}",
+      "quarterly": "Trimestre {{period}}",
+      "resent": "envoyé {{count}} fois",
+      "download": "Télécharger {{report}} de {{svt}} (Excel)",
+      "logged": "Chaque téléchargement est inscrit au journal d'audit, à votre nom.",
+      "empty": "Aucun SVT n'a encore envoyé de rapport.",
+      "failed": "Le fichier n'a pas pu être téléchargé. Réessayez.",
+      "downloadColumn": "Télécharger"
     }
   }
 }

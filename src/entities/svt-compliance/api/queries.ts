@@ -83,6 +83,19 @@ export function useSendSvtReport() {
 }
 
 /** GET .../file: the report's Excel file, a Blob. */
+/** GET /admin/svt-reports: the SVTs' sent reports, for CMarket's staff on RFQ REP. */
+export function useStaffSvtReports(state: string | null) {
+  return useQuery({
+    queryKey: [...settingsKey, 'reports', state] as const,
+    queryFn: ({ signal }) => svtApi.staffReports(state, signal),
+  })
+}
+
+/** GET /admin/svt-reports/{id}/file: a sent report's Excel file, its download logged. */
+export function useStaffSvtReportFile() {
+  return useMutation({ mutationFn: (id: string) => svtApi.staffReportFile(id) })
+}
+
 export function useSvtReportFile() {
   return useMutation({
     mutationFn: (input: { kind: SvtReportKind; period: string; state: string }) =>

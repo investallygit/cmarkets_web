@@ -366,7 +366,8 @@
       "data": "Données",
       "content": "Actualités et documents",
       "payments": "Paiements aux médias",
-      "mobileMoney": "Mobile money et virements (CMarkets Payments)"
+      "mobileMoney": "Mobile money et virements (CMarkets Payments)",
+      "staffReads": "Consultations par CMarket"
     },
     "actions": {
       "user-create": "Compte créé",
@@ -435,7 +436,15 @@
       "payment-device-revoke": "Téléphone de paiement révoqué",
       "payment-bank-save": "Compte bancaire enregistré",
       "bank-transfer-confirm": "Virement bancaire confirmé",
-      "organization-aml-check": "Contrôle LBC/FT de l'organisation"
+      "organization-aml-check": "Contrôle LBC/FT de l'organisation",
+      "public-offer-save": "Émission obligataire enregistrée",
+      "public-offer-delete": "Émission obligataire supprimée",
+      "calendar-event-save": "Événement du calendrier enregistré",
+      "calendar-event-delete": "Événement du calendrier supprimé",
+      "payment-incident-save": "Incident de paiement enregistré",
+      "payment-incident-delete": "Incident de paiement supprimé",
+      "agreement-read": "Accord consulté par CMarket",
+      "svt-report-read": "Rapport SVT téléchargé par CMarket"
     },
     "fields": {
       "accountType": "Type",
@@ -529,7 +538,9 @@
       "active": "Active",
       "receivingNumbers": "Numéros de paiement",
       "payment": "Paiement",
-      "bankAccount": "Compte bancaire"
+      "bankAccount": "Compte bancaire",
+      "svtCriteria": "Critères SVT",
+      "svtCodeOfConduct": "Code de conduite des SVT"
     },
     "targetTypes": {
       "user": "Compte",
@@ -558,7 +569,12 @@
       "mobileMoneyRule": "Règle automatique",
       "paymentDevice": "Téléphone de paiement",
       "payment": "Paiement",
-      "organization": "Organisation"
+      "organization": "Organisation",
+      "publicOffer": "Émission obligataire",
+      "calendarEvent": "Événement du calendrier",
+      "paymentIncident": "Incident de paiement",
+      "agreement": "Accord RFQ",
+      "svtReport": "Rapport SVT"
     },
     "quotaOf": "{{quota}}, {{type}}",
     "fieldOf": "{{field}}, {{type}}",

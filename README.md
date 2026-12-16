@@ -147,6 +147,7 @@ before upload.
 | 46 · Post-trade (RFQ PTM)                                                 | Done; reconciliation and contract notes (steps 95 and 96)      |
 | 47 · SVT compliance (SVT REP)                                             | Done (step 97)                                                 |
 | 33, 35 · Non-competitive bids, Treasury payment incidents                 | Done; ONC on AUC, payment history on DEBT, CAL (step 98)       |
+| Section 17: information barrier, staff reads logged, non-residents        | Done; RFQ REP's SVT reports, AUDT, PTM's NR flag (step 99)     |
 
 How the screens were built, step by step, what the second version of the spec added (the
 Journalist and CEO account types, screens 10 to 12 and what they change on screen 9), what the

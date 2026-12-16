@@ -349,6 +349,10 @@ by which step, and what is still to do. The terminal's screens are in
   changed, a payments phone registered or revoked.
 - **Built in step 82** ([step 82](steps/step-82-payment-information.md)): "Bank account saved",
   with the account before and after.
+- **Built in step 99** ([step 99](steps/step-99-eighth-version-done.md), decision 113): CMarket's
+  staff reads in their own group (an agreement opened on RFQ AGR, an SVT report downloaded on RFQ
+  REP); the actions it did not name yet (the public offers, the calendar events, the payment
+  incidents) and the SVT compliance's settings.
 
 ## PAY · Analyst payouts (no mockup): done
 
@@ -420,6 +424,10 @@ by which step, and what is still to do. The terminal's screens are in
   preview's "4. By holder category" (decision 111); a report sent before keeps its 18 columns. The
   Admin reads every agreement's disputes on RFQ AGR. See
   [step 93](steps/step-93-agreement-disputes-and-beac-report.md).
+- **Built in step 99** ([step 99](steps/step-99-eighth-version-done.md), decision 113): "SVT
+  reports sent", the SVTs' weekly and quarterly reports as sent to the States (the SVT, the
+  report, its state and resends, when), each downloaded as the SVT's XLSX and logged in AUDT. The
+  Admin's opening of an agreement on RFQ AGR is logged too, once a day per agreement.
 
 ## ME · An employee's own settings (no mockup): done
 

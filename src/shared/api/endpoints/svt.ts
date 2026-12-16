@@ -5,6 +5,7 @@ import type {
   SvtCommitmentsDto,
   SvtComplianceDto,
   SvtComplianceSettingsDto,
+  StaffSvtReportDto,
   SvtContactDto,
   SvtQuarterlyReportDto,
   SvtReportHistoryDto,
@@ -65,6 +66,12 @@ export const adminSvtComplianceRoutes = {
   ),
 }
 
+/** The SVTs' sent reports as CMarket's staff read them (Controllers/Admin/AdminSvtReportsController). */
+export const adminSvtReportRoutes = {
+  staffReports: route('GET', '/admin/svt-reports', answer<StaffSvtReportDto[]>()),
+  staffReportFile: route('GET', '/admin/svt-reports/{id}/file', answer<Blob>()),
+}
+
 export const svtApi = {
   compliance: (state: string | null, year: number | null, signal?: AbortSignal) =>
     send(svtRoutes.compliance, {
@@ -117,4 +124,10 @@ export const svtApi = {
     send(adminSvtComplianceRoutes.updateSvtState, { params: { state }, body: input }),
   publishCode: (version: string, text: string) =>
     send(adminSvtComplianceRoutes.publishSvtCode, { body: { version, text } }),
+  /** The reports the SVTs sent, the latest first, for a State or all. */
+  staffReports: (state: string | null, signal?: AbortSignal) =>
+    send(adminSvtReportRoutes.staffReports, { query: state ? { state } : {}, signal }),
+  /** A sent report's Excel file; the download is logged in the audit log. */
+  staffReportFile: (id: string) =>
+    sendBlob(adminSvtReportRoutes.staffReportFile, { params: { id } }),
 }

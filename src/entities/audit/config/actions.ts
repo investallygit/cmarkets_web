@@ -53,6 +53,12 @@ export const AUDIT_ACTION_GROUPS: readonly {
       'price-correct',
       'security-describe',
       'commodity-describe',
+      'public-offer-save',
+      'public-offer-delete',
+      'calendar-event-save',
+      'calendar-event-delete',
+      'payment-incident-save',
+      'payment-incident-delete',
     ],
   },
   {
@@ -84,6 +90,8 @@ export const AUDIT_ACTION_GROUPS: readonly {
       'bank-transfer-confirm',
     ],
   },
+  /** Section 17: CMarket's staff reading an organisation's data, named and logged (step 99). */
+  { label: 'audit.groups.staffReads', actions: ['agreement-read', 'svt-report-read'] },
 ]
 
 export const isAuditAction = (value: unknown): value is AuditAction =>

@@ -7,6 +7,7 @@ import {
   ReportHeader,
   SendPanel,
   SummaryPreviewPanel,
+  SvtReportsSentPanel,
 } from '@/widgets/rfq-report-panels'
 import { RFQ_REPORT_LAYOUT } from '../config/layout'
 
@@ -14,7 +15,8 @@ import { RFQ_REPORT_LAYOUT } from '../config/layout'
  * Screen 24, RFQ REP (spec section 9; ROADMAP step 47): the daily reporting to the BEAC, the
  * compliance team's, i.e. the Admin's (decision 17): the automatic send's header, the month's
  * reports by business day, the PDF summary of the day picked as it will be or was sent, its send
- * (Send now or Resend, the files, the log) and the settings. The page holds the month and the day.
+ * (Send now or Resend, the files, the log) and the settings; the SVTs' reports sent to the States,
+ * each download logged (section 17, step 99). The page holds the month and the day.
  */
 export function RfqReportingPage() {
   const format = useFormat()
@@ -45,6 +47,7 @@ export function RfqReportingPage() {
             ),
             preview: <SummaryPreviewPanel date={date} />,
             send: <SendPanel date={date} />,
+            svtReports: <SvtReportsSentPanel />,
           }}
         />
       </div>

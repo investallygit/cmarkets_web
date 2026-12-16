@@ -138,6 +138,20 @@ export interface SvtReportHistoryDto {
   sends: number
 }
 
+/**
+ * A report an SVT sent, as CMarket's staff list it on RFQ REP (GET /admin/svt-reports; spec
+ * section 17, ROADMAP decision 113): its download is logged in the audit log.
+ */
+export interface StaffSvtReportDto {
+  id: string
+  svt: { id: string; name: string }
+  kind: SvtReportKind
+  state: string
+  period: string
+  sentAt: string
+  sends: number
+}
+
 /** GET /svt/primary-allocations: an auction of the State, its amounts, what the SVT keyed. */
 export interface SvtAuctionDto {
   auctionId: string

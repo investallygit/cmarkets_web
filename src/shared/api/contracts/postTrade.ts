@@ -80,6 +80,11 @@ export interface PostTradeRowDto {
   stage: PostTradeStage
   /** The reader's party's note on a live third-party agreement; null otherwise. */
   contractNote: ContractNoteStatus | null
+  /**
+   * The reader's party's end client lives outside the CEMAC: the Back Office checks the exchange
+   * control (spec section 17, Regulation 03/19 art. 32; step 99).
+   */
+  nonResident: boolean
 }
 
 export interface PostTradeDecisionDto {
