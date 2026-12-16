@@ -27,7 +27,9 @@
       "monetary-aggregates": "Agrégats monétaires",
       "sovereign-ratings": "Notations souveraines",
       "corporate-events": "Événements des émetteurs",
-      "cemac-bond-index": "Indice obligataire OTA CEMAC"
+      "cemac-bond-index": "Indice obligataire OTA CEMAC",
+      "auction-noncomp": "Offres non compétitives (ONC)",
+      "payment-incidents": "Incidents de paiement du Trésor"
     },
     "frequencies": {
       "session": "Chaque séance",
@@ -202,7 +204,14 @@
       "sector_weights": "Poids par secteur",
       "region_weights": "Poids par région",
       "indicator": "Indicateur",
-      "year": "Année"
+      "year": "Année",
+      "deadline": "Date limite",
+      "cap": "Plafond",
+      "price": "Prix",
+      "raised": "Levé",
+      "due_date": "Échéance",
+      "paid_date": "Payé le",
+      "paid_pct": "Part payée"
     },
     "check": "Contrôle",
     "issues": {
@@ -272,7 +281,9 @@
       "monetary-aggregates": "les bulletins et rapports de politique monétaire de la BEAC",
       "sovereign-ratings": "les actions de notation des agences (S&P, Moody's, Fitch), à chaque changement",
       "corporate-events": "les avis d'assemblée et les dates de publication des émetteurs, au fil de l'eau",
-      "cemac-bond-index": "l'indice obligataire OTA de CMarket à chaque fin de mois, reconstitué avant 2019, pour le backtest"
+      "cemac-bond-index": "l'indice obligataire OTA de CMarket à chaque fin de mois, reconstitué avant 2019, pour le backtest",
+      "auction-noncomp": "la séance d'offres non compétitives ouverte par le Trésor après une adjudication : sa date limite, son plafond, son taux ou son prix, puis le montant levé",
+      "payment-incidents": "les coupons et remboursements des Trésors payés en retard ou au prorata"
     },
     "selected": {
       "alert": "Ligne {{row}} sélectionnée : vérifiez {{field}} dans {{source}}, corrigez si besoin, puis cochez « Alerte vérifiée ».",
@@ -326,7 +337,9 @@
       "monetary-aggregates": "À la publication : les chiffres sont ajoutés ou mis à jour dans les agrégats monétaires de BEAC, la dernière inflation dans ses indicateurs ; un événement DataPublished est envoyé aux écrans ouverts.",
       "sovereign-ratings": "À la publication : les notations sont ajoutées ou mises à jour sur DEBT, derrière l'interrupteur d'ADMCFG ; un événement DataPublished est envoyé aux écrans ouverts.",
       "corporate-events": "À la publication : les assemblées et publications sont ajoutées ou mises à jour dans CAL et le calendrier de MKT, confirmées ; un événement CalendarEventChanged est envoyé aux écrans ouverts.",
-      "cemac-bond-index": "À la publication : les mois sont ajoutés ou mis à jour dans l'historique d'OTA CEMAC, sur lequel BT teste ; une valeur reconstituée après coup est signalée dans les contrôles de réalisme de BT."
+      "cemac-bond-index": "À la publication : les mois sont ajoutés ou mis à jour dans l'historique d'OTA CEMAC, sur lequel BT teste ; une valeur reconstituée après coup est signalée dans les contrôles de réalisme de BT.",
+      "auction-noncomp": "À la publication : le résultat de l'adjudication sur AUC affiche son badge ONC, sa date limite, son plafond et son taux ou son prix, puis le montant levé et le total ; un événement DataPublished est envoyé aux écrans ouverts.",
+      "payment-incidents": "À la publication : les incidents s'affichent sur la fiche du titre, dans l'historique des paiements de DEBT et dans CAL à leur échéance ; un événement DataPublished est envoyé aux écrans ouverts."
     },
     "fix": {
       "title": "Corriger la ligne {{row}}",

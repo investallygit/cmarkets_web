@@ -8,6 +8,7 @@ import {
   DebtCountryBar,
   DebtIndicators,
   OutstandingSecuritiesPanel,
+  PaymentHistoryPanel,
   RatingsDocumentsPanel,
   RedemptionSchedulePanel,
   useDebtCountryName,
@@ -22,7 +23,8 @@ const DEFAULT_COUNTRY = 'CMR'
  * DEBT, the CEMAC states' debt on the BEAC's market (screen 35, sixth version; ROADMAP step 66):
  * the country bar (?country=, Cameroon by default, as `DEBT CMR` opens it; CEMAC for the zone),
  * the six indicators, the redemption schedule, the CEMAC comparison, the outstanding securities
- * and the ratings and documents; Download writes the securities shown (decision 60).
+ * and the ratings and documents, the payment history (eighth version, decision 112); Download
+ * writes the securities shown (decision 60).
  */
 export function DebtPage() {
   const { t } = useTranslation()
@@ -67,6 +69,7 @@ export function DebtPage() {
             compare: <DebtComparisonPanel selected={country} onSelect={select} />,
             securities: <OutstandingSecuritiesPanel country={country} />,
             documents: <RatingsDocumentsPanel country={country} />,
+            incidents: <PaymentHistoryPanel country={country} />,
           }}
         />
       </div>

@@ -121,8 +121,10 @@ by which step, and what is still to do. The terminal's screens are in
   not), the history BT tests on (decision 75). See [step 78](steps/step-78-backtesting.md).
 
 - **Eighth version, to do**: the securities file's `ciu` column (decision 101) in
-  [step 91](steps/step-91-government-securities-rules.md); `AUCTION_NONCOMP` and
-  `PAYMENT_INCIDENTS` (decision 112) in
+  [step 91](steps/step-91-government-securities-rules.md).
+- **Built in step 98**: `AUCTION_NONCOMP` (an auction's non-competitive round: deadline, cap,
+  rate or price, amount raised) and `PAYMENT_INCIDENTS` (a bond's coupon or redemption paid late,
+  pro rata or not yet), with their templates (decision 112). See
   [step 98](steps/step-98-noncompetitive-bids-and-payment-incidents.md).
 
 ## CORR · Data corrections (no mockup): done
@@ -155,6 +157,10 @@ by which step, and what is still to do. The terminal's screens are in
   BEAC meeting, a statistic, an international event, an auction announced): the day, the time,
   the state or the security, the title and the detail, "announced date" until confirmed; each
   save and deletion in AUDT. See [step 67](steps/step-67-event-calendar.md).
+- **Built in step 98 (eighth version)**: the Treasuries' payment incidents entered by hand, as
+  `PAYMENT_INCIDENTS` writes them: a bond, the payment, its due date, the day it was paid and the
+  share paid, a note; each corrected (the day paid at last) or deleted, in AUDT (decision 112).
+  See [step 98](steps/step-98-noncompetitive-bids-and-payment-incidents.md).
 
 ## NEWS · News and documents (no mockup): done
 

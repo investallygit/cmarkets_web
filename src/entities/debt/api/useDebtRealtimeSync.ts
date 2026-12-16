@@ -4,7 +4,8 @@ import { debtKeys } from './queries'
 
 /**
  * The files whose publication moves DEBT (screen 35): the auction results, the bond list, the
- * prices and curves the yields come from, a correction, the sovereign ratings.
+ * prices and curves the yields come from, a correction, the sovereign ratings, the payment
+ * incidents (ROADMAP decision 112).
  */
 const DEBT_FILES = new Set([
   'auctions',
@@ -15,6 +16,7 @@ const DEBT_FILES = new Set([
   'cemac-sov-yields',
   'correction',
   'sovereign-ratings',
+  'payment-incidents',
 ])
 
 /**

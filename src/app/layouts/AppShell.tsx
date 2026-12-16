@@ -7,6 +7,7 @@ import { useBacktestRealtimeSync } from '@/entities/backtest'
 import { useBeacRealtimeSync } from '@/entities/beac'
 import { useCalendarRealtimeSync } from '@/entities/calendar-event'
 import { useDebtRealtimeSync } from '@/entities/debt'
+import { usePaymentIncidentRealtimeSync } from '@/entities/payment-incident'
 import { useBondScreenerRealtimeSync } from '@/entities/bond'
 import { useEtfRealtimeSync } from '@/entities/etf'
 import { useChatRealtimeSync } from '@/entities/conversation'
@@ -64,6 +65,7 @@ export function AppShell() {
   useBeacRealtimeSync()
   useCalendarRealtimeSync()
   useDebtRealtimeSync()
+  usePaymentIncidentRealtimeSync()
   usePolicyRateRealtimeSync()
   useYieldCurveRealtimeSync()
   useBondScreenerRealtimeSync()

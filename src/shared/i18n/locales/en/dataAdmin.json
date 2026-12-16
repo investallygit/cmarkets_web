@@ -27,7 +27,9 @@
       "monetary-aggregates": "Monetary aggregates",
       "sovereign-ratings": "Sovereign ratings",
       "corporate-events": "Corporate events",
-      "cemac-bond-index": "OTA CEMAC bond index"
+      "cemac-bond-index": "OTA CEMAC bond index",
+      "auction-noncomp": "Non-competitive bids (ONC)",
+      "payment-incidents": "Treasury payment incidents"
     },
     "frequencies": {
       "session": "Every session",
@@ -202,7 +204,14 @@
       "sector_weights": "Sector weights",
       "region_weights": "Region weights",
       "indicator": "Indicator",
-      "year": "Year"
+      "year": "Year",
+      "deadline": "Deadline",
+      "cap": "Cap",
+      "price": "Price",
+      "raised": "Raised",
+      "due_date": "Due date",
+      "paid_date": "Paid on",
+      "paid_pct": "Share paid"
     },
     "check": "Check",
     "issues": {
@@ -272,7 +281,9 @@
       "monetary-aggregates": "the BEAC's bulletins and monetary policy reports",
       "sovereign-ratings": "the agencies' rating actions (S&P, Moody's, Fitch), on each change",
       "corporate-events": "the issuers' notices of general meetings and release dates, as they occur",
-      "cemac-bond-index": "CMarket's OTA bond index at each month's end, rebuilt before 2019, for backtesting"
+      "cemac-bond-index": "CMarket's OTA bond index at each month's end, rebuilt before 2019, for backtesting",
+      "auction-noncomp": "the Treasury's non-competitive round after an auction: its deadline, its cap, its rate or price, then the amount raised",
+      "payment-incidents": "the Treasuries' coupons and redemptions paid late or pro rata"
     },
     "selected": {
       "alert": "Row {{row}} selected: check the {{field}} against {{source}}, fix it if needed, then tick “Alert checked”.",
@@ -326,7 +337,9 @@
       "monetary-aggregates": "On publish: the figures are added or updated on BEAC's monetary aggregates, the latest inflation in its indicators; a DataPublished event is sent to open screens.",
       "sovereign-ratings": "On publish: the ratings are added or updated on DEBT, behind ADMCFG's switch; a DataPublished event is sent to open screens.",
       "corporate-events": "On publish: the meetings and releases are added or updated on CAL and MKT's calendar, confirmed; a CalendarEventChanged event is sent to open screens.",
-      "cemac-bond-index": "On publish: the months are added or updated in OTA CEMAC's history, which BT tests on; a value rebuilt after the fact is flagged in BT's realism checks."
+      "cemac-bond-index": "On publish: the months are added or updated in OTA CEMAC's history, which BT tests on; a value rebuilt after the fact is flagged in BT's realism checks.",
+      "auction-noncomp": "On publish: the auction's result on AUC shows its ONC badge, its deadline, its cap and its rate or price, then the amount raised and the total; a DataPublished event is sent to open screens.",
+      "payment-incidents": "On publish: the incidents show on the security's profile, on DEBT's payment history and on CAL on their due dates; a DataPublished event is sent to open screens."
     },
     "fix": {
       "title": "Fix row {{row}}",

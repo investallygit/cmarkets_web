@@ -7,6 +7,7 @@ import { securityPath, type SecurityFunction } from '@/shared/routes/paths'
 import {
   BondCharacteristicsPanel,
   BondRatingsPanel,
+  PaymentIncidentsPanel,
   PriceYieldHistoryPanel,
   RatingHistoryPanel,
   TodayAnalyticsPanel,
@@ -26,8 +27,9 @@ export type BondFunction = Extract<SecurityFunction, 'des' | 'gp' | 'bp' | 'cf' 
 
 /**
  * Screen 20, a bond's own tabs: DES as its mockup (price and yield history, today's analytics,
- * ratings, characteristics, upcoming cash flows, documents and news), GP, the history alone; BP,
- * the bond's pricing with the panels of screen 16; CF, the whole schedule; RAT, the ratings.
+ * ratings, characteristics, upcoming cash flows, documents and news, and the Treasury's payment
+ * incidents, decision 112), GP, the history alone; BP, the bond's pricing with the panels of
+ * screen 16; CF, the whole schedule and the incidents; RAT, the ratings.
  */
 export function BondTab({ fn, security }: { fn: BondFunction; security: SecurityProfileDto }) {
   if (fn === 'bp') return <BondPricingTab security={security} />
@@ -40,12 +42,14 @@ export function BondTab({ fn, security }: { fn: BondFunction; security: Security
       characteristics: <BondCharacteristicsPanel bondId={id} />,
       cashFlows: <UpcomingCashFlowsPanel bondId={id} />,
       documents: <SecurityDocumentsPanel securityId={id} />,
+      incidents: <PaymentIncidentsPanel bondId={id} />,
     },
     gp: { history: <PriceYieldHistoryPanel bondId={id} /> },
     cf: {
       schedule: <RedemptionSchedulePanel securityId={id} />,
       cashFlows: <UpcomingCashFlowsPanel bondId={id} />,
       characteristics: <BondCharacteristicsPanel bondId={id} />,
+      incidents: <PaymentIncidentsPanel bondId={id} />,
     },
     rat: {
       ratings: <BondRatingsPanel bondId={id} />,

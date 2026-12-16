@@ -18,6 +18,8 @@ const none: CalendarFactsDto = {
   currency: null,
   policyRate: null,
   note: null,
+  paidOn: null,
+  paidPct: null,
 }
 
 const event = (
@@ -91,6 +93,27 @@ describe('CAL words', () => {
     expect([result.current.title(redemption), result.current.detail(redemption)]).toEqual([
       'OTA CMR 6.00% 2021-2026 · échéance',
       'Encours 150 Md',
+    ])
+  })
+
+  it('words a payment incident: when and how much the Treasury paid (decision 112)', async () => {
+    await i18n.changeLanguage('fr')
+    const { result } = renderHook(() => useCalendarWords())
+    const proRata = event(
+      { type: 'redemption', securityCode: 'OTA COG 7.50% 2023-2028' },
+      { phase: 'couponProRata', paidOn: '2026-11-13', paidPct: 60 },
+    )
+    const unpaid = event(
+      { type: 'redemption', securityCode: 'OTA GNQ 6.05% 2025-2028' },
+      { phase: 'couponUnpaid', paidPct: 0 },
+    )
+    expect([result.current.title(proRata), result.current.detail(proRata)]).toEqual([
+      'OTA COG 7.50% 2023-2028 · coupon payé au prorata',
+      'Payé le 13/11 · 60 %',
+    ])
+    expect([result.current.title(unpaid), result.current.detail(unpaid)]).toEqual([
+      'OTA GNQ 6.05% 2025-2028 · coupon impayé',
+      'Pas encore payé',
     ])
   })
 })

@@ -17,6 +17,7 @@ import { DataTable, type TableExporter } from '@/shared/ui/DataTable'
 import { Panel } from '@/shared/ui/Panel'
 import { QueryView } from '@/shared/ui/QueryView'
 import { billions } from '../lib/amounts'
+import { OncBadge } from './NonCompetitiveFigures'
 import { yearSpan, type AuctionFilters } from '../model/filters'
 
 const helper = createDataColumnHelper<AuctionDto>()
@@ -39,7 +40,8 @@ interface AuctionResultsPanelProps {
 /**
  * AUC's latest results (screen 33): the date, the state, the security, its maturity, the amounts
  * offered, bid and allotted (XAF bn), the cover (red below 100%), the average and marginal rates
- * and the change from the previous auction of the same security; a row, clicked or reached with
+ * and the change from the previous auction of the same security, an ONC badge when the Treasury
+ * opened non-competitive bids after it (decision 112); a row, clicked or reached with
  * the arrows, picks the auction: its bids and its security's history. API /auctions?status=done.
  */
 export function AuctionResultsPanel({
@@ -81,6 +83,13 @@ export function AuctionResultsPanel({
       helper.accessor((auction) => label(auction), {
         id: 'security',
         header: t('auctionMarket.results.columns.security'),
+        // The ONC badge of a round opened after the auction (eighth version, decision 112).
+        cell: ({ row, getValue }) => (
+          <span className="inline-flex items-center gap-1.5">
+            {getValue()}
+            {row.original.nonCompetitive && <OncBadge round={row.original.nonCompetitive} />}
+          </span>
+        ),
       }),
       helper.accessor('maturityDate', {
         header: t('auctionMarket.results.columns.maturity'),

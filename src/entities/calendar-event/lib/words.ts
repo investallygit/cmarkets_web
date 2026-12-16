@@ -82,6 +82,15 @@ export function useCalendarWords(): CalendarWords {
         case 'redemption':
           if (facts.amount !== null)
             parts.push(t('calendar.words.outstanding', { amount: bn(facts.amount) }))
+          // A Treasury's payment incident (eighth version, decision 112): when and how much it paid.
+          if (facts.paidOn)
+            parts.push(
+              t('calendar.words.paidOn', {
+                date: dayMonth(facts.paidOn),
+                share: format.number(facts.paidPct ?? 100, 0),
+              }),
+            )
+          else if (facts.paidPct !== null) parts.push(t('calendar.words.unpaid'))
           break
         case 'dividend':
           parts.push(

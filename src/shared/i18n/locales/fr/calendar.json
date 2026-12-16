@@ -115,7 +115,13 @@
         "ex": "détachement",
         "payment": "paiement",
         "partial": "remboursement partiel",
-        "final": "échéance"
+        "final": "échéance",
+        "couponLate": "coupon payé en retard",
+        "couponProRata": "coupon payé au prorata",
+        "couponUnpaid": "coupon impayé",
+        "redemptionLate": "remboursement payé en retard",
+        "redemptionProRata": "remboursement payé au prorata",
+        "redemptionUnpaid": "remboursement impayé"
       },
       "mpc": "Comité de politique monétaire",
       "offered": "Offert {{amount}} Md",
@@ -127,7 +133,9 @@
       "toBeConfirmed": "Montant à confirmer",
       "policyRate": "Taux directeur {{rate}}",
       "example": "(exemple)",
-      "announced": "date annoncée"
+      "announced": "date annoncée",
+      "paidOn": "Payé le {{date}} · {{share}} %",
+      "unpaid": "Pas encore payé"
     },
     "corr": {
       "title": "Événements du calendrier",

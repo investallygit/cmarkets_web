@@ -11,6 +11,7 @@ const CALENDAR_FILES = new Set([
   'corporate-events',
   'bond-master',
   'correction',
+  'payment-incidents',
 ])
 
 /**

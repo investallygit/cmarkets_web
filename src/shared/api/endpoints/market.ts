@@ -15,6 +15,7 @@ import type {
   CommodityRelatedDto,
   DebtCompareDto,
   DebtDocumentsDto,
+  DebtIncidentsDto,
   DebtRedemptionsDto,
   DebtSecuritiesDto,
   DebtSummaryDto,
@@ -91,6 +92,7 @@ export const marketRoutes = {
   debtSecurities: route('GET', '/debt/{country}/securities', answer<DebtSecuritiesDto>()),
   debtDocuments: route('GET', '/debt/{country}/documents', answer<DebtDocumentsDto>()),
   debtCompare: route('GET', '/debt/compare', answer<DebtCompareDto>()),
+  debtIncidents: route('GET', '/debt/{country}/incidents', answer<DebtIncidentsDto>()),
   fx: route('GET', '/fx', answer<FxRateDto[]>()),
   xafCrosses: route('GET', '/fx/xaf-crosses', answer<XafCrossesDto>()),
   fxHistory: route('GET', '/fx/{ccy}/history', answer<FxHistoryDto>()),
@@ -167,6 +169,9 @@ export const marketApi = {
   debtDocuments: (country: string, signal?: AbortSignal) =>
     send(marketRoutes.debtDocuments, { params: { country }, signal }),
   debtCompare: (signal?: AbortSignal) => send(marketRoutes.debtCompare, { signal }),
+  /** DEBT's payment history (eighth version, ROADMAP decision 112). */
+  debtIncidents: (country: string, signal?: AbortSignal) =>
+    send(marketRoutes.debtIncidents, { params: { country }, signal }),
   /** Pairs such as EURXAF. */
   fx: (pairs: readonly string[], signal?: AbortSignal) =>
     send(marketRoutes.fx, { query: { pairs: pairs.join(',') }, signal }),

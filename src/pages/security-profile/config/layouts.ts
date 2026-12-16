@@ -72,6 +72,7 @@ const PROFILE_LAYOUTS: Layouts = {
  *   history  history  | analytics
  *   history  history  | ratings
  *   characteristics | cash flows | documents
+ *   payment incidents (eighth version), the width of the screen
  *
  * GP, the history alone; BP, the panels of screen 16; CF, the whole schedule beside the payments to
  * come and the characteristics; RAT, the ratings in force, the day's figures and the ratings given.
@@ -85,6 +86,8 @@ const BOND_LAYOUTS: Layouts = {
     { i: 'characteristics', name: 'bondCharacteristics', x: 0, y: 15, w: 4, h: 11, minW: 3, minH: 5 },
     { i: 'cashFlows', name: 'upcomingCashFlows', x: 4, y: 15, w: 4, h: 11, minW: 3, minH: 5 },
     { i: 'documents', name: 'documentsNews', x: 8, y: 15, w: 4, h: 11, minW: 3, minH: 4 },
+    // The Treasury's payment incidents (eighth version, ROADMAP decision 112).
+    { i: 'incidents', name: 'bondIncidents', x: 0, y: 26, w: 12, h: 7, minW: 4, minH: 4 },
   ],
   gp: [{ i: 'history', name: 'priceYieldHistory', x: 0, y: 0, w: 12, h: 26, minW: 6, minH: 10 }],
   bp: [
@@ -98,6 +101,7 @@ const BOND_LAYOUTS: Layouts = {
     { i: 'schedule', name: 'cashFlowSchedule', x: 0, y: 0, w: 7, h: 26, minW: 4, minH: 6 },
     { i: 'cashFlows', name: 'upcomingCashFlows', x: 7, y: 0, w: 5, h: 13, minW: 3, minH: 5 },
     { i: 'characteristics', name: 'bondCharacteristics', x: 7, y: 13, w: 5, h: 13, minW: 3, minH: 5 },
+    { i: 'incidents', name: 'bondIncidents', x: 0, y: 26, w: 12, h: 7, minW: 4, minH: 4 },
   ],
   rat: [
     { i: 'ratings', name: 'bondRatings', x: 0, y: 0, w: 4, h: 9, minW: 3, minH: 4 },

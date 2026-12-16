@@ -169,6 +169,7 @@ GET /bonds/{id}/analytics
 GET /bonds/{id}/analytics/history
 POST /bonds/{id}/calculate
 GET /bonds/{id}/cashflows
+GET /bonds/{id}/incidents
 GET /bonds/{id}/market-yield
 GET /bonds/{id}/price-yield
 GET /bonds/{id}/ratings
@@ -240,6 +241,10 @@ GET /data/imports/{id}/rows
 PATCH /data/imports/{id}/rows/{rowId}
 POST /data/news
 PUT /data/news/{id}
+GET /data/payment-incidents
+POST /data/payment-incidents
+DELETE /data/payment-incidents/{id}
+PUT /data/payment-incidents/{id}
 GET /data/providers/eodhd/status
 POST /data/public-offers
 DELETE /data/public-offers/{id}
@@ -247,6 +252,7 @@ PUT /data/public-offers/{id}
 GET /data/securities/{id}/prices
 PUT /data/securities/{id}/prices/{date}
 GET /debt/{country}/documents
+GET /debt/{country}/incidents
 GET /debt/{country}/redemptions
 GET /debt/{country}/securities
 GET /debt/{country}/summary

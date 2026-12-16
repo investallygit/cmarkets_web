@@ -936,7 +936,10 @@ what is still to do. The Data admin's and the Admin's screens are in
 - **Mockup**: its values are fictitious (it says so); the demo keeps screen 4's auctions as the
   latest and adds two years before them.
 
-- **Eighth version, to do**: the non-competitive bids (ONC) from `AUCTION_NONCOMP`, in
+- **Built in step 98 (eighth version)**: the ONC badge of a result whose Treasury opened
+  non-competitive bids, blue while open, and the round in the auction's detail: its deadline, its
+  cap, the rate or price it serves at, then the amount raised and the total, from
+  `AUCTION_NONCOMP` (decision 112). See
   [step 98](steps/step-98-noncompetitive-bids-and-payment-incidents.md).
 
 ## BEAC · Monetary policy and liquidity (screen 34): done
@@ -962,9 +965,10 @@ what is still to do. The Data admin's and the Admin's screens are in
   ADMCFG's switch, "(example)" in the demo. ECO's rates and a state's bond profile open it. See
   [step 66](steps/step-66-sovereign-debt.md).
 
-- **Eighth version, to do**: the Treasury's payment incidents in the payment history, on the
-  security profile and in CAL (decision 112), in
-  [step 98](steps/step-98-noncompetitive-bids-and-payment-incidents.md).
+- **Built in step 98 (eighth version)**: the payment history under the four panels, the state's
+  coupons and redemptions paid late, pro rata or not yet, from `PAYMENT_INCIDENTS` or CORR; the
+  same incidents on the bond profile (DES and CF) and in CAL on their due dates (decision 112).
+  See [step 98](steps/step-98-noncompetitive-bids-and-payment-incidents.md).
 
 ## FA · Financial analysis (screens 36 and 37): done
 

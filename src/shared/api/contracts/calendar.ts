@@ -21,8 +21,22 @@ export interface CalendarFactsDto {
   instrument: 'bta' | 'ota' | null
   /** Weeks for a BTA, years for an OTA. */
   term: number | null
-  /** ex or payment for a dividend, partial or final for a redemption. */
-  phase: 'ex' | 'payment' | 'partial' | 'final' | null
+  /**
+   * ex or payment for a dividend, partial or final for a redemption; for a Treasury's payment
+   * incident (eighth version, ROADMAP decision 112), the payment and how it ended.
+   */
+  phase:
+    | 'ex'
+    | 'payment'
+    | 'partial'
+    | 'final'
+    | 'couponLate'
+    | 'couponProRata'
+    | 'couponUnpaid'
+    | 'redemptionLate'
+    | 'redemptionProRata'
+    | 'redemptionUnpaid'
+    | null
   offered: number | null
   valueDate: IsoDate | null
   maturity: IsoDate | null
@@ -37,6 +51,10 @@ export interface CalendarFactsDto {
   policyRate: number | null
   /** The Data admin's or EODHD's detail: "Agenda: capital increase". */
   note: string | null
+  /** A payment incident's actual payment date, null while unpaid (ROADMAP decision 112). */
+  paidOn: IsoDate | null
+  /** A payment incident's share paid, in percent. */
+  paidPct: number | null
 }
 
 /** An event of CAL, MKT's calendar panel and the calendar alerts. */
