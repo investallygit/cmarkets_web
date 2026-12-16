@@ -1,0 +1,52 @@
+{
+  "legal": {
+    "terms": "Terms of use",
+    "privacy": "Privacy policy",
+    "nav": "Legal documents",
+    "newTab": "(opens in a new tab)",
+    "updated": "Last updated on {{date}}",
+    "notPublished": "This document has not been published yet.",
+    "otherLanguage": "This document is only available in {{language}} for now.",
+    "languages": {
+      "fr": "French",
+      "en": "English"
+    },
+    "home": "Home page",
+    "admin": {
+      "intro": "What visitors read on the {{terms}} and {{privacy}} pages, linked from the sign-up form, the login pages and the home page. Written as HTML, in French and in English.",
+      "document": "Document",
+      "language": "Language",
+      "mode": "Editor",
+      "visual": "Visual",
+      "html": "HTML",
+      "preview": "Preview",
+      "empty": "not written",
+      "changed": "changed",
+      "editor": "{{document}}, {{language}}",
+      "source": "{{document}}, {{language}}, HTML",
+      "placeholder": "Write the document, or paste it here…",
+      "htmlHint": "Headings, paragraphs, lists, quotes, tables and links (https:, mailto:, /privacy, #article-2). Scripts, styles, classes and images are taken out when saved.",
+      "previewEmpty": "Nothing to read yet.",
+      "tooLong": "{{language}}: {{max}} characters of HTML at most ({{count}} now).",
+      "unsupported": {
+        "title": "Switch to the visual editor?",
+        "message": "The visual editor keeps headings, paragraphs, emphasis, lists, quotes, tables and links. It would drop these elements, and what is written in them: {{tags}}.",
+        "confirm": "Switch and drop them"
+      },
+      "open": "Open the page",
+      "updated": "Saved on {{date}} by {{name}}",
+      "never": "Never saved",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saved": "{{document}} saved",
+      "toolbar": {
+        "paragraph": "Paragraph",
+        "underline": "Underline",
+        "orderedList": "Numbered list",
+        "rule": "Horizontal line",
+        "undo": "Undo",
+        "redo": "Redo"
+      }
+    }
+  }
+}

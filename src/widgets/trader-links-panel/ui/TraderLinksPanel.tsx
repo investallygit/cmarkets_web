@@ -222,7 +222,7 @@ function LinkedTraders({
             selectedRowId={selected?.id ?? null}
             onRowClick={(link) => setSelectedId(link.id)}
             onRowDoubleClick={onChangeLimit}
-            exportName="cmarket-trader-links"
+            exportName="cmarkets-trader-links"
             exportRef={exportRef}
             emptyMessage={t('rfq.links.noLinked')}
             rowMenu={(link) => [

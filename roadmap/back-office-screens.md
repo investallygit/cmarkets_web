@@ -330,6 +330,10 @@ by which step, and what is still to do. The terminal's screens are in
   [step 92](steps/step-92-back-office-and-middle-office.md).
 - **Eighth version, to do**: the SVT criteria's thresholds and the reports' addresses per State
   (decision 109) in [step 97](steps/step-97-svt-compliance.md).
+- **Built in step 100** ([step 100](steps/step-100-terms-and-privacy.md), decision 115): "Terms
+  and privacy", the terms of use and the privacy policy, each in French and in English, written as
+  HTML in a visual editor or beside a preview, saved a document at a time and audited by the
+  length of each language's HTML; "Open the page" shows `/terms` or `/privacy`.
 
 ## AUDT · Audit log (no mockup): done
 

@@ -34,7 +34,7 @@
       "newsWrite": "Rédiger les actualités d'un journal partenaire (NEWS NEW)",
       "newsStats": "Clics uniques et revenus des actualités",
       "newsModerate": "Modérer les actualités ; nommer les éditeurs (NEWS, MOD)",
-      "newsPayments": "Journaux, IA de CMarket, clients d'ingestion (SRC) ; paiements des médias",
+      "newsPayments": "Journaux, IA de CMarkets, clients d'ingestion (SRC) ; paiements des médias",
       "dataImport": "Charger les fichiers, corriger les données",
       "contentPublish": "Publier actualités et documents d'émetteurs",
       "descriptionsWrite": "Rédiger les descriptions des valeurs et des indices",

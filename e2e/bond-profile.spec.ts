@@ -18,7 +18,7 @@ test('ECMR DES opens the bond profile of the mockup, and its BP tab the pricing'
   await page.goto('/mkt')
   await command(page, 'ECMR 6.25 2029 DES')
   await expect(page).toHaveURL(/\/securities\/ECMR-6\.25-2029\/des$/)
-  await expect(page).toHaveTitle(/ — Bond profile · CMarket$/)
+  await expect(page).toHaveTitle(/ — Bond profile · CMarkets$/)
   // Under BS in the menu, which lists the bonds (the mockup lights YCRV).
   await expect(
     page.getByRole('navigation', { name: 'Main menu' }).getByRole('link', { name: /^BS/ }),

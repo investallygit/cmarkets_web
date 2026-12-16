@@ -91,7 +91,7 @@ test('an experience is added to the profile, then deleted', async ({ page }) => 
   await expect(entry).toHaveCount(0)
 })
 
-test('the CMarket employees have no professional profile', async ({ page }) => {
+test('the CMarkets employees have no professional profile', async ({ page }) => {
   await page.goto('/cfg')
   await page.getByRole('button', { name: /analyst/i }).click()
   await page.getByRole('menuitemradio', { name: 'Admin', exact: true }).click()

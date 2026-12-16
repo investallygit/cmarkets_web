@@ -266,7 +266,7 @@ test('DATA shows any session, HIST filters, EODH follows the connector', async (
   await expect(templates).toContainText('date ; code ; open ; high ; low ; close ; volume')
   const download = page.waitForEvent('download')
   await templates.getByRole('button', { name: 'BVMAC daily prices template, CSV' }).click()
-  expect((await download).suggestedFilename()).toBe('cmarket_template_daily_prices.csv')
+  expect((await download).suggestedFilename()).toBe('cmarkets_template_daily_prices.csv')
 
   await page.getByRole('link', { name: /EODH/ }).click()
   await expect(panel(page, 'EODHD connector')).toContainText('Daily quota used')
@@ -346,7 +346,7 @@ test("CORR writes a security's French description, which EQS shows", async ({ pa
   const description = panel(page, 'SCG-RE — Description')
   await description.getByRole('tab', { name: 'FR' }).click()
   await expect(description).toContainText('La SCG-Ré réassure les compagnies')
-  await expect(description).toContainText('Source: Rapport annuel 2025 · written by CMarket')
+  await expect(description).toContainText('Source: Rapport annuel 2025 · written by CMarkets')
 
   // Back to the demo's: a version that removes the French, the earlier ones listed; EQS shows the
   // English again.

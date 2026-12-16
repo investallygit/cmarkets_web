@@ -14,6 +14,7 @@ import etfs from './fr/etfs.json'
 import fa from './fr/fa.json'
 import home from './fr/home.json'
 import indices from './fr/indices.json'
+import legal from './fr/legal.json'
 import downloads from './fr/downloads.json'
 import liquidity from './fr/liquidity.json'
 import backtest from './fr/backtest.json'
@@ -49,6 +50,7 @@ import wallet from './fr/wallet.json'
 const fr = {
   ...core,
   ...home,
+  ...legal,
   ...account,
   ...monitoring,
   ...auctionMarket,

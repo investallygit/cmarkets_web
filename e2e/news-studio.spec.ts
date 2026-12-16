@@ -62,7 +62,7 @@ test('the studio of Media I shows its news, its earnings and its last import', a
   await expect(editor.getByRole('textbox', { name: 'Body of the article' })).toContainText(
     'What the committee watches',
   )
-  await expect(editor.getByRole('complementary', { name: /CMarket security ECMR/ })).toContainText(
+  await expect(editor.getByRole('complementary', { name: /CMarkets security ECMR/ })).toContainText(
     'Republic of Cameroon',
   )
 

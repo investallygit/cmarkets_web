@@ -119,7 +119,7 @@ test(
     // The SVT exports the table, as AGR its agreements, without the analysis permission (B86).
     const download = page.waitForEvent('download')
     await linked.getByRole('button', { name: 'csv' }).click()
-    expect((await download).suggestedFilename()).toMatch(/^cmarket-trader-links.*\.csv$/)
+    expect((await download).suggestedFilename()).toMatch(/^cmarkets-trader-links.*\.csv$/)
 
     // P. Owona, the demo's Portfolio manager, reads Bank E confirmed.
     await switchAccount(page, /svt/i, 'Portfolio manager', /manager/i)
@@ -199,7 +199,7 @@ test(
     await expect(
       page
         .getByText(
-          'CMarket has not opened trading on the RFQ yet: requests and answers are read only.',
+          'CMarkets has not opened trading on the RFQ yet: requests and answers are read only.',
         )
         .first(),
     ).toBeVisible()
@@ -221,7 +221,7 @@ test(
 
 // The CMarket curve fed by the concluded agreements (ROADMAP step 49): off from 250 million as the
 // demo starts; the Admin turns it on from 300 million, which AUDT logs, then puts it back.
-test('the admin lets the concluded agreements feed the CMarket curve from an amount', async ({
+test('the admin lets the concluded agreements feed the CMarkets curve from an amount', async ({
   page,
 }) => {
   await page.goto('/mkt')

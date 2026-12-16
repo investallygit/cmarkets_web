@@ -73,21 +73,21 @@ test('a panel moves and sizes from its menu, and the default layout comes back',
 
 test('each page names itself in the title of the tab', async ({ page }) => {
   await page.goto('/mkt')
-  await expect(page).toHaveTitle('Market dashboard · CMarket')
+  await expect(page).toHaveTitle('Market dashboard · CMarkets')
   await page.goto('/securities/SEMC/des')
   await expect(page).toHaveTitle(
-    'Société des Eaux Minérales du Cameroun — Security profile · CMarket',
+    'Société des Eaux Minérales du Cameroun — Security profile · CMarkets',
   )
   await page.goto('/net')
-  await expect(page).toHaveTitle('Professional directory · CMarket')
+  await expect(page).toHaveTitle('Professional directory · CMarkets')
   await page.goto('/msg')
-  await expect(page).toHaveTitle('Messaging · CMarket')
+  await expect(page).toHaveTitle('Messaging · CMarkets')
   await page.goto('/net/me')
-  await expect(page).toHaveTitle('My professional profile · CMarket')
+  await expect(page).toHaveTitle('My professional profile · CMarkets')
   await page.goto('/p/m-ndong')
-  await expect(page).toHaveTitle('M. Ndong · CMarket')
+  await expect(page).toHaveTitle('M. Ndong · CMarkets')
   await page.goto('/no-such-screen')
-  await expect(page).toHaveTitle('Screen not found · CMarket')
+  await expect(page).toHaveTitle('Screen not found · CMarkets')
 })
 
 /** Tab until the control has the focus: the keyboard reaches it in fewer than `limit` steps. */
@@ -151,7 +151,7 @@ test('BS, BP and FS from the keyboard: a bond picked with the arrows and priced,
   await page.keyboard.type('BS')
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\/bs$/)
-  await expect(page).toHaveTitle('Bond screener · CMarket')
+  await expect(page).toHaveTitle('Bond screener · CMarkets')
 
   // The arrows move the selection, and the bond's four blocks follow it.
   // BS's own flows may have added a bond: the list's count is theirs to check.
@@ -168,7 +168,7 @@ test('BS, BP and FS from the keyboard: a bond picked with the arrows and priced,
   await tabTo(page, open)
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\/bp\/GAB-6\.50-2028$/)
-  await expect(page).toHaveTitle('Gabonese Republic 6.50% 2028 — Bond pricing · CMarket')
+  await expect(page).toHaveTitle('Gabonese Republic 6.50% 2028 — Bond pricing · CMarkets')
 
   // Another yield, typed: the figures wait for Calculate, pressed with Enter.
   const form = panel(page, 'Inputs')
@@ -185,7 +185,7 @@ test('BS, BP and FS from the keyboard: a bond picked with the arrows and priced,
   await page.keyboard.type('FS')
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\/etfs$/)
-  await expect(page).toHaveTitle('Fund screener · CMarket')
+  await expect(page).toHaveTitle('Fund screener · CMarkets')
   const etfs = panel(page, /^Results/)
   await expect(etfs.getByRole('heading')).toHaveText(/Results: \d+ ETFs?$/i)
   await tabTo(page, etfs.locator('[tabindex="0"]').first())
@@ -194,7 +194,7 @@ test('BS, BP and FS from the keyboard: a bond picked with the arrows and priced,
   const reached = (await etfs.locator('tr[aria-current="true"]').innerText()).split(/\s/)[0]
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(new RegExp(`/securities/${reached}\\.[A-Z]+/des$`))
-  await expect(page).toHaveTitle(/ — ETF profile · CMarket$/)
+  await expect(page).toHaveTitle(/ — ETF profile · CMarkets$/)
 })
 
 // The sixth version's keyboard walks (ROADMAP step 68): RFQ by criteria, BP's rate entry panel, CAL.
@@ -271,7 +271,7 @@ test('CAL from the keyboard: a type and the view toggled, an event picked and op
   await page.keyboard.type('CAL')
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\/cal$/)
-  await expect(page).toHaveTitle('Market calendar · CMarket')
+  await expect(page).toHaveTitle('Market calendar · CMarkets')
 
   // A type off and on again with Space; the view by the arrows.
   const filters = panel(page, 'Filters')
@@ -345,7 +345,7 @@ test("FA from the keyboard: the statement's tabs, the published figures, the ◆
   const details = panel(page, 'Data source').getByRole('button', { name: '2 (◆ details)' })
   await tabTo(page, details, 120)
   await page.keyboard.press('Enter')
-  const dialog = page.getByRole('dialog', { name: 'CMarket adjustments ◆' })
+  const dialog = page.getByRole('dialog', { name: 'CMarkets adjustments ◆' })
   await expect(dialog).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(dialog).toHaveCount(0)

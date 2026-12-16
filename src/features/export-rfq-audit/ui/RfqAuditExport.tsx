@@ -53,7 +53,7 @@ export function RfqAuditExport() {
             exporting.mutate(
               { from, to },
               {
-                onSuccess: (blob) => saveBlob(blob, `cmarket-rfq-audit-${from}-${to}.csv`),
+                onSuccess: (blob) => saveBlob(blob, `cmarkets-rfq-audit-${from}-${to}.csv`),
                 onError: (error) => toast.error(error.message),
               },
             )

@@ -130,7 +130,7 @@ export function SubscriptionsPanel({ selectedId, onSelect }: SubscriptionsPanelP
 
   const exportCsv = () =>
     exportList.mutate(filters, {
-      onSuccess: (blob) => saveBlob(blob, 'cmarket-subscriptions.csv'),
+      onSuccess: (blob) => saveBlob(blob, 'cmarkets-subscriptions.csv'),
       onError: (error) => toast.error(error.message),
     })
 
@@ -213,7 +213,7 @@ export function SubscriptionsPanel({ selectedId, onSelect }: SubscriptionsPanelP
                 const [first] = next
                 setFilter({ sort: first ? `${first.desc ? '-' : ''}${first.id}` : '' })
               }}
-              exportName="cmarket-subscriptions"
+              exportName="cmarkets-subscriptions"
               emptyMessage={t('subscriptionAdmin.none')}
             />
           )}

@@ -77,7 +77,7 @@ export function TableSample() {
           data={QUOTES}
           columns={COLUMNS}
           getRowId={(quote) => quote.code}
-          exportName="cmarket-kit"
+          exportName="cmarkets-kit"
         />
       </Panel>
     </div>

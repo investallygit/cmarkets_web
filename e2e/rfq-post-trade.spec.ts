@@ -114,12 +114,12 @@ test('a back office reconciles a CRCT statement and sends a contract note', asyn
     ondoa.getByText(/Statement imported: 1 movements, 0 matched, 1 breaks/),
   ).toBeVisible()
   const row = reconciliation.getByRole('row').filter({ hasText: security })
-  await expect(row).toContainText('Not in CMarket')
+  await expect(row).toContainText('Not in CMarkets')
   await expect(row).toContainText('To report')
 
   // Reported by e-mail to the account keeper, then resolved: it leaves the breaks to resolve.
   await row.click()
-  const item = ondoa.getByRole('dialog', { name: 'Break · Not in CMarket' })
+  const item = ondoa.getByRole('dialog', { name: 'Break · Not in CMarkets' })
   await expect(item).toContainText('Bank C custody')
   await item.getByRole('button', { name: 'Report the break' }).click()
   await item.getByLabel("Account keeper's e-mail").fill('custody@bank.example')

@@ -130,7 +130,7 @@ export function AccountsPanel({ selectedId, onSelect }: AccountsPanelProps) {
 
   const exportCsv = () =>
     exportAccounts.mutate(filters, {
-      onSuccess: (blob) => saveBlob(blob, 'cmarket-accounts.csv'),
+      onSuccess: (blob) => saveBlob(blob, 'cmarkets-accounts.csv'),
       onError: (error) => toast.error(error.message),
     })
 
@@ -218,7 +218,7 @@ export function AccountsPanel({ selectedId, onSelect }: AccountsPanelProps) {
                 const [first] = sorting
                 setFilter({ sort: first ? `${first.desc ? '-' : ''}${first.id}` : '' })
               }}
-              exportName="cmarket-accounts"
+              exportName="cmarkets-accounts"
               emptyMessage={t('accounts.none')}
             />
           )}

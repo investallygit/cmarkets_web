@@ -242,8 +242,8 @@
     },
     "curves": {
       "label": "Courbe",
-      "cmarket": "CMarket {{country}} · zéro · {{date}}",
-      "cmarketOf": "CMarket {{country}} · zéro",
+      "cmarket": "CMarkets {{country}} · zéro · {{date}}",
+      "cmarketOf": "CMarkets {{country}} · zéro",
       "custom": "{{name}} · {{date}}",
       "ofColleague": "{{name}} · {{date}} · {{owner}}",
       "save": "Enregistrer comme courbe personnalisée",
@@ -409,14 +409,14 @@
       "ratesOptions": "Saisis · comparaison",
       "nodes": "nœuds de la courbe",
       "flowDates": "dates de flux de l'obligation",
-      "cmarketCurve": "Courbe CMarket {{country}}",
+      "cmarketCurve": "Courbe CMarkets {{country}}",
       "ratesEntered": "taux saisis",
       "yearTick": "{{value}} a",
       "point": "{{years}} ans · {{rate}}",
       "summary": "Taux utilisé à chaque date de flux : {{rates}}.",
       "note": "Courbe du {{date}}, construite à partir des rendements CEMAC importés.",
       "customNote": "Courbe personnalisée « {{name}} » du {{date}}.",
-      "ratesNote": "En pointillés : courbe CMarket du {{date}}, pour comparaison."
+      "ratesNote": "En pointillés : courbe CMarkets du {{date}}, pour comparaison."
     },
     "methods": {
       "title": "Méthode de calcul",

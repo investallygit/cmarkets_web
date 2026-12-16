@@ -17,8 +17,8 @@
     "reportsCount_other": "{{count}} signalements",
     "holdReasons": {
       "sourceModeration": "Son journal est relu avant publication",
-      "aiApproval": "Les actualités de l'IA de CMarket attendent une approbation",
-      "lowConfidence": "L'IA de CMarket est moins sûre que le seuil"
+      "aiApproval": "Les actualités de l'IA de CMarkets attendent une approbation",
+      "lowConfidence": "L'IA de CMarkets est moins sûre que le seuil"
     },
     "confidence": "Confiance {{value}}",
     "submitted": "En attente depuis le {{date}}",
@@ -51,12 +51,12 @@
   "newsReport": {
     "action": "Signaler",
     "title": "Signaler cette actualité",
-    "intro": "Les modérateurs de CMarket lisent votre signalement ; le journal ne sait pas qui l'a envoyé.",
+    "intro": "Les modérateurs de CMarkets lisent votre signalement ; le journal ne sait pas qui l'a envoyé.",
     "sent": "Signalement envoyé aux modérateurs.",
     "already": "Vous avez déjà signalé cette actualité."
   },
   "publishers": {
-    "hint": "Le journal d'une actualité de l'API internationale ou de l'IA de CMarket, d'après le domaine de son lien. Un domaine sans ligne affiche son propre nom.",
+    "hint": "Le journal d'une actualité de l'API internationale ou de l'IA de CMarkets, d'après le domaine de son lien. Un domaine sans ligne affiche son propre nom.",
     "domain": "Domaine",
     "domainHint": "mediaexample.com, ou un lien du site.",
     "name": "Nom",
@@ -86,8 +86,8 @@
       "all": "Tout",
       "partner": "Partenaires",
       "api": "API internationale",
-      "ai": "IA de CMarket",
-      "cmarket": "CMarket"
+      "ai": "IA de CMarkets",
+      "cmarket": "CMarkets"
     },
     "columns": {
       "tag": "Étiquette",
@@ -112,7 +112,7 @@
     "website": "Site web",
     "language": "Langue",
     "noLanguage": "Non précisée",
-    "verified": "Vérifié par CMarket",
+    "verified": "Vérifié par CMarkets",
     "moderation": "Relecture de ses actualités",
     "moderationHint": "Après : ses actualités paraissent aussitôt et un modérateur peut les retirer. Avant : chacune attend dans NEWS et MOD.",
     "contract": "Contrat",
@@ -144,12 +144,12 @@
     }
   },
   "newsSettings": {
-    "ai": "IA de CMarket",
+    "ai": "IA de CMarkets",
     "aiModeration": "Ses actualités",
     "aiAfter": "Publiées aussitôt",
     "aiBefore": "Attendent une approbation",
     "threshold": "Seuil de confiance",
-    "thresholdHint": "De 0,00 à 1,00 : une actualité dont l'IA de CMarket est moins sûre attend un modérateur, quel que soit le mode.",
+    "thresholdHint": "De 0,00 à 1,00 : une actualité dont l'IA de CMarkets est moins sûre attend un modérateur, quel que soit le mode.",
     "clicks": "Clics uniques",
     "viewsPerHour": "Lectures par heure et par compte",
     "viewsPerHourHint": "Au-delà, les lectures suivantes d'un compte comptent comme un accès automatisé et ne sont pas payées.",
@@ -163,7 +163,7 @@
     }
   },
   "ingestClients": {
-    "hint": "Les serveurs de l'IA de CMarket qui poussent des actualités (POST /api/v1/ingest/news) : leur clé, la signature HMAC-SHA256 de chaque corps, leurs adresses.",
+    "hint": "Les serveurs de l'IA de CMarkets qui poussent des actualités (POST /api/v1/ingest/news) : leur clé, la signature HMAC-SHA256 de chaque corps, leurs adresses.",
     "none": "Aucun client d'ingestion pour l'instant.",
     "new": "Client",
     "newTitle": "Un nouveau client d'ingestion",
@@ -187,7 +187,7 @@
     "revokeMessage": "Ses prochains appels sont refusés. Ses actualités restent dans le fil.",
     "revokedToast": "{{name}} révoqué.",
     "createdTitle": "{{name}} créé",
-    "secretIntro": "Donnez au client sa clé et son secret. Le secret ne s'affiche qu'une fois : CMarket le garde scellé et ne le montre plus jamais.",
+    "secretIntro": "Donnez au client sa clé et son secret. Le secret ne s'affiche qu'une fois : CMarkets le garde scellé et ne le montre plus jamais.",
     "secret": "Secret de signature",
     "copy": "Copier",
     "copied": "Copié.",

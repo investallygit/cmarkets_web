@@ -19,7 +19,7 @@
       "country": "Sov."
     },
     "chart": {
-      "caption": "CMarket chart · {{title}} · frozen at {{date}}"
+      "caption": "CMarkets chart · {{title}} · frozen at {{date}}"
     },
     "pages_one": "{{count}} page",
     "pages_other": "{{count}} pages",
@@ -208,16 +208,16 @@
       "title": "Title",
       "summary": "Summary (always visible for free)",
       "body": "Text of the publication",
-      "placeholder": "Write the publication: sections as H2 headings, tables, images and CMarket charts.",
+      "placeholder": "Write the publication: sections as H2 headings, tables, images and CMarkets charts.",
       "foreignImages": "Pictures pasted from another program were left out: insert each one with the image button."
     },
     "toolbar": {
       "imageHint": "Insert an image: PNG, JPEG, WebP or GIF, 2 MB at most",
-      "chart": "CMarket chart",
-      "chartHint": "Insert a CMarket chart, frozen as of today"
+      "chart": "CMarkets chart",
+      "chartHint": "Insert a CMarkets chart, frozen as of today"
     },
     "chart": {
-      "title": "CMarket chart",
+      "title": "CMarkets chart",
       "security": "Security",
       "securityRequired": "Choose a security.",
       "period": "Period",
@@ -345,7 +345,7 @@
       "reads": "Reads",
       "sales": "Sales",
       "revenue": "Revenue",
-      "commission": "CMarket commission",
+      "commission": "CMarkets commission",
       "net": "Net payable",
       "score": "Average rating",
       "scoreValue_one": "{{score}} / 5 ({{count}} review)",
@@ -365,7 +365,7 @@
       "title": "Analyst status awaiting approval",
       "waiting": "An Admin checks your identity, background and any licence before you publish research. You will be told once your status is approved.",
       "rejectedTitle": "Analyst status declined",
-      "rejected": "An Admin declined your Analyst status request. Contact CMarket to know why or to send new documents."
+      "rejected": "An Admin declined your Analyst status request. Contact CMarkets to know why or to send new documents."
     }
   }
 }

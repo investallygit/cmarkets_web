@@ -65,7 +65,7 @@ test('RFQ REP lists the reports by business day and shows one as it was sent, it
   const preview = panel(page, /^PDF summary preview · \d{2}\/\d{2}\/\d{4}$/)
   await expect(
     preview.getByRole('heading', {
-      name: 'CMarket — Secondary market for BTA / OTA government securities',
+      name: 'CMarkets — Secondary market for BTA / OTA government securities',
     }),
   ).toBeVisible()
   await expect(preview.getByText('1 page')).toBeVisible()
@@ -80,8 +80,8 @@ test('RFQ REP lists the reports by business day and shows one as it was sent, it
   ).toBeVisible()
 
   const send = panel(page, /^Send of \d{2}\/\d{2}\/\d{4}$/)
-  await expect(send.getByText(/^CMarket · BTA\/OTA trades · \d{2}\/\d{2}\/\d{4}$/)).toBeVisible()
-  await expect(send.getByText(/^CMarket_BEAC_synthese_\d{8}\.pdf$/)).toBeVisible()
+  await expect(send.getByText(/^CMarkets · BTA\/OTA trades · \d{2}\/\d{2}\/\d{4}$/)).toBeVisible()
+  await expect(send.getByText(/^CMarkets_BEAC_synthese_\d{8}\.pdf$/)).toBeVisible()
   await expect(send.getByText(/^3 rows · 23 columns/)).toBeVisible()
   await expect(send.getByText(/^Agreement no\. · Origin · .* · Status$/)).toBeVisible()
   await expect(
@@ -91,10 +91,10 @@ test('RFQ REP lists the reports by business day and shows one as it was sent, it
 
   const pdf = page.waitForEvent('download')
   await send.getByRole('button', { name: 'Download PDF' }).click()
-  expect((await pdf).suggestedFilename()).toMatch(/^CMarket_BEAC_synthese_\d{8}\.pdf$/)
+  expect((await pdf).suggestedFilename()).toMatch(/^CMarkets_BEAC_synthese_\d{8}\.pdf$/)
   const excel = page.waitForEvent('download')
   await send.getByRole('button', { name: 'Download Excel' }).click()
-  expect((await excel).suggestedFilename()).toMatch(/^CMarket_BEAC_transactions_\d{8}\.xlsx$/)
+  expect((await excel).suggestedFilename()).toMatch(/^CMarkets_BEAC_transactions_\d{8}\.xlsx$/)
 
   // Resend: the same files, to the recipients in force, logged with the Admin's name.
   const sends = send

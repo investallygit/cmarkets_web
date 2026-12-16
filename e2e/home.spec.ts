@@ -12,7 +12,7 @@ test.describe('a visitor', () => {
     await expect(
       page.getByRole('heading', { level: 1, name: 'The financial terminal of the CEMAC markets' }),
     ).toBeVisible()
-    await expect(page.getByRole('img', { name: /^The CMarket terminal/ })).toBeVisible()
+    await expect(page.getByRole('img', { name: /^The CMarkets terminal/ })).toBeVisible()
     // The picture of the terminal and the backdrop move until the visitor pauses them.
     await page.getByRole('button', { name: 'Pause the animations' }).click()
     await expect(page.getByRole('button', { name: 'Play the animations' })).toBeVisible()
@@ -51,12 +51,12 @@ test.describe('a visitor', () => {
     ).toBeVisible()
     await page.getByRole('banner').getByRole('link', { name: 'Se connecter' }).click()
     await expect(page).toHaveURL(/\/login$/)
-    await expect(page.getByRole('heading', { name: 'Connexion à CMarket' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Connexion à CMarkets' })).toBeVisible()
   })
 
   test('keeps working once the browser has translated the page', async ({ page }) => {
     await page.goto('/')
-    const preview = page.getByRole('img', { name: /^The CMarket terminal/ })
+    const preview = page.getByRole('img', { name: /^The CMarkets terminal/ })
     await expect(preview).toContainText('SEMC DES')
     // A translation of the browser (Chrome's, Cốc Cốc's) swaps each text node for <font>
     // elements of its own; an extension may do so even where translate="no" asks it not to.

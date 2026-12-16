@@ -312,7 +312,7 @@
     "rebalance": {
       "title": "Trades to adjust a portfolio",
       "portfolio": "Portfolio",
-      "info": "For information: CMarket sends no orders.",
+      "info": "For information: CMarkets sends no orders.",
       "value": "Value of the portfolio: XAF {{value}}, at the prices of {{date}}",
       "columns": {
         "security": "Security",

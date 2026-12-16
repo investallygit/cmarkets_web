@@ -117,7 +117,7 @@ function ImportForm({ portfolioId, onClose }: { portfolioId: string; onClose: ()
           <Button
             variant="link"
             size="sm"
-            onClick={() => downloadCsv('cmarket-transactions-template', templateRows(today))}
+            onClick={() => downloadCsv('cmarkets-transactions-template', templateRows(today))}
           >
             CSV
           </Button>
@@ -125,7 +125,7 @@ function ImportForm({ portfolioId, onClose }: { portfolioId: string; onClose: ()
             variant="link"
             size="sm"
             onClick={() => {
-              downloadXlsx('cmarket-transactions-template', templateRows(today)).catch(
+              downloadXlsx('cmarkets-transactions-template', templateRows(today)).catch(
                 (error: unknown) =>
                   toast.error(
                     t('menu.exportFailed', {

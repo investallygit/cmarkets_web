@@ -242,8 +242,8 @@
     },
     "curves": {
       "label": "Curve",
-      "cmarket": "CMarket {{country}} · zero · {{date}}",
-      "cmarketOf": "CMarket {{country}} · zero",
+      "cmarket": "CMarkets {{country}} · zero · {{date}}",
+      "cmarketOf": "CMarkets {{country}} · zero",
       "custom": "{{name}} · {{date}}",
       "ofColleague": "{{name}} · {{date}} · {{owner}}",
       "save": "Save as custom curve",
@@ -409,14 +409,14 @@
       "ratesOptions": "Entered · comparison",
       "nodes": "curve nodes",
       "flowDates": "bond cash-flow dates",
-      "cmarketCurve": "CMarket {{country}} curve",
+      "cmarketCurve": "CMarkets {{country}} curve",
       "ratesEntered": "rates entered",
       "yearTick": "{{value}} y",
       "point": "{{years}} yrs · {{rate}}",
       "summary": "Rate used at each cash-flow date: {{rates}}.",
       "note": "Curve of {{date}}, built from the uploaded CEMAC yields.",
       "customNote": "Custom curve “{{name}}” of {{date}}.",
-      "ratesNote": "Dashed: CMarket curve of {{date}}, shown for comparison."
+      "ratesNote": "Dashed: CMarkets curve of {{date}}, shown for comparison."
     },
     "methods": {
       "title": "Calculation method",

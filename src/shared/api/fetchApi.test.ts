@@ -18,7 +18,7 @@ describe('fetchApi', () => {
     await expect(failure).rejects.toBeInstanceOf(ApiError)
     await expect(failure).rejects.toMatchObject({
       status: NO_RESPONSE,
-      message: 'CMarket cannot be reached: check your connection, then retry.',
+      message: 'CMarkets cannot be reached: check your connection, then retry.',
     })
   })
 

@@ -22,7 +22,7 @@ export function NewsTemplateLinks() {
             className="uppercase hover:text-primary disabled:opacity-50"
             onClick={() =>
               template.mutate(format, {
-                onSuccess: (blob) => saveBlob(blob, `cmarket_news_template.${format}`),
+                onSuccess: (blob) => saveBlob(blob, `cmarkets_news_template.${format}`),
                 onError: (error) => toast.error(error.message),
               })
             }

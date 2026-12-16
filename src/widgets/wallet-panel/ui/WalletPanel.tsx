@@ -178,7 +178,7 @@ function Ledger() {
               data={paged.items}
               columns={columns}
               getRowId={getEntryId}
-              exportName="cmarket-balance"
+              exportName="cmarkets-balance"
               emptyMessage={t('wallet.ledger.empty')}
             />
             {paged.totalCount > WALLET_PAGE_SIZE && (

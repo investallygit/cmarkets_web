@@ -54,7 +54,7 @@ test('T. Bekale publishes, B. Ngoma answers on the board and improves, T. Bekale
   await expect(form.getByRole('combobox', { name: 'My SVT for this trade' })).toContainText(
     'Bank D (SVT)',
   )
-  await expect(form).toContainText(/CMarket curve reference\s*\d+\.\d{2,4} · \d+\.\d\d%/)
+  await expect(form).toContainText(/CMarkets curve reference\s*\d+\.\d{2,4} · \d+\.\d\d%/)
   // The end client (eighth version): its own account.
   await chooseEndClient(form, 'en', { account: 'own', category: 'bank', residence: 'CM' })
   // Window ② first (seventh version): the request as it will be published, who will see it.
@@ -172,6 +172,6 @@ test("the CEO reads its organisation's requests; BS asks a price; the Admin expo
     .getByRole('button', { name: 'Download the CSV' })
     .click()
   expect((await download).suggestedFilename()).toMatch(
-    /^cmarket-rfq-audit-\d{4}-\d\d-\d\d-\d{4}-\d\d-\d\d\.csv$/,
+    /^cmarkets-rfq-audit-\d{4}-\d\d-\d\d-\d{4}-\d\d-\d\d\.csv$/,
   )
 })

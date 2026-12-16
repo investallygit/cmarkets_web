@@ -8,6 +8,7 @@ import { useDocumentTitle } from '@/shared/lib/useDocumentTitle'
 import { directoryPath, loginPath, routes } from '@/shared/routes/paths'
 import { ButtonLink } from '@/shared/ui/form/Button'
 import { LanguageSwitch } from '@/shared/ui/LanguageSwitch'
+import { LegalLinks } from '@/shared/ui/LegalLinks'
 import { Logo } from '@/shared/ui/Logo'
 import { PanelError, PanelLoading } from '@/shared/ui/StatusViews'
 import { ProfileDetails } from '@/widgets/network-directory-panels'
@@ -80,8 +81,9 @@ export function PublicProfilePage() {
           )}
         </article>
       </main>
-      <footer className="shrink-0 px-6 py-3 font-sans text-data text-secondary">
-        {t('auth.footer')}
+      <footer className="flex shrink-0 flex-wrap items-center justify-between gap-x-6 gap-y-1 px-6 py-3 font-sans text-data text-secondary">
+        <span>{t('auth.footer')}</span>
+        <LegalLinks linkClassName="hover:text-primary" />
       </footer>
     </div>
   )

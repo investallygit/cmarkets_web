@@ -37,7 +37,7 @@
     },
     "bonds": {
       "title": "Titres publics et obligations",
-      "options": "RFQ CMarket · BVMAC",
+      "options": "RFQ CMarkets · BVMAC",
       "security": "Titre",
       "market": "Marché",
       "markets": {
@@ -49,7 +49,7 @@
       "days": "Jours avec échanges",
       "gap": "Écart de prix moy. (pb)",
       "score": "Score",
-      "note": "Titres publics : accords conclus sur le RFQ CMarket (approuvés par les deux SVT) ; l'activité hors CMarket n'est pas connue. Une obligation BVMAC se traite au fixing : une séance avec un volume est un échange.",
+      "note": "Titres publics : accords conclus sur le RFQ CMarkets (approuvés par les deux SVT) ; l'activité hors CMarkets n'est pas connue. Une obligation BVMAC se traite au fixing : une séance avec un volume est un échange.",
       "empty": "Aucun titre public échangé sur le RFQ ni aucune obligation BVMAC sur la période."
     },
     "score": {

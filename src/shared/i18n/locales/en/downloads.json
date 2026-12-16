@@ -32,7 +32,7 @@
       },
       "indices": {
         "name": "Indices",
-        "description": "BVMAC and CMarket indices"
+        "description": "BVMAC and CMarkets indices"
       }
     },
     "settingsTitle": "{{dataset}} · Settings",
@@ -214,7 +214,7 @@
     "sourcesOff": "Not downloadable, kept on the screens: {{sources}} (provider's terms).",
     "sources": {
       "files": "BVMAC and BEAC files",
-      "cmarket": "CMarket's computations",
+      "cmarket": "CMarkets' computations",
       "eodhd": "EODHD"
     },
     "button": "Download",

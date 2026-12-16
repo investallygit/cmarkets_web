@@ -58,7 +58,7 @@
     "remove": "Remove {{currency}}",
     "moveUp": "Move {{currency}} up",
     "moveDown": "Move {{currency}} down",
-    "loadNote": "A currency added gets its reference rates, its history with them, at CMarket's next load from EODHD.",
+    "loadNote": "A currency added gets its reference rates, its history with them, at CMarkets' next load from EODHD.",
     "errors": {
       "fxCurrencies": "From 1 to 20 currencies.",
       "matrixCurrencies": "From 2 to 8 currencies.",
@@ -73,7 +73,7 @@
     "tileIndicators": "Key indicator tiles",
     "tileIndicatorsHint": "The six tiles of ECO, in their order.",
     "tile": "Tile {{position}}",
-    "countryLoadNote": "A country added gets its figures, every year of them, at CMarket's next load from EODHD.",
+    "countryLoadNote": "A country added gets its figures, every year of them, at CMarkets' next load from EODHD.",
     "currenciesTitle": "FX, the exchange-rate dashboard",
     "saveAll": "Save the settings",
     "savedAll": "Settings saved."

@@ -11,6 +11,7 @@ import { FullScreenStatus } from '../layouts/FullScreenStatus'
 import { HomeRedirect } from './HomeRedirect'
 import {
   HomePage,
+  LegalPage,
   LoginPage,
   pageOf,
   PasswordResetPage,
@@ -35,14 +36,16 @@ const prototypeRoutes = env.devTools
     ]
   : []
 
-// The home page, the login pages and the public profiles need no session: they are outside the
-// app shell, in the brand colours (spec section 8).
+// The home page, the login pages, the public profiles and the legal documents need no session:
+// they are outside the app shell, in the brand colours (spec section 8).
 const publicRoutes = [
   { path: routes.home, element: <HomePage /> },
   { path: routes.login, element: <LoginPage /> },
   { path: routes.signUp, element: <SignUpPage /> },
   { path: routes.resetPassword, element: <PasswordResetPage /> },
   { path: routes.publicProfile, element: <PublicProfilePage /> },
+  { path: routes.terms, element: <LegalPage kind="terms" /> },
+  { path: routes.privacy, element: <LegalPage kind="privacy" /> },
 ].map(({ path, element }) => ({
   path,
   element: <Suspense fallback={<FullScreenStatus kind="loading" />}>{element}</Suspense>,

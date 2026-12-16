@@ -65,7 +65,7 @@ test("BVMAC-A's contributions add up to its change", { tag: '@fresh-db' }, async
   expect(Math.abs(contributions! - change!)).toBeLessThanOrEqual(0.05)
 })
 
-test('the command bar opens a CMarket index, weighted by capitalisation', async ({ page }) => {
+test('the command bar opens a CMarkets index, weighted by capitalisation', async ({ page }) => {
   await page.goto('/mkt')
   await expect(page.getByRole('heading', { name: 'Indices' })).toBeVisible()
   await page.keyboard.press('Control+K')

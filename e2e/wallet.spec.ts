@@ -239,7 +239,7 @@ async function signUp(page: Page, name: string) {
   await page.getByLabel('E-mail address').fill(`${mailbox}.${Date.now()}@asset-manager.example`)
   await page.getByLabel('Password', { exact: true }).fill('gerant2026')
   await page.getByLabel('Confirm the password').fill('gerant2026')
-  await page.getByText('I accept the terms of use').click()
+  await page.getByRole('checkbox', { name: /^I accept the terms of use/ }).check({ force: true })
   await page.getByRole('button', { name: 'Create the account' }).click()
   await page.getByRole('button', { name: 'Fill in' }).click()
   await page.getByRole('button', { name: 'Verify' }).click()

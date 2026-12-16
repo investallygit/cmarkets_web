@@ -48,7 +48,7 @@
       "counter": "{{count}}/{{max}}",
       "body": "Body of the article",
       "bodyCount": "{{count}} of {{max}} characters",
-      "placeholder": "Write the article: subheadings, lists, quotes, tables, images and CMarket security cards.",
+      "placeholder": "Write the article: subheadings, lists, quotes, tables, images and CMarkets security cards.",
       "attachment": "Attachment: {{name}} ({{size}})",
       "addPdf": "Attach a PDF",
       "addPdfHint": "A PDF of 10 MB at most, shown under the article",
@@ -66,7 +66,7 @@
       }
     },
     "toolbar": {
-      "security": "CMarket security",
+      "security": "CMarkets security",
       "securityHint": "Insert the card of a security: the reader sees its live price",
       "imageHint": "Insert an image: JPEG or PNG, 2 MB at most, with its credit"
     },
@@ -80,13 +80,13 @@
       "fileRequired": "Choose an image."
     },
     "security": {
-      "title": "CMarket security card",
+      "title": "CMarkets security card",
       "pick": "Security",
       "insert": "Insert the card"
     },
     "card": {
       "related": "Related",
-      "label": "CMarket security {{code}}",
+      "label": "CMarkets security {{code}}",
       "unavailable": "Price unavailable"
     },
     "publishing": {
@@ -112,7 +112,7 @@
       "schedule": "Schedule",
       "update": "Update",
       "review": "Send for review",
-      "reviewNote": "CMarket reviews {{name}}'s items before they go live.",
+      "reviewNote": "CMarkets reviews {{name}}'s items before they go live.",
       "missing": "To publish: {{fields}}.",
       "fields": {
         "headline": "the headline",
@@ -126,8 +126,8 @@
       },
       "published": "Published: the feed shows it.",
       "scheduledFor": "Scheduled for {{when}}.",
-      "sentForReview": "Sent for review: CMarket publishes it once approved.",
-      "pendingNote": "Waiting for CMarket's review since {{date}}: it no longer changes, and may still be withdrawn.",
+      "sentForReview": "Sent for review: CMarkets publishes it once approved.",
+      "pendingNote": "Waiting for CMarkets' review since {{date}}: it no longer changes, and may still be withdrawn.",
       "updated": "Updated: readers see “Updated on …”.",
       "quota": "The newspaper's {{quota}} FLASH items of that day are reached.",
       "flashesToday": "FLASH items today: {{count}} of {{quota}}",

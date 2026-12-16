@@ -28,7 +28,7 @@ test('AUC shows the ONC badge of a round and its figures; DEBT and the bond prof
   await expect(round).toContainText(/Cap\s*XAF 7\.5 bn/)
   await expect(round).toContainText(/Served at\s*4\.95%/)
   await expect(round).toContainText(/Raised\s*to come/)
-  await expect(round).toContainText("The SVTs bid through the BEAC's platform, not CMarket")
+  await expect(round).toContainText("The SVTs bid through the BEAC's platform, not CMarkets")
 
   await page.goto('/auc?country=GA')
   await panel(page, 'Latest results')

@@ -54,9 +54,9 @@
         "security": "Titre",
         "country": "Pays",
         "maturity": "Maturité",
-        "yield": "Rendement CMarket"
+        "yield": "Rendement CMarkets"
       },
-      "note": "Titres en circulation qui remplissent les critères, avec le dernier rendement calculé par CMarket. Liste visible par le demandeur et par les répondants.",
+      "note": "Titres en circulation qui remplissent les critères, avec le dernier rendement calculé par CMarkets. Liste visible par le demandeur et par les répondants.",
       "preview": "Aperçu de la nouvelle demande : la liste est tirée de nouveau à sa publication.",
       "for": "Pour {{number}}",
       "close": "Revenir à mes SVT",

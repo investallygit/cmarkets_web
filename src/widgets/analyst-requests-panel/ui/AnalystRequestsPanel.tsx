@@ -184,7 +184,7 @@ export function AnalystRequestsPanel({
             getRowId={getRequestId}
             selectedRowId={selectedId}
             onRowClick={onSelect}
-            exportName={`cmarket-status-requests-${status}`}
+            exportName={`cmarkets-status-requests-${status}`}
             emptyMessage={t(`analystRequests.empty.${status}`)}
           />
         )}

@@ -238,7 +238,7 @@ export function UploadHistoryPanel({
               selectedRowId={selectedId}
               onRowClick={onOpen}
               rowMenu={rowMenu}
-              exportName="cmarket-uploads"
+              exportName="cmarkets-uploads"
               emptyMessage={
                 inverted ? t('dataImport.history.periodInOrder') : t('dataImport.history.none')
               }

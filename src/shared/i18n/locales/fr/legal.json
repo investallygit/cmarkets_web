@@ -1,0 +1,52 @@
+{
+  "legal": {
+    "terms": "Conditions d'utilisation",
+    "privacy": "Politique de confidentialité",
+    "nav": "Documents juridiques",
+    "newTab": "(s'ouvre dans un nouvel onglet)",
+    "updated": "Dernière mise à jour le {{date}}",
+    "notPublished": "Ce document n'a pas encore été publié.",
+    "otherLanguage": "Ce document n'est disponible qu'en {{language}} pour l'instant.",
+    "languages": {
+      "fr": "français",
+      "en": "anglais"
+    },
+    "home": "Page d'accueil",
+    "admin": {
+      "intro": "Ce que les visiteurs lisent sur les pages {{terms}} et {{privacy}}, liées depuis le formulaire d'inscription, les pages de connexion et la page d'accueil. Rédigé en HTML, en français et en anglais.",
+      "document": "Document",
+      "language": "Langue",
+      "mode": "Éditeur",
+      "visual": "Visuel",
+      "html": "HTML",
+      "preview": "Aperçu",
+      "empty": "non rédigé",
+      "changed": "modifié",
+      "editor": "{{document}}, {{language}}",
+      "source": "{{document}}, {{language}}, HTML",
+      "placeholder": "Rédigez le document, ou collez-le ici…",
+      "htmlHint": "Titres, paragraphes, listes, citations, tableaux et liens (https:, mailto:, /privacy, #article-2). Les scripts, styles, classes et images sont retirés à l'enregistrement.",
+      "previewEmpty": "Rien à lire pour l'instant.",
+      "tooLong": "{{language}} : {{max}} caractères HTML au plus ({{count}} actuellement).",
+      "unsupported": {
+        "title": "Passer à l'éditeur visuel ?",
+        "message": "L'éditeur visuel garde les titres, paragraphes, mises en valeur, listes, citations, tableaux et liens. Il retirerait ces éléments, et ce qui y est écrit : {{tags}}.",
+        "confirm": "Passer et les retirer"
+      },
+      "open": "Ouvrir la page",
+      "updated": "Enregistré le {{date}} par {{name}}",
+      "never": "Jamais enregistré",
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "saved": "{{document}} enregistré(e)",
+      "toolbar": {
+        "paragraph": "Paragraphe",
+        "underline": "Souligné",
+        "orderedList": "Liste numérotée",
+        "rule": "Ligne horizontale",
+        "undo": "Annuler",
+        "redo": "Rétablir"
+      }
+    }
+  }
+}

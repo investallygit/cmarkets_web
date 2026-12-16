@@ -50,7 +50,7 @@
       "high": "Haut",
       "total": "Total",
       "empty": "Aucune transaction sur les lignes de cet État dans la semaine : un rapport néant.",
-      "sources": "Sources : {{agreements}} accords CMarket (RFQ et cotations fermes) + {{declared}} transactions hors plateforme importées (modèle SVT_TRADES).",
+      "sources": "Sources : {{agreements}} accords CMarkets (RFQ et cotations fermes) + {{declared}} transactions hors plateforme importées (modèle SVT_TRADES).",
       "rule": "Format et destinataires à convenir avec la BEAC et le Trésor. Envoyé le lundi à 12:00 après l'approbation de deux utilisateurs habilités.",
       "table": "Lignes du rapport hebdomadaire"
     },
@@ -159,7 +159,7 @@
     "import": {
       "button": "Importer hors plateforme",
       "title": "Transactions hors plateforme (SVT_TRADES)",
-      "intro": "Vos transactions conclues hors de CMarket, au modèle de CMarket : toutes les lignes ou aucune ; une ligne d'une référence déjà déclarée corrige cette transaction.",
+      "intro": "Vos transactions conclues hors de CMarkets, au modèle de CMarkets : toutes les lignes ou aucune ; une ligne d'une référence déjà déclarée corrige cette transaction.",
       "templateCsv": "Modèle (CSV)",
       "templateXlsx": "Modèle (Excel)",
       "submit": "Importer",

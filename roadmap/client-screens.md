@@ -485,6 +485,8 @@ what is still to do. The Data admin's and the Admin's screens are in
   least, measured behind each line of text at several scroll positions).
 - **Built in step 12**: the six client account types, in two rows of three, with two more photos.
 - **Still to do**: the texts are the prototype's, to be checked by the spec author.
+- **Built in step 100**: the footer links the terms of use and the privacy policy (`/terms`,
+  `/privacy`), as the public profiles' footer does.
 - **Third version (step 24)**: seven client types, the News provider among them.
 - **Fixed in step 50** ([step 50](steps/step-50-page-bug-sweep.md)): the footer follows the session
   (B37), a button's text starts its accessible name (B05), the plans read in French (B17), the
@@ -524,6 +526,10 @@ what is still to do. The Data admin's and the Admin's screens are in
   and starting again at the first request. A step kept waiting 5 seconds now says why under its
   button (a server starting up, up to a minute). CMarket.Api answers a start sooner, scheduling
   its recurring jobs once it answers, and a login before its code's e-mail goes.
+- **Built in step 100** ([step 100](steps/step-100-terms-and-privacy.md), decision 115): the
+  sign-up's "I accept the terms of use and the privacy policy" links each, in a new tab; the login
+  pages' footer links them; both are read without login on `/terms` and `/privacy`, as the Admin
+  wrote them in ADMCFG, "not published yet" until then.
 
 ## NEWS NEW · News studio (screen 13): done
 

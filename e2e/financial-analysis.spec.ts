@@ -49,7 +49,7 @@ test('SEMC FA shows the mockup: header, statements with ◆, key ratios, cash fl
   await expect(source).toContainText('Unqualified opinion')
   await expect(source).toContainText('H1 2026 accounts · 30/09/2026')
   await source.getByRole('button', { name: '2 (◆ details)' }).click()
-  await expect(page.getByRole('dialog', { name: 'CMarket adjustments ◆' })).toContainText(
+  await expect(page.getByRole('dialog', { name: 'CMarkets adjustments ◆' })).toContainText(
     'A restructuring cost of the Douala bottling line',
   )
   await page.keyboard.press('Escape')

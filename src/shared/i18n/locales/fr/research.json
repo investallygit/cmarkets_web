@@ -19,7 +19,7 @@
       "country": "Souv."
     },
     "chart": {
-      "caption": "Graphique CMarket · {{title}} · figé au {{date}}"
+      "caption": "Graphique CMarkets · {{title}} · figé au {{date}}"
     },
     "pages_one": "{{count}} page",
     "pages_other": "{{count}} pages",
@@ -208,16 +208,16 @@
       "title": "Titre",
       "summary": "Résumé (toujours visible gratuitement)",
       "body": "Texte de la publication",
-      "placeholder": "Rédigez la publication : sections en titres H2, tableaux, images et graphiques CMarket.",
+      "placeholder": "Rédigez la publication : sections en titres H2, tableaux, images et graphiques CMarkets.",
       "foreignImages": "Les images collées depuis un autre programme ont été écartées : insérez-les avec le bouton image."
     },
     "toolbar": {
       "imageHint": "Insérer une image : PNG, JPEG, WebP ou GIF, 2 Mo au plus",
-      "chart": "Graphique CMarket",
-      "chartHint": "Insérer un graphique CMarket, figé à aujourd'hui"
+      "chart": "Graphique CMarkets",
+      "chartHint": "Insérer un graphique CMarkets, figé à aujourd'hui"
     },
     "chart": {
-      "title": "Graphique CMarket",
+      "title": "Graphique CMarkets",
       "security": "Titre",
       "securityRequired": "Choisissez un titre.",
       "period": "Période",
@@ -345,7 +345,7 @@
       "reads": "Lectures",
       "sales": "Ventes",
       "revenue": "Chiffre d'affaires",
-      "commission": "Commission CMarket",
+      "commission": "Commission CMarkets",
       "net": "Net à payer",
       "score": "Note moyenne",
       "scoreValue_one": "{{score}} / 5 ({{count}} avis)",
@@ -365,7 +365,7 @@
       "title": "Statut d'analyste en attente d'approbation",
       "waiting": "Un administrateur vérifie votre identité, votre parcours et vos éventuels agréments avant que vous publiiez des études. Vous serez prévenu dès que votre statut sera approuvé.",
       "rejectedTitle": "Statut d'analyste refusé",
-      "rejected": "Un administrateur a refusé votre demande de statut d'analyste. Contactez CMarket pour en connaître la raison ou envoyer de nouveaux documents."
+      "rejected": "Un administrateur a refusé votre demande de statut d'analyste. Contactez CMarkets pour en connaître la raison ou envoyer de nouveaux documents."
     }
   }
 }

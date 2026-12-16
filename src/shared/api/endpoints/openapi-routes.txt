@@ -19,6 +19,8 @@ POST /admin/ingest-clients
 DELETE /admin/ingest-clients/{id}
 GET /admin/invoices/{id}/pdf
 POST /admin/invoices/{id}/resend
+GET /admin/legal-documents
+PUT /admin/legal-documents/{kind}
 GET /admin/macro/settings
 PUT /admin/macro/settings
 GET /admin/news
@@ -306,6 +308,7 @@ POST /ingest/news/batch
 GET /ingest/reference
 GET /invoices
 GET /invoices/{id}/pdf
+GET /legal/{kind}
 GET /library
 GET /library/{id}
 GET /library/{id}/attachment

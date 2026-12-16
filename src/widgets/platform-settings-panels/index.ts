@@ -1,5 +1,6 @@
 export { DemoDataPanel } from './ui/DemoDataPanel'
 export { DirectorySettingsPanel } from './ui/DirectorySettingsPanel'
+export { LegalDocumentsPanel } from './ui/LegalDocumentsPanel'
 export { MacroSettingsPanel } from './ui/MacroSettingsPanel'
 export { PaymentInformationPanel } from './ui/PaymentInformationPanel'
 export { PermissionsPanel } from './ui/PermissionsPanel'

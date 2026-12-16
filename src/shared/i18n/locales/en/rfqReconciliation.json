@@ -17,7 +17,7 @@
       "deadline": "Deadline",
       "kind": "Break",
       "movement": "Statement",
-      "agreement": "CMarket",
+      "agreement": "CMarkets",
       "status": "Status",
       "security": "Security",
       "side": "Side",
@@ -26,7 +26,7 @@
       "note": "Note"
     },
     "kind": {
-      "notInCmarket": "Not in CMarket",
+      "notInCmarket": "Not in CMarkets",
       "missingFromStatement": "Missing from the statement",
       "quantityDiffers": "Face amount differs",
       "amountDiffers": "Amount differs"
@@ -43,12 +43,12 @@
     "daysLeft": "{{count}} d",
     "dueToday": "today",
     "overdue": "{{count}} d late",
-    "empty": "No break: the statements match CMarket.",
-    "note": "A break is reported to the account keeper within 7 days of receiving the statement (CRCT General Rules, art. 16-4); CMarket reminds the Back Office 2 days before.",
+    "empty": "No break: the statements match CMarkets.",
+    "note": "A break is reported to the account keeper within 7 days of receiving the statement (CRCT General Rules, art. 16-4); CMarkets reminds the Back Office 2 days before.",
     "import": {
       "button": "Import statement",
       "title": "Import a CRCT statement",
-      "intro": "CMarket's template, CSV or Excel, until the CRCT's own format: a movement a row (date, security by its ISIN, CIU or code, Received or Delivered, face amount, amount, reference). CMarket matches each movement with your agreements of its day that the CRCT matched or settled.",
+      "intro": "CMarkets' template, CSV or Excel, until the CRCT's own format: a movement a row (date, security by its ISIN, CIU or code, Received or Delivered, face amount, amount, reference). CMarkets matches each movement with your agreements of its day that the CRCT matched or settled.",
       "templateCsv": "Template CSV",
       "templateXlsx": "Template XLSX",
       "receivedOn": "Received on",
@@ -66,7 +66,7 @@
       "movement": "Movement (row {{row}})",
       "agreement": "Agreement",
       "noMovement": "No movement on the statement",
-      "noAgreement": "No agreement in CMarket",
+      "noAgreement": "No agreement in CMarkets",
       "deadline": "Report by",
       "reportedLine": "Reported to {{to}} on {{date}} by {{by}}",
       "resolvedLine": "Resolved on {{date}} by {{by}}",
@@ -83,7 +83,7 @@
     },
     "notes": {
       "empty": "No third-party agreement in the period.",
-      "intro": "A contract note in the end client's name for each third-party agreement (Regulation No. 03/19, art. 16). CMarket keeps the client's name and address for this note only.",
+      "intro": "A contract note in the end client's name for each third-party agreement (Regulation No. 03/19, art. 16). CMarkets keeps the client's name and address for this note only.",
       "open": "Contract note",
       "toSend": "To send",
       "sent": "Sent",

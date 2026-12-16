@@ -22,7 +22,7 @@
       "student": "No portfolio yet. A Student account simulates allocations: create a model portfolio.",
       "readOnly": "No portfolio to read yet: the portfolio managers of your organisation share theirs with it.",
       "pending": "Your status awaits an Admin's approval. Once it is approved, the portfolios that the managers of your organisation share with it show here.",
-      "rejected": "An Admin declined your status request: the portfolios of your organisation do not show. Contact CMarket to know why or to send new documents."
+      "rejected": "An Admin declined your status request: the portfolios of your organisation do not show. Contact CMarkets to know why or to send new documents."
     },
     "selector": {
       "label": "Portfolio",

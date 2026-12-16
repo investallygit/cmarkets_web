@@ -45,7 +45,7 @@
     },
     "holdings": {
       "title": "Universe and target weights",
-      "index": "CMarket index",
+      "index": "CMarkets index",
       "weight": "Weight of {{code}}",
       "remove": "Remove {{code}}",
       "add": "+ Add an ETF or security",
@@ -123,7 +123,7 @@
       "cash": "Cash (risk-free rate)",
       "fx": "Holdings in another currency are converted into {{currency}} at each month's rate: the currency effect is included.",
       "turnover": "Average turnover per rebalancing: {{turnover}} · transaction costs: {{costs}} a year.",
-      "source": "History: EODHD (ETFs), BVMAC (shares), CMarket's indices and its OTA CEMAC bond index."
+      "source": "History: EODHD (ETFs), BVMAC (shares), CMarkets' indices and its OTA CEMAC bond index."
     },
     "realism": {
       "title": "Realism checks",

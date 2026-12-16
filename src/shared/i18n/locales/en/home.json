@@ -19,7 +19,7 @@
       "lead": "Follow BVMAC equities and the government securities of the six CEMAC countries, analyse companies and bonds, manage your portfolios and read independent research: one tool, in French and English."
     },
     "preview": {
-      "label": "The CMarket terminal: indices, a price chart, top movers and a yield curve, with sample data.",
+      "label": "The CMarkets terminal: indices, a price chart, top movers and a yield curve, with sample data.",
       "caption": "Illustration · sample data",
       "index": "BVMAC Equities",
       "curve": "Cameroon",
@@ -27,7 +27,7 @@
       "play": "Play the animations"
     },
     "facts": {
-      "label": "CMarket at a glance",
+      "label": "CMarkets at a glance",
       "countries": {
         "value": "6",
         "label": "CEMAC countries, with their government securities and yield curves"
@@ -74,13 +74,13 @@
         "title": "Read and publish research",
         "point1": "Notes on a company or a country, free or paid",
         "point2": "The analysts you follow, and the record of their ratings",
-        "point3": "Analysts publish with CMarket charts and are paid every month"
+        "point3": "Analysts publish with CMarkets charts and are paid every month"
       }
     },
     "markets": {
       "eyebrow": "Markets",
       "title": "Central Africa first, and the world's markets",
-      "lead": "CMarket brings together the CEMAC data, loaded every day by its team, and the European and US markets.",
+      "lead": "CMarkets brings together the CEMAC data, loaded every day by its team, and the European and US markets.",
       "cemac": {
         "title": "CEMAC markets",
         "text": "The prices of the BVMAC and the government securities of the BEAC area, published every day from the official files once they are checked.",
@@ -144,7 +144,7 @@
       "newsProvider": {
         "who": "Newspapers, news agencies and business news sites",
         "cta": "Sign up as a news provider",
-        "text": "Your flashes and articles in the CMarket feed, under your newspaper's name, paid per unique click."
+        "text": "Your flashes and articles in the CMarkets feed, under your newspaper's name, paid per unique click."
       },
       "organization": "An organisation account brings your colleagues together under one plan, paid by the organisation."
     },
@@ -163,10 +163,10 @@
       "payment": "Pay by card, mobile money or bank transfer against an invoice. Prices exclude VAT ({{rate}}%)."
     },
     "trust": {
-      "title": "Why CMarket",
+      "title": "Why CMarkets",
       "independent": {
         "title": "Independent",
-        "text": "CMarket routes no orders and holds no client funds: it provides data, analysis tools, portfolio tracking and research."
+        "text": "CMarkets routes no orders and holds no client funds: it provides data, analysis tools, portfolio tracking and research."
       },
       "secure": {
         "title": "Secure login",
@@ -178,7 +178,7 @@
       }
     },
     "closing": {
-      "title": "Try CMarket for 14 days",
+      "title": "Try CMarkets for 14 days",
       "text": "Every module of your account type, free; then the plan of your choice."
     },
     "footer": {

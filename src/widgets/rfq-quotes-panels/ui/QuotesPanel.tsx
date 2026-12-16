@@ -227,7 +227,7 @@ export function QuotesPanel({ filters, onFiltersChange, selectedId, onSelect }: 
                 getRowId={getId}
                 selectedRowId={selectedId}
                 onRowClick={onSelect}
-                exportName="cmarket-rfq-quotes"
+                exportName="cmarkets-rfq-quotes"
                 enableSorting={false}
               />
             )}

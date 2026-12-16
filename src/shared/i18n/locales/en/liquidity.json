@@ -37,7 +37,7 @@
     },
     "bonds": {
       "title": "Government securities and bonds",
-      "options": "RFQ CMarket · BVMAC",
+      "options": "RFQ CMarkets · BVMAC",
       "security": "Security",
       "market": "Market",
       "markets": {
@@ -49,7 +49,7 @@
       "days": "Days with trades",
       "gap": "Avg. price gap (bp)",
       "score": "Score",
-      "note": "Government securities: agreements concluded on the CMarket RFQ (approved by both SVTs); activity outside CMarket is not known. A BVMAC bond trades at the fixing: a session with a volume is one trade.",
+      "note": "Government securities: agreements concluded on the CMarkets RFQ (approved by both SVTs); activity outside CMarkets is not known. A BVMAC bond trades at the fixing: a session with a volume is one trade.",
       "empty": "No government security traded on the RFQ and no BVMAC bond over the period."
     },
     "score": {

@@ -97,7 +97,7 @@
     "depth": {
       "pick": "Choisissez une cotation pour voir toutes les cotations de sa ligne.",
       "title": "Profondeur · {{security}}",
-      "fairValue": "Juste valeur CMarket {{value}}",
+      "fairValue": "Juste valeur CMarkets {{value}}",
       "quotes": "Les cotations de la ligne",
       "yield": "Rdt",
       "last": "Derniers accords sur cette ligne",

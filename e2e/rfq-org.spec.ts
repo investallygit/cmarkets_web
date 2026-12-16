@@ -62,7 +62,7 @@ test('RFQ ORG: the drafts their author alone reads, the colleagues read only, Du
     await expect(shown.getByRole('button', { name: 'Agreements PDF' })).toBeEnabled()
     const download = bekale.waitForEvent('download')
     await list.getByRole('button', { name: 'Export XLSX' }).click()
-    expect((await download).suggestedFilename()).toMatch(/^cmarket-rfq-org-.*\.xlsx$/)
+    expect((await download).suggestedFilename()).toMatch(/^cmarkets-rfq-org-.*\.xlsx$/)
     // "Open in RFQ Trading": the request in "My request", though not of the day.
     const number = (await shown.getByRole('heading').first().textContent())!.replace(
       'Detail · ',

@@ -110,7 +110,7 @@ function ClientForm({
       <DialogBody>
         <p className="font-sans text-label text-secondary">{t('ingestClients.hint')}</p>
         <Field label={t('ingestClients.name')} error={error('name')}>
-          <TextInput value={name} onChange={setName} placeholder="CMarket AI" highlight />
+          <TextInput value={name} onChange={setName} placeholder="CMarkets AI" highlight />
         </Field>
         <Field
           label={t('ingestClients.addresses')}

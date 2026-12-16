@@ -17,8 +17,8 @@
     "reportsCount_other": "{{count}} reports",
     "holdReasons": {
       "sourceModeration": "Its newspaper is reviewed before publication",
-      "aiApproval": "CMarket AI's items wait for approval",
-      "lowConfidence": "CMarket AI is less sure than the threshold"
+      "aiApproval": "CMarkets AI's items wait for approval",
+      "lowConfidence": "CMarkets AI is less sure than the threshold"
     },
     "confidence": "Confidence {{value}}",
     "submitted": "Waiting since {{date}}",
@@ -51,12 +51,12 @@
   "newsReport": {
     "action": "Report",
     "title": "Report this item",
-    "intro": "CMarket's moderators read your report; the newspaper does not learn who sent it.",
+    "intro": "CMarkets' moderators read your report; the newspaper does not learn who sent it.",
     "sent": "Report sent to the moderators.",
     "already": "You reported this item already."
   },
   "publishers": {
-    "hint": "The newspaper of a story of the international API or of CMarket AI, by the domain of its link. A domain without a row shows its own name.",
+    "hint": "The newspaper of a story of the international API or of CMarkets AI, by the domain of its link. A domain without a row shows its own name.",
     "domain": "Domain",
     "domainHint": "mediaexample.com, or a link of the site.",
     "name": "Name",
@@ -86,8 +86,8 @@
       "all": "All",
       "partner": "Partners",
       "api": "International API",
-      "ai": "CMarket AI",
-      "cmarket": "CMarket"
+      "ai": "CMarkets AI",
+      "cmarket": "CMarkets"
     },
     "columns": {
       "tag": "Tag",
@@ -112,7 +112,7 @@
     "website": "Website",
     "language": "Language",
     "noLanguage": "Not said",
-    "verified": "Verified by CMarket",
+    "verified": "Verified by CMarkets",
     "moderation": "Review of its items",
     "moderationHint": "After: its items go live at once and a moderator may take them down. Before: each waits in NEWS and MOD.",
     "contract": "Contract",
@@ -144,12 +144,12 @@
     }
   },
   "newsSettings": {
-    "ai": "CMarket AI",
+    "ai": "CMarkets AI",
     "aiModeration": "Its items",
     "aiAfter": "Published at once",
     "aiBefore": "Wait for approval",
     "threshold": "Confidence threshold",
-    "thresholdHint": "From 0.00 to 1.00: an item CMarket AI is less sure of waits for a moderator, whatever the mode.",
+    "thresholdHint": "From 0.00 to 1.00: an item CMarkets AI is less sure of waits for a moderator, whatever the mode.",
     "clicks": "Unique clicks",
     "viewsPerHour": "Views an hour per account",
     "viewsPerHourHint": "Past it, an account's next views count as automated access and are not paid.",
@@ -163,7 +163,7 @@
     }
   },
   "ingestClients": {
-    "hint": "The servers of CMarket AI that push news (POST /api/v1/ingest/news): their key, the HMAC-SHA256 signature of each body, their addresses.",
+    "hint": "The servers of CMarkets AI that push news (POST /api/v1/ingest/news): their key, the HMAC-SHA256 signature of each body, their addresses.",
     "none": "No ingestion client yet.",
     "new": "Client",
     "newTitle": "A new ingestion client",
@@ -187,7 +187,7 @@
     "revokeMessage": "Its next calls are refused. Its items stay in the feed.",
     "revokedToast": "{{name}} revoked.",
     "createdTitle": "{{name}} created",
-    "secretIntro": "Give the client its key and its secret. The secret shows this once: CMarket keeps it sealed and never shows it again.",
+    "secretIntro": "Give the client its key and its secret. The secret shows this once: CMarkets keeps it sealed and never shows it again.",
     "secret": "Signing secret",
     "copy": "Copy",
     "copied": "Copied.",

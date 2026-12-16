@@ -803,3 +803,8 @@ The spec of 14 December 2026 and the client's note `changes.pdf`; each question 
   Admin's switch as the RFQ is)?
 - **The mockup's tabs**: screens 45 and 46 show "RFQ REP BEAC reporting" in a trader's tab bar,
   while screen 24 is the Admin's (the plan: the tab shows only to whom may open it, as today).
+- **The terms of use and the privacy policy** (step 100, decision 115): their texts, in French and
+  in English, are the client's, to be written with its lawyer (the personal data of the CEMAC
+  States, the directory and the messaging, the payments); the Admin enters them in ADMCFG. Should
+  CMarket record which version of the terms each account accepted at sign-up, and ask the users
+  to accept a new version, as the SVTs accept the code of conduct?

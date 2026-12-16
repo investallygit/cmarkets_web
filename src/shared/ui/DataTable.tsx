@@ -160,7 +160,7 @@ export function DataTable<TRow extends RowData>({
   onRowClick,
   onRowDoubleClick,
   rowMenu,
-  exportName = 'cmarket-export',
+  exportName = 'cmarkets-export',
   rowClassName,
   enableSorting = true,
   sorting,

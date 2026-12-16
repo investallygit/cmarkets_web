@@ -45,7 +45,7 @@
     },
     "holdings": {
       "title": "Univers et poids cibles",
-      "index": "Indice CMarket",
+      "index": "Indice CMarkets",
       "weight": "Poids de {{code}}",
       "remove": "Retirer {{code}}",
       "add": "+ Ajouter un ETF ou un titre",
@@ -123,7 +123,7 @@
       "cash": "Liquidités (taux sans risque)",
       "fx": "Les lignes dans une autre devise sont converties en {{currency}} au cours de chaque fin de mois : l'effet de change est inclus.",
       "turnover": "Rotation moyenne par rééquilibrage : {{turnover}} · frais de transaction : {{costs}} par an.",
-      "source": "Historique : EODHD (ETF), BVMAC (actions), les indices de CMarket et son indice obligataire OTA CEMAC."
+      "source": "Historique : EODHD (ETF), BVMAC (actions), les indices de CMarkets et son indice obligataire OTA CEMAC."
     },
     "realism": {
       "title": "Contrôles de réalisme",

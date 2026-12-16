@@ -75,7 +75,7 @@ function CreateAccountForm({ onClose, onCreated }: Omit<CreateAccountDialogProps
     create.error && !isApiError(create.error, 400) ? create.error.message : undefined
 
   const organizationOptions = employee
-    ? [{ value: CMARKET, label: 'CMarket' }]
+    ? [{ value: CMARKET, label: 'CMarkets' }]
     : svt
       ? [
           { value: '', label: t('accounts.create.chooseBank') },

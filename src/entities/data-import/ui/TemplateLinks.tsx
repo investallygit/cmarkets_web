@@ -28,7 +28,7 @@ export function TemplateLinks({ type }: { type: ImportType }) {
                 { type, format },
                 {
                   onSuccess: (blob) =>
-                    saveBlob(blob, `cmarket_template_${type.replaceAll('-', '_')}.${format}`),
+                    saveBlob(blob, `cmarkets_template_${type.replaceAll('-', '_')}.${format}`),
                 },
               )
             }

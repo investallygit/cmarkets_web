@@ -255,3 +255,20 @@ Numbered after the seventh version's (62 to 96). Each is also an
       agreement, beside the success of its conclusion; the Admin may neutralise it (decision 54).
       A settled agreement is no longer cancelled. The CEO and the traders read the tab; the Admin
       and the SVT accounts do not read it yet.
+115.  **The terms of use and the privacy policy** (taken in step 100, the user's request of 17
+      December, outside the spec): two documents, each in French and in English, which the Admin
+      writes in ADMCFG as HTML, in a visual editor (TipTap) or as HTML beside its preview, and
+      saves a document at a time with both its languages. CMarket.Api keeps only formatting
+      (headings, paragraphs, emphasis, lists, quotes, tables, links to web pages, e-mail
+      addresses, telephone numbers and the site's own pages), the rest taken out with its content
+      (scripts, styles, classes, frames, forms, images), and the page cleans it again before
+      drawing it. Visitors read them on `/terms` and `/privacy`, without login, in their language
+      or in the other while only it is written; the sign-up form, the login pages, the home page
+      and the public profiles link to them. One version is kept per document, its changes in AUDT
+      by the length of each language's HTML; which version a new account accepted is not
+      recorded yet. The texts themselves are the client's, to be written with its lawyer.
+116.  **The name, CMarkets everywhere** (taken in step 100, the user's request of 17 December):
+      what step 80 left as "CMarket" until the client asked now reads "CMarkets" wherever a user
+      meets it, on the web and in CMarket.Api's messages, e-mails, SMS, PDFs and file names. The
+      names of code (repositories, namespaces, headers, cookie, tokens, databases) and the demo's
+      rows keep "CMarket"; the latter change with a fresh seed or by hand.

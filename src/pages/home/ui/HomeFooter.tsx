@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { useVisitorStatus } from '@/entities/session'
 import { routes } from '@/shared/routes/paths'
+import { LegalLinks } from '@/shared/ui/LegalLinks'
 import { Logo } from '@/shared/ui/Logo'
 import { Container } from './Section'
 
@@ -18,6 +19,10 @@ export function HomeFooter() {
           <p className="font-sans text-data text-secondary">{t('auth.footer')}</p>
           <p className="font-sans text-data text-secondary">{t('home.footer.sources')}</p>
           <p className="font-sans text-data text-secondary">{t('home.footer.photos')}</p>
+          <LegalLinks
+            className="font-sans text-data text-secondary"
+            linkClassName="hover:text-primary"
+          />
         </div>
         <nav aria-label={t('home.footer.label')} className="flex flex-wrap gap-x-6 gap-y-2">
           <a href="#plans" className={link}>

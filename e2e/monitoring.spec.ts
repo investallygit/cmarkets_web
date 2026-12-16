@@ -82,7 +82,7 @@ test('each item shows its two tags, which filter the feed, and its content count
     .hover()
   const card = page.getByRole('tooltip')
   await expect(card).toContainText('Daily Z')
-  await expect(card).toContainText('Processed by CMarket AI')
+  await expect(card).toContainText('Processed by CMarkets AI')
   await expect(card).toContainText('daily-z.example/article/12345')
 
   // A click on a tag filters the N screen on that newspaper, then on the type.

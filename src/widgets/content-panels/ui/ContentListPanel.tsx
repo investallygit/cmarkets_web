@@ -135,7 +135,7 @@ export function ContentListPanel({ tab, tabs, selectedId, onSelect }: ContentLis
               getRowId={getId}
               selectedRowId={selectedId}
               onRowClick={(item) => onSelect(item.id)}
-              exportName="cmarket-news"
+              exportName="cmarkets-news"
               emptyMessage={t('content.noNews')}
             />
           )}
@@ -149,7 +149,7 @@ export function ContentListPanel({ tab, tabs, selectedId, onSelect }: ContentLis
               getRowId={getId}
               selectedRowId={selectedId}
               onRowClick={(item) => onSelect(item.id)}
-              exportName="cmarket-documents"
+              exportName="cmarkets-documents"
               emptyMessage={t('content.noDocuments')}
             />
           )}

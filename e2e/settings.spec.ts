@@ -169,7 +169,7 @@ test('a new Analyst gets the trial and waits for the approval to publish', async
   await page.getByLabel('E-mail address').fill(`r.mintsa.${Date.now()}@research.example`)
   await page.getByLabel('Password', { exact: true }).fill('analyste2026')
   await page.getByLabel('Confirm the password').fill('analyste2026')
-  await page.getByText('I accept the terms of use').click()
+  await page.getByRole('checkbox', { name: /^I accept the terms of use/ }).check({ force: true })
   await page.getByRole('button', { name: 'Create the account' }).click()
   await expect(page.getByText('Identity document', { exact: true }).locator('..')).toContainText(
     'Required.',

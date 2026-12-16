@@ -50,7 +50,7 @@
       "high": "High",
       "total": "Total",
       "empty": "No trade on this State's lines in the week: a nil report.",
-      "sources": "Sources: {{agreements}} CMarket agreements (RFQ and firm quotes) + {{declared}} off-platform trades imported (SVT_TRADES template).",
+      "sources": "Sources: {{agreements}} CMarkets agreements (RFQ and firm quotes) + {{declared}} off-platform trades imported (SVT_TRADES template).",
       "rule": "Format and recipients to be agreed with the BEAC and the Treasury. Sent Monday 12:00 after approval by two authorised users.",
       "table": "Weekly report lines"
     },
@@ -159,7 +159,7 @@
     "import": {
       "button": "Import off-platform",
       "title": "Off-platform trades (SVT_TRADES)",
-      "intro": "Your trades made off CMarket, in CMarket's template: all rows or none; a row of a reference already declared corrects that trade.",
+      "intro": "Your trades made off CMarkets, in CMarkets' template: all rows or none; a row of a reference already declared corrects that trade.",
       "templateCsv": "Template (CSV)",
       "templateXlsx": "Template (Excel)",
       "submit": "Import",

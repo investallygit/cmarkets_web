@@ -241,7 +241,7 @@ export function PostTradeAgreementsPanel({
             busy={exporting.isPending}
             onClick={() =>
               exporting.mutate(query, {
-                onSuccess: (blob) => saveBlob(blob, 'cmarket-post-trade.xlsx'),
+                onSuccess: (blob) => saveBlob(blob, 'cmarkets-post-trade.xlsx'),
               })
             }
           >
@@ -261,7 +261,7 @@ export function PostTradeAgreementsPanel({
                 getRowId={getId}
                 selectedRowId={selectedId}
                 onRowClick={onSelect}
-                exportName="cmarket-rfq-post-trade"
+                exportName="cmarkets-rfq-post-trade"
                 enableSorting={false}
               />
             )}

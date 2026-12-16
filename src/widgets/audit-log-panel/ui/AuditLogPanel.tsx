@@ -151,7 +151,7 @@ export function AuditLogPanel({ selectedId, onSelect }: AuditLogPanelProps) {
               selectedRowId={selectedId}
               onRowClick={onSelect}
               enableSorting={false}
-              exportName="cmarket-audit-log"
+              exportName="cmarkets-audit-log"
               emptyMessage={inverted ? t('dataImport.history.periodInOrder') : t('audit.none')}
             />
           )}

@@ -148,6 +148,7 @@ before upload.
 | 47 · SVT compliance (SVT REP)                                             | Done (step 97)                                                 |
 | 33, 35 · Non-competitive bids, Treasury payment incidents                 | Done; ONC on AUC, payment history on DEBT, CAL (step 98)       |
 | Section 17: information barrier, staff reads logged, non-residents        | Done; RFQ REP's SVT reports, AUDT, PTM's NR flag (step 99)     |
+| Terms of use and privacy policy (/terms, /privacy), written in ADMCFG     | Done; HTML, French and English; texts to come (step 100)       |
 
 How the screens were built, step by step, what the second version of the spec added (the
 Journalist and CEO account types, screens 10 to 12 and what they change on screen 9), what the
@@ -216,7 +217,8 @@ src/
               portfolio-optimisation (OPT and OPT RES),
               research-library, publishing-studio, news,
               market-calendar, alerts, settings (CFG), network-directory (NET), messages (MSG),
-              network-profile (NET ME), public-profile (/p/{handle}), data-import (IMP),
+              network-profile (NET ME), public-profile (/p/{handle}), legal (/terms and
+              /privacy), data-import (IMP),
               financial-entry (IMP FIN, the audited accounts),
               data-session (DATA), upload-history (HIST), eodhd (EODH), data-corrections (CORR),
               content (NEWS), admin-users (USER), subscription-management (SUBS), news-sources
@@ -285,6 +287,7 @@ src/
               manage-account, check-organization-aml (USER's AML check),
               review-analyst-request, moderate-publication, moderate-report, mark-payout-paid,
               edit-platform-settings, manage-demo-data (ADMCFG's demo in one click),
+              edit-legal-document (ADMCFG's terms and privacy, visual or as HTML),
               edit-permissions, switch-language, switch-account, workspace-layout
   entities/   business data: session, data-export (DL), subscription (CFG's plan and
               checkout, the methods offered and a mobile money transfer's instructions, SUBS's
@@ -312,13 +315,14 @@ src/
               (SRC's newspapers, the publishers, CMarket AI's settings and clients), news-statement
               (MPAY's statements, click anomalies and payment settings),
               calendar-event (CAL's events, agenda by day, words and badges), notification, data-import, data-provider (EODHD), stored-price,
-              account, analyst-request, moderation, payout, platform-settings, audit, profile
+              account, analyst-request, moderation, payout, platform-settings, legal-document
+              (the terms of use and the privacy policy), audit, profile
               (the professional profiles of the directory), conversation (the messaging)
   shared/     no business knowledge: the API (client, contracts and the module of its endpoints,
               api/endpoints), real-time, config (.env), routes, screen list and the profile of
               each security type (routes/profiles.ts), UI kit (panels, tables, charts, form
-              controls with a multiple choice, dialogs, toasts, the countries' flags), i18n,
-              formatting
+              controls with a multiple choice, dialogs, toasts, the countries' flags, HtmlContent
+              and lib/sanitizeHtml for HTML written in CMarket), i18n, formatting
 e2e/          Playwright flows; auth.setup.ts logs in once and the other specs reuse the session;
               people.ts logs in the other people of a flow, msg.ts finds MSG's panels
 public/       the favicon and the photos of the home page
@@ -428,14 +432,14 @@ palette is removed, so only these colours exist. Numbers use `shared/lib/format.
 in French, `52,500.25` in English, dates `DD/MM/YYYY` in the time zone of the user's profile,
 Douala by default; a calendar day keeps its date in every zone, and the session clock stays in
 Douala time), and inputs read them back with `shared/lib/parse.ts`. The home page and the login
-pages use the brand navy and green, kept for them, the public profile page and the logo (the
-"marketing pages" of spec section 8); the home page alone has larger type
+pages use the brand navy and green, kept for them, the public profile page, the legal documents and
+the logo (the "marketing pages" of spec section 8); the home page alone has larger type
 (`text-lead`, `text-headline`, `text-display`), photos for its mood (from Pexels, free to use,
-listed in `pages/home/config/photos.ts`) and motion: its hero rises into place over a city at
-night closing in, the grid of a chart and price lines sliding by, two glows drift behind the page,
-the photos of its sections move against the scroll, its sections come in as they scroll into
-view, and its picture of the terminal types commands, moves its sample quotes with the 400 ms
-flash of the screens and scrolls its tape, only while on screen and until its Pause button;
+listed in `pages/home/config/photos.ts`) and motion: its hero rises into place over a city at night
+closing in, the grid of a chart and price lines sliding by, two glows drift behind the page, the
+photos of its sections move against the scroll, its sections come in as they scroll into view, and
+its picture of the terminal types commands, moves its sample quotes with the 400 ms flash of the
+screens and scrolls its tape, only while on screen and until its Pause button;
 nothing moves under `prefers-reduced-motion`. The screens keep the flash alone.
 Icons come from `lucide-react`; a country's flag from `flag-icons` (MIT), through
 `shared/ui/CountryFlag`, which inlines the flags of the countries the platform names (add a
@@ -448,8 +452,11 @@ stays while the pointer moves onto it, closes on Escape and follows its trigger 
 scrolls: the newspaper of a news tag), `rich-text` (what the two studios' editors share: the
 toolbar's `ToolButton`, `LinkDialog`, `ApiImage`; and `RichTextView`, which draws a document of
 theirs for its readers, a publication's charts and a news item's security cards as nodes of their
-own), `DataTable` (sorting, right-click menu, Excel and CSV export unless
-the user lacks `analysis:export`; `exportRef` puts the export links in a title bar; a `footer` row
+own; their styles, `publication-text` and the legal documents' `legal-text`, are in
+`app/styles/index/rich-text.css`), `HtmlContent` (HTML written in CMarket, the legal documents,
+cleaned by `shared/lib/sanitizeHtml` with DOMPurify before it is drawn), `DataTable` (sorting,
+right-click menu, Excel and CSV export unless the user lacks `analysis:export`; `exportRef` puts the
+export links in a title bar; a `footer` row
 stays out of the sorting; `sorting` and `onSortingChange` leave the order to the server for a
 paged list; the arrows move the selection, or a cursor where rows are not selected, Enter opens a
 row and the menu key or Shift + F10 its menu; a column given as a share of the width keeps 56 px
@@ -518,7 +525,8 @@ the settings, `monitoring`, `analysis`, `bonds`, `etfs`, `macro` (ECO, FX and th
 Office, RFQ LIM's limits, the AML check),
 `portfolio`, `optimizer` (OPT and OPT RES), `research`, `network`, `messaging`, `newsStudio`,
 `newsAdmin`, `payments`, `mobileMoney` (where to send a mobile money transfer, with its
-reference, and ADMCFG's payment information),
+reference, and ADMCFG's payment information), `legal` (the terms of use and the privacy policy,
+their pages and ADMCFG's editor),
 `dataAdmin`, `admin`, `permissions` (the permissions' names)), which `en.ts` and `fr.ts` merge.
 Add a key to the same area file in both languages. Keys are typed:
 `t('panels.indices')` is checked at compile time. A top-level key lives in one area file only, and

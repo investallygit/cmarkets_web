@@ -98,7 +98,7 @@
       },
       "exclusions": {
         "ownAccount": "Own account",
-        "employee": "CMarket",
+        "employee": "CMarkets",
         "suspendedAccount": "Suspended",
         "newAccount": "New account",
         "automated": "Automated",

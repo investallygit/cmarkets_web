@@ -65,7 +65,7 @@ export function MarketCalendarPage() {
         onExport={(format) =>
           void download(
             contentApi.calendarExport(format, query),
-            `cmarket-calendar-${range.from}-${range.to}.${format}`,
+            `cmarkets-calendar-${range.from}-${range.to}.${format}`,
           )
         }
         counts={counts}
@@ -92,7 +92,7 @@ export function MarketCalendarPage() {
         onIcs={(event) =>
           void download(
             contentApi.calendarExport('ics', { id: event.id }),
-            `cmarket-${event.type}-${event.date}.ics`,
+            `cmarkets-${event.type}-${event.date}.ics`,
           )
         }
       />

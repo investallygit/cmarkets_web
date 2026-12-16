@@ -616,6 +616,9 @@ export const AUDIT_FIELDS = [
   'payment',
   /** CMarkets' bank account, as "Bank, holder, IBAN, BIC" (ROADMAP step 82). */
   'bankAccount',
+  /** The legal documents, their language in the scope, by the length of their HTML (step 100). */
+  'termsOfUse',
+  'privacyPolicy',
 ] as const
 export type AuditField = (typeof AUDIT_FIELDS)[number]
 
