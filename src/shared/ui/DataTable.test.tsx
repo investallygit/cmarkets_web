@@ -281,6 +281,15 @@ describe('DataTable', () => {
     expect(screen.getByRole('button', { name: 'Security' })).toBeInTheDocument()
   })
 
+  it('fills what the headers leave with the message while empty, so nothing scrolls (axe)', () => {
+    render(<DataTable data={[]} columns={columns} getRowId={getRowId} emptyMessage="No quote" />)
+    // jsdom lays nothing out: the box is a column whose message takes the rest, and never scrolls.
+    const box = screen.getByRole('table').parentElement
+    expect(box).toHaveClass('flex', 'flex-col', 'overflow-hidden')
+    expect(box).not.toHaveAttribute('tabindex')
+    expect(screen.getByText('No quote').parentElement).toHaveClass('min-h-0', 'flex-1')
+  })
+
   it('tells screen readers the column sorted and which way (B43)', async () => {
     const user = userEvent.setup()
     render(<DataTable data={data} columns={columns} getRowId={getRowId} />)

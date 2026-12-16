@@ -31,11 +31,16 @@ export function ProfileForm() {
   const { t } = useTranslation()
   const user = useCurrentUser()
   const update = useUpdateProfile()
-  const [form, setForm] = useState<MeUpdateDto>(() => profileOf(user))
+  // The user's changes over the profile as saved, as NET ME keeps them: a change made elsewhere
+  // meanwhile (the language switched from the user menu, the codes' channel below) shows here at
+  // once, is never taken for a change not saved and is never put back by Save.
+  const [edits, setEdits] = useState<Partial<MeUpdateDto>>({})
   const [submitted, setSubmitted] = useState(false)
+  const saved = profileOf(user)
+  const form: MeUpdateDto = { ...saved, ...edits }
   const set = (patch: Partial<MeUpdateDto>) => {
     update.reset()
-    setForm((current) => ({ ...current, ...patch }))
+    setEdits((current) => ({ ...current, ...patch }))
   }
 
   const phone = form.phone?.trim() ?? ''
@@ -45,7 +50,7 @@ export function ProfileForm() {
   const zones: readonly string[] = TIME_ZONES.some((zone) => zone === form.timeZone)
     ? TIME_ZONES
     : [form.timeZone, ...TIME_ZONES]
-  const changed = JSON.stringify(form) !== JSON.stringify(profileOf(user))
+  const changed = JSON.stringify(form) !== JSON.stringify(saved)
 
   return (
     <form
@@ -55,7 +60,10 @@ export function ProfileForm() {
         event.preventDefault()
         setSubmitted(true)
         if (!form.displayName.trim() || (phone && !isPhoneNumber(phone))) return
-        update.mutate({ ...form, displayName: form.displayName.trim(), phone: phone || null })
+        update.mutate(
+          { ...form, displayName: form.displayName.trim(), phone: phone || null },
+          { onSuccess: () => setEdits({}) },
+        )
       }}
     >
       {/* Changes not saved: leaving asks first (B68). */}

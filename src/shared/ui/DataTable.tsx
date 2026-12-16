@@ -430,11 +430,13 @@ export function DataTable<TRow extends RowData>({
       onContextMenu={(event) => {
         if (event.target === event.currentTarget && openActiveMenu()) event.preventDefault()
       }}
-      // An empty table, which takes no focus, scrolls nothing sideways either: its headers wider than
-      // the panel would make a scrollable region the keyboard cannot reach (axe).
+      // An empty table, which takes no focus, scrolls nothing either: its headers wider than the
+      // panel, or its message as tall as the panel below them (FS, ALRT, USER at 390 px), would
+      // make a scrollable region the keyboard cannot reach (axe). The message fills what the
+      // headers leave.
       className={clsx(
         'group relative h-full outline-none focus-visible:ring-1 focus-visible:ring-accent-amber focus-visible:ring-inset',
-        rows.length > 0 ? 'overflow-auto' : 'overflow-x-hidden overflow-y-auto',
+        rows.length > 0 ? 'overflow-auto' : 'flex flex-col overflow-hidden',
       )}
     >
       <table className="grid w-full">
@@ -532,7 +534,11 @@ export function DataTable<TRow extends RowData>({
           </tfoot>
         )}
       </table>
-      {rows.length === 0 && <PanelEmpty message={emptyMessage} />}
+      {rows.length === 0 && (
+        <div className="min-h-0 flex-1">
+          <PanelEmpty message={emptyMessage} />
+        </div>
+      )}
       <div role="status" className="sr-only">
         {announcement}
       </div>

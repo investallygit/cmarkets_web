@@ -106,10 +106,41 @@ The fixes pushed and deployed the same day: the API's CI green, its SQL Server s
 (the demo restored whole after its removal), and the site checked again, read only: AUC whole in
 French at 1,600 px, SVT REP whole at 390 and 320 px.
 
+## Checked again, thoroughly (16 December 2026)
+
+After the fixes, everything again. The API's CI: 2,283 tests and the SQL Server suite's 56. The
+site, read only: the page sweep (2,343 visits), each GET route without parameters as 13 accounts
+(2,262 calls), no 5xx and no script error; no job failed since 15 December and the eighth
+version's migrations are applied. On the API's copy: every Playwright flow (the 18 a shared
+database fails, each again on its own) and the page sweep of the eighth version's screens with the
+demo (1,336 visits). Found and fixed, none of them the eighth version's:
+
+- CFG's profile kept the copy it opened with: the language switched from the user menu, or the
+  codes' channel changed below it, made a change not saved, so that leaving CFG asked to leave
+  without saving and Save put the old value back. The form keeps the user's changes over the
+  profile as saved, as NET ME does.
+- An empty table's message, as tall as its panel, ran under the headers: at 390 px the table
+  scrolled by a row the keyboard could not reach (axe, on FS, ALRT, CORR, USER, RFQ ORG and
+  RFQ AGR). The message fills what the headers leave, and an empty table scrolls nothing.
+- A bond's long code ran past a phone's screen ("OTA TCD 7.50% 2024-2029", by 33 px at 320 px):
+  it wraps.
+- The page sweep did not know the eighth version's screens nor `/account`: their links counted
+  as links to no page, and their refusals went unchecked.
+
+The fixes checked on the API's copy: Vitest (721), every Playwright flow (a new one for the OTA's
+code at 320 px), the page sweep of the pages found at 390 and 320 px, where axe finds nothing,
+and CFG's profile in a browser after the user menu switched the language.
+
+The live demo's data, the Admin's to change: R. Tamba's plan ended on 1 December, so the
+journalist sees most screens locked; FS's default criteria find no ETF in the figures of
+15 December (none with a Sharpe ratio above 1). In the demo, the eighth version's later accounts
+(the SVTs' traders, G. Mendo) have no plan: their screens of a module are locked.
+
 ## Still to do
 
 - Showing the eighth version on the live demo: the Admin restores the demo on ADMCFG, or gives
   the roles on USER.
+- R. Tamba's plan on the live demo, ended on 1 December: renewed on SUBS, the Admin's decision.
 - The texts section 17 still lists to obtain: the SVT Association's code of conduct, the CRCT's
   membership agreement, the format of the weekly report and of the trade declarations, the SVT
   specifications of the States other than Cameroon ([open questions](../open-questions.md)).
