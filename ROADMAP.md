@@ -182,6 +182,7 @@ in the order below, the screens it touched and the README's status are brought u
 | 99   | [Eighth version done: section 17, README, every flow](roadmap/steps/step-99-eighth-version-done.md)                  | Done   |
 | 100  | [The terms of use and the privacy policy, written in ADMCFG](roadmap/steps/step-100-terms-and-privacy.md)            | Done   |
 | 101  | [The Securities file lists shares; a date calendar](roadmap/steps/step-101-securities-file-and-date-picker.md)       | Done   |
+| 102  | [The index list and the session calendar files](roadmap/steps/step-102-index-list-and-session-calendar.md)           | Done   |
 
 Steps 41 to 48 run in three lanes at once, each with its own steps: see [Lanes](roadmap/lanes.md),
 which also says what waits for what. Step 49 came after them, on a rule step 48 had left open.
@@ -216,7 +217,10 @@ Admin write the terms of use and the privacy policy in ADMCFG, as HTML in French
 which visitors read on `/terms` and `/privacy` before signing up, and names the product CMarkets wherever a user
 meets it. Step 101, asked the same day, lets the Data admin list the BVMAC shares with the Securities
 file, which the pre-production site, without the demo, lacked, and opens a month's calendar from
-every date field.
+every date field. Step 102, asked next, adds and describes the indices with an "Index list" file,
+works the CMarkets indices out from the Data admin's price files, gives a security its first quote
+and an index its first level from its file, and closes BVMAC's days with a "Session calendar" file:
+what the demo's seed and simulator alone wrote before.
 
 Steps 1 to 10 built the first version, screen by screen, and have no file of their own: their
 record is under each screen in [Client screens](roadmap/client-screens.md) and

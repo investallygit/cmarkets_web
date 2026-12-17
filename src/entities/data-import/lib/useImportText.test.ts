@@ -38,3 +38,29 @@ describe('useIssueText, the Securities file (ROADMAP decision 117)', () => {
     )
   })
 })
+
+describe('useIssueText, the index list and the session calendar (ROADMAP decision 118)', () => {
+  const issue = (
+    code: ImportIssueDto['code'],
+    column: string,
+    params: ImportIssueDto['params'],
+  ): ImportIssueDto => ({ code, severity: 'error', column, params, message: '' })
+
+  it('says an index takes no security code, a closed weekend and a closure without its reason', () => {
+    const { result } = renderHook(() => useIssueText())
+    const text = result.current
+    expect(text(issue('codeTaken', 'code', { code: 'SEMC', subject: 'index' }))).toBe(
+      "SEMC is a security's code: an index takes another",
+    )
+    expect(text(issue('codeTaken', 'code', { code: 'ECMR-6.25-2029' }))).toBe(
+      "ECMR-6.25-2029 is another security's code",
+    )
+    expect(text(issue('notASession', 'date', { date: '2026-10-31' }))).toBe(
+      '31/10/2026: no session that day',
+    )
+    expect(text(issue('missingValue', 'reason', {}))).toBe('Reason: a value is needed')
+    expect(text(issue('unknownValue', 'members', { text: 'etf' }))).toBe(
+      'Members: “etf” is not expected',
+    )
+  })
+})
