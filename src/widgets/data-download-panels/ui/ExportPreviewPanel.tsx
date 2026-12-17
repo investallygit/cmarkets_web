@@ -73,7 +73,14 @@ function PreviewTable({ preview }: { preview: ExportPreviewDto }) {
   return (
     <>
       <div className="min-h-0 flex-1">
-        <DataTable data={rows} columns={columns} getRowId={(row) => row.id} enableSorting={false} />
+        <DataTable
+          data={rows}
+          columns={columns}
+          getRowId={(row) => row.id}
+          enableSorting={false}
+          // A row of many columns, each whole (ROADMAP step 104).
+          rowDetails={(row) => t('rowDetails.row', { row: Number(row.id) + 1 })}
+        />
       </div>
       {preview.dataset === 'prices' && (
         <p className="shrink-0 border-t px-2 py-1.5 font-sans text-caption text-secondary">

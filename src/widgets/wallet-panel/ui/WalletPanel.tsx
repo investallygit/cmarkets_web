@@ -178,6 +178,8 @@ function Ledger() {
               data={paged.items}
               columns={columns}
               getRowId={getEntryId}
+              // The description the column cuts, whole, on a phone too (ROADMAP step 104).
+              rowDetails={(entry) => `${format.date(entry.at)} · ${describeEntry(t, entry)}`}
               exportName="cmarkets-balance"
               emptyMessage={t('wallet.ledger.empty')}
             />

@@ -107,7 +107,16 @@ export function PublicOffersPanel() {
         isEmpty={(rows) => rows.length === 0}
         emptyMessage={t('auctionMarket.offers.empty')}
       >
-        {(rows) => <DataTable data={rows} columns={columns} getRowId={idOf} exportName="ape" />}
+        {(rows) => (
+          <DataTable
+            data={rows}
+            columns={columns}
+            getRowId={idOf}
+            // Eight columns: the issuer and the arranger whole (ROADMAP step 104).
+            rowDetails={(offer) => offer.issuer}
+            exportName="ape"
+          />
+        )}
       </QueryView>
       <p className="shrink-0 border-t px-2 py-1 font-sans text-title text-secondary">
         {t('auctionMarket.offers.source')}

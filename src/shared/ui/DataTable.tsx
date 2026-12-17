@@ -27,6 +27,7 @@ import {
   type DataTableFeatures,
 } from './dataColumns'
 import type { MenuItem } from './menu'
+import { RowDetailsDialog } from './RowDetailsDialog'
 import { PanelEmpty } from './StatusViews'
 import { TableExportContext } from './tableExport'
 import { toast } from './toast'
@@ -118,6 +119,11 @@ export interface DataTableProps<TRow extends RowData> {
    * (IMP's rows, ROADMAP step 103). The arrows still only move the selection.
    */
   onRowOpen?: (row: TRow) => void
+  /**
+   * The row in full, for a table whose cells are cut and whose rows open nothing else: a click or
+   * Enter opens a dialog of each column's header and cell, titled by this (ROADMAP step 104).
+   */
+  rowDetails?: (row: TRow) => string
   /** Row entries of the right-click menu; the export entries follow when the user may export. */
   rowMenu?: (row: TRow) => MenuItem[]
   exportName?: string
@@ -166,6 +172,7 @@ export function DataTable<TRow extends RowData>({
   onRowClick,
   onRowDoubleClick,
   onRowOpen,
+  rowDetails,
   rowMenu,
   exportName = 'cmarkets-export',
   rowClassName,
@@ -321,7 +328,11 @@ export function DataTable<TRow extends RowData>({
 
   const selects = onRowClick !== undefined
   const activeId = selects ? (selectedRowId ?? null) : cursorId
-  const opens = onRowOpen ?? onRowDoubleClick
+  // The row in full (rowDetails): its id while its dialog is open.
+  const [detailsId, setDetailsId] = useState<string | null>(null)
+  const clickOpens =
+    onRowOpen ?? (rowDetails ? (row: TRow) => setDetailsId(getRowId(row)) : undefined)
+  const opens = clickOpens ?? onRowDoubleClick
   const keyboardRows = selects || opens !== undefined || rowMenu !== undefined || canExport
 
   const rowElement = (index: number) =>
@@ -381,6 +392,35 @@ export function DataTable<TRow extends RowData>({
     announceRow(next)
   }
 
+  /** Each column of the row whose dialog is open, as the table draws it, under its header. */
+  const renderDetails = (title: (row: TRow) => string) => {
+    const index = detailsId === null ? -1 : rows.findIndex((row) => row.id === detailsId)
+    const row = index === -1 ? null : rows[index]
+    const items =
+      row?.getAllCells().flatMap((cell) => {
+        const header = cell.column.columnDef.header
+        return typeof header === 'string' && header
+          ? [{ id: cell.column.id, label: header, content: <table.FlexRender cell={cell} /> }]
+          : []
+      }) ?? []
+    const show = (at: number) => {
+      setDetailsId(rows[at].id)
+      if (onRowClick) onRowClick(rows[at].original)
+      scrollToRow(at)
+    }
+    return (
+      <RowDetailsDialog
+        title={row ? title(row.original) : null}
+        items={items}
+        index={index}
+        count={rows.length}
+        onPrevious={() => show(index - 1)}
+        onNext={() => show(index + 1)}
+        onClose={() => setDetailsId(null)}
+      />
+    )
+  }
+
   const renderRow = (row: Row<DataTableFeatures, TRow>, index: number, offset?: number) => (
     <tr
       key={row.id}
@@ -409,7 +449,7 @@ export function DataTable<TRow extends RowData>({
           ? () => {
               if (onRowClick) onRowClick(row.original)
               else setCursorId(row.id)
-              onRowOpen?.(row.original)
+              clickOpens?.(row.original)
             }
           : undefined
       }
@@ -552,6 +592,7 @@ export function DataTable<TRow extends RowData>({
         {announcement}
       </div>
       {menu && <ContextMenu x={menu.x} y={menu.y} items={menu.items} onClose={closeMenu} />}
+      {rowDetails && renderDetails(rowDetails)}
     </div>
   )
 }

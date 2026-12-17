@@ -134,7 +134,14 @@ function AnomalyClicks({ id }: { id: string }) {
     <QueryView query={clicks}>
       {(list) => (
         <div className="h-[60vh]">
-          <DataTable data={list} columns={columns} getRowId={getId} exportName="anomaly-clicks" />
+          <DataTable
+            data={list}
+            columns={columns}
+            getRowId={getId}
+            // The headline the column cuts, whole (ROADMAP step 104).
+            rowDetails={(click) => click.headline}
+            exportName="anomaly-clicks"
+          />
         </div>
       )}
     </QueryView>

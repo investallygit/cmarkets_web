@@ -104,6 +104,8 @@ export function ExportLogPanel() {
               data={rows}
               columns={columns}
               getRowId={(row) => row.id}
+              // The settings the column cuts, whole (ROADMAP step 104).
+              rowDetails={(row) => `${t(`downloads.datasets.${row.dataset}.name`)} · ${row.user}`}
               exportName="download-log"
               emptyMessage={t('downloads.log.none')}
             />
