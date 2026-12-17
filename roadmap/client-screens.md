@@ -531,6 +531,9 @@ what is still to do. The Data admin's and the Admin's screens are in
   pages' footer links them; both are read without login on `/terms` and `/privacy`, as the Admin
   wrote them in ADMCFG, "not published yet" until then.
 
+- **Built in step 105** ([step 105](steps/step-105-logout-confirmation.md), decision 120): "Log
+  out" asks first, the focus on Cancel; the automatic logout asks nothing.
+
 ## NEWS NEW · News studio (screen 13): done
 
 - **Built in step 26**: the five panels of the mockup: My news by status, with its badges and

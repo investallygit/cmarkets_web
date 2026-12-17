@@ -3,7 +3,7 @@ import { useCallback, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { audienceOf, canAccessScreen, initialOf, useCurrentUser } from '@/entities/session'
-import { useLogoutMenuItems } from '@/features/log-out'
+import { useLogoutMenu } from '@/features/log-out'
 import { useAccountMenuItems } from '@/features/switch-account'
 import { useLanguageMenuItems } from '@/features/switch-language'
 import { useViewAsMenuItems } from '@/features/view-as-role'
@@ -25,7 +25,8 @@ export function UserMenu() {
   const languageItems = useLanguageMenuItems()
   const accountItems = useAccountMenuItems()
   const viewAsItems = useViewAsMenuItems()
-  const logoutItems = useLogoutMenuItems()
+  // Log out asks first (ROADMAP step 105): its dialog outlives the menu.
+  const logout = useLogoutMenu()
   const navigate = useNavigate()
   // A client's CFG, or an employee's own settings (B72).
   const settings = [screenById('CFG'), screenById('MYCFG')].find((screen) =>
@@ -76,7 +77,7 @@ export function UserMenu() {
     ...languageItems,
     ...viewAsItems,
     ...accountItems,
-    ...logoutItems,
+    ...logout.items,
   ]
 
   return (
@@ -107,6 +108,7 @@ export function UserMenu() {
           ignoreRef={buttonRef}
         />
       )}
+      {logout.dialog}
     </>
   )
 }

@@ -124,6 +124,11 @@ test('logging out closes every tab of the browser', async ({ page, context }) =>
 
   await page.getByRole('button', { name: /K\. Analyst/i }).click()
   await page.getByRole('menuitem', { name: 'Log out' }).click()
+  // Log out asks first (ROADMAP step 105).
+  await page
+    .getByRole('dialog', { name: 'Log out?' })
+    .getByRole('button', { name: 'Log out' })
+    .click()
   await expect(page).toHaveURL(/\/login/)
   await expect(page.getByText('You are logged out.')).toBeVisible()
   await expect(other).toHaveURL(/\/login\?next=%2Feqs$/)
@@ -141,6 +146,11 @@ test('after a logout, an account that may not open the last page starts on its h
   await expect(panel(page, 'Upload history')).toBeVisible()
   await page.getByRole('button', { name: /^data admin$/i }).click()
   await page.getByRole('menuitem', { name: 'Log out' }).click()
+  // Log out asks first (ROADMAP step 105).
+  await page
+    .getByRole('dialog', { name: 'Log out?' })
+    .getByRole('button', { name: 'Log out' })
+    .click()
   await expect(page).toHaveURL(/\/login\?next=%2Fdata%2Fhistory$/)
 
   // The Admin may not open HIST: USER, the Admin's home screen, opens instead of a locked page.
@@ -152,6 +162,11 @@ test('after a logout, an account that may not open the last page starts on its h
   // The page asked for stays the way back for an account that may open it.
   await page.getByRole('button', { name: /^admin$/i }).click()
   await page.getByRole('menuitem', { name: 'Log out' }).click()
+  // Log out asks first (ROADMAP step 105).
+  await page
+    .getByRole('dialog', { name: 'Log out?' })
+    .getByRole('button', { name: 'Log out' })
+    .click()
   await page.goto('/data/history')
   await expect(page).toHaveURL(/\/login\?next=%2Fdata%2Fhistory$/)
   await logIn(page, 'a.mbarga@cmarket.example')
@@ -168,6 +183,11 @@ test("after a logout, a screen outside the next account's plan gives way to its 
   await expect(page.getByRole('heading', { name: 'Risk metrics' })).toBeVisible()
   await page.getByRole('button', { name: /K\. Analyst/i }).click()
   await page.getByRole('menuitem', { name: 'Log out' }).click()
+  // Log out asks first (ROADMAP step 105).
+  await page
+    .getByRole('dialog', { name: 'Log out?' })
+    .getByRole('button', { name: 'Log out' })
+    .click()
   await expect(page).toHaveURL(new RegExp(`/login\\?next=%2Fport%2F${FUND}%2Frisk$`))
 
   // Bank C's Analysis plan, as seeded, has no Portfolio module: MKT opens, not the plans offer.

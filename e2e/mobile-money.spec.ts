@@ -15,6 +15,11 @@ test('a new client pays a plan by an Orange Money transfer that CMarkets Payment
   await page.goto('/mkt')
   await page.getByRole('button', { name: /K\. Analyst/i }).click()
   await page.getByRole('menuitem', { name: 'Log out' }).click()
+  // Log out asks first (ROADMAP step 105).
+  await page
+    .getByRole('dialog', { name: 'Log out?' })
+    .getByRole('button', { name: 'Log out' })
+    .click()
   await signUp(page, 'M. Ewondo')
 
   const subscription = panel(page, 'Subscription')
