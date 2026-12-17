@@ -29,7 +29,9 @@
       "corporate-events": "Corporate events",
       "cemac-bond-index": "OTA CEMAC bond index",
       "auction-noncomp": "Non-competitive bids (ONC)",
-      "payment-incidents": "Treasury payment incidents"
+      "payment-incidents": "Treasury payment incidents",
+      "index-list": "Index list",
+      "session-calendar": "Session calendar"
     },
     "frequencies": {
       "session": "Every session",
@@ -212,7 +214,12 @@
       "raised": "Raised",
       "due_date": "Due date",
       "paid_date": "Paid on",
-      "paid_pct": "Share paid"
+      "paid_pct": "Share paid",
+      "kind": "Kind",
+      "members": "Members",
+      "opens": "Opens",
+      "closes": "Closes",
+      "reason": "Reason"
     },
     "check": "Check",
     "issues": {
@@ -235,6 +242,7 @@
       "codeTaken": "{{code}} is another security's code",
       "replacesStored": "Replaces the stored {{field}} of {{previous}}",
       "isinTaken": "{{column}}: the ISIN of another security",
+      "indexCodeTaken": "{{code}} is a security's code: an index takes another",
       "newSector": "New sector “{{text}}”: added on publication",
       "bondThroughList": "{{column}}: a bond comes with the “{{file}}” file",
       "scheduleShares": "The shares repaid fall on payment dates, add up to 100% and end at maturity",
@@ -286,7 +294,9 @@
       "corporate-events": "the issuers' notices of general meetings and release dates, as they occur",
       "cemac-bond-index": "CMarkets' OTA bond index at each month's end, rebuilt before 2019, for backtesting",
       "auction-noncomp": "the Treasury's non-competitive round after an auction: its deadline, its cap, its rate or price, then the amount raised",
-      "payment-incidents": "the Treasuries' coupons and redemptions paid late or pro rata"
+      "payment-incidents": "the Treasuries' coupons and redemptions paid late or pro rata",
+      "index-list": "BVMAC's index notices and CMarkets' methodology",
+      "session-calendar": "BVMAC's trading calendar and its notices"
     },
     "selected": {
       "alert": "Row {{row}} selected: check the {{field}} against {{source}}, fix it if needed, then tick “Alert checked”.",
@@ -342,7 +352,9 @@
       "corporate-events": "On publish: the meetings and releases are added or updated on CAL and MKT's calendar, confirmed; a CalendarEventChanged event is sent to open screens.",
       "cemac-bond-index": "On publish: the months are added or updated in OTA CEMAC's history, which BT tests on; a value rebuilt after the fact is flagged in BT's realism checks.",
       "auction-noncomp": "On publish: the auction's result on AUC shows its ONC badge, its deadline, its cap and its rate or price, then the amount raised and the total; a DataPublished event is sent to open screens.",
-      "payment-incidents": "On publish: the incidents show on the security's profile, on DEBT's payment history and on CAL on their due dates; a DataPublished event is sent to open screens."
+      "payment-incidents": "On publish: the incidents show on the security's profile, on DEBT's payment history and on CAL on their due dates; a DataPublished event is sent to open screens.",
+      "index-list": "On publish: a new index joins the lists after the others. Source “file”: its values come with the Indices file and its members with Index constituents; “cmarkets”: CMarkets works it out from the prices of its members (the kind, country and sector given), from 1,000 on their first session. An empty source, kind, currency or members keeps what the index has (a new one: file, price, XAF, equity); an empty country or sector filters none. A rollback takes an added index away unless values, members, a document or a portfolio name it since.",
+      "session-calendar": "On publish: BVMAC is closed that day, keeps special hours, or opens at its usual hours again (status closed, special or open); the uploads' session checks and the top bar's session status follow. A rollback gives each day back what it had."
     },
     "fix": {
       "title": "Fix row {{row}}",

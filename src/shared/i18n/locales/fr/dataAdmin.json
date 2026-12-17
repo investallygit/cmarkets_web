@@ -29,7 +29,9 @@
       "corporate-events": "Événements des émetteurs",
       "cemac-bond-index": "Indice obligataire OTA CEMAC",
       "auction-noncomp": "Offres non compétitives (ONC)",
-      "payment-incidents": "Incidents de paiement du Trésor"
+      "payment-incidents": "Incidents de paiement du Trésor",
+      "index-list": "Liste des indices",
+      "session-calendar": "Calendrier des séances"
     },
     "frequencies": {
       "session": "Chaque séance",
@@ -212,7 +214,12 @@
       "raised": "Levé",
       "due_date": "Échéance",
       "paid_date": "Payé le",
-      "paid_pct": "Part payée"
+      "paid_pct": "Part payée",
+      "kind": "Nature",
+      "members": "Membres",
+      "opens": "Ouverture",
+      "closes": "Clôture",
+      "reason": "Motif"
     },
     "check": "Contrôle",
     "issues": {
@@ -235,6 +242,7 @@
       "codeTaken": "{{code}} est le code d’un autre titre",
       "replacesStored": "Remplace {{field}} enregistré de {{previous}}",
       "isinTaken": "{{column}} : l’ISIN d’un autre titre",
+      "indexCodeTaken": "{{code}} est le code d’un titre : un indice en prend un autre",
       "newSector": "Nouveau secteur « {{text}} » : ajouté à la publication",
       "bondThroughList": "{{column}} : une obligation vient par le fichier « {{file}} »",
       "scheduleShares": "Les parts remboursées tombent à des dates de paiement, font 100 % et finissent à l’échéance",
@@ -286,7 +294,9 @@
       "corporate-events": "les avis d'assemblée et les dates de publication des émetteurs, au fil de l'eau",
       "cemac-bond-index": "l'indice obligataire OTA de CMarkets à chaque fin de mois, reconstitué avant 2019, pour le backtest",
       "auction-noncomp": "la séance d'offres non compétitives ouverte par le Trésor après une adjudication : sa date limite, son plafond, son taux ou son prix, puis le montant levé",
-      "payment-incidents": "les coupons et remboursements des Trésors payés en retard ou au prorata"
+      "payment-incidents": "les coupons et remboursements des Trésors payés en retard ou au prorata",
+      "index-list": "les avis d'indices de la BVMAC et la méthodologie de CMarkets",
+      "session-calendar": "le calendrier de cotation de la BVMAC et ses avis"
     },
     "selected": {
       "alert": "Ligne {{row}} sélectionnée : vérifiez {{field}} dans {{source}}, corrigez si besoin, puis cochez « Alerte vérifiée ».",
@@ -342,7 +352,9 @@
       "corporate-events": "À la publication : les assemblées et publications sont ajoutées ou mises à jour dans CAL et le calendrier de MKT, confirmées ; un événement CalendarEventChanged est envoyé aux écrans ouverts.",
       "cemac-bond-index": "À la publication : les mois sont ajoutés ou mis à jour dans l'historique d'OTA CEMAC, sur lequel BT teste ; une valeur reconstituée après coup est signalée dans les contrôles de réalisme de BT.",
       "auction-noncomp": "À la publication : le résultat de l'adjudication sur AUC affiche son badge ONC, sa date limite, son plafond et son taux ou son prix, puis le montant levé et le total ; un événement DataPublished est envoyé aux écrans ouverts.",
-      "payment-incidents": "À la publication : les incidents s'affichent sur la fiche du titre, dans l'historique des paiements de DEBT et dans CAL à leur échéance ; un événement DataPublished est envoyé aux écrans ouverts."
+      "payment-incidents": "À la publication : les incidents s'affichent sur la fiche du titre, dans l'historique des paiements de DEBT et dans CAL à leur échéance ; un événement DataPublished est envoyé aux écrans ouverts.",
+      "index-list": "À la publication : un nouvel indice rejoint les listes après les autres. Source « file » : ses valeurs viennent par le fichier Indices et ses membres par Composition des indices ; « cmarkets » : CMarkets le calcule à partir des cours de ses membres (la nature, le pays et le secteur donnés), à 1 000 à leur première séance. Une source, une nature, une devise ou des membres vides gardent ceux de l'indice (un nouveau : file, price, XAF, equity) ; un pays ou un secteur vide ne filtre rien. Une annulation retire un indice ajouté, sauf si des valeurs, des membres, un document ou un portefeuille le nomment depuis.",
+      "session-calendar": "À la publication : la BVMAC est fermée ce jour-là, garde des horaires spéciaux ou rouvre à ses horaires habituels (statut closed, special ou open) ; les contrôles de séance des chargements et le statut de séance de la barre du haut suivent. Une annulation rend à chaque jour ce qu'il avait."
     },
     "fix": {
       "title": "Corriger la ligne {{row}}",

@@ -117,9 +117,11 @@ export function useIssueText() {
           return t('dataImport.issues.unknownValue', { column, text: String(params.text ?? '') })
         // The bond list's and the Securities file's (spec section 11): a ticker or an ISIN another
         // security holds; the bond list's schedules and dates.
+        // The index list's (ROADMAP decision 118): an index never takes a security's code.
         case 'codeTaken':
-          return issue.column === 'isin'
-            ? t('dataImport.issues.isinTaken', { column })
+          if (issue.column === 'isin') return t('dataImport.issues.isinTaken', { column })
+          return params.subject === 'index'
+            ? t('dataImport.issues.indexCodeTaken', { code: String(params.code ?? '') })
             : t('dataImport.issues.codeTaken', { code: String(params.code ?? '') })
         // The NAV file's (spec section 11): an ask below its bid.
         case 'inconsistentPrices':

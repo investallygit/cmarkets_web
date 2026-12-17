@@ -921,6 +921,10 @@ what is still to do. The Data admin's and the Admin's screens are in
   44), the members dated (decision 42), BVMAC's reviews uploaded on IMP. See
   [step 56](steps/step-56-index-profile.md).
 - **Built in step 57 (fifth version)**: the Download button of the sessions.
+- **Built in step 102**: an index the Data admin adds with the "Index list" file has its profile;
+  the CMarkets indices are worked out from the Data admin's price files, a new one from 1,000, and
+  BVMAC-A takes its first level from its file, on a site without the demo too (decision 118). See
+  [step 102](steps/step-102-index-list-and-session-calendar.md).
 
 ## DL · Data download (screen 30): done
 

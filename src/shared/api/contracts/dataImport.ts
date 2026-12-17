@@ -40,6 +40,10 @@ export type ImportType =
   | 'auction-noncomp'
   /** A Treasury's coupon or redemption paid late or pro rata (PAYMENT_INCIDENTS, eighth version, screen 35). */
   | 'payment-incidents'
+  /** The indices, created or described again: BVMAC's and CMarkets' (INDEX_LIST, ROADMAP decision 118). */
+  | 'index-list'
+  /** BVMAC's holidays and special hours (the spec's "Session calendar" file, ROADMAP decision 118). */
+  | 'session-calendar'
 
 /** How often a file is expected: each session, each auction, weekly, or when there is news. */
 export type ImportFrequency = 'session' | 'auction' | 'weekly' | 'onDemand' | 'periodic' | 'once'

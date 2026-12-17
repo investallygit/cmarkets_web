@@ -286,3 +286,30 @@ Numbered after the seventh version's (62 to 96). Each is also an
       share or it changed since; a sector it added stays. Who lists a share: the Data admin, with
       the checks, the preview and the rollback of IMP, as the spec gives the files to the Data
       admin; no second approval (a new BVMAC listing is rare and the preview shows it).
+118.  **Indices and the session calendar come with files; a site without the demo takes its
+      prices** (taken in step 102, the user's request of 17 December after the client's "Can we
+      do the same for indexes? They seem to be loaded already and can't add new one", and a check
+      of every file for the same gap). The "Index list" file (INDEX_LIST, on demand) adds an
+      index or describes one again, as the Securities file does a share: its code (never a
+      security's), its name, its source ("file": its values come with the Indices file and its
+      members with Index constituents, as BVMAC-A's; "cmarkets": CMarkets works it out from the
+      prices of its members, the securities of a kind, a CEMAC state and a sector, an empty
+      filter taking every one), its kind and its currency; an empty source, kind, currency or
+      members keeps what the index has, a new one taking file, price, XAF and equity. The seven
+      indices were the reference data's and none could be added. A rollback takes an added index
+      away with what CMarkets worked out for it, unless values, members, a document, a
+      description or a portfolio's benchmark name it since. A CMarkets index is worked out from
+      the Data admin's price files, not from the demo's simulator alone: each session over whose
+      prices are stored gets its close, a new index starting at 1,000 on its members' first
+      session (MCAP at their capitalisation in XAF billions) and a history loaded later worked out
+      back from that start; the session under way keeps a live level. A security's first price
+      file gives it its quote, and an index's first Indices file its level: they came from the
+      demo's seed alone, so that the pre-production site showed no last price after its files and
+      no index on MKT. The "Session calendar" file, which section 11's table of sources names for
+      the session status, closes a day of BVMAC, gives it special hours or opens it at its usual
+      hours again: the fixed public holidays stay the reference data's, the feasts whose dates
+      move (Good Friday, Ascension Day, the Eids) come with the file. The other files were checked
+      for the same gap: the bonds come with the bond list, the ETFs with their profiles, the BTA
+      with the auction results and the shares with the Securities file (decision 117); the
+      commodities, the macro indicators, the CEMAC yields' series, the rating agencies and the
+      countries are the spec's closed lists.

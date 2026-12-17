@@ -127,6 +127,12 @@ by which step, and what is still to do. The terminal's screens are in
   named in the file or added after an alert) and describes a listed one; its rollback takes the
   shares it listed off the lists (decision 117). IMP's session, as every date field, opens a
   month's calendar. See [step 101](steps/step-101-securities-file-and-date-picker.md).
+- **Built in step 102**: the "Index list" file adds an index or describes one (its source, the
+  Indices file's or CMarkets' calculation from its members' prices, its kind, currency and
+  filters) and the "Session calendar" file closes a day of BVMAC, gives it special hours or opens
+  it again, each with its template and rollback; a price file gives a security its first quote and
+  the CMarkets indices their closes, on a site without the demo too (decision 118). See
+  [step 102](steps/step-102-index-list-and-session-calendar.md).
 - **Built in step 98**: `AUCTION_NONCOMP` (an auction's non-competitive round: deadline, cap,
   rate or price, amount raised) and `PAYMENT_INCIDENTS` (a bond's coupon or redemption paid late,
   pro rata or not yet), with their templates (decision 112). See
