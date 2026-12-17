@@ -113,6 +113,11 @@ export interface DataTableProps<TRow extends RowData> {
   selectedRowId?: string | null
   onRowClick?: (row: TRow) => void
   onRowDoubleClick?: (row: TRow) => void
+  /**
+   * Opens the row on a single click, after onRowClick, and on Enter: its details in a dialog
+   * (IMP's rows, ROADMAP step 103). The arrows still only move the selection.
+   */
+  onRowOpen?: (row: TRow) => void
   /** Row entries of the right-click menu; the export entries follow when the user may export. */
   rowMenu?: (row: TRow) => MenuItem[]
   exportName?: string
@@ -149,8 +154,9 @@ function toCsvCell(value: unknown): CsvCell {
  * header, right-click menu with Excel and CSV export, virtualization for thousands of rows.
  * The table takes the focus, so the keyboard scrolls it. Where rows do something, the up and down
  * arrows move from row to row: the selection where rows are clicked, a cursor of the table's own
- * otherwise. Enter opens the row as a double click, and the menu key or Shift + F10 opens its
- * right-click menu (WCAG 2.1.1). Screen readers hear the row reached.
+ * otherwise. Enter opens the row as a double click does, or as a click where a click opens it, and
+ * the menu key or Shift + F10 opens its right-click menu (WCAG 2.1.1). Screen readers hear the row
+ * reached.
  */
 export function DataTable<TRow extends RowData>({
   data,
@@ -159,6 +165,7 @@ export function DataTable<TRow extends RowData>({
   selectedRowId,
   onRowClick,
   onRowDoubleClick,
+  onRowOpen,
   rowMenu,
   exportName = 'cmarkets-export',
   rowClassName,
@@ -314,8 +321,8 @@ export function DataTable<TRow extends RowData>({
 
   const selects = onRowClick !== undefined
   const activeId = selects ? (selectedRowId ?? null) : cursorId
-  const keyboardRows =
-    selects || onRowDoubleClick !== undefined || rowMenu !== undefined || canExport
+  const opens = onRowOpen ?? onRowDoubleClick
+  const keyboardRows = selects || opens !== undefined || rowMenu !== undefined || canExport
 
   const rowElement = (index: number) =>
     scrollRef.current?.querySelector<HTMLElement>(`tbody > [data-index="${index}"]`)
@@ -359,9 +366,9 @@ export function DataTable<TRow extends RowData>({
     }
     const current = rows.findIndex((row) => row.id === activeId)
     if (event.key === 'Enter') {
-      if (current === -1 || !onRowDoubleClick) return
+      if (current === -1 || !opens) return
       event.preventDefault()
-      onRowDoubleClick(rows[current].original)
+      opens(rows[current].original)
       return
     }
     const step = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0
@@ -390,7 +397,7 @@ export function DataTable<TRow extends RowData>({
         !selects &&
           row.id === cursorId &&
           'group-focus-visible:outline-1 group-focus-visible:-outline-offset-1 group-focus-visible:outline-accent-amber',
-        (onRowClick || onRowDoubleClick) && 'cursor-pointer',
+        (onRowClick || opens) && 'cursor-pointer',
         rowClassName?.(row.original),
       )}
       style={{
@@ -398,11 +405,13 @@ export function DataTable<TRow extends RowData>({
         transform: offset === undefined ? undefined : `translateY(${offset}px)`,
       }}
       onClick={
-        onRowClick
-          ? () => onRowClick(row.original)
-          : keyboardRows
-            ? () => setCursorId(row.id)
-            : undefined
+        keyboardRows
+          ? () => {
+              if (onRowClick) onRowClick(row.original)
+              else setCursorId(row.id)
+              onRowOpen?.(row.original)
+            }
+          : undefined
       }
       onDoubleClick={onRowDoubleClick && (() => onRowDoubleClick(row.original))}
       onContextMenu={(event) => onRowContextMenu(event, row.original)}

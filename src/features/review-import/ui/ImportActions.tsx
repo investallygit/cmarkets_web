@@ -8,16 +8,19 @@ import {
   usePublishImport,
   useUploadImport,
 } from '@/entities/data-import'
-import type { ImportColumnDto, ImportDto, ImportRowDto } from '@/shared/api/contracts'
+import type { ImportDto, ImportRowDto } from '@/shared/api/contracts'
 import { ConfirmDialog } from '@/shared/ui/ConfirmDialog'
 import { Button } from '@/shared/ui/form/Button'
-import { FixRowDialog } from './FixRowDialog'
 
 interface ImportActionsProps {
   upload: ImportDto
   /** The row the Data admin selected, for Fix row. */
   row: ImportRowDto | null
-  columns: readonly ImportColumnDto[]
+  /**
+   * Fix row: the panel opens FixRowDialog, which the dialog of a row opens as well (ROADMAP
+   * step 103).
+   */
+  onFixRow: (row: ImportRowDto) => void
   /** The rows can still change: the preview, or a rolled back file. */
   editable: boolean
   /** Replace file started a new upload in place of this one. */
@@ -28,13 +31,12 @@ interface ImportActionsProps {
  * Publish, Fix row, Replace file, Discard (screen 6). Publish stays disabled while an error
  * remains or an alert is not ticked "checked".
  */
-export function ImportActions({ upload, row, columns, editable, onReplaced }: ImportActionsProps) {
+export function ImportActions({ upload, row, onFixRow, editable, onReplaced }: ImportActionsProps) {
   const { t } = useTranslation()
   const publish = usePublishImport()
   const discard = useDiscardImport()
   const replace = useUploadImport()
   const fileInput = useRef<HTMLInputElement>(null)
-  const [fixing, setFixing] = useState<ImportRowDto | null>(null)
   const [discarding, setDiscarding] = useState(false)
   const { counts } = upload
   const ready = editable && counts.errors === 0 && counts.alertsChecked === counts.alerts
@@ -52,7 +54,7 @@ export function ImportActions({ upload, row, columns, editable, onReplaced }: Im
         >
           {t('dataImport.publishRows', { count: counts.read })}
         </Button>
-        <Button size="lg" disabled={!editable || !row} onClick={() => setFixing(row)}>
+        <Button size="lg" disabled={!editable || !row} onClick={() => row && onFixRow(row)}>
           {t('dataImport.fixRow')}
         </Button>
         <Button
@@ -93,12 +95,6 @@ export function ImportActions({ upload, row, columns, editable, onReplaced }: Im
           {error.message}
         </p>
       )}
-      <FixRowDialog
-        upload={upload}
-        row={fixing}
-        columns={columns}
-        onClose={() => setFixing(null)}
-      />
       <ConfirmDialog
         open={discarding}
         onClose={() => setDiscarding(false)}

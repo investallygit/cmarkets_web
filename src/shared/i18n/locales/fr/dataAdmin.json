@@ -265,7 +265,8 @@
       "rate": "le taux",
       "yield": "le rendement",
       "volume": "le volume",
-      "nav": "la VL"
+      "nav": "la VL",
+      "sector": "le secteur"
     },
     "sources": {
       "daily-prices": "le bulletin des cours BVMAC",
@@ -300,6 +301,7 @@
     },
     "selected": {
       "alert": "Ligne {{row}} sélectionnée : vérifiez {{field}} dans {{source}}, corrigez si besoin, puis cochez « Alerte vérifiée ».",
+      "alertRow": "Ligne {{row}} sélectionnée : vérifiez la ligne dans {{source}}, corrigez si besoin, puis cochez « Alerte vérifiée ».",
       "error": "Ligne {{row}} sélectionnée : corrigez la ligne, ou remplacez le fichier.",
       "ok": "Ligne {{row}} sélectionnée."
     },
@@ -360,6 +362,33 @@
       "title": "Corriger la ligne {{row}}",
       "hint": "Dates en JJ/MM/AAAA ou AAAA-MM-JJ, chiffres comme dans le fichier. Tout le fichier est contrôlé à nouveau.",
       "save": "Enregistrer et contrôler"
+    },
+    "details": {
+      "title": "Ligne {{row}}",
+      "region": "Valeurs et contrôles de la ligne {{row}}",
+      "line": "ligne {{line}} du fichier",
+      "edited": "corrigée à l’écran",
+      "status": {
+        "new": "Nouvelle",
+        "changed": "Modifiée",
+        "unchanged": "Inchangée",
+        "alert": "Alerte à vérifier",
+        "alertChecked": "Alerte vérifiée",
+        "error": "Erreur"
+      },
+      "hint": {
+        "new": "Pas encore enregistrée : ajoutée à la publication.",
+        "changed": "Modifie ce qui est enregistré : la valeur enregistrée figure sous chaque valeur qui change.",
+        "unchanged": "Identique à ce qui est enregistré.",
+        "alert": "Vérifiez {{field}} dans {{source}}, corrigez la ligne si besoin, puis cochez « Alerte vérifiée ».",
+        "alertRow": "Vérifiez la ligne dans {{source}}, corrigez-la si besoin, puis cochez « Alerte vérifiée ».",
+        "alertChecked": "Vérifiée : publiée avec le fichier.",
+        "error": "Corrigez la ligne, ou remplacez le fichier : la publication attend qu’il ne reste aucune erreur."
+      },
+      "empty": "vide",
+      "position": "{{index}} sur {{count}}",
+      "previous": "Ligne précédente",
+      "next": "Ligne suivante"
     },
     "upload": {
       "fileType": "Type de fichier",

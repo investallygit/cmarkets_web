@@ -133,6 +133,9 @@ by which step, and what is still to do. The terminal's screens are in
   it again, each with its template and rollback; a price file gives a security its first quote and
   the CMarkets indices their closes, on a site without the demo too (decision 118). See
   [step 102](steps/step-102-index-list-and-session-calendar.md).
+- **Built in step 103**: a click on a row of the current upload, or Enter, opens it in full: where
+  it stands, its checks, each value as read and the stored one it changes, "Alert checked", Fix
+  row, Previous and Next (decision 119). See [step 103](steps/step-103-import-row-details.md).
 - **Built in step 98**: `AUCTION_NONCOMP` (an auction's non-competitive round: deadline, cap,
   rate or price, amount raised) and `PAYMENT_INCIDENTS` (a bond's coupon or redemption paid late,
   pro rata or not yet), with their templates (decision 112). See

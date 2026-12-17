@@ -459,7 +459,8 @@ right-click menu, Excel and CSV export unless the user lacks `analysis:export`; 
 export links in a title bar; a `footer` row
 stays out of the sorting; `sorting` and `onSortingChange` leave the order to the server for a
 paged list; the arrows move the selection, or a cursor where rows are not selected, Enter opens a
-row and the menu key or Shift + F10 its menu; a column given as a share of the width keeps 56 px
+row and the menu key or Shift + F10 its menu; `onRowOpen` opens a row on a single click too, as
+IMP's rows open in full; a column given as a share of the width keeps 56 px
 at least, so that a table narrower than its columns scrolls sideways in its panel), `ContextMenu`
 (takes the focus: arrows, Home, End, Escape; as wide as its longest entry, up to 400 px, then on
 two lines; kept inside the window; under a button with `align="end"`; an entry's shortcut shown

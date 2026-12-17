@@ -265,7 +265,8 @@
       "rate": "rate",
       "yield": "yield",
       "volume": "volume",
-      "nav": "NAV"
+      "nav": "NAV",
+      "sector": "sector"
     },
     "sources": {
       "daily-prices": "the BVMAC price bulletin",
@@ -300,6 +301,7 @@
     },
     "selected": {
       "alert": "Row {{row}} selected: check the {{field}} against {{source}}, fix it if needed, then tick “Alert checked”.",
+      "alertRow": "Row {{row}} selected: check the row against {{source}}, fix it if needed, then tick “Alert checked”.",
       "error": "Row {{row}} selected: fix the row, or replace the file.",
       "ok": "Row {{row}} selected."
     },
@@ -360,6 +362,33 @@
       "title": "Fix row {{row}}",
       "hint": "Dates as DD/MM/YYYY or YYYY-MM-DD, figures as in the file. The whole file is checked again.",
       "save": "Save and check"
+    },
+    "details": {
+      "title": "Row {{row}}",
+      "region": "Values and checks of row {{row}}",
+      "line": "line {{line}} of the file",
+      "edited": "fixed on screen",
+      "status": {
+        "new": "New",
+        "changed": "Changed",
+        "unchanged": "Unchanged",
+        "alert": "Alert to check",
+        "alertChecked": "Alert checked",
+        "error": "Error"
+      },
+      "hint": {
+        "new": "Not stored yet: added on publication.",
+        "changed": "Changes what is stored: the stored value shows under each value that changes.",
+        "unchanged": "The same as what is stored.",
+        "alert": "Check the {{field}} against {{source}}, fix the row if needed, then tick “Alert checked”.",
+        "alertRow": "Check the row against {{source}}, fix it if needed, then tick “Alert checked”.",
+        "alertChecked": "Checked: published with the file.",
+        "error": "Fix the row, or replace the file: Publish waits until no error remains."
+      },
+      "empty": "empty",
+      "position": "{{index}} of {{count}}",
+      "previous": "Previous row",
+      "next": "Next row"
     },
     "upload": {
       "fileType": "File type",

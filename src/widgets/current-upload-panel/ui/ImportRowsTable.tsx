@@ -25,7 +25,10 @@ interface ImportRowsTableProps {
   /** The template's columns found in the file. */
   columns: readonly ImportColumnDto[]
   selectedId: string | null
+  /** A click, or the arrows: the row Fix row and "Alert checked" act on. */
   onSelect: (row: ImportRowDto) => void
+  /** A click, or Enter: the row in full, in a dialog (ROADMAP step 103). */
+  onOpen: (row: ImportRowDto) => void
   exportName: string
   emptyMessage: string
 }
@@ -39,6 +42,7 @@ export function ImportRowsTable({
   columns,
   selectedId,
   onSelect,
+  onOpen,
   exportName,
   emptyMessage,
 }: ImportRowsTableProps) {
@@ -126,6 +130,7 @@ export function ImportRowsTable({
       getRowId={getRowId}
       selectedRowId={selectedId}
       onRowClick={onSelect}
+      onRowOpen={onOpen}
       enableSorting={false}
       exportName={exportName}
       emptyMessage={emptyMessage}
