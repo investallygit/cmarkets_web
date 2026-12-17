@@ -586,6 +586,8 @@
   },
   "session": {
     "logout": "Se déconnecter",
+    "confirmTitle": "Se déconnecter ?",
+    "confirmMessage": "Vous serez déconnecté de CMarkets, dans cet onglet et dans les autres ouverts dans ce navigateur.",
     "inactivity": {
       "title": "Toujours là ?",
       "warning_one": "Sans activité, vous serez déconnecté dans {{count}} seconde.",

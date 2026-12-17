@@ -325,3 +325,8 @@ Numbered after the seventh version's (62 to 96). Each is also an
       and whose rows opened nothing (EODH's loads, USER's download log, DL's preview, an anomaly's
       clicks, APE, a bond's payment incidents, the balance's ledger): each column's header and
       cell, Previous and Next.
+120.  **Log out asks first** (taken in step 105, the user's request of 18 December): "Log out" in
+      the user menu opens "Log out?", which says the session ends in every tab of the browser, its
+      focus on Cancel so that Enter never logs out by mistake. The warning before the automatic
+      logout keeps its own "Log out", already the answer to a question, and the automatic logout
+      asks nothing.

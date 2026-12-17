@@ -232,6 +232,11 @@ async function signUp(page: Page, name: string) {
   await page.goto('/mkt')
   await page.getByRole('button', { name: /K\. Analyst/i }).click()
   await page.getByRole('menuitem', { name: 'Log out' }).click()
+  // Log out asks first (ROADMAP step 105).
+  await page
+    .getByRole('dialog', { name: 'Log out?' })
+    .getByRole('button', { name: 'Log out' })
+    .click()
   await page.goto('/signup')
   await page.getByText('Portfolio manager', { exact: true }).click()
   await page.getByLabel('Full name').fill(name)

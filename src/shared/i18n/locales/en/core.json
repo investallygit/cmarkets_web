@@ -586,6 +586,8 @@
   },
   "session": {
     "logout": "Log out",
+    "confirmTitle": "Log out?",
+    "confirmMessage": "You will be logged out of CMarkets, in this tab and in the others open in this browser.",
     "inactivity": {
       "title": "Still there?",
       "warning_one": "Without activity, you will be logged out in {{count}} second.",

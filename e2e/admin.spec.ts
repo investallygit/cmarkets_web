@@ -121,6 +121,11 @@ test('an Admin creates a Data admin, then suspends a trader, who can no longer l
   // The suspended trader is refused at login.
   await page.getByRole('button', { name: /^admin$/i }).click()
   await page.getByRole('menuitem', { name: 'Log out' }).click()
+  // Log out asks first (ROADMAP step 105).
+  await page
+    .getByRole('dialog', { name: 'Log out?' })
+    .getByRole('button', { name: 'Log out' })
+    .click()
   await page.getByLabel('E-mail address').fill('l.ella@bank.example')
   await page.getByLabel('Password', { exact: true }).fill(DEMO_PASSWORD)
   await page.getByRole('button', { name: 'Log in' }).click()

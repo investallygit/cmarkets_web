@@ -51,6 +51,11 @@ test('codes by SMS go to the phone of the profile', async ({ page }) => {
 
   await page.getByRole('button', { name: /K\. Analyst/i }).click()
   await page.getByRole('menuitem', { name: 'Log out' }).click()
+  // Log out asks first (ROADMAP step 105).
+  await page
+    .getByRole('dialog', { name: 'Log out?' })
+    .getByRole('button', { name: 'Log out' })
+    .click()
   await page.getByLabel('E-mail address').fill('k.atangana@analyst.example')
   await page.getByLabel('Password', { exact: true }).fill('cmarket2026')
   await page.getByRole('button', { name: 'Log in' }).click()
@@ -163,6 +168,11 @@ test('a new Analyst gets the trial and waits for the approval to publish', async
   await page.goto('/mkt')
   await page.getByRole('button', { name: /K\. Analyst/i }).click()
   await page.getByRole('menuitem', { name: 'Log out' }).click()
+  // Log out asks first (ROADMAP step 105).
+  await page
+    .getByRole('dialog', { name: 'Log out?' })
+    .getByRole('button', { name: 'Log out' })
+    .click()
   await page.goto('/signup')
   await page.getByText('Analyst', { exact: true }).click()
   await page.getByLabel('Full name').fill('R. Mintsa')
