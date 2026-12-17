@@ -86,7 +86,7 @@ before upload.
 | 10 · Professional directory (NET), public profile page                    | Done; the demo data lists 1,178 profiles                       |
 | 11 · Messaging (MSG)                                                      | Done; read, typing and presence in real time                   |
 | 12 · My profile, visibility and contact (NET ME)                          | Done; the API applies the contact rules of section 15          |
-| 6 · Data import (IMP) with DATA, HIST and EODH                            | Done; the API checks, publishes and rolls back the files       |
+| 6 · Data import (IMP) with DATA, HIST and EODH                            | Done; files checked, published, rolled back; shares listed     |
 | Data corrections (CORR), news and documents (NEWS): no mockup             | Done; NEWS moderates the news and names the publishers         |
 | 9 · Account administration (USER) with ANLY and MOD                       | Done; MOD reviews the directory reports and the news too       |
 | Platform settings (ADMCFG), audit log (AUDT), payouts (PAY): no mockup    | Done; ADMCFG also sets the directory; every action is logged   |
@@ -468,7 +468,8 @@ and given as `aria-keyshortcuts`),
 `AreaChart`; both named for screen readers by `useChartLabel`; `useChartTheme`, the section 8
 colours for Recharts, which draws in SVG, and the `--chart-*` series palette checked for
 colour-blind separation), `PdfViewer`, `form/` (buttons, fields, selects, a multiple choice that
-lists its boxes under its field, number and date inputs in the user's format, password inputs,
+lists its boxes under its field, number and date inputs in the user's format (a date's button
+opening the month's calendar), password inputs,
 checkboxes, switches, segmented choices, file drop zone), `CountryFlag`,
 `Dialog` (also as a side form; on closing it gives the focus back to the control that opened it),
 `ConfirmDialog` (with a required reason), `ReportForm` (the reason and comment of a report) and
@@ -516,7 +517,8 @@ each other; the app shell mounts the form once.
 ### Translations
 
 Every UI string is in French and English, in `shared/i18n/locales/en/` and `fr/`: one JSON file
-per area of the app (`core` for the shell and the shared UI, `home`, `account` for the login and
+per area of the app (`core` for the shell and the shared UI, `forms` for the form kit's own
+strings, `home`, `account` for the login and
 the settings, `monitoring`, `analysis`, `bonds`, `etfs`, `macro` (ECO, FX and their settings),
 `rfq` (RFQ, SVT, TRD and the RFQ's settings), `rfqCriteria` (RFQ's requests by criteria),
 `rfqRules` (the government securities' rules: the end client, the lots, the CIU),

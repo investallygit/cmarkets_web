@@ -7,6 +7,7 @@ import calendar from './fr/calendar.json'
 import bonds from './fr/bonds.json'
 import commodities from './fr/commodities.json'
 import core from './fr/core.json'
+import forms from './fr/forms.json'
 import dataAdmin from './fr/dataAdmin.json'
 import debt from './fr/debt.json'
 import deskRoles from './fr/deskRoles.json'
@@ -49,6 +50,7 @@ import wallet from './fr/wallet.json'
 /** The French strings: the same area files as en.ts, in ./fr. */
 const fr = {
   ...core,
+  ...forms,
   ...home,
   ...legal,
   ...account,

@@ -1,5 +1,5 @@
 import { clsx } from 'clsx'
-import type { ReactNode } from 'react'
+import type { ReactNode, Ref } from 'react'
 
 interface InputFrameProps {
   /** Amber border: a value the user is expected to edit, e.g. the bond calculator inputs. */
@@ -7,6 +7,8 @@ interface InputFrameProps {
   invalid?: boolean
   disabled?: boolean
   className?: string
+  /** The frame's element, for a pop-up placed under it (DateInput's calendar). */
+  frameRef?: Ref<HTMLDivElement>
   children: ReactNode
 }
 
@@ -15,9 +17,17 @@ interface InputFrameProps {
  * frame is dimmed with its unit or icon and says so (aria-disabled): the text of an inactive
  * control needs no contrast (WCAG 1.4.3).
  */
-export function InputFrame({ highlight, invalid, disabled, className, children }: InputFrameProps) {
+export function InputFrame({
+  highlight,
+  invalid,
+  disabled,
+  className,
+  frameRef,
+  children,
+}: InputFrameProps) {
   return (
     <div
+      ref={frameRef}
       aria-disabled={disabled || undefined}
       className={clsx(
         'relative flex h-7 min-w-0 items-center gap-1.5 border bg-app px-2',

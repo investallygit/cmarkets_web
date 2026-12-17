@@ -5,7 +5,8 @@ Part of the [roadmap](../ROADMAP.md).
 Done in step 1, shown on `/_kit` in the prototype:
 
 - **Form kit in `shared/ui`**: buttons, fields, selects, text, number and date inputs (in the
-  user's format, amber border when editable), checkboxes, segmented choices, file drop zone,
+  user's format, amber border when editable; since step 101 a date input's calendar button opens
+  the month's calendar, used from the mouse or the keyboard), checkboxes, segmented choices, file drop zone,
   dialog and side form, confirmation with a required reason, toasts.
 - **`PriceChart`** on Lightweight Charts (candles, bars or line, overlays such as MA20 / MA50,
   volume, amber last price, crosshair values, wheel zoom and drag pan) for DES and the "CMarket

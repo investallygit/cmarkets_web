@@ -95,7 +95,8 @@
       "changeAboveThreshold": "change from the stored value",
       "zeroVolumeChanged": "zero volume with a changed price",
       "codeTaken": "a code another security holds",
-      "replacesStored": "replacement of a stored point"
+      "replacesStored": "replacement of a stored point",
+      "newSector": "a sector not yet listed"
     },
     "points": "{{value}} pt",
     "typeLabel": "Type: {{type}}",
@@ -233,7 +234,9 @@
       "zeroVolumeChanged": "No volume, but the close moved from {{previous}}",
       "codeTaken": "{{code}} is another security's code",
       "replacesStored": "Replaces the stored {{field}} of {{previous}}",
-      "isinTaken": "{{column}}: the ISIN of a security that is not a bond",
+      "isinTaken": "{{column}}: the ISIN of another security",
+      "newSector": "New sector “{{text}}”: added on publication",
+      "bondThroughList": "{{column}}: a bond comes with the “{{file}}” file",
       "scheduleShares": "The shares repaid fall on payment dates, add up to 100% and end at maturity",
       "weightsOver": "{{column}}: the weights add up to {{total}}, over 100%",
       "bondDates": "{{column}}: after the issue, by maturity at the latest",

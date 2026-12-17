@@ -95,7 +95,8 @@
       "changeAboveThreshold": "écart avec la valeur enregistrée",
       "zeroVolumeChanged": "volume nul avec un cours modifié",
       "codeTaken": "un code déjà pris par un autre titre",
-      "replacesStored": "remplacement d’un point enregistré"
+      "replacesStored": "remplacement d’un point enregistré",
+      "newSector": "un secteur pas encore dans la liste"
     },
     "points": "{{value}} pt",
     "typeLabel": "Type : {{type}}",
@@ -233,7 +234,9 @@
       "zeroVolumeChanged": "Volume nul, mais la clôture a bougé depuis {{previous}}",
       "codeTaken": "{{code}} est le code d’un autre titre",
       "replacesStored": "Remplace {{field}} enregistré de {{previous}}",
-      "isinTaken": "{{column}} : l’ISIN d’un titre qui n’est pas une obligation",
+      "isinTaken": "{{column}} : l’ISIN d’un autre titre",
+      "newSector": "Nouveau secteur « {{text}} » : ajouté à la publication",
+      "bondThroughList": "{{column}} : une obligation vient par le fichier « {{file}} »",
       "scheduleShares": "Les parts remboursées tombent à des dates de paiement, font 100 % et finissent à l’échéance",
       "weightsOver": "{{column}} : les poids font {{total}}, plus de 100 %",
       "bondDates": "{{column}} : après l’émission, au plus tard à l’échéance",

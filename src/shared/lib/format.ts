@@ -242,6 +242,24 @@ export function formatMonth(month: string, locale: Locale): string {
   return format.format(new Date(`${month}-01T12:00:00Z`))
 }
 
+const longDateFormats = new Map<Locale, Intl.DateTimeFormat>()
+
+/** A calendar date in words, for a screen reader: "Tuesday, December 15, 2026", "mardi 15 décembre 2026". */
+export function formatLongDate(isoDate: string, locale: Locale): string {
+  let format = longDateFormats.get(locale)
+  if (!format) {
+    format = new Intl.DateTimeFormat(INTL_LOCALE[locale], {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    })
+    longDateFormats.set(locale, format)
+  }
+  return format.format(new Date(`${isoDate}T12:00:00Z`))
+}
+
 const shortMonthFormats = new Map<Locale, Intl.DateTimeFormat>()
 
 /** A month such as "2026-01" short, for a chart's axis: "Jan 26", "janv. 26". */

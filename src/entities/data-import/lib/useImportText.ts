@@ -101,7 +101,22 @@ export function useIssueText() {
           return t('dataImport.issues.notASession', { date: day('date') })
         case 'otherSession':
           return t('dataImport.issues.otherSession', { date: day('date'), session: day('session') })
-        // The bond list's (spec section 11): a ticker or an ISIN another security holds, its schedules and dates.
+        // The Securities file lists shares (ROADMAP decision 117): a bond comes with the bond list.
+        case 'unknownValue':
+          if (
+            issue.column === 'type' &&
+            String(params.text ?? '')
+              .trim()
+              .toLowerCase() === 'bond'
+          ) {
+            return t('dataImport.issues.bondThroughList', {
+              column,
+              file: t('dataImport.types.bond-master'),
+            })
+          }
+          return t('dataImport.issues.unknownValue', { column, text: String(params.text ?? '') })
+        // The bond list's and the Securities file's (spec section 11): a ticker or an ISIN another
+        // security holds; the bond list's schedules and dates.
         case 'codeTaken':
           return issue.column === 'isin'
             ? t('dataImport.issues.isinTaken', { column })

@@ -1,9 +1,10 @@
 import { clsx } from 'clsx'
 import { CalendarDays } from 'lucide-react'
-import { useState, type InputHTMLAttributes } from 'react'
+import { useCallback, useId, useRef, useState, type InputHTMLAttributes } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatIsoDate } from '@/shared/lib/format'
 import { parseDate } from '@/shared/lib/parse'
+import { DatePicker } from './DatePicker'
 import { useField } from './fieldContext'
 import { FRAMED_CONTROL, InputFrame } from './InputFrame'
 
@@ -24,7 +25,8 @@ interface DateInputProps extends Omit<
 }
 
 /**
- * Date typed as DD/MM/YYYY in both languages (spec section 8). The browser's date input is not
+ * Date typed as DD/MM/YYYY in both languages (spec section 8), or chosen on the month's calendar
+ * its button opens (or Alt+Down in the field; ROADMAP step 101). The browser's date input is not
  * used because it follows the browser's locale (MM/DD/YYYY in American English).
  */
 export function DateInput({
@@ -35,12 +37,22 @@ export function DateInput({
   id,
   onFocus,
   onBlur,
+  onKeyDown,
   ...rest
 }: DateInputProps) {
   const { t } = useTranslation()
   const field = useField()
   /** Text being typed; null while the field does not have focus. */
   const [draft, setDraft] = useState<string | null>(null)
+  const [calendarOpen, setCalendarOpen] = useState(false)
+  const frame = useRef<HTMLDivElement>(null)
+  const calendarButton = useRef<HTMLButtonElement>(null)
+  const calendarId = useId()
+  const locked = Boolean(rest.disabled || rest.readOnly)
+  const closeCalendar = useCallback((refocus: boolean) => {
+    setCalendarOpen(false)
+    if (refocus) calendarButton.current?.focus()
+  }, [])
   const formatted = value ? formatIsoDate(value) : ''
   const wrong =
     draft !== null &&
@@ -54,6 +66,7 @@ export function DateInput({
       invalid={invalid}
       disabled={rest.disabled}
       className={className}
+      frameRef={frame}
     >
       <input
         {...rest}
@@ -78,11 +91,42 @@ export function DateInput({
           setDraft(null)
           onBlur?.(event)
         }}
+        onKeyDown={(event) => {
+          onKeyDown?.(event)
+          if (event.defaultPrevented || locked || !event.altKey || event.key !== 'ArrowDown') return
+          event.preventDefault()
+          setCalendarOpen(true)
+        }}
         aria-describedby={field?.describedBy}
         aria-invalid={invalid || undefined}
         className={clsx(FRAMED_CONTROL, 'font-mono tabular-nums')}
       />
-      <CalendarDays aria-hidden className="size-3.5 shrink-0 text-secondary" />
+      <button
+        ref={calendarButton}
+        type="button"
+        disabled={locked}
+        aria-label={t('form.chooseDate')}
+        aria-haspopup="dialog"
+        aria-expanded={calendarOpen}
+        aria-controls={calendarOpen ? calendarId : undefined}
+        onClick={() => setCalendarOpen((open) => !open)}
+        className={clsx(
+          '-mr-1.5 flex size-6 shrink-0 cursor-pointer items-center justify-center text-secondary',
+          'outline-none hover:text-primary focus-visible:text-accent-amber disabled:cursor-not-allowed',
+        )}
+      >
+        <CalendarDays aria-hidden className="size-3.5" />
+      </button>
+      {calendarOpen && (
+        <DatePicker
+          id={calendarId}
+          value={value}
+          anchor={frame}
+          opener={calendarButton}
+          onSelect={(day) => onChange(day)}
+          onClose={closeCalendar}
+        />
+      )}
     </InputFrame>
   )
 }

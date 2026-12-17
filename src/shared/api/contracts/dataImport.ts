@@ -75,6 +75,8 @@ export type ImportCheckCode =
   | 'codeTaken'
   /** The row replaces the point stored for its key, which the CEMAC sovereign yields file confirms. */
   | 'replacesStored'
+  /** The Securities file names a sector no list holds yet, added once it is published (ROADMAP decision 117). */
+  | 'newSector'
 
 /** GET /data/import-types: the columns and the checks of each file. */
 export interface ImportTypeDto {
