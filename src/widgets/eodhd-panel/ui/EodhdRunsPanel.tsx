@@ -118,6 +118,10 @@ export function EodhdRunsPanel() {
             )}
             columns={columns}
             getRowId={getRunId}
+            // The error the column cuts, whole (ROADMAP step 104).
+            rowDetails={(run) =>
+              `${t(`eodhd.jobs.${run.job}`)} · ${format.dayMonth(run.startedAt)} ${format.time(run.startedAt)}`
+            }
             exportName="cmarkets-eodhd-loads"
             emptyMessage={t('eodhd.runs.none')}
           />

@@ -83,9 +83,26 @@ test('CORR enters a public bond issue that APE lists, then deletes it', async ({
 
   await switchAccount(page, /data admin/i, 'Analyst', /analyst/i)
   await page.goto('/ape')
-  await expect(
-    panel(page, 'Public bond issues').getByRole('row', { name: /E2E Energy SA/ }),
-  ).toContainText('Upcoming')
+  const issue = panel(page, 'Public bond issues').getByRole('row', { name: /E2E Energy SA/ })
+  await expect(issue).toContainText('Upcoming')
+  // A click shows the issue in full, each of its nine columns whole (ROADMAP step 104).
+  await issue.click()
+  const details = page.getByRole('dialog', { name: 'E2E Energy SA' })
+  await expect(details.getByRole('term')).toHaveText([
+    'Issuer',
+    'Country',
+    /Amount sought/,
+    'Coupon',
+    'Maturity',
+    /Subscription/,
+    'Arranger',
+    'Status',
+    'Raised',
+  ])
+  await expect(details).toContainText('Bank Y')
+  await expect(details).toContainText('7.25%')
+  await page.keyboard.press('Escape')
+  await expect(details).toBeHidden()
 
   await switchAccount(page, /analyst/i, 'Data admin', /data admin/i)
   await page.goto('/data/corrections')

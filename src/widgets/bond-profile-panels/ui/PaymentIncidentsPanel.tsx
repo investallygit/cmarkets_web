@@ -60,7 +60,17 @@ export function PaymentIncidentsPanel({ bondId }: { bondId: string }) {
         isEmpty={(rows) => rows.length === 0}
         emptyMessage={t('paymentIncidents.bond.empty')}
       >
-        {(rows) => <DataTable data={rows} columns={columns} getRowId={idOf} />}
+        {(rows) => (
+          <DataTable
+            data={rows}
+            columns={columns}
+            getRowId={idOf}
+            // The note the column cuts, whole (ROADMAP step 104).
+            rowDetails={(incident) =>
+              `${t(`paymentIncidents.kinds.${incident.kind}`)} · ${format.isoDate(incident.dueDate)}`
+            }
+          />
+        )}
       </QueryView>
     </Panel>
   )

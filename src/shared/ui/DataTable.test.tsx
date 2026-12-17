@@ -211,6 +211,38 @@ describe('DataTable', () => {
     expect(onRowOpen).toHaveBeenLastCalledWith({ code: 'SIAT', last: 18500 })
   })
 
+  it('shows a row in full with rowDetails, from row to row (ROADMAP step 104)', async () => {
+    const user = userEvent.setup()
+    render(
+      <DataTable
+        data={data}
+        columns={columns}
+        getRowId={getRowId}
+        rowDetails={(row) => `Quote of ${row.code}`}
+      />,
+    )
+    // Sorted by code: the dialog goes through the rows as shown.
+    await user.click(screen.getByRole('button', { name: 'Security' }))
+    await user.click(screen.getByRole('cell', { name: 'BANGE' }))
+    const dialog = screen.getByRole('dialog', { name: 'Quote of BANGE' })
+    const pairs = () =>
+      within(dialog)
+        .getAllByRole('term')
+        .map((term) => `${term.textContent}=${term.nextElementSibling?.textContent}`)
+    expect(pairs()).toEqual(['Security=BANGE', 'Last=26750'])
+    expect(within(dialog).getByText('1 of 3')).toBeInTheDocument()
+    expect(within(dialog).getByRole('button', { name: 'Previous row' })).toBeDisabled()
+    await user.click(within(dialog).getByRole('button', { name: 'Next row' }))
+    expect(screen.getByRole('dialog', { name: 'Quote of SEMC' })).toBeInTheDocument()
+    expect(pairs()).toEqual(['Security=SEMC', 'Last=52500'])
+    await user.click(within(dialog).getByRole('button', { name: 'Next row' }))
+    // The last row: the focus goes to Previous.
+    expect(within(dialog).getByRole('button', { name: 'Previous row' })).toHaveFocus()
+    // jsdom's <dialog> has no Escape: the footer's Close.
+    await user.click(within(dialog).getAllByRole('button', { name: 'Close' })[1])
+    expect(screen.queryByRole('dialog', { name: /^Quote of/ })).not.toBeInTheDocument()
+  })
+
   it('marks the selected row as the current one for screen readers', () => {
     render(
       <DataTable

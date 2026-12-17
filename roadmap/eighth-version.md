@@ -321,4 +321,7 @@ Numbered after the seventh version's (62 to 96). Each is also an
       read and the stored one under a value that changes it; "Alert checked" and Fix row act from
       there, and Previous and Next go through the rows the table shows, its filter kept. The
       arrows of the keyboard only move the selection, and the panel keeps Fix row and the tick for
-      the row selected.
+      the row selected. Step 104 opens in full the rows of the other tables that cut their text
+      and whose rows opened nothing (EODH's loads, USER's download log, DL's preview, an anomaly's
+      clicks, APE, a bond's payment incidents, the balance's ledger): each column's header and
+      cell, Previous and Next.

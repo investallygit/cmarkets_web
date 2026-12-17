@@ -14,5 +14,12 @@
     "previousMonth": "Mois précédent",
     "nextMonth": "Mois suivant",
     "today": "Aujourd’hui"
+  },
+  "rowDetails": {
+    "row": "Ligne {{row}}",
+    "region": "{{title}} : toutes les colonnes",
+    "previous": "Ligne précédente",
+    "next": "Ligne suivante",
+    "position": "{{index}} sur {{count}}"
   }
 }

@@ -184,6 +184,7 @@ in the order below, the screens it touched and the README's status are brought u
 | 101  | [The Securities file lists shares; a date calendar](roadmap/steps/step-101-securities-file-and-date-picker.md)       | Done   |
 | 102  | [The index list and the session calendar files](roadmap/steps/step-102-index-list-and-session-calendar.md)           | Done   |
 | 103  | [A row of an upload opened in full on IMP](roadmap/steps/step-103-import-row-details.md)                             | Done   |
+| 104  | [Rows in full on the other tables that cut them](roadmap/steps/step-104-table-row-details.md)                        | Done   |
 
 Steps 41 to 48 run in three lanes at once, each with its own steps: see [Lanes](roadmap/lanes.md),
 which also says what waits for what. Step 49 came after them, on a rule step 48 had left open.
@@ -222,7 +223,8 @@ every date field. Step 102, asked next, adds and describes the indices with an "
 works the CMarkets indices out from the Data admin's price files, gives a security its first quote
 and an index its first level from its file, and closes BVMAC's days with a "Session calendar" file:
 what the demo's seed and simulator alone wrote before. Step 103, asked on 18 December, opens a row
-of an upload in full on IMP, the values the table cuts whole, with its checks and its actions.
+of an upload in full on IMP, the values the table cuts whole, with its checks and its actions;
+step 104 does the same for the other tables whose rows opened nothing.
 
 Steps 1 to 10 built the first version, screen by screen, and have no file of their own: their
 record is under each screen in [Client screens](roadmap/client-screens.md) and
