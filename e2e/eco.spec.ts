@@ -223,10 +223,14 @@ test('IMP’s macro file fills the debt the World Bank does not publish, its sou
   const upload = panel(page, 'Current upload: macro_fmi_e2e.csv')
   // The World Bank's 3.6 is stored for Cameroon's 2025 growth: replacing it waits for a tick.
   const replaced = upload.getByRole('row', { name: /Replaces the stored value/ })
-  await replaced.click()
   const publish = upload.getByRole('button', { name: 'Publish 2 rows' })
   await expect(publish).toBeDisabled()
-  await upload.getByText('Alert checked', { exact: true }).click()
+  // A click opens the row in full, its tick there (ROADMAP step 103).
+  await replaced.click()
+  const details = page.getByRole('dialog', { name: /^Row \d+$/ })
+  await details.getByText('Alert checked', { exact: true }).click()
+  await expect(details.getByRole('checkbox', { name: 'Alert checked' })).toBeChecked()
+  await page.keyboard.press('Escape')
   await publish.click()
   await expect(upload.getByText(/^Published .* 2 rows\.$/)).toBeVisible()
 

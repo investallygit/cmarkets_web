@@ -3,15 +3,13 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { isApiError } from '@/shared/api'
 import {
-  isChangeField,
   isChecking,
   uploadColumns,
   useImport,
   useImportRows,
   useImportTypes,
-  type ChangeField,
 } from '@/entities/data-import'
-import { AlertCheckedBox, ImportActions } from '@/features/review-import'
+import { AlertCheckedBox, FixRowDialog, ImportActions } from '@/features/review-import'
 import { useRollBack } from '@/features/roll-back-import'
 import { UploadForm } from '@/features/upload-data-file'
 import type { ImportDto, ImportRowDto, ImportRowStatus } from '@/shared/api/contracts'
@@ -20,7 +18,9 @@ import { Button } from '@/shared/ui/form/Button'
 import { Panel } from '@/shared/ui/Panel'
 import { QueryView } from '@/shared/ui/QueryView'
 import { PanelLoading } from '@/shared/ui/StatusViews'
+import { alertField } from '../lib/alertField'
 import { ImportCounters } from './ImportCounters'
+import { ImportRowDialog } from './ImportRowDialog'
 import { ImportRowsTable } from './ImportRowsTable'
 import { ImportSteps } from './ImportSteps'
 
@@ -80,12 +80,6 @@ export function CurrentUploadPanel({ importId, sessionDate, onOpen }: CurrentUpl
   )
 }
 
-/** The figure an alert is about: a change, or the volume of a quiet session. */
-function alertField(row: ImportRowDto): ChangeField | 'volume' {
-  const column = row.issues.find((issue) => issue.severity === 'alert')?.column ?? ''
-  return isChangeField(column) ? column : 'volume'
-}
-
 function UploadView({
   upload,
   onOpen,
@@ -98,6 +92,9 @@ function UploadView({
   const types = useImportTypes()
   const [filter, setFilter] = useState<ImportRowStatus | null>(null)
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  // The row shown in full (a click or Enter on it), and the row Fix row types again.
+  const [openId, setOpenId] = useState<string | null>(null)
+  const [fixing, setFixing] = useState<ImportRowDto | null>(null)
   const rollBack = useRollBack()
   const checking = isChecking(upload.status)
   const rows = useImportRows(upload.id, filter, 1, !checking)
@@ -111,7 +108,9 @@ function UploadView({
     items.find((row) => row.id === selectedId) ??
     items.find((row) => row.status === 'error' || (row.status === 'alert' && !row.checked)) ??
     null
+  const opened = items.find((row) => row.id === openId) ?? null
   const when = (iso: string) => `${format.dayMonth(iso)} ${format.time(iso)}`
+  const field = selected && alertField(selected)
 
   return (
     <>
@@ -154,6 +153,7 @@ function UploadView({
                     columns={columns}
                     selectedId={selected?.id ?? null}
                     onSelect={(row) => setSelectedId(row.id)}
+                    onOpen={(row) => setOpenId(row.id)}
                     exportName={upload.fileName.replace(/\.\w+$/, '')}
                     emptyMessage={t('dataImport.noRows')}
                   />
@@ -168,11 +168,16 @@ function UploadView({
           <>
             <p className="font-sans text-data text-secondary">
               {selected.status === 'alert'
-                ? t('dataImport.selected.alert', {
-                    row: selected.line - 1,
-                    field: t(`dataImport.checkFields.${alertField(selected)}`),
-                    source: t(`dataImport.sources.${upload.type}`),
-                  })
+                ? field
+                  ? t('dataImport.selected.alert', {
+                      row: selected.line - 1,
+                      field: t(`dataImport.checkFields.${field}`),
+                      source: t(`dataImport.sources.${upload.type}`),
+                    })
+                  : t('dataImport.selected.alertRow', {
+                      row: selected.line - 1,
+                      source: t(`dataImport.sources.${upload.type}`),
+                    })
                 : selected.status === 'error'
                   ? t('dataImport.selected.error', { row: selected.line - 1 })
                   : t('dataImport.selected.ok', { row: selected.line - 1 })}
@@ -211,7 +216,7 @@ function UploadView({
           <ImportActions
             upload={upload}
             row={selected}
-            columns={columns}
+            onFixRow={setFixing}
             editable={editable}
             onReplaced={(created) => onOpen(created.id)}
           />
@@ -220,6 +225,29 @@ function UploadView({
           {t(`dataImport.onPublish.${upload.type}`)}
         </p>
       </div>
+      <ImportRowDialog
+        upload={upload}
+        rows={items}
+        row={opened}
+        columns={columns}
+        editable={editable}
+        onShow={(row) => {
+          setSelectedId(row.id)
+          setOpenId(row.id)
+        }}
+        onFix={(row) => {
+          setOpenId(null)
+          setFixing(row)
+        }}
+        onClose={() => setOpenId(null)}
+      />
+      {/* After the row's dialog, which closes first and gives the focus back to the table. */}
+      <FixRowDialog
+        upload={upload}
+        row={fixing}
+        columns={columns}
+        onClose={() => setFixing(null)}
+      />
       {rollBack.dialog}
     </>
   )

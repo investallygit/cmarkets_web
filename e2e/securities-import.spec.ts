@@ -74,14 +74,41 @@ test('a share listed by the Securities file takes its prices, and leaves on roll
     'E2E-SHARE;CM0000099991;E2E Share SA;equity;Réassurance;Cameroun;1000000;XAF',
   ])
   const share = securities.getByRole('row', { name: /E2E-SHARE/ })
-  // The sector is new on a fresh database: an alert to tick before publishing.
   const publish = securities.getByRole('button', { name: 'Publish 1 row' })
   await expect(publish).toBeVisible()
+  // A click shows the row in full, each value the table cuts whole (ROADMAP step 103).
+  await share.click()
+  const details = page.getByRole('dialog', { name: 'Row 1' })
+  await expect(details).toContainText('line 2 of the file')
+  await expect(details.getByRole('definition')).toContainText([
+    'E2E-SHARE',
+    'CM0000099991',
+    'E2E Share SA',
+  ])
+  await expect(details).toContainText('1,000,000')
+  const rowViolations = await page.evaluate(async () => {
+    const axe = (window as unknown as { axe: typeof import('axe-core') }).axe
+    const result = await axe.run('dialog[open]', {
+      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
+    })
+    return result.violations.map((violation) => violation.id)
+  })
+  expect(rowViolations).toEqual([])
+  // The sector is new on a fresh database: an alert to tick before publishing, from the dialog.
   if (/New sector/.test(await share.innerText())) {
-    await expect(share).toContainText('New sector “Réassurance”: added on publication')
-    await share.click()
-    await securities.getByText('Alert checked', { exact: true }).click()
+    await expect(details).toContainText('New sector “Réassurance”: added on publication')
+    await expect(details).toContainText(
+      "Check the sector against the issuer's records, fix the row if needed, then tick “Alert checked”.",
+    )
+    await details.getByText('Alert checked', { exact: true }).click()
+    await expect(details.getByRole('checkbox', { name: 'Alert checked' })).toBeChecked()
   }
+  // Escape closes it, the focus back on the table.
+  await page.keyboard.press('Escape')
+  await expect(details).toBeHidden()
+  await expect(
+    securities.locator('div[tabindex="0"]', { has: page.locator('table') }),
+  ).toBeFocused()
   await publish.click()
   await expect(securities.getByText(/^Published .* 1 row\.$/)).toBeVisible()
 

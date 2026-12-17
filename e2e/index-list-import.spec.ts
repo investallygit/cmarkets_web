@@ -73,9 +73,10 @@ test('an index added by the index list is computed and shows on MKT until its ro
   await expect(list.getByRole('row', { name: /SEMC index/ })).toContainText(
     "SEMC is a security's code: an index takes another",
   )
+  // A click opens the row in full (ROADMAP step 103); Fix row from there.
   await list.getByRole('row', { name: /SEMC index/ }).click()
-  await list.getByRole('button', { name: 'Fix row' }).click()
-  const fix = page.getByRole('dialog')
+  await page.getByRole('dialog', { name: 'Row 2' }).getByRole('button', { name: 'Fix row' }).click()
+  const fix = page.getByRole('dialog', { name: 'Fix row 2' })
   await fix.getByRole('textbox', { name: 'Code', exact: true }).fill('E2E-SEMC')
   await fix.getByRole('button', { name: 'Save and check' }).click()
   await expect(fix).toBeHidden()

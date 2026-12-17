@@ -18,14 +18,20 @@ async function asDataAdmin(page: Page) {
   await switchAccount(page, /analyst/i, 'Data admin', /data admin/i)
 }
 
+/** A row of the current upload opened in full by a click (ROADMAP step 103). */
+const rowDialog = (page: Page) => page.getByRole('dialog', { name: /^Row \d+$/ })
+
 /** Ticks "Alert checked" on every alert of the upload: a change above its threshold here. */
 async function checkAlerts(page: Page) {
   const upload = panel(page, /^Current upload:/)
   const alerts = upload.getByRole('row', { name: /vs previous|No volume/ })
   for (let index = 0; index < (await alerts.count()); index++) {
     await alerts.nth(index).click()
-    await upload.getByText('Alert checked', { exact: true }).click()
-    await expect(upload.getByRole('checkbox', { name: 'Alert checked' })).toBeChecked()
+    const row = rowDialog(page)
+    await row.getByText('Alert checked', { exact: true }).click()
+    await expect(row.getByRole('checkbox', { name: 'Alert checked' })).toBeChecked()
+    await page.keyboard.press('Escape')
+    await expect(row).toBeHidden()
   }
 }
 
@@ -114,7 +120,9 @@ test('the CEMAC sovereign yields replace a point once confirmed, reach YCRV and 
   const point = weekly.getByRole('row', { name: /Cameroon 7Y/ })
   if (/Replaces the stored yield/.test(await point.innerText())) {
     await point.click()
-    await weekly.getByText('Alert checked', { exact: true }).click()
+    await rowDialog(page).getByText('Alert checked', { exact: true }).click()
+    await expect(rowDialog(page).getByRole('checkbox', { name: 'Alert checked' })).toBeChecked()
+    await page.keyboard.press('Escape')
   }
   await publishWeekly.click()
   await expect(weekly.getByText(/^Published .* 1 row\.$/)).toBeVisible()
@@ -130,9 +138,12 @@ test('the CEMAC sovereign yields replace a point once confirmed, reach YCRV and 
   const replaced = upload.getByRole('row', { name: /Replaces the stored yield/ })
   await expect(replaced).toContainText('Replaces the stored yield of 6.90%')
   // The error row was the CAR's 7 years, whose series has had no point for 17 weeks: a new one.
+  // A click shows the row in full, its check whole; Fix row from there.
   await upload.getByRole('row', { name: /NGA/ }).click()
-  await upload.getByRole('button', { name: 'Fix row' }).click()
-  const dialog = page.getByRole('dialog')
+  await expect(rowDialog(page)).toContainText('Error · line 3 of the file')
+  await expect(rowDialog(page)).toContainText('Unknown country NGA')
+  await rowDialog(page).getByRole('button', { name: 'Fix row' }).click()
+  const dialog = page.getByRole('dialog', { name: /^Fix row/ })
   await dialog.getByRole('textbox', { name: 'Country', exact: true }).fill('CAF')
   await dialog.getByRole('textbox', { name: 'Tenor', exact: true }).fill('7Y')
   await dialog.getByRole('textbox', { name: 'Yield', exact: true }).fill('8.75')
@@ -146,7 +157,10 @@ test('the CEMAC sovereign yields replace a point once confirmed, reach YCRV and 
   )
   const publish = upload.getByRole('button', { name: 'Publish 2 rows' })
   await expect(publish).toBeDisabled()
-  await upload.getByText('Alert checked', { exact: true }).click()
+  await expect(rowDialog(page)).toContainText(/Replaces the stored yield of 6\.90%/)
+  await rowDialog(page).getByText('Alert checked', { exact: true }).click()
+  await expect(rowDialog(page)).toContainText('Alert checked · line 2 of the file')
+  await page.keyboard.press('Escape')
   await expect(publish).toBeEnabled()
   await publish.click()
   await expect(upload.getByText(/^Published .* 2 rows\.$/)).toBeVisible()
@@ -218,8 +232,8 @@ test('a daily prices file in error is fixed row by row, then published', async (
     ['Same data as row 1', ['BANGE', '26200', '26800', '26100', '26750']],
   ] as const) {
     await upload.getByRole('row', { name: new RegExp(code) }).click()
-    await upload.getByRole('button', { name: 'Fix row' }).click()
-    const dialog = page.getByRole('dialog')
+    await rowDialog(page).getByRole('button', { name: 'Fix row' }).click()
+    const dialog = page.getByRole('dialog', { name: /^Fix row/ })
     for (const [index, field] of ['Code', 'Open', 'High', 'Low', 'Close'].entries()) {
       await dialog.getByRole('textbox', { name: field, exact: true }).fill(values[index])
     }

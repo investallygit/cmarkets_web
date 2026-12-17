@@ -178,6 +178,39 @@ describe('DataTable', () => {
     expect(onRowDoubleClick).toHaveBeenLastCalledWith({ code: 'SIAT', last: 18500 })
   })
 
+  it('opens a row on a click and on Enter, the arrows only selecting it (ROADMAP step 103)', async () => {
+    const user = userEvent.setup()
+    const onRowOpen = vi.fn()
+    const selected: string[] = []
+    function Opened() {
+      const [current, setCurrent] = useState<string | null>(null)
+      return (
+        <DataTable
+          data={data}
+          columns={columns}
+          getRowId={getRowId}
+          selectedRowId={current}
+          onRowClick={(row) => {
+            selected.push(row.code)
+            setCurrent(row.code)
+          }}
+          onRowOpen={onRowOpen}
+          enableSorting={false}
+        />
+      )
+    }
+    render(<Opened />)
+    await user.click(screen.getByRole('cell', { name: 'BANGE' }))
+    // Selected first, so that the actions of the panel follow the row opened.
+    expect(selected).toEqual(['BANGE'])
+    expect(onRowOpen).toHaveBeenCalledExactlyOnceWith({ code: 'BANGE', last: 26750 })
+    await user.keyboard('{ArrowDown}')
+    expect(selected).toEqual(['BANGE', 'SIAT'])
+    expect(onRowOpen).toHaveBeenCalledOnce()
+    await user.keyboard('{Enter}')
+    expect(onRowOpen).toHaveBeenLastCalledWith({ code: 'SIAT', last: 18500 })
+  })
+
   it('marks the selected row as the current one for screen readers', () => {
     render(
       <DataTable

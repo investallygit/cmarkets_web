@@ -313,3 +313,12 @@ Numbered after the seventh version's (62 to 96). Each is also an
       with the auction results and the shares with the Securities file (decision 117); the
       commodities, the macro indicators, the CEMAC yields' series, the rating agencies and the
       countries are the spec's closed lists.
+119.  **A row of an upload opens in full by a click** (taken in step 103, the user's request of 18
+      December): IMP's table of the current upload cuts its cells to the panel's width ("CM00…",
+      "Repu…" in a bond list), and spec section 9 shows a row only selected, for Fix row. A click
+      on a row, or Enter, selects it and opens it in a dialog: where it stands and its line in the
+      file, what to do with it while the file waits, its checks whole, then each column's value as
+      read and the stored one under a value that changes it; "Alert checked" and Fix row act from
+      there, and Previous and Next go through the rows the table shows, its filter kept. The
+      arrows of the keyboard only move the selection, and the panel keeps Fix row and the tick for
+      the row selected.
