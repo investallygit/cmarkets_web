@@ -1,0 +1,18 @@
+{
+  "form": {
+    "reason": "Reason",
+    "reasonRequired": "Required",
+    "datePlaceholder": "DD/MM/YYYY",
+    "dropFile": "Drop a file here or click to browse",
+    "maxFileSize": "{{size}} max",
+    "fileTypeRejected": "{{name}}: only {{types}} files are accepted",
+    "fileTooLarge": "{{name}} is larger than {{size}}",
+    "removeFile": "Remove the file",
+    "showPassword": "Show the password",
+    "hidePassword": "Hide the password",
+    "chooseDate": "Choose a date",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "today": "Today"
+  }
+}

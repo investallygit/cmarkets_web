@@ -32,6 +32,17 @@ export function isWeekend(day: string): boolean {
   return isoWeekday(day) >= 6
 }
 
+/**
+ * The days a month's calendar shows ("2026-12"), Monday first: six weeks of seven days, those of
+ * the months around included, so that the calendar keeps its height from month to month.
+ */
+export function monthGrid(month: string): string[][] {
+  const first = startOfWeek(`${month}-01`)
+  return Array.from({ length: 6 }, (_, week) =>
+    Array.from({ length: 7 }, (_, day) => addDays(first, week * 7 + day)),
+  )
+}
+
 /** The days from `from` to `to`, both included. */
 export function daysBetween(from: string, to: string): string[] {
   const days: string[] = []

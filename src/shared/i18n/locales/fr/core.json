@@ -509,18 +509,6 @@
     "exportFailed": "Échec de l'export : {{message}}",
     "newList": "Nouvelle liste…"
   },
-  "form": {
-    "reason": "Motif",
-    "reasonRequired": "Obligatoire",
-    "datePlaceholder": "JJ/MM/AAAA",
-    "dropFile": "Déposez un fichier ici ou cliquez pour parcourir",
-    "maxFileSize": "{{size}} maximum",
-    "fileTypeRejected": "{{name}} : seuls les fichiers {{types}} sont acceptés",
-    "fileTooLarge": "{{name}} dépasse {{size}}",
-    "removeFile": "Retirer le fichier",
-    "showPassword": "Afficher le mot de passe",
-    "hidePassword": "Masquer le mot de passe"
-  },
   "chart": {
     "open": "O",
     "high": "H",

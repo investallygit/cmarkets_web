@@ -7,6 +7,7 @@ import calendar from './en/calendar.json'
 import bonds from './en/bonds.json'
 import commodities from './en/commodities.json'
 import core from './en/core.json'
+import forms from './en/forms.json'
 import dataAdmin from './en/dataAdmin.json'
 import debt from './en/debt.json'
 import deskRoles from './en/deskRoles.json'
@@ -53,6 +54,7 @@ import wallet from './en/wallet.json'
  */
 const en = {
   ...core,
+  ...forms,
   ...home,
   ...legal,
   ...account,

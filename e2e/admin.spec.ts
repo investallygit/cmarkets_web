@@ -124,7 +124,7 @@ test('an Admin creates a Data admin, then suspends a trader, who can no longer l
   await page.getByLabel('E-mail address').fill('l.ella@bank.example')
   await page.getByLabel('Password', { exact: true }).fill(DEMO_PASSWORD)
   await page.getByRole('button', { name: 'Log in' }).click()
-  await expect(page.getByText('This account is suspended. Contact CMarket.')).toBeVisible()
+  await expect(page.getByText('This account is suspended. Contact CMarkets.')).toBeVisible()
 
   // Reactivated: the flows after this one (RFQ ORG) log in as L. Ella.
   await logIn(page, 'l.mvogo@cmarket.example')

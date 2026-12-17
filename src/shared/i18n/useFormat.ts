@@ -10,6 +10,7 @@ import {
   formatFileSize,
   formatIsoDate,
   formatLanguage,
+  formatLongDate,
   formatMonth,
   formatNumber,
   formatPercent,
@@ -56,6 +57,8 @@ export function useFormat() {
       isoDate: (isoDate: string) => formatIsoDate(isoDate),
       weekday: (isoDate: string, style?: 'short' | 'long') => formatWeekday(isoDate, locale, style),
       month: (month: string) => formatMonth(month, locale),
+      /** "Tuesday, December 15, 2026": a calendar day read out (DateInput's calendar). */
+      longDate: (isoDate: string) => formatLongDate(isoDate, locale),
       /** "Jan 26", "janv. 26": a chart's axis. */
       shortMonth: (month: string) => formatShortMonth(month, locale),
       date: (value: Date | string | number) => formatDate(value, timeZone),

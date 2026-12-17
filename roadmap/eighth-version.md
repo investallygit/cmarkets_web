@@ -272,3 +272,17 @@ Numbered after the seventh version's (62 to 96). Each is also an
       meets it, on the web and in CMarket.Api's messages, e-mails, SMS, PDFs and file names. The
       names of code (repositories, namespaces, headers, cookie, tokens, databases) and the demo's
       rows keep "CMarket"; the latter change with a fresh seed or by hand.
+117.  **The Securities file lists the shares** (taken in step 101, the user's request of 17
+      December, as spec section 11 says: "create or update a security"): the Data admin lists
+      and describes the BVMAC shares with it, which only the demo's seed did before, so that a
+      site without the demo could take no price of a share. A row is a share, found by its code,
+      else listed on BVMAC with its issuer (a company found by name and country, else added);
+      the issuer's country and sector are set from the row. A bond keeps coming with the bond
+      list, which gives its terms. The sector is the file's own words: an existing sector named by
+      its code or either name, else a new one named as written, after an alert to tick; the
+      client's sectors ("Réassurance", "Holding bancaire") are kept rather than forced into the
+      prototype's ten. An empty `shares` keeps the stored figure. A rollback takes the shares the
+      file listed off the lists and writes back what it replaced, unless a later file named the
+      share or it changed since; a sector it added stays. Who lists a share: the Data admin, with
+      the checks, the preview and the rollback of IMP, as the spec gives the files to the Data
+      admin; no second approval (a new BVMAC listing is rare and the preview shows it).

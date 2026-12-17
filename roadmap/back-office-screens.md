@@ -40,8 +40,9 @@ by which step, and what is still to do. The terminal's screens are in
   (today's last prices too), the index closes, adds the auctions to CAL and YCRV, the curve
   points and the dividends; the EODHD loads are generated, a 429 now and then retried 15
   minutes later.
-- **Still to do**: the securities and financial statements files are checked and kept, but the
-  security master and the statements of the screens do not read them yet.
+- **Still to do**: the financial statements file is checked and kept, but the statements of the
+  screens do not read it (IMP FIN enters the audited accounts since step 75). The securities file
+  lists and describes the shares since step 101.
 - **Third version (steps 29 and 32)**: the bond list and ratings files, the two ETF files.
 - **Built in step 29**: the bond list (`bond-master`) and the bond ratings (`bond-ratings`): a
   bond listed or described by its ISIN, a rating added to its history; their rollback.
@@ -122,6 +123,10 @@ by which step, and what is still to do. The terminal's screens are in
 
 - **Eighth version, to do**: the securities file's `ciu` column (decision 101) in
   [step 91](steps/step-91-government-securities-rules.md).
+- **Built in step 101**: the Securities file lists a share (its issuer found or added, its sector
+  named in the file or added after an alert) and describes a listed one; its rollback takes the
+  shares it listed off the lists (decision 117). IMP's session, as every date field, opens a
+  month's calendar. See [step 101](steps/step-101-securities-file-and-date-picker.md).
 - **Built in step 98**: `AUCTION_NONCOMP` (an auction's non-competitive round: deadline, cap,
   rate or price, amount raised) and `PAYMENT_INCIDENTS` (a bond's coupon or redemption paid late,
   pro rata or not yet), with their templates (decision 112). See

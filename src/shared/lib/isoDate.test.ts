@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { addDays, addMonths, daysBetween, isoWeekday, isWeekend, startOfWeek } from './isoDate'
+import {
+  addDays,
+  addMonths,
+  daysBetween,
+  isoWeekday,
+  isWeekend,
+  monthGrid,
+  startOfWeek,
+} from './isoDate'
 
 describe('ISO dates', () => {
   it('adds days across months and years', () => {
@@ -32,5 +40,16 @@ describe('ISO dates', () => {
       '2026-11-02',
     ])
     expect(daysBetween('2026-11-02', '2026-11-01')).toEqual([])
+  })
+
+  it('lays out a month in six weeks from a Monday (the calendar of DateInput)', () => {
+    const weeks = monthGrid('2026-12')
+    expect(weeks).toHaveLength(6)
+    expect(weeks.every((week) => week.length === 7)).toBe(true)
+    expect(weeks[0][0]).toBe('2026-11-30')
+    expect(weeks[0][1]).toBe('2026-12-01')
+    expect(weeks[5][6]).toBe('2027-01-10')
+    // A month starting on a Monday starts the first week.
+    expect(monthGrid('2027-02')[0][0]).toBe('2027-02-01')
   })
 })
