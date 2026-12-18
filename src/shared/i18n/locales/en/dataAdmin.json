@@ -70,9 +70,7 @@
       "open": "Open the latest upload"
     },
     "templates": {
-      "download": "Download file templates",
-      "title": "File templates",
-      "intro": "UTF-8 CSV with a semicolon separator, or Excel. The first line names the columns, in any order; a line follows as an example.",
+      "download": "Upload order and templates",
       "optional": "optional",
       "threshold": "alert above {{value}}",
       "csv": "CSV",
@@ -231,8 +229,10 @@
       "inconsistentPrices": "High below the open or the close, or low above them",
       "inconsistentAmounts": "More allotted than bid",
       "inconsistentDates": "Payment before the ex-date",
-      "unknownSecurity": "Unknown security {{code}}",
-      "unknownIndex": "Unknown index {{code}}",
+      "unknownSecurity": "Unknown security {{code}}: list it first with the Securities file, the Bond list or the ETF profiles",
+      "unknownIndex": "Unknown index {{code}}: add it first with the Index list",
+      "unknownEtf": "Unknown ETF {{code}}: add it first with the ETF profiles",
+      "notABond": "Not a bond: a payment incident is a bond's, listed by the Bond list or an auction's result",
       "unknownCountry": "Unknown country {{text}}",
       "duplicate": "Same data as row {{row}}",
       "notASession": "{{date}}: no session that day",

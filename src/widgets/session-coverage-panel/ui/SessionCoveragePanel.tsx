@@ -2,7 +2,7 @@ import { clsx } from 'clsx'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useCoverage } from '@/entities/data-import'
+import { ImportGuideDialog, useCoverage } from '@/entities/data-import'
 import type { CoverageItemDto, CoverageStatus } from '@/shared/api/contracts'
 import { useFormat } from '@/shared/i18n'
 import { addDays, isWeekend } from '@/shared/lib/isoDate'
@@ -12,7 +12,6 @@ import { DateInput } from '@/shared/ui/form/DateInput'
 import { Panel } from '@/shared/ui/Panel'
 import { QueryView } from '@/shared/ui/QueryView'
 import { ScrollArea } from '@/shared/ui/ScrollArea'
-import { TemplatesDialog } from './TemplatesDialog'
 
 interface SessionCoveragePanelProps {
   /** The session shown; the current one when null. */
@@ -189,7 +188,7 @@ export function SessionCoveragePanel({
           {t('dataImport.templates.download')}
         </Button>
       </div>
-      <TemplatesDialog open={templatesOpen} onClose={() => setTemplatesOpen(false)} />
+      <ImportGuideDialog open={templatesOpen} onClose={() => setTemplatesOpen(false)} />
     </Panel>
   )
 }

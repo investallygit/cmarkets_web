@@ -86,7 +86,7 @@ before upload.
 | 10 · Professional directory (NET), public profile page                    | Done; the demo data lists 1,178 profiles                       |
 | 11 · Messaging (MSG)                                                      | Done; read, typing and presence in real time                   |
 | 12 · My profile, visibility and contact (NET ME)                          | Done; the API applies the contact rules of section 15          |
-| 6 · Data import (IMP) with DATA, HIST and EODH                            | Done; files checked, published, rolled back; indices added     |
+| 6 · Data import (IMP) with DATA, HIST and EODH                            | Done; files checked, published, rolled back; upload order      |
 | Data corrections (CORR), news and documents (NEWS): no mockup             | Done; NEWS moderates the news and names the publishers         |
 | 9 · Account administration (USER) with ANLY and MOD                       | Done; MOD reviews the directory reports and the news too       |
 | Platform settings (ADMCFG), audit log (AUDT), payouts (PAY): no mockup    | Done; ADMCFG also sets the directory; every action is logged   |
@@ -531,7 +531,8 @@ Office, RFQ LIM's limits, the AML check),
 `newsAdmin`, `payments`, `mobileMoney` (where to send a mobile money transfer, with its
 reference, and ADMCFG's payment information), `legal` (the terms of use and the privacy policy,
 their pages and ADMCFG's editor),
-`dataAdmin`, `admin`, `permissions` (the permissions' names)), which `en.ts` and `fr.ts` merge.
+`dataAdmin`, `importGuide` (IMP's order of the uploads and the rules of its files), `admin`,
+`permissions` (the permissions' names)), which `en.ts` and `fr.ts` merge.
 Add a key to the same area file in both languages. Keys are typed:
 `t('panels.indices')` is checked at compile time. A top-level key lives in one area file only, and
 `locales.test.ts` checks it as well as that both languages have the same keys. A new area file

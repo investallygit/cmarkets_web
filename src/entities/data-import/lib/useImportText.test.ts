@@ -64,3 +64,30 @@ describe('useIssueText, the index list and the session calendar (ROADMAP decisio
     )
   })
 })
+
+describe('useIssueText, what to upload first (ROADMAP decision 121)', () => {
+  const issue = (column: string, params: ImportIssueDto['params']): ImportIssueDto => ({
+    code: 'unknownSecurity',
+    severity: 'error',
+    column,
+    params,
+    message: '',
+  })
+
+  it('names the file that lists a security, an ETF or an index', () => {
+    const { result } = renderHook(() => useIssueText())
+    const text = result.current
+    expect(text(issue('code', { code: 'SEMC' }))).toBe(
+      'Unknown security SEMC: list it first with the Securities file, the Bond list or the ETF profiles',
+    )
+    expect(text(issue('ticker', { code: 'IWDA.LSE' }))).toBe(
+      'Unknown ETF IWDA.LSE: add it first with the ETF profiles',
+    )
+    expect(text(issue('code', {}))).toBe(
+      "Not a bond: a payment incident is a bond's, listed by the Bond list or an auction's result",
+    )
+    expect(text({ ...issue('index', { code: 'CMK-NEW' }), code: 'unknownIndex' })).toBe(
+      'Unknown index CMK-NEW: add it first with the Index list',
+    )
+  })
+})

@@ -1,0 +1,51 @@
+{
+  "importGuide": {
+    "title": "Upload order, templates and rules",
+    "open": "Where to start: upload order, templates and rules",
+    "rulesTitle": "Rules of every file",
+    "general": {
+      "order": "A file whose rows name a security, an index, a bond, an ETF or an auction is checked against what is already published: upload the files in the order of the steps below, a step once the steps before it are published, and within a step in the order shown.",
+      "file": "A file is a UTF-8 CSV (cells separated by semicolons or commas) or an Excel workbook, 5 MB at most. Its first line names the columns, in any order; replace the template's example line with your rows.",
+      "values": "Dates as 2026-12-18 or 18/12/2026, or Excel dates; figures as 52500.25 or 52 500,25; rates and weights in percent (4.95 for 4.95%). Codes (security, index, ISIN, currency) are read in capitals.",
+      "codes": "A security keeps one code in every file: the code the Securities file gives a share (SEMC), the ticker the Bond list gives a bond, the ticker and exchange of an ETF profile.",
+      "checks": "An error (a required cell left empty, a date or a figure that does not read, an unknown security) stops its row: fix it on screen or upload the file again. An alert (a large change, a new sector) is ticked “checked” before publishing.",
+      "publish": "Nothing changes on the screens before Publish, and a published file can be rolled back."
+    },
+    "steps": {
+      "reference": {
+        "title": "1. Calendar and listed securities",
+        "text": "First of all, and again whenever the listing changes: the days BVMAC closes, the shares (their sectors and issuers added from the file), the bonds and the ETFs."
+      },
+      "indices": {
+        "title": "2. Indices",
+        "text": "The indices, then their members, once the securities they hold are listed."
+      },
+      "prices": {
+        "title": "3. Prices and levels",
+        "text": "The price history once, at launch, then every session's prices, index levels and ETF NAVs."
+      },
+      "details": {
+        "title": "4. Data on the listed securities",
+        "text": "Corporate actions, accounts, descriptions, events, ratings and payment incidents of securities already listed."
+      },
+      "anyTime": {
+        "title": "5. Market and macro files, at any time",
+        "text": "They name no listed security: upload them as they come, the non-competitive bids after their auction's result."
+      }
+    },
+    "after": "Upload after: {{files}}",
+    "or": "or",
+    "rules": {
+      "session-calendar": "A row per BVMAC day that differs from the usual week: date, status closed (a reason needed, as “Ascension Day”), special (opens and closes needed, as 09:00 and 12:30) or open (its usual hours again). Never a Saturday or a Sunday; the fixed public holidays are already known, the feasts whose date moves are not. Upload it before the prices: a price of a closed day is refused.",
+      "securities": "A row per BVMAC share, found by its code: code (the one every other file uses, as SEMC or BGFI-HC: capitals, digits, dots and dashes), isin (12 characters), name (the share's and its issuer's), type equity, sector, country (a CEMAC state: CM, Cameroun or Cameroon), shares (optional: left empty, the stored figure stays) and currency (XAF). The sector is one already listed, by its code or its name; a new name adds the sector once the file is published, after its alert is ticked. A code already listed describes its share again. Bonds come with the Bond list.",
+      "bond-master": "A row per bond, found by its isin: ticker (its code in the other files, which no other security holds), name, issuer (added when new) and issuer_category (SOVEREIGN, SUPRANATIONAL, CORPORATE, MUNICIPAL or REGIONAL), sector (optional: FINANCIALS, UTILITIES or INDUSTRIALS), country, currency, market (BVMAC, BEAC or OTHER), seniority (SENIOR_UNSECURED, SUBORDINATED_T2, AT1, COVERED or SECURITIZED), coupon_type (FIXED, FLOAT, ZERO, STEP_UP or INFLATION: a ZERO has no coupon_rate, a FLOAT names its float_index and float_margin), frequency (1, 2, 4 or 12 coupons a year), day_count (as ACT/ACT ICMA), issue_date and maturity_date, redemption (BULLET, or AMORTIZING with its amortization_schedule), face_value, amount_outstanding and status (PERFORMING, DEFAULT or RESTRUCTURED). A schedule is written date:value, separated by | (2027-06-30:101|2028-06-30:100.5).",
+      "etf-profiles": "A row per ETF or fund, found by its ticker and exchange (IWDA, LSE): isin, name, currency, provider, asset_class (EQUITY, FIXED_INCOME, COMMODITY, REAL_ESTATE, MULTI_ASSET or CURRENCY), sub_category, geography (as GLOBAL, US, EUROPE or EMERGING_MARKETS), replication (PHYSICAL_FULL, PHYSICAL_SAMPLED or SYNTHETIC), distribution (ACC or DIST), ucits and hedged (YES or NO), fund_currency, domicile and ter in percent (0.20). etf: NO for a fund that is not an ETF. The holdings and the weights are optional, each list 100% at most.",
+      "index-list": "A row per index, found by its code (its symbol, as BVMAC-A or CMK-CM-BANK, never a security's code): name, source file (its levels come with BVMAC indices, its members with Index constituents) or cmarkets (worked out by CMarkets from its members' prices, from 1,000), kind price or total_return, currency (XAF by default), members equity or bond; country and sector narrow a cmarkets index's members, the sector one the Securities file listed. An optional cell left empty keeps what the index has.",
+      "index-constituents": "A review of an index whose source is file: date (not in the future), index, code of a member already listed (a share or a bond) and its weight in percent; the weights of an index on a date add up to 100% (±0.5). Published, it replaces the members in force from its date. A cmarkets index follows its filter and takes none.",
+      "history": "Once, at launch: the past sessions, a row per code and date (date, code, open, high, low, close, volume, value). Each date is a BVMAC session (no weekend, no closed day); the high is at least the open and the close, the low at most; a volume of 0 with a changed close raises an alert.",
+      "daily-prices": "Every session: a row per security traded or quoted (date, code, open, high, low, close, volume, value), each date the session chosen on upload. The code is a share's of the Securities file or a bond's ticker; the same rules as the history.",
+      "indices": "Every session: date, index (a code of the Index list whose source is file, as BVMAC-A) and value. The cmarkets indices are worked out by CMarkets from the prices.",
+      "etf-nav": "Every session: date, ticker and exchange of an ETF of the ETF profiles, then its nav, its bid and ask (the ask at least the bid), or all three."
+    }
+  }
+}
