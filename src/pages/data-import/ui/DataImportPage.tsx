@@ -1,7 +1,8 @@
-import { useCallback, useEffect } from 'react'
+import { ListOrdered } from 'lucide-react'
+import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { useCoverage, useImports } from '@/entities/data-import'
+import { ImportGuideDialog, useCoverage, useImports } from '@/entities/data-import'
 import { ScreenWorkspace } from '@/features/workspace-layout'
 import { routes } from '@/shared/routes/paths'
 import { useSearchParamsUpdate, withParams } from '@/shared/routes/useSearchParamsUpdate'
@@ -41,6 +42,7 @@ export function DataImportPage() {
     if (requested === null && pending.isSuccess) open(waiting ?? null)
   }, [requested, pending.isSuccess, waiting, open])
   const deciding = requested === null
+  const [guideOpen, setGuideOpen] = useState(false)
 
   const panels = {
     coverage: <SessionCoveragePanel onOpenImport={open} />,
@@ -69,11 +71,22 @@ export function DataImportPage() {
     <div className="flex h-full flex-col">
       {/* The audited accounts of screen 36 (seventh version) have a view of their own: a PDF, then
           an entry approved by a second Data admin, not a file's checks. */}
-      <p className="shrink-0 px-2 pt-2 font-sans text-data">
+      <p className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-1 px-2 pt-2 font-sans text-data">
+        {/* The order of the uploads first: a file naming a security waits for the one listing it
+            (ROADMAP decision 121). */}
+        <button
+          type="button"
+          className="inline-flex min-h-6 items-center gap-1.5 text-accent-amber hover:underline"
+          onClick={() => setGuideOpen(true)}
+        >
+          <ListOrdered aria-hidden className="size-4" />
+          {t('importGuide.open')}
+        </button>
         <Link to={routes.dataFinancials} className="text-info hover:underline">
           {t('finEntry.impLink')}
         </Link>
       </p>
+      <ImportGuideDialog open={guideOpen} onClose={() => setGuideOpen(false)} />
       <div className="min-h-0 flex-1">
         <ScreenWorkspace screenId="IMP" defaultLayout={DATA_IMPORT_LAYOUT} panels={panels} />
       </div>

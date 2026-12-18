@@ -1,0 +1,51 @@
+{
+  "importGuide": {
+    "title": "Ordre de chargement, modèles et règles",
+    "open": "Par où commencer : ordre de chargement, modèles et règles",
+    "rulesTitle": "Règles de tous les fichiers",
+    "general": {
+      "order": "Un fichier dont les lignes nomment un titre, un indice, une obligation, un ETF ou une adjudication est vérifié par rapport à ce qui est déjà publié : chargez les fichiers dans l’ordre des étapes ci-dessous, une étape une fois les précédentes publiées, et dans une étape dans l’ordre indiqué.",
+      "file": "Un fichier est un CSV UTF-8 (cellules séparées par des points-virgules ou des virgules) ou un classeur Excel, de 5 Mo au plus. Sa première ligne nomme les colonnes, dans n’importe quel ordre ; remplacez la ligne d’exemple du modèle par vos lignes.",
+      "values": "Dates au format 2026-12-18 ou 18/12/2026, ou dates Excel ; chiffres au format 52500.25 ou 52 500,25 ; taux et poids en pourcentage (4,95 pour 4,95 %). Les codes (titre, indice, ISIN, devise) sont lus en majuscules.",
+      "codes": "Un titre garde un seul code dans tous les fichiers : le code que le fichier Titres donne à une action (SEMC), le ticker que la Liste des obligations donne à une obligation, le ticker et la place d’un profil d’ETF.",
+      "checks": "Une erreur (une cellule obligatoire vide, une date ou un chiffre illisible, un titre inconnu) bloque sa ligne : corrigez-la à l’écran ou chargez à nouveau le fichier. Une alerte (une forte variation, un nouveau secteur) est cochée « vérifiée » avant de publier.",
+      "publish": "Rien ne change à l’écran avant Publier, et un fichier publié peut être annulé."
+    },
+    "steps": {
+      "reference": {
+        "title": "1. Calendrier et titres cotés",
+        "text": "Avant tout, et de nouveau quand la cote change : les jours de fermeture de la BVMAC, les actions (leurs secteurs et émetteurs ajoutés à partir du fichier), les obligations et les ETF."
+      },
+      "indices": {
+        "title": "2. Indices",
+        "text": "Les indices, puis leur composition, une fois cotés les titres qu’ils contiennent."
+      },
+      "prices": {
+        "title": "3. Cours et niveaux",
+        "text": "L’historique des cours une fois, au lancement, puis à chaque séance les cours, les niveaux des indices et les VL des ETF."
+      },
+      "details": {
+        "title": "4. Données des titres cotés",
+        "text": "Opérations sur titres, comptes, descriptions, événements, notations et incidents de paiement de titres déjà cotés."
+      },
+      "anyTime": {
+        "title": "5. Fichiers de marché et macroéconomiques, à tout moment",
+        "text": "Ils ne nomment aucun titre coté : chargez-les à leur arrivée, les offres non compétitives après le résultat de leur adjudication."
+      }
+    },
+    "after": "À charger après : {{files}}",
+    "or": "ou",
+    "rules": {
+      "session-calendar": "Une ligne par jour de la BVMAC qui diffère de la semaine habituelle : date, status closed (une raison requise, comme « Ascension »), special (opens et closes requis, comme 09:00 et 12:30) ou open (de nouveau ses horaires habituels). Jamais un samedi ni un dimanche ; les jours fériés fixes sont déjà connus, les fêtes dont la date change ne le sont pas. Chargez-le avant les cours : un cours d’un jour fermé est refusé.",
+      "securities": "Une ligne par action de la BVMAC, retrouvée par son code : code (celui qu’utilisent tous les autres fichiers, comme SEMC ou BGFI-HC : majuscules, chiffres, points et tirets), isin (12 caractères), name (celui de l’action et de son émetteur), type equity, sector, country (un État de la CEMAC : CM, Cameroun ou Cameroon), shares (facultatif : vide, le chiffre enregistré reste) et currency (XAF). Le secteur est un secteur déjà listé, par son code ou son nom ; un nouveau nom ajoute le secteur une fois le fichier publié, après que son alerte est cochée. Un code déjà coté décrit de nouveau son action. Les obligations viennent avec la Liste des obligations.",
+      "bond-master": "Une ligne par obligation, retrouvée par son isin : ticker (son code dans les autres fichiers, qu’aucun autre titre ne porte), name, issuer (ajouté s’il est nouveau) et issuer_category (SOVEREIGN, SUPRANATIONAL, CORPORATE, MUNICIPAL ou REGIONAL), sector (facultatif : FINANCIALS, UTILITIES ou INDUSTRIALS), country, currency, market (BVMAC, BEAC ou OTHER), seniority (SENIOR_UNSECURED, SUBORDINATED_T2, AT1, COVERED ou SECURITIZED), coupon_type (FIXED, FLOAT, ZERO, STEP_UP ou INFLATION : un ZERO n’a pas de coupon_rate, un FLOAT indique son float_index et son float_margin), frequency (1, 2, 4 ou 12 coupons par an), day_count (comme ACT/ACT ICMA), issue_date et maturity_date, redemption (BULLET, ou AMORTIZING avec son amortization_schedule), face_value, amount_outstanding et status (PERFORMING, DEFAULT ou RESTRUCTURED). Un échéancier s’écrit date:valeur, séparé par | (2027-06-30:101|2028-06-30:100.5).",
+      "etf-profiles": "Une ligne par ETF ou fonds, retrouvé par son ticker et sa place (IWDA, LSE) : isin, name, currency, provider, asset_class (EQUITY, FIXED_INCOME, COMMODITY, REAL_ESTATE, MULTI_ASSET ou CURRENCY), sub_category, geography (comme GLOBAL, US, EUROPE ou EMERGING_MARKETS), replication (PHYSICAL_FULL, PHYSICAL_SAMPLED ou SYNTHETIC), distribution (ACC ou DIST), ucits et hedged (YES ou NO), fund_currency, domicile et ter en pourcentage (0,20). etf : NO pour un fonds qui n’est pas un ETF. Les positions et les poids sont facultatifs, chaque liste à 100 % au plus.",
+      "index-list": "Une ligne par indice, retrouvé par son code (son symbole, comme BVMAC-A ou CMK-CM-BANK, jamais le code d’un titre) : name, source file (ses niveaux viennent avec Indices BVMAC, sa composition avec Composition des indices) ou cmarkets (calculé par CMarkets à partir des cours de ses membres, depuis 1 000), kind price ou total_return, currency (XAF par défaut), members equity ou bond ; country et sector restreignent les membres d’un indice cmarkets, le secteur étant un de ceux que le fichier Titres a listés. Une cellule facultative laissée vide garde ce qu’a l’indice.",
+      "index-constituents": "Une révision d’un indice de source file : date (pas dans le futur), index, code d’un membre déjà coté (une action ou une obligation) et son poids en pourcentage ; les poids d’un indice à une date font 100 % (±0,5). Publiée, elle remplace les membres en vigueur à partir de sa date. Un indice cmarkets suit son filtre et n’en prend aucune.",
+      "history": "Une fois, au lancement : les séances passées, une ligne par code et par date (date, code, open, high, low, close, volume, value). Chaque date est une séance de la BVMAC (ni week-end, ni jour fermé) ; le plus haut est au moins l’ouverture et la clôture, le plus bas au plus ; un volume de 0 avec une clôture changée lève une alerte.",
+      "daily-prices": "À chaque séance : une ligne par titre échangé ou coté (date, code, open, high, low, close, volume, value), chaque date étant la séance choisie au chargement. Le code est celui d’une action du fichier Titres ou le ticker d’une obligation ; les mêmes règles que l’historique.",
+      "indices": "À chaque séance : date, index (un code de la Liste des indices de source file, comme BVMAC-A) et value. Les indices cmarkets sont calculés par CMarkets à partir des cours.",
+      "etf-nav": "À chaque séance : date, ticker et exchange d’un ETF des profils d’ETF, puis sa nav, son bid et son ask (l’ask au moins le bid), ou les trois."
+    }
+  }
+}

@@ -136,6 +136,11 @@ by which step, and what is still to do. The terminal's screens are in
 - **Built in step 103**: a click on a row of the current upload, or Enter, opens it in full: where
   it stands, its checks, each value as read and the stored one it changes, "Alert checked", Fix
   row, Previous and Next (decision 119). See [step 103](steps/step-103-import-row-details.md).
+- **Built in step 106**: "Where to start: upload order, templates and rules", on IMP's first line
+  and from the session coverage: the rules of every file, then the templates in five steps, each
+  file with what it waits for and, for the first three steps, its rules; the upload form says what
+  the chosen file waits for, an unknown security names the file that lists it (decision 121). See
+  [step 106](steps/step-106-upload-order-guide.md).
 - **Built in step 98**: `AUCTION_NONCOMP` (an auction's non-competitive round: deadline, cap,
   rate or price, amount raised) and `PAYMENT_INCIDENTS` (a bond's coupon or redemption paid late,
   pro rata or not yet), with their templates (decision 112). See

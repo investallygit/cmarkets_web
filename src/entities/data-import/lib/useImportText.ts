@@ -97,6 +97,16 @@ export function useIssueText() {
           return t('dataImport.issues.duplicate', {
             row: format.number(Number(params.line) - 1, 0),
           })
+        // What the file names must be listed first (ROADMAP decision 121): an ETF by the ETF
+        // profiles; a payment incident's security, known but not a bond, by the Bond list.
+        case 'unknownSecurity':
+          if (params.code === undefined) return t('dataImport.issues.notABond')
+          return t(
+            issue.column === 'ticker'
+              ? 'dataImport.issues.unknownEtf'
+              : 'dataImport.issues.unknownSecurity',
+            { code: String(params.code) },
+          )
         case 'notASession':
           return t('dataImport.issues.notASession', { date: day('date') })
         case 'otherSession':

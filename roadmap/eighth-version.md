@@ -330,3 +330,13 @@ Numbered after the seventh version's (62 to 96). Each is also an
       focus on Cancel so that Enter never logs out by mistake. The warning before the automatic
       logout keeps its own "Log out", already the answer to a question, and the automatic logout
       asks nothing.
+121.  **The order of the uploads** (taken in step 106, the client's message of 18 December, "some
+      data must be loaded first […] the template and rules please"): IMP's templates come in five
+      steps, the files the others wait for first (Session calendar, Securities, Bond list, ETF
+      profiles; then the Index list and Index constituents; then the prices), each file with what
+      it waits for, as CMarket.Api checks its rows, and the rules of the first three steps' files
+      (their columns, the values a cell takes); the market and macro files, which name no listed
+      security, at any time. The same list on IMP, from a link on its first line and from the
+      session coverage, and on DATA; the upload form says what the chosen file waits for, and an
+      unknown security, ETF or index names the file that lists it. The order is the web's: the
+      API keeps checking each row, whatever the order.

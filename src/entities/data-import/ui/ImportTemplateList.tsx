@@ -1,67 +1,65 @@
+import { useId, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { ImportTypeDto } from '@/shared/api/contracts'
-import { useFormat } from '@/shared/i18n'
 import { QueryView } from '@/shared/ui/QueryView'
 import { useImportTypes } from '../api/queries'
-import { IMPORT_TYPES } from '../config/importTypes'
-import { TemplateLinks } from './TemplateLinks'
+import { IMPORT_STEPS, type ImportStepId } from '../config/importOrder'
+import { ImportTemplateItem } from './ImportTemplateItem'
+
+const GENERAL_RULES = ['order', 'file', 'values', 'codes', 'checks', 'publish'] as const
 
 /**
- * The file templates of spec section 11: how often each file comes, its columns (in this order,
- * optional ones marked), the checks it goes through and its downloads.
+ * The file templates of spec section 11 in the order of the uploads (ROADMAP decision 121): the
+ * rules of every file, then each step's files, with their downloads, what they wait for, their
+ * columns, checks and rules. A file CMarket.Api no longer lists is left out.
  */
 export function ImportTemplateList() {
   const { t } = useTranslation()
-  const format = useFormat()
   const types = useImportTypes()
-  const threshold = (definition: ImportTypeDto) =>
-    definition.changeThreshold &&
-    t('dataImport.templates.threshold', {
-      value:
-        definition.changeThreshold.unit === 'pct'
-          ? format.percent(definition.changeThreshold.value, 0, false)
-          : t('dataImport.points', { value: format.number(definition.changeThreshold.value, 2) }),
-    })
+  const rulesId = useId()
   return (
     <QueryView query={types}>
       {(definitions) => (
-        <ul className="divide-y">
-          {IMPORT_TYPES.flatMap((type) => definitions.find((item) => item.type === type) ?? []).map(
-            (definition) => (
-              <li key={definition.type} className="grid gap-1 px-2 py-2">
-                <div className="flex items-baseline gap-3">
-                  <h3 className="font-sans text-label text-primary">
-                    {t(`dataImport.types.${definition.type}`)}
-                  </h3>
-                  <span className="font-sans text-data text-secondary">
-                    {t(`dataImport.frequencies.${definition.frequency}`)}
-                  </span>
-                  <span className="ml-auto">
-                    <TemplateLinks type={definition.type} />
-                  </span>
-                </div>
-                <p className="font-mono text-data break-words text-secondary">
-                  {definition.columns
-                    .map((column) =>
-                      column.required
-                        ? column.name
-                        : `${column.name} (${t('dataImport.templates.optional')})`,
-                    )
-                    .join(' ; ')}
-                </p>
-                <p className="font-sans text-data text-secondary">
-                  {[
-                    ...definition.checks.map((check) => t(`dataImport.checkNames.${check}`)),
-                    threshold(definition),
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')}
-                </p>
-              </li>
-            ),
-          )}
-        </ul>
+        <div className="grid gap-3 py-2">
+          <section aria-labelledby={rulesId} className="grid gap-1 px-2">
+            <h3 id={rulesId} className="font-sans text-label text-accent-amber">
+              {t('importGuide.rulesTitle')}
+            </h3>
+            <ul className="grid list-disc gap-1 pl-4 font-sans text-data text-primary">
+              {GENERAL_RULES.map((rule) => (
+                <li key={rule}>{t(`importGuide.general.${rule}`)}</li>
+              ))}
+            </ul>
+          </section>
+          {IMPORT_STEPS.map((step) => {
+            const files = step.types.flatMap(
+              (type) => definitions.find((item) => item.type === type) ?? [],
+            )
+            return files.length === 0 ? null : (
+              <ImportStep key={step.id} id={step.id}>
+                {files.map((definition) => (
+                  <ImportTemplateItem key={definition.type} definition={definition} />
+                ))}
+              </ImportStep>
+            )
+          })}
+        </div>
       )}
     </QueryView>
+  )
+}
+
+function ImportStep({ id, children }: { id: ImportStepId; children: ReactNode }) {
+  const { t } = useTranslation()
+  const titleId = useId()
+  return (
+    <section aria-labelledby={titleId} className="grid gap-1">
+      <div className="grid gap-0.5 border-y bg-panel-header px-2 py-1.5">
+        <h3 id={titleId} className="font-sans text-label text-accent-amber">
+          {t(`importGuide.steps.${id}.title`)}
+        </h3>
+        <p className="font-sans text-data text-secondary">{t(`importGuide.steps.${id}.text`)}</p>
+      </div>
+      <ul className="divide-y">{children}</ul>
+    </section>
   )
 }

@@ -70,9 +70,7 @@
       "open": "Ouvrir le dernier chargement"
     },
     "templates": {
-      "download": "Télécharger les modèles de fichiers",
-      "title": "Modèles de fichiers",
-      "intro": "CSV UTF-8 séparé par des points-virgules, ou Excel. La première ligne nomme les colonnes, dans n’importe quel ordre ; une ligne suit en exemple.",
+      "download": "Ordre de chargement et modèles",
       "optional": "facultative",
       "threshold": "alerte au-delà de {{value}}",
       "csv": "CSV",
@@ -231,8 +229,10 @@
       "inconsistentPrices": "Plus haut sous l’ouverture ou la clôture, ou plus bas au-dessus",
       "inconsistentAmounts": "Plus de servi que de soumissions",
       "inconsistentDates": "Paiement avant la date ex",
-      "unknownSecurity": "Titre inconnu {{code}}",
-      "unknownIndex": "Indice inconnu {{code}}",
+      "unknownSecurity": "Titre inconnu {{code}} : cotez-le d’abord avec le fichier Titres, la Liste des obligations ou les Profils d’ETF",
+      "unknownIndex": "Indice inconnu {{code}} : ajoutez-le d’abord avec la Liste des indices",
+      "unknownEtf": "ETF inconnu {{code}} : ajoutez-le d’abord avec les Profils d’ETF",
+      "notABond": "Pas une obligation : un incident de paiement concerne une obligation, cotée par la Liste des obligations ou le résultat d’une adjudication",
       "unknownCountry": "Pays inconnu {{text}}",
       "duplicate": "Mêmes données que la ligne {{row}}",
       "notASession": "{{date}} : pas de séance ce jour-là",

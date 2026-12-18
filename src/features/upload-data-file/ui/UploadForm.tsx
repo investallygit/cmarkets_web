@@ -6,6 +6,7 @@ import {
   MAX_UPLOAD_BYTES,
   TemplateLinks,
   UPLOAD_ACCEPT,
+  useImportNeeds,
   useUploadImport,
 } from '@/entities/data-import'
 import { isApiError } from '@/shared/api'
@@ -32,6 +33,7 @@ export function UploadForm({ sessionDate, onUploaded, onOpenPending }: UploadFor
   const [session, setSession] = useState<string | null>(null)
   const [file, setFile] = useState<File | null>(null)
   const date = session ?? sessionDate
+  const needs = useImportNeeds()(type)
 
   const errors = isApiError(upload.error, 400) ? (upload.error.problem.errors ?? {}) : {}
   const pendingId =
@@ -56,8 +58,12 @@ export function UploadForm({ sessionDate, onUploaded, onOpenPending }: UploadFor
           label={t('dataImport.upload.fileType')}
           error={errors.type?.[0]}
           hint={
-            <span className="inline-flex items-center gap-1.5">
-              {t('dataImport.upload.template')} <TemplateLinks type={type} />
+            <span className="grid gap-0.5">
+              <span className="inline-flex items-center gap-1.5">
+                {t('dataImport.upload.template')} <TemplateLinks type={type} />
+              </span>
+              {/* What the file's rows name must be published first (ROADMAP decision 121). */}
+              {needs && <span className="text-warning">{needs}</span>}
             </span>
           }
         >

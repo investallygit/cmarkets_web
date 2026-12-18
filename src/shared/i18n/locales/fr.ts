@@ -8,6 +8,7 @@ import bonds from './fr/bonds.json'
 import commodities from './fr/commodities.json'
 import core from './fr/core.json'
 import forms from './fr/forms.json'
+import importGuide from './fr/importGuide.json'
 import dataAdmin from './fr/dataAdmin.json'
 import debt from './fr/debt.json'
 import deskRoles from './fr/deskRoles.json'
@@ -95,6 +96,7 @@ const fr = {
   ...mobileMoney,
   ...wallet,
   ...dataAdmin,
+  ...importGuide,
   ...admin,
   ...subscriptions,
 }
