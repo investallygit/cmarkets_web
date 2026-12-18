@@ -1,0 +1,65 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import type { ImportType, ImportTypeDto } from '@/shared/api/contracts'
+import { dataAdminApi } from '@/shared/api/endpoints'
+import { ImportTemplateList } from './ImportTemplateList'
+
+const file = (type: ImportType): ImportTypeDto => ({
+  type,
+  frequency: 'onDemand',
+  columns: [{ name: 'code', kind: 'code', required: true }],
+  checks: [],
+  changeThreshold: null,
+})
+
+function renderList() {
+  vi.spyOn(dataAdminApi, 'importTypes').mockResolvedValue(
+    (['securities', 'bond-master', 'index-list', 'index-constituents'] as const).map(file),
+  )
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <ImportTemplateList />
+    </QueryClientProvider>,
+  )
+  return userEvent.setup()
+}
+
+describe('ImportTemplateList (ROADMAP decisions 121 and 122)', () => {
+  afterEach(() => vi.restoreAllMocks())
+
+  it('goes to a file named in "Upload after", its name in bold and focused', async () => {
+    const user = renderList()
+    const constituents = (
+      await screen.findByRole('heading', { name: 'Index constituents' })
+    ).closest('li') as HTMLElement
+    expect(constituents).toHaveTextContent('Upload after: Index list; Securities or Bond list')
+    const list = screen.getByRole('heading', { name: 'Index list', level: 4 })
+    expect(list).not.toHaveClass('font-bold')
+
+    await user.click(within(constituents).getByRole('button', { name: 'Index list' }))
+    expect(list).toHaveClass('font-bold')
+    expect(list).toHaveFocus()
+
+    // Another file moves the bold to it.
+    await user.click(within(constituents).getByRole('button', { name: 'Bond list' }))
+    const bonds = screen.getByRole('heading', { name: 'Bond list', level: 4 })
+    expect(bonds).toHaveClass('font-bold')
+    expect(bonds).toHaveFocus()
+    expect(list).not.toHaveClass('font-bold')
+  })
+
+  it('downloads a file of the example set and the whole set', async () => {
+    const user = renderList()
+    const example = vi.spyOn(dataAdminApi, 'example').mockResolvedValue(new Blob(['code']))
+    const all = vi.spyOn(dataAdminApi, 'examples').mockResolvedValue(new Blob(['zip']))
+    vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:example')
+    vi.spyOn(URL, 'revokeObjectURL').mockReturnValue(undefined)
+
+    await user.click(await screen.findByRole('button', { name: 'Securities example, CSV' }))
+    expect(example).toHaveBeenCalledWith('securities', 'csv')
+    await user.click(screen.getByRole('button', { name: 'Download all the example files (zip)' }))
+    expect(all).toHaveBeenCalled()
+  })
+})

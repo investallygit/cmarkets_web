@@ -340,3 +340,10 @@ Numbered after the seventh version's (62 to 96). Each is also an
       session coverage, and on DATA; the upload form says what the chosen file waits for, and an
       unknown security, ETF or index names the file that lists it. The order is the web's: the
       API keeps checking each row, whatever the order.
+122.  **An example set of the uploads, and "Upload after" as links** (taken in step 107, the user's
+      request of 18 December): besides each file's template, a file of an example set, fictitious
+      companies (codes EX-…) and illustrative figures, each file naming only what the files before
+      it list, dated by the session of the day, so that a site without the demo takes the whole set
+      in the order of the uploads; one file as CSV or Excel, or all as a zip numbered in that order.
+      The templates keep their one line. In the guide, each file named by "Upload after" is a link
+      to its place, its name then in bold and focused.

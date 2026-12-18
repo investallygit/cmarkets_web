@@ -59,8 +59,14 @@ export function UploadForm({ sessionDate, onUploaded, onOpenPending }: UploadFor
           error={errors.type?.[0]}
           hint={
             <span className="grid gap-0.5">
-              <span className="inline-flex items-center gap-1.5">
-                {t('dataImport.upload.template')} <TemplateLinks type={type} />
+              <span className="inline-flex flex-wrap items-center gap-x-3">
+                <span className="inline-flex items-center gap-1.5">
+                  {t('dataImport.upload.template')} <TemplateLinks type={type} />
+                </span>
+                {/* The file of the example set (ROADMAP decision 122). */}
+                <span className="inline-flex items-center gap-1.5">
+                  {t('importGuide.examples.label')} <TemplateLinks type={type} kind="example" />
+                </span>
               </span>
               {/* What the file's rows name must be published first (ROADMAP decision 121). */}
               {needs && <span className="text-warning">{needs}</span>}

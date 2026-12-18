@@ -145,3 +145,16 @@ export function useImportTemplate() {
       dataAdminApi.template(type, format),
   })
 }
+
+/** A file of the example set (ROADMAP decision 122). */
+export function useImportExample() {
+  return useMutation({
+    mutationFn: ({ type, format }: { type: ImportType; format: 'csv' | 'xlsx' }) =>
+      dataAdminApi.example(type, format),
+  })
+}
+
+/** The whole example set, a zip. */
+export function useImportExamples() {
+  return useMutation({ mutationFn: () => dataAdminApi.examples() })
+}

@@ -233,7 +233,9 @@ GET /data/financials/reports
 POST /data/financials/reports
 GET /data/financials/reports/{id}/{securityId}
 GET /data/financials/template
+GET /data/import-examples
 GET /data/import-types
+GET /data/import-types/{type}/example
 GET /data/import-types/{type}/template
 GET /data/imports
 POST /data/imports
