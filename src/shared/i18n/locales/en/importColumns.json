@@ -1,0 +1,270 @@
+{
+  "importColumns": {
+    "default": {
+      "date": "The day of the row: 2026-12-18 or 18/12/2026, or an Excel date.",
+      "code": "The security's code in CMarkets: a share's code from the Securities file (SEMC), a bond's ticker from the Bond list.",
+      "country": "A CEMAC state: CM, GA, CG, TD, CF or GQ, its ISO code (CMR) or its name in English or French (Cameroon, Cameroun).",
+      "currency": "The three-letter currency code: XAF.",
+      "isin": "The 12-character ISIN: two letters, nine letters or digits, then a check digit (CM0000010011).",
+      "name": "The full name, as the screens show it.",
+      "source": "Who published the figure (BEAC, IMF, ICCO…), shown beside it on the screens.",
+      "comment": "Optional: a free note."
+    },
+    "session-calendar": {
+      "date": "A BVMAC day that differs from the usual week; never a Saturday or a Sunday.",
+      "status": "closed (no session), special (special hours) or open (back to the usual hours); English or French words (fermé, ouvert).",
+      "opens": "The opening time of a special day, as 09:00 or 9h30; only with special.",
+      "closes": "The closing time of a special day, after it opens; only with special.",
+      "reason": "Why the day differs (Ascension Day); needed for closed and special."
+    },
+    "securities": {
+      "code": "The share's code, which every other file uses: capitals, digits, dots and dashes (SEMC, BGFI-HC). A code already listed describes its share again.",
+      "name": "The company's name, also its issuer's.",
+      "type": "equity: this file lists shares only; a bond comes with the Bond list.",
+      "sector": "The issuer's sector, by its code (BANK) or its English or French name (Banking, Banque); a new name adds the sector once the file is published.",
+      "country": "The issuer's CEMAC state: CM, Cameroun or Cameroon, GA…",
+      "shares": "Optional: the number of shares outstanding, a whole number; left empty, the stored figure stays.",
+      "currency": "The trading currency: XAF."
+    },
+    "bond-master": {
+      "isin": "The bond's ISIN, the key of the row: an ISIN already listed describes its bond again.",
+      "ticker": "The bond's code in the other files (prices, ratings, incidents); no other security may hold it.",
+      "name": "The bond's full name.",
+      "issuer": "The issuer's name; a new name adds the issuer.",
+      "issuer_category": "SOVEREIGN, SUPRANATIONAL, CORPORATE, MUNICIPAL or REGIONAL.",
+      "sector": "Optional: FINANCIALS, UTILITIES or INDUSTRIALS.",
+      "country": "The issuer's country, of any region (CM, FR).",
+      "currency": "The bond's currency (XAF).",
+      "market": "Where it trades: BVMAC, BEAC or OTHER.",
+      "seniority": "SENIOR_UNSECURED, SUBORDINATED_T2, AT1, COVERED or SECURITIZED.",
+      "coupon_type": "FIXED, FLOAT, ZERO, STEP_UP or INFLATION.",
+      "coupon_rate": "The yearly coupon in percent (6.50); none for a ZERO.",
+      "float_index": "A FLOAT's reference rate, by its code.",
+      "float_margin": "A FLOAT's margin over its reference rate, in percent; it may be negative.",
+      "frequency": "Coupons a year: 1, 2, 4 or 12.",
+      "day_count": "The day count convention, as ACT/ACT ICMA.",
+      "issue_date": "The day the bond was issued.",
+      "first_coupon_date": "Optional: the first coupon's day, when it is not a whole period after the issue.",
+      "maturity_date": "The day of the last repayment, after the issue.",
+      "redemption": "BULLET (repaid at maturity) or AMORTIZING (repaid by its schedule).",
+      "amortization_schedule": "An AMORTIZING bond's repayments: date:percent of the face value, separated by | (2027-06-30:20|2028-06-30:20), 100 in all.",
+      "call_schedule": "Optional: when the issuer may repay early, date:price separated by |.",
+      "put_schedule": "Optional: when the holder may ask to be repaid, date:price separated by |.",
+      "face_value": "The nominal of one bond, in its currency (10000).",
+      "amount_outstanding": "The amount still owed, in its currency, in full (not in millions).",
+      "status": "PERFORMING, DEFAULT or RESTRUCTURED.",
+      "ciu": "Optional: a BTA's or an OTA's CRCT code (CIU)."
+    },
+    "etf-profiles": {
+      "ticker": "The fund's ticker on its exchange; with the exchange, its code in the other files (IWDA and LSE).",
+      "exchange": "The exchange's code: LSE, XETRA, PA, AS, MI, US or BVMAC.",
+      "name": "The fund's full name.",
+      "short_name": "Optional: a shorter name for the lists.",
+      "currency": "The trading currency on that exchange.",
+      "provider": "The fund's manager (BlackRock), added as an issuer when new.",
+      "brand": "Optional: the range (iShares).",
+      "asset_class": "EQUITY, FIXED_INCOME, COMMODITY, REAL_ESTATE, MULTI_ASSET or CURRENCY.",
+      "sub_category": "A free description of its category (Global large-cap equity).",
+      "geography": "GLOBAL, US, EUROPE, EUROZONE, UNITED_KINGDOM, EMERGING_MARKETS, ASIA_PACIFIC, JAPAN, CHINA, FRANCE or GERMANY.",
+      "sector": "Optional, for a sector fund: TECHNOLOGY, HEALTH_CARE, FINANCIALS, ENERGY, CLEAN_ENERGY, CONSUMER, INDUSTRIALS, MATERIALS, UTILITIES or COMMUNICATION.",
+      "replication": "PHYSICAL_FULL, PHYSICAL_SAMPLED or SYNTHETIC.",
+      "distribution": "ACC (income kept in the fund) or DIST (income paid out).",
+      "distribution_frequency": "Optional, for DIST: MONTHLY, QUARTERLY, SEMI_ANNUAL or ANNUAL.",
+      "ucits": "YES or NO: a UCITS fund.",
+      "hedged": "YES or NO: hedged against currency moves.",
+      "etf": "Optional: NO for a fund that is not an ETF; YES when left empty.",
+      "fund_currency": "The currency the fund is valued in.",
+      "domicile": "The fund's country, in two letters (IE, LU, CM).",
+      "ter": "The total expense ratio, in percent a year (0.20).",
+      "aum": "Optional: assets under management, in the fund's currency.",
+      "benchmark": "Optional: the index the fund follows.",
+      "benchmark_symbol": "Optional: that index's symbol.",
+      "inception_date": "Optional: the fund's launch day.",
+      "holdings_count": "Optional: how many holdings the fund has.",
+      "holdings_date": "Optional: the day of the holdings and weights given.",
+      "top_holdings": "Optional: name:weight in percent, separated by | (Apple:4.9|Microsoft:4.4).",
+      "sector_weights": "Optional: SECTOR:weight separated by | (TECHNOLOGY:26.1|FINANCIALS:15.8), 100% at most.",
+      "region_weights": "Optional: REGION:weight separated by | (NORTH_AMERICA:73.9), 100% at most."
+    },
+    "index-list": {
+      "code": "The index's symbol (BVMAC-A, CMK-CM-BANK), the key of the row; never a security's code.",
+      "name": "The index's name on the screens.",
+      "source": "Optional: file (its levels come with BVMAC indices) or cmarkets (worked out from its members' prices). A new index: file.",
+      "kind": "Optional: price or total_return (dividends reinvested). A new index: price.",
+      "currency": "Optional: the index's currency. A new index: XAF.",
+      "members": "Optional: equity or bond, the securities a cmarkets index takes. A new index: equity.",
+      "country": "Optional: a cmarkets index takes only this CEMAC state's securities.",
+      "sector": "Optional: a cmarkets index takes only this sector, one the Securities file listed."
+    },
+    "index-constituents": {
+      "date": "The day the review takes effect; not in the future.",
+      "index": "An index of the Index list whose source is file (BVMAC-A).",
+      "code": "A member: a share's code or a bond's ticker, already listed.",
+      "weight": "Its weight in percent; an index's weights on a date add up to 100 (±0.5)."
+    },
+    "history": {
+      "date": "A BVMAC session: past ones in the history, the session chosen on upload in the daily prices.",
+      "code": "The share's code (Securities) or the bond's ticker (Bond list).",
+      "open": "The session's first price, in XAF.",
+      "high": "The session's highest price: at least the open and the close.",
+      "low": "The session's lowest price: at most the open and the close.",
+      "close": "The session's last price; a change from the previous close above the threshold raises an alert.",
+      "volume": "The number of securities traded, a whole number; 0 when nothing traded, the close then unchanged.",
+      "value": "Optional: the amount traded in XAF, about the volume times the price."
+    },
+    "daily-prices": {
+      "date": "A BVMAC session: past ones in the history, the session chosen on upload in the daily prices.",
+      "code": "The share's code (Securities) or the bond's ticker (Bond list).",
+      "open": "The session's first price, in XAF.",
+      "high": "The session's highest price: at least the open and the close.",
+      "low": "The session's lowest price: at most the open and the close.",
+      "close": "The session's last price; a change from the previous close above the threshold raises an alert.",
+      "volume": "The number of securities traded, a whole number; 0 when nothing traded, the close then unchanged.",
+      "value": "Optional: the amount traded in XAF, about the volume times the price."
+    },
+    "indices": {
+      "date": "The session chosen on upload.",
+      "index": "A code of the Index list whose source is file (BVMAC-A).",
+      "value": "The index's closing level (1284.37)."
+    },
+    "etf-nav": {
+      "date": "The session chosen on upload.",
+      "ticker": "The ticker of an ETF of the ETF profiles.",
+      "exchange": "That ETF's exchange (LSE, BVMAC).",
+      "nav": "The net asset value of a share, in the fund's currency; or give the bid and the ask.",
+      "bid": "The best buying price; given with the ask.",
+      "ask": "The best selling price, at least the bid."
+    },
+    "corporate-actions": {
+      "code": "The security's code.",
+      "type": "dividend, coupon, amortization or split.",
+      "ex_date": "The first day the security trades without the right.",
+      "pay_date": "The payment day, on or after the ex-date.",
+      "amount": "The amount per security, in its currency; never 0."
+    },
+    "descriptions": {
+      "code": "The security's code.",
+      "language": "fr or en: one description per language.",
+      "text": "The description, as plain text.",
+      "source": "Optional: where it comes from (annual report).",
+      "date": "The day of the description."
+    },
+    "corporate-events": {
+      "date": "The event's day.",
+      "time": "Optional: its time, 11:00 or 11h00.",
+      "security": "The security's code.",
+      "type": "meeting (AGM, EGM, assemblée) or results (earnings, release).",
+      "title": "The event's title on the calendar.",
+      "detail": "Optional: more about it (the agenda)."
+    },
+    "bond-ratings": {
+      "isin": "The ISIN of a bond of the Bond list.",
+      "agency": "SP, MOODYS or FITCH (S&P, Moody's and Fitch Ratings read too).",
+      "rating": "The agency's rating, on its scale (BB-, Ba3).",
+      "rating_date": "The day the rating was given."
+    },
+    "payment-incidents": {
+      "code": "A bond's ticker (Bond list), or a BTA or an OTA of the auction results.",
+      "type": "coupon (interest) or redemption (principal).",
+      "due_date": "The day the payment was due.",
+      "paid_date": "Optional: the day it was paid; empty while unpaid.",
+      "paid_pct": "Optional: the percent of the amount paid; empty, 100 when paid and 0 when not."
+    },
+    "auctions": {
+      "date": "The auction's day, the session chosen on upload.",
+      "country": "The issuing state.",
+      "security": "BTA n wk or OTA n yr (BTA 26 wk, OTA 5 yr); a BTA is added to the bonds when missing.",
+      "maturity": "Optional: the maturity day.",
+      "offered": "The amount offered, in millions of XAF.",
+      "bids": "The amount bid, in millions of XAF.",
+      "allotted": "The amount allotted, in millions of XAF; at most the bids.",
+      "avg_rate": "The weighted average rate in percent; far from the previous auction's, an alert.",
+      "marginal_rate": "The highest rate served, in percent.",
+      "value_date": "Optional: the settlement day.",
+      "bidders": "Optional: the number of bidders.",
+      "bids_by_rate": "Optional: rate:amount pairs separated by | (4.80:2000 | 4.90:6500), adding up to the bids at most."
+    },
+    "auction-noncomp": {
+      "date": "The day of the auction result it follows.",
+      "country": "The state of that auction.",
+      "security": "The security of that auction (BTA 26 wk).",
+      "deadline": "The last day to subscribe: the auction's day or the next working day.",
+      "cap": "Optional: the most it raises, in millions of XAF; empty, half the amount allotted.",
+      "rate": "A BTA's rate served, in percent: a rate or a price, one of them.",
+      "price": "An OTA's price per 100: a rate or a price, one of them.",
+      "raised": "Optional: the amount raised once known, in millions of XAF."
+    },
+    "auction-calendar": {
+      "date": "The planned auction's day.",
+      "country": "The issuing state.",
+      "security": "BTA n wk or OTA n yr (BTA 52 wk).",
+      "offered": "The amount to offer, in millions of XAF.",
+      "value_date": "Optional: the settlement day."
+    },
+    "cemac-sov-yields": {
+      "date": "The session of the point.",
+      "country": "The state (CMR, GAB, CM).",
+      "tenor": "13W, 26W, 52W, 2Y, 3Y, 5Y, 7Y or 10Y.",
+      "yield": "The yield, in percent.",
+      "point_type": "AUCTION, SECONDARY (the secondary market) or MODEL (a computed point).",
+      "reference_security": "Optional: the security the yield is read on."
+    },
+    "cemac-bond-index": {
+      "month": "The month, 2026-08 or 08/2026: the value at its end.",
+      "value": "The index's value.",
+      "rebuilt": "Optional: yes for a value worked out after the fact."
+    },
+    "commodity-prices": {
+      "date": "The day of the price; a monthly series' price is dated the 1st of its month.",
+      "code": "COCOA, RUBBER, PALM_OIL, GOLD or OKOUME.",
+      "value": "The price, in the series' unit.",
+      "unit": "The series' unit: USD/t (cocoa, palm oil), USD/kg (rubber), USD/ozt (gold), USD/m3 (okoumé)."
+    },
+    "macro": {
+      "country": "The economy's World Bank code (CMR, GAB, SSF).",
+      "indicator": "The indicator's key (debt_percent_gdp).",
+      "year": "The year of the figure.",
+      "value": "The figure, in the indicator's unit (percent of GDP)."
+    },
+    "beac-policy": {
+      "date": "The day of the Monetary Policy Committee's meeting.",
+      "policy_rate": "The policy rate (TIAO), in percent; empty for a meeting announced.",
+      "mlf_rate": "The marginal lending facility, in percent.",
+      "df_rate": "The deposit facility, in percent.",
+      "reserve_sight": "The reserve requirement on sight deposits, in percent.",
+      "reserve_term": "The reserve requirement on term deposits, in percent.",
+      "release": "Optional: the release, an https link or the id of a library document.",
+      "summary": "Optional: a summary of the decision."
+    },
+    "beac-operations": {
+      "date": "The operation's day.",
+      "operation": "injection or absorption.",
+      "term_days": "The term, in days.",
+      "offered": "The amount offered, in billions of XAF.",
+      "bid": "The amount bid, in billions of XAF.",
+      "allotted": "The amount allotted, in billions of XAF; at most the bid.",
+      "rate": "The rate, in percent."
+    },
+    "interbank-rates": {
+      "week_start": "The week's first day.",
+      "week_end": "The week's last day, at most six days after its first.",
+      "overnight": "The average overnight rate, in percent; empty when it did not trade.",
+      "week_1": "The average one-week rate, in percent.",
+      "month_1": "The average one-month rate, in percent.",
+      "month_3": "The average three-month rate, in percent.",
+      "volume": "Optional: the volume lent, in billions of XAF."
+    },
+    "monetary-aggregates": {
+      "indicator": "m2, credit, fx_reserves, external_coverage, inflation or gdp_growth.",
+      "period": "A month (2026-08 or 08/2026) or a year (2026).",
+      "value": "The figure, in percent, or in months of imports for the reserves."
+    },
+    "sovereign-ratings": {
+      "country": "The rated state.",
+      "agency": "SP, MOODYS or FITCH.",
+      "rating": "The agency's rating (B-, Caa1).",
+      "outlook": "stable, positive, negative or developing.",
+      "date": "The day of the rating."
+    }
+  }
+}

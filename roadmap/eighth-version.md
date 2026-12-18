@@ -347,3 +347,7 @@ Numbered after the seventh version's (62 to 96). Each is also an
       in the order of the uploads; one file as CSV or Excel, or all as a zip numbered in that order.
       The templates keep their one line. In the guide, each file named by "Upload after" is a link
       to its place, its name then in bold and focused.
+123.  **Each column explained on hover** (taken in step 108, the user's request of 18 December): in
+      IMP's guide, each column of each file shows its meaning, values, units and formats when the
+      pointer is over it or the focus on it, a file's own wording before the one the files share.
+      A hover card in a modal dialog goes into it, and Escape closes the card alone.

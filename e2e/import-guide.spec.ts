@@ -1,9 +1,10 @@
 import { createRequire } from 'node:module'
 import { expect, test, type Page } from '@playwright/test'
 
-// The order of the uploads on IMP (ROADMAP steps 106 and 107, decisions 121 and 122): the files
-// the others wait for first, each file's template and example, what it waits for (a link to it)
-// and its rules, the example set; the upload form says what the chosen file waits for.
+// The order of the uploads on IMP (ROADMAP steps 106 to 108, decisions 121 to 123): the files the
+// others wait for first, each file's template and example, what it waits for (a link to it), its
+// columns explained on hover and its rules, the example set; the upload form says what the chosen
+// file waits for.
 
 const axeSource = createRequire(import.meta.url).resolve('axe-core/axe.min.js')
 
@@ -53,6 +54,19 @@ test('IMP shows the order of the uploads, the templates and their rules', async 
   const download = page.waitForEvent('download')
   await securities.getByRole('button', { name: 'Securities template, CSV' }).click()
   expect((await download).suggestedFilename()).toBe('cmarkets_template_securities.csv')
+
+  // Each column's meaning on hover, above the dialog (ROADMAP decision 123), and on focus.
+  await securities.getByText('sector', { exact: true }).hover()
+  const tip = page.getByRole('tooltip')
+  await expect(tip).toBeVisible()
+  await expect(tip).toContainText('a new name adds the sector once the file is published')
+  await tip.hover()
+  await expect(tip).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(tip).toBeHidden()
+  await expect(guide).toBeVisible()
+  await securities.getByText('currency', { exact: true }).focus()
+  await expect(page.getByRole('tooltip')).toContainText('The trading currency: XAF.')
 
   // "Upload after" goes to the file it names, its name in bold and focused (ROADMAP decision 122).
   const constituents = guide.getByRole('listitem').filter({

@@ -19,7 +19,7 @@ interface HoverCardProps {
  * A card shown under its trigger on hover or focus (WCAG 1.4.13): it stays while the pointer
  * moves onto it, Escape closes it without moving the pointer or the focus, and it follows its
  * trigger when the page scrolls. In a portal at a fixed place, so that a panel's scrolling body
- * does not cut it.
+ * does not cut it: the page's body, or the modal dialog its trigger is in.
  */
 export function HoverCard({ content, children }: HoverCardProps) {
   const id = useId()
@@ -27,9 +27,12 @@ export function HoverCard({ content, children }: HoverCardProps) {
   const cardRef = useRef<HTMLDivElement>(null)
   const closeTimer = useRef<number | undefined>(undefined)
   const [open, setOpen] = useState(false)
+  // In a modal dialog, the card goes into it: the page outside it is inert, under its backdrop.
+  const [container, setContainer] = useState<HTMLElement | null>(null)
 
   const show = () => {
     window.clearTimeout(closeTimer.current)
+    setContainer(anchorRef.current?.closest('dialog') ?? document.body)
     setOpen(true)
   }
   const hideSoon = () => {
@@ -43,11 +46,15 @@ export function HoverCard({ content, children }: HoverCardProps) {
 
   useEffect(() => {
     if (!open) return
+    // Escape closes the card alone: caught first, it does not close the dialog the card is in.
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false)
+      if (event.key !== 'Escape') return
+      event.preventDefault()
+      event.stopPropagation()
+      setOpen(false)
     }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
+    document.addEventListener('keydown', onKey, true)
+    return () => document.removeEventListener('keydown', onKey, true)
   }, [open])
 
   // Under the trigger, or above it near the bottom, within the window's width; it follows the
@@ -89,6 +96,7 @@ export function HoverCard({ content, children }: HoverCardProps) {
     >
       {children(open ? id : undefined)}
       {open &&
+        container &&
         createPortal(
           <div
             ref={cardRef}
@@ -100,7 +108,7 @@ export function HoverCard({ content, children }: HoverCardProps) {
           >
             {content}
           </div>,
-          document.body,
+          container,
         )}
     </span>
   )

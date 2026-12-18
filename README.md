@@ -531,7 +531,8 @@ Office, RFQ LIM's limits, the AML check),
 `newsAdmin`, `payments`, `mobileMoney` (where to send a mobile money transfer, with its
 reference, and ADMCFG's payment information), `legal` (the terms of use and the privacy policy,
 their pages and ADMCFG's editor),
-`dataAdmin`, `importGuide` (IMP's order of the uploads and the rules of its files), `admin`,
+`dataAdmin`, `importGuide` (IMP's order of the uploads and the rules of its files),
+`importColumns` (the meaning of each column of each file), `admin`,
 `permissions` (the permissions' names)), which `en.ts` and `fr.ts` merge.
 Add a key to the same area file in both languages. Keys are typed:
 `t('panels.indices')` is checked at compile time. A top-level key lives in one area file only, and

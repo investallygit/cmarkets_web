@@ -1,0 +1,270 @@
+{
+  "importColumns": {
+    "default": {
+      "date": "Le jour de la ligne : 2026-12-18 ou 18/12/2026, ou une date Excel.",
+      "code": "Le code du titre dans CMarkets : celui d'une action du fichier Titres (SEMC), le ticker d'une obligation de la Liste des obligations.",
+      "country": "Un État de la CEMAC : CM, GA, CG, TD, CF ou GQ, son code ISO (CMR) ou son nom en anglais ou en français (Cameroon, Cameroun).",
+      "currency": "Le code de devise à trois lettres : XAF.",
+      "isin": "L'ISIN de 12 caractères : deux lettres, neuf lettres ou chiffres, puis un chiffre de contrôle (CM0000010011).",
+      "name": "Le nom complet, tel que les écrans l'affichent.",
+      "source": "Qui a publié le chiffre (BEAC, FMI, ICCO…), affiché à côté à l'écran.",
+      "comment": "Facultatif : une note libre."
+    },
+    "session-calendar": {
+      "date": "Un jour de la BVMAC qui diffère de la semaine habituelle ; jamais un samedi ni un dimanche.",
+      "status": "closed (pas de séance), special (horaires spéciaux) ou open (retour aux horaires habituels) ; mots anglais ou français (fermé, ouvert).",
+      "opens": "L'heure d'ouverture d'un jour spécial, comme 09:00 ou 9h30 ; seulement avec special.",
+      "closes": "L'heure de clôture d'un jour spécial, après l'ouverture ; seulement avec special.",
+      "reason": "Pourquoi le jour diffère (Ascension) ; requis pour closed et special."
+    },
+    "securities": {
+      "code": "Le code de l'action, utilisé par tous les autres fichiers : majuscules, chiffres, points et tirets (SEMC, BGFI-HC). Un code déjà coté décrit de nouveau son action.",
+      "name": "Le nom de la société, qui est aussi celui de son émetteur.",
+      "type": "equity : ce fichier ne liste que des actions ; une obligation vient avec la Liste des obligations.",
+      "sector": "Le secteur de l'émetteur, par son code (BANK) ou son nom anglais ou français (Banking, Banque) ; un nouveau nom ajoute le secteur une fois le fichier publié.",
+      "country": "L'État de la CEMAC de l'émetteur : CM, Cameroun ou Cameroon, GA…",
+      "shares": "Facultatif : le nombre d'actions en circulation, un nombre entier ; vide, le chiffre enregistré reste.",
+      "currency": "La devise de cotation : XAF."
+    },
+    "bond-master": {
+      "isin": "L'ISIN de l'obligation, la clé de la ligne : un ISIN déjà coté décrit de nouveau son obligation.",
+      "ticker": "Le code de l'obligation dans les autres fichiers (cours, notations, incidents) ; aucun autre titre ne peut le porter.",
+      "name": "Le nom complet de l'obligation.",
+      "issuer": "Le nom de l'émetteur ; un nouveau nom ajoute l'émetteur.",
+      "issuer_category": "SOVEREIGN, SUPRANATIONAL, CORPORATE, MUNICIPAL ou REGIONAL.",
+      "sector": "Facultatif : FINANCIALS, UTILITIES ou INDUSTRIALS.",
+      "country": "Le pays de l'émetteur, de toute région (CM, FR).",
+      "currency": "La devise de l'obligation (XAF).",
+      "market": "Où elle se négocie : BVMAC, BEAC ou OTHER.",
+      "seniority": "SENIOR_UNSECURED, SUBORDINATED_T2, AT1, COVERED ou SECURITIZED.",
+      "coupon_type": "FIXED, FLOAT, ZERO, STEP_UP ou INFLATION.",
+      "coupon_rate": "Le coupon annuel en pourcentage (6,50) ; aucun pour un ZERO.",
+      "float_index": "Le taux de référence d'un FLOAT, par son code.",
+      "float_margin": "La marge d'un FLOAT sur son taux de référence, en pourcentage ; elle peut être négative.",
+      "frequency": "Coupons par an : 1, 2, 4 ou 12.",
+      "day_count": "La convention de décompte des jours, comme ACT/ACT ICMA.",
+      "issue_date": "Le jour d'émission de l'obligation.",
+      "first_coupon_date": "Facultatif : le jour du premier coupon, quand il ne tombe pas une période entière après l'émission.",
+      "maturity_date": "Le jour du dernier remboursement, après l'émission.",
+      "redemption": "BULLET (remboursée à l'échéance) ou AMORTIZING (remboursée selon son échéancier).",
+      "amortization_schedule": "Les remboursements d'une obligation AMORTIZING : date:pourcentage du nominal, séparés par | (2027-06-30:20|2028-06-30:20), 100 au total.",
+      "call_schedule": "Facultatif : quand l'émetteur peut rembourser par anticipation, date:prix séparés par |.",
+      "put_schedule": "Facultatif : quand le porteur peut demander le remboursement, date:prix séparés par |.",
+      "face_value": "Le nominal d'une obligation, dans sa devise (10000).",
+      "amount_outstanding": "Le montant restant dû, dans sa devise, en entier (pas en millions).",
+      "status": "PERFORMING, DEFAULT ou RESTRUCTURED.",
+      "ciu": "Facultatif : le code CRCT (CIU) d'un BTA ou d'une OTA."
+    },
+    "etf-profiles": {
+      "ticker": "Le ticker du fonds sur sa place ; avec la place, son code dans les autres fichiers (IWDA et LSE).",
+      "exchange": "Le code de la place : LSE, XETRA, PA, AS, MI, US ou BVMAC.",
+      "name": "Le nom complet du fonds.",
+      "short_name": "Facultatif : un nom plus court pour les listes.",
+      "currency": "La devise de cotation sur cette place.",
+      "provider": "Le gérant du fonds (BlackRock), ajouté comme émetteur s'il est nouveau.",
+      "brand": "Facultatif : la gamme (iShares).",
+      "asset_class": "EQUITY, FIXED_INCOME, COMMODITY, REAL_ESTATE, MULTI_ASSET ou CURRENCY.",
+      "sub_category": "Une description libre de sa catégorie (actions mondiales grandes capitalisations).",
+      "geography": "GLOBAL, US, EUROPE, EUROZONE, UNITED_KINGDOM, EMERGING_MARKETS, ASIA_PACIFIC, JAPAN, CHINA, FRANCE ou GERMANY.",
+      "sector": "Facultatif, pour un fonds sectoriel : TECHNOLOGY, HEALTH_CARE, FINANCIALS, ENERGY, CLEAN_ENERGY, CONSUMER, INDUSTRIALS, MATERIALS, UTILITIES ou COMMUNICATION.",
+      "replication": "PHYSICAL_FULL, PHYSICAL_SAMPLED ou SYNTHETIC.",
+      "distribution": "ACC (revenus capitalisés) ou DIST (revenus distribués).",
+      "distribution_frequency": "Facultatif, pour DIST : MONTHLY, QUARTERLY, SEMI_ANNUAL ou ANNUAL.",
+      "ucits": "YES ou NO : un fonds UCITS (OPCVM).",
+      "hedged": "YES ou NO : couvert contre le risque de change.",
+      "etf": "Facultatif : NO pour un fonds qui n'est pas un ETF ; YES si vide.",
+      "fund_currency": "La devise de valorisation du fonds.",
+      "domicile": "Le pays du fonds, en deux lettres (IE, LU, CM).",
+      "ter": "Les frais courants, en pourcentage par an (0,20).",
+      "aum": "Facultatif : l'encours géré, dans la devise du fonds.",
+      "benchmark": "Facultatif : l'indice que suit le fonds.",
+      "benchmark_symbol": "Facultatif : le symbole de cet indice.",
+      "inception_date": "Facultatif : le jour de lancement du fonds.",
+      "holdings_count": "Facultatif : le nombre de positions du fonds.",
+      "holdings_date": "Facultatif : le jour des positions et poids donnés.",
+      "top_holdings": "Facultatif : nom:poids en pourcentage, séparés par | (Apple:4.9|Microsoft:4.4).",
+      "sector_weights": "Facultatif : SECTEUR:poids séparés par | (TECHNOLOGY:26.1|FINANCIALS:15.8), 100 % au plus.",
+      "region_weights": "Facultatif : RÉGION:poids séparés par | (NORTH_AMERICA:73.9), 100 % au plus."
+    },
+    "index-list": {
+      "code": "Le symbole de l'indice (BVMAC-A, CMK-CM-BANK), la clé de la ligne ; jamais le code d'un titre.",
+      "name": "Le nom de l'indice à l'écran.",
+      "source": "Facultatif : file (ses niveaux viennent avec Indices BVMAC) ou cmarkets (calculé à partir des cours de ses membres). Un nouvel indice : file.",
+      "kind": "Facultatif : price ou total_return (dividendes réinvestis). Un nouvel indice : price.",
+      "currency": "Facultatif : la devise de l'indice. Un nouvel indice : XAF.",
+      "members": "Facultatif : equity ou bond, les titres que prend un indice cmarkets. Un nouvel indice : equity.",
+      "country": "Facultatif : un indice cmarkets ne prend que les titres de cet État de la CEMAC.",
+      "sector": "Facultatif : un indice cmarkets ne prend que ce secteur, un de ceux que le fichier Titres a listés."
+    },
+    "index-constituents": {
+      "date": "Le jour où la révision prend effet ; pas dans le futur.",
+      "index": "Un indice de la Liste des indices de source file (BVMAC-A).",
+      "code": "Un membre : le code d'une action ou le ticker d'une obligation, déjà coté.",
+      "weight": "Son poids en pourcentage ; les poids d'un indice à une date font 100 (±0,5)."
+    },
+    "history": {
+      "date": "Une séance de la BVMAC : les séances passées dans l'historique, la séance choisie au chargement dans les cours quotidiens.",
+      "code": "Le code de l'action (Titres) ou le ticker de l'obligation (Liste des obligations).",
+      "open": "Le premier cours de la séance, en XAF.",
+      "high": "Le plus haut de la séance : au moins l'ouverture et la clôture.",
+      "low": "Le plus bas de la séance : au plus l'ouverture et la clôture.",
+      "close": "Le dernier cours de la séance ; une variation au-delà du seuil depuis la clôture précédente lève une alerte.",
+      "volume": "Le nombre de titres échangés, un nombre entier ; 0 sans échange, la clôture restant alors inchangée.",
+      "value": "Facultatif : le montant échangé en XAF, environ le volume fois le cours."
+    },
+    "daily-prices": {
+      "date": "Une séance de la BVMAC : les séances passées dans l'historique, la séance choisie au chargement dans les cours quotidiens.",
+      "code": "Le code de l'action (Titres) ou le ticker de l'obligation (Liste des obligations).",
+      "open": "Le premier cours de la séance, en XAF.",
+      "high": "Le plus haut de la séance : au moins l'ouverture et la clôture.",
+      "low": "Le plus bas de la séance : au plus l'ouverture et la clôture.",
+      "close": "Le dernier cours de la séance ; une variation au-delà du seuil depuis la clôture précédente lève une alerte.",
+      "volume": "Le nombre de titres échangés, un nombre entier ; 0 sans échange, la clôture restant alors inchangée.",
+      "value": "Facultatif : le montant échangé en XAF, environ le volume fois le cours."
+    },
+    "indices": {
+      "date": "La séance choisie au chargement.",
+      "index": "Un code de la Liste des indices de source file (BVMAC-A).",
+      "value": "Le niveau de clôture de l'indice (1284,37)."
+    },
+    "etf-nav": {
+      "date": "La séance choisie au chargement.",
+      "ticker": "Le ticker d'un ETF des Profils d'ETF.",
+      "exchange": "La place de cet ETF (LSE, BVMAC).",
+      "nav": "La valeur liquidative d'une part, dans la devise du fonds ; ou donnez le bid et l'ask.",
+      "bid": "Le meilleur prix d'achat ; donné avec l'ask.",
+      "ask": "Le meilleur prix de vente, au moins le bid."
+    },
+    "corporate-actions": {
+      "code": "Le code du titre.",
+      "type": "dividend, coupon, amortization ou split.",
+      "ex_date": "Le premier jour où le titre se négocie sans le droit.",
+      "pay_date": "Le jour du paiement, le jour du détachement ou après.",
+      "amount": "Le montant par titre, dans sa devise ; jamais 0."
+    },
+    "descriptions": {
+      "code": "Le code du titre.",
+      "language": "fr ou en : une description par langue.",
+      "text": "La description, en texte simple.",
+      "source": "Facultatif : d'où elle vient (rapport annuel).",
+      "date": "Le jour de la description."
+    },
+    "corporate-events": {
+      "date": "Le jour de l'événement.",
+      "time": "Facultatif : son heure, 11:00 ou 11h00.",
+      "security": "Le code du titre.",
+      "type": "meeting (AG, AGE, assemblée) ou results (résultats, publication).",
+      "title": "Le titre de l'événement dans le calendrier.",
+      "detail": "Facultatif : des précisions (l'ordre du jour)."
+    },
+    "bond-ratings": {
+      "isin": "L'ISIN d'une obligation de la Liste des obligations.",
+      "agency": "SP, MOODYS ou FITCH (S&P, Moody's et Fitch Ratings sont aussi lus).",
+      "rating": "La note de l'agence, sur son échelle (BB-, Ba3).",
+      "rating_date": "Le jour où la note a été attribuée."
+    },
+    "payment-incidents": {
+      "code": "Le ticker d'une obligation (Liste des obligations), ou un BTA ou une OTA des résultats d'adjudication.",
+      "type": "coupon (intérêts) ou redemption (principal).",
+      "due_date": "Le jour où le paiement était dû.",
+      "paid_date": "Facultatif : le jour où il a été payé ; vide tant qu'il est impayé.",
+      "paid_pct": "Facultatif : le pourcentage du montant payé ; vide, 100 si payé et 0 sinon."
+    },
+    "auctions": {
+      "date": "Le jour de l'adjudication, la séance choisie au chargement.",
+      "country": "L'État émetteur.",
+      "security": "BTA n wk ou OTA n yr (BTA 26 wk, OTA 5 yr) ; un BTA absent est ajouté aux obligations.",
+      "maturity": "Facultatif : le jour d'échéance.",
+      "offered": "Le montant offert, en millions de XAF.",
+      "bids": "Le montant soumissionné, en millions de XAF.",
+      "allotted": "Le montant servi, en millions de XAF ; au plus les soumissions.",
+      "avg_rate": "Le taux moyen pondéré en pourcentage ; loin de celui de l'adjudication précédente, une alerte.",
+      "marginal_rate": "Le taux marginal servi, en pourcentage.",
+      "value_date": "Facultatif : le jour de règlement.",
+      "bidders": "Facultatif : le nombre de soumissionnaires.",
+      "bids_by_rate": "Facultatif : paires taux:montant séparées par | (4.80:2000 | 4.90:6500), dont la somme ne dépasse pas les soumissions."
+    },
+    "auction-noncomp": {
+      "date": "Le jour du résultat d'adjudication qu'il suit.",
+      "country": "L'État de cette adjudication.",
+      "security": "Le titre de cette adjudication (BTA 26 wk).",
+      "deadline": "Le dernier jour de souscription : le jour de l'adjudication ou le jour ouvré suivant.",
+      "cap": "Facultatif : le plafond, en millions de XAF ; vide, la moitié du montant servi.",
+      "rate": "Le taux servi d'un BTA, en pourcentage : un taux ou un prix, l'un des deux.",
+      "price": "Le prix d'une OTA pour 100 : un taux ou un prix, l'un des deux.",
+      "raised": "Facultatif : le montant levé une fois connu, en millions de XAF."
+    },
+    "auction-calendar": {
+      "date": "Le jour de l'adjudication prévue.",
+      "country": "L'État émetteur.",
+      "security": "BTA n wk ou OTA n yr (BTA 52 wk).",
+      "offered": "Le montant à offrir, en millions de XAF.",
+      "value_date": "Facultatif : le jour de règlement."
+    },
+    "cemac-sov-yields": {
+      "date": "La séance du point.",
+      "country": "L'État (CMR, GAB, CM).",
+      "tenor": "13W, 26W, 52W, 2Y, 3Y, 5Y, 7Y ou 10Y.",
+      "yield": "Le rendement, en pourcentage.",
+      "point_type": "AUCTION, SECONDARY (marché secondaire) ou MODEL (un point calculé).",
+      "reference_security": "Facultatif : le titre sur lequel le rendement est lu."
+    },
+    "cemac-bond-index": {
+      "month": "Le mois, 2026-08 ou 08/2026 : la valeur à sa fin.",
+      "value": "La valeur de l'indice.",
+      "rebuilt": "Facultatif : yes pour une valeur reconstituée a posteriori."
+    },
+    "commodity-prices": {
+      "date": "Le jour du cours ; celui d'une série mensuelle est daté du 1er de son mois.",
+      "code": "COCOA, RUBBER, PALM_OIL, GOLD ou OKOUME.",
+      "value": "Le cours, dans l'unité de la série.",
+      "unit": "L'unité de la série : USD/t (cacao, huile de palme), USD/kg (caoutchouc), USD/ozt (or), USD/m3 (okoumé)."
+    },
+    "macro": {
+      "country": "Le code Banque mondiale de l'économie (CMR, GAB, SSF).",
+      "indicator": "La clé de l'indicateur (debt_percent_gdp).",
+      "year": "L'année du chiffre.",
+      "value": "Le chiffre, dans l'unité de l'indicateur (pourcentage du PIB)."
+    },
+    "beac-policy": {
+      "date": "Le jour de la réunion du Comité de politique monétaire.",
+      "policy_rate": "Le taux directeur (TIAO), en pourcentage ; vide pour une réunion annoncée.",
+      "mlf_rate": "Le taux de la facilité de prêt marginal, en pourcentage.",
+      "df_rate": "Le taux de la facilité de dépôt, en pourcentage.",
+      "reserve_sight": "Le coefficient de réserves obligatoires sur dépôts à vue, en pourcentage.",
+      "reserve_term": "Le coefficient de réserves obligatoires sur dépôts à terme, en pourcentage.",
+      "release": "Facultatif : le communiqué, un lien https ou l'identifiant d'un document de la bibliothèque.",
+      "summary": "Facultatif : un résumé de la décision."
+    },
+    "beac-operations": {
+      "date": "Le jour de l'opération.",
+      "operation": "injection ou absorption.",
+      "term_days": "La durée, en jours.",
+      "offered": "Le montant offert, en milliards de XAF.",
+      "bid": "Le montant soumissionné, en milliards de XAF.",
+      "allotted": "Le montant servi, en milliards de XAF ; au plus la soumission.",
+      "rate": "Le taux, en pourcentage."
+    },
+    "interbank-rates": {
+      "week_start": "Le premier jour de la semaine.",
+      "week_end": "Le dernier jour de la semaine, au plus six jours après le premier.",
+      "overnight": "Le taux moyen au jour le jour, en pourcentage ; vide sans échange.",
+      "week_1": "Le taux moyen à une semaine, en pourcentage.",
+      "month_1": "Le taux moyen à un mois, en pourcentage.",
+      "month_3": "Le taux moyen à trois mois, en pourcentage.",
+      "volume": "Facultatif : le volume prêté, en milliards de XAF."
+    },
+    "monetary-aggregates": {
+      "indicator": "m2, credit, fx_reserves, external_coverage, inflation ou gdp_growth.",
+      "period": "Un mois (2026-08 ou 08/2026) ou une année (2026).",
+      "value": "Le chiffre, en pourcentage, ou en mois d'importations pour les réserves."
+    },
+    "sovereign-ratings": {
+      "country": "L'État noté.",
+      "agency": "SP, MOODYS ou FITCH.",
+      "rating": "La note de l'agence (B-, Caa1).",
+      "outlook": "stable, positive, negative ou developing.",
+      "date": "Le jour de la note."
+    }
+  }
+}
