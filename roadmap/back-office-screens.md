@@ -141,6 +141,10 @@ by which step, and what is still to do. The terminal's screens are in
   file with what it waits for and, for the first three steps, its rules; the upload form says what
   the chosen file waits for, an unknown security names the file that lists it (decision 121). See
   [step 106](steps/step-106-upload-order-guide.md).
+- **Built in step 107**: an example set of the uploads (fictitious companies EX-…, illustrative
+  figures), a file of each type beside its template and the whole set as a zip, which a site without
+  the demo takes in order; "Upload after" links to the files it names (decision 122). See
+  [step 107](steps/step-107-example-upload-set.md).
 - **Built in step 98**: `AUCTION_NONCOMP` (an auction's non-competitive round: deadline, cap,
   rate or price, amount raised) and `PAYMENT_INCIDENTS` (a bond's coupon or redemption paid late,
   pro rata or not yet), with their templates (decision 112). See

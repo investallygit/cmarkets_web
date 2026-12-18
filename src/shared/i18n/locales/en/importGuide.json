@@ -3,6 +3,13 @@
     "title": "Upload order, templates and rules",
     "open": "Where to start: upload order, templates and rules",
     "rulesTitle": "Rules of every file",
+    "examples": {
+      "title": "Example files",
+      "text": "A whole upload as an example: fictitious companies (codes EX-…) and illustrative figures, each file naming only what the files before it list, dated for the session of the day. Upload them in the order of their numbers, the session of the day chosen, each file published before the next, then roll them back from HIST.",
+      "downloadAll": "Download all the example files (zip)",
+      "label": "Example:",
+      "downloadType": "{{type}} example, {{format}}"
+    },
     "general": {
       "order": "A file whose rows name a security, an index, a bond, an ETF or an auction is checked against what is already published: upload the files in the order of the steps below, a step once the steps before it are published, and within a step in the order shown.",
       "file": "A file is a UTF-8 CSV (cells separated by semicolons or commas) or an Excel workbook, 5 MB at most. Its first line names the columns, in any order; replace the template's example line with your rows.",
@@ -26,7 +33,7 @@
       },
       "details": {
         "title": "4. Data on the listed securities",
-        "text": "Corporate actions, accounts, descriptions, events, ratings and payment incidents of securities already listed."
+        "text": "Corporate actions, descriptions, events, ratings and payment incidents of securities already listed."
       },
       "anyTime": {
         "title": "5. Market and macro files, at any time",
@@ -34,6 +41,7 @@
       }
     },
     "after": "Upload after: {{files}}",
+    "afterLabel": "Upload after:",
     "or": "or",
     "rules": {
       "session-calendar": "A row per BVMAC day that differs from the usual week: date, status closed (a reason needed, as “Ascension Day”), special (opens and closes needed, as 09:00 and 12:30) or open (its usual hours again). Never a Saturday or a Sunday; the fixed public holidays are already known, the feasts whose date moves are not. Upload it before the prices: a price of a closed day is refused.",

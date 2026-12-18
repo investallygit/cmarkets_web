@@ -86,7 +86,7 @@ before upload.
 | 10 · Professional directory (NET), public profile page                    | Done; the demo data lists 1,178 profiles                       |
 | 11 · Messaging (MSG)                                                      | Done; read, typing and presence in real time                   |
 | 12 · My profile, visibility and contact (NET ME)                          | Done; the API applies the contact rules of section 15          |
-| 6 · Data import (IMP) with DATA, HIST and EODH                            | Done; files checked, published, rolled back; upload order      |
+| 6 · Data import (IMP) with DATA, HIST and EODH                            | Done; files checked and rolled back; upload order, example set |
 | Data corrections (CORR), news and documents (NEWS): no mockup             | Done; NEWS moderates the news and names the publishers         |
 | 9 · Account administration (USER) with ANLY and MOD                       | Done; MOD reviews the directory reports and the news too       |
 | Platform settings (ADMCFG), audit log (AUDT), payouts (PAY): no mockup    | Done; ADMCFG also sets the directory; every action is logged   |

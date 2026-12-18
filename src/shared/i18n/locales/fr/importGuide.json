@@ -3,6 +3,13 @@
     "title": "Ordre de chargement, modèles et règles",
     "open": "Par où commencer : ordre de chargement, modèles et règles",
     "rulesTitle": "Règles de tous les fichiers",
+    "examples": {
+      "title": "Fichiers d’exemple",
+      "text": "Un chargement complet en exemple : des sociétés fictives (codes EX-…) et des chiffres d’illustration, chaque fichier ne nommant que ce que les fichiers précédents listent, datés de la séance du jour. Chargez-les dans l’ordre de leurs numéros, la séance du jour choisie, chaque fichier publié avant le suivant, puis annulez-les depuis HIST.",
+      "downloadAll": "Télécharger tous les fichiers d’exemple (zip)",
+      "label": "Exemple :",
+      "downloadType": "Exemple {{type}}, {{format}}"
+    },
     "general": {
       "order": "Un fichier dont les lignes nomment un titre, un indice, une obligation, un ETF ou une adjudication est vérifié par rapport à ce qui est déjà publié : chargez les fichiers dans l’ordre des étapes ci-dessous, une étape une fois les précédentes publiées, et dans une étape dans l’ordre indiqué.",
       "file": "Un fichier est un CSV UTF-8 (cellules séparées par des points-virgules ou des virgules) ou un classeur Excel, de 5 Mo au plus. Sa première ligne nomme les colonnes, dans n’importe quel ordre ; remplacez la ligne d’exemple du modèle par vos lignes.",
@@ -26,7 +33,7 @@
       },
       "details": {
         "title": "4. Données des titres cotés",
-        "text": "Opérations sur titres, comptes, descriptions, événements, notations et incidents de paiement de titres déjà cotés."
+        "text": "Opérations sur titres, descriptions, événements, notations et incidents de paiement de titres déjà cotés."
       },
       "anyTime": {
         "title": "5. Fichiers de marché et macroéconomiques, à tout moment",
@@ -34,6 +41,7 @@
       }
     },
     "after": "À charger après : {{files}}",
+    "afterLabel": "À charger après :",
     "or": "ou",
     "rules": {
       "session-calendar": "Une ligne par jour de la BVMAC qui diffère de la semaine habituelle : date, status closed (une raison requise, comme « Ascension »), special (opens et closes requis, comme 09:00 et 12:30) ou open (de nouveau ses horaires habituels). Jamais un samedi ni un dimanche ; les jours fériés fixes sont déjà connus, les fêtes dont la date change ne le sont pas. Chargez-le avant les cours : un cours d’un jour fermé est refusé.",

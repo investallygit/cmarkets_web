@@ -187,6 +187,7 @@ in the order below, the screens it touched and the README's status are brought u
 | 104  | [Rows in full on the other tables that cut them](roadmap/steps/step-104-table-row-details.md)                        | Done   |
 | 105  | [Log out asks first](roadmap/steps/step-105-logout-confirmation.md)                                                  | Done   |
 | 106  | [The order of the uploads, templates and rules on IMP](roadmap/steps/step-106-upload-order-guide.md)                 | Done   |
+| 107  | [An example file of each upload; "Upload after" as links](roadmap/steps/step-107-example-upload-set.md)              | Done   |
 
 Steps 41 to 48 run in three lanes at once, each with its own steps: see [Lanes](roadmap/lanes.md),
 which also says what waits for what. Step 49 came after them, on a rule step 48 had left open.
@@ -229,7 +230,8 @@ of an upload in full on IMP, the values the table cuts whole, with its checks an
 step 104 does the same for the other tables whose rows opened nothing. Step 105 asks the user to
 confirm before logging out. Step 106, asked the same day from the client's message, shows on IMP
 the order of the uploads, the files the others wait for first, with each file's template and
-rules.
+rules; step 107 adds an example set of the uploads, which a site without the demo takes whole, and
+makes the files "Upload after" names links to their place.
 
 Steps 1 to 10 built the first version, screen by screen, and have no file of their own: their
 record is under each screen in [Client screens](roadmap/client-screens.md) and

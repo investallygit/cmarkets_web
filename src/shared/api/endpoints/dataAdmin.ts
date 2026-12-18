@@ -71,6 +71,9 @@ export interface UploadInput {
 export const dataAdminRoutes = {
   importTypes: route('GET', '/data/import-types', answer<ImportTypeDto[]>()),
   template: route('GET', '/data/import-types/{type}/template', answer<Blob>()),
+  // The example set (ROADMAP decision 122): one file, or all of them as a zip.
+  example: route('GET', '/data/import-types/{type}/example', answer<Blob>()),
+  examples: route('GET', '/data/import-examples', answer<Blob>()),
   coverage: route('GET', '/data/coverage', answer<CoverageDto>()),
   imports: route('GET', '/data/imports', answer<Paged<ImportDto>>()),
   upload: route('POST', '/data/imports', answer<ImportDto>()),
@@ -211,6 +214,11 @@ export const dataAdminApi = {
   /** The template of a file type, in CSV or Excel. */
   template: (type: ImportType, format: 'csv' | 'xlsx') =>
     sendBlob(dataAdminRoutes.template, { params: { type }, query: { format } }),
+  /** A file of the example set, fictitious companies and illustrative figures, in CSV or Excel. */
+  example: (type: ImportType, format: 'csv' | 'xlsx') =>
+    sendBlob(dataAdminRoutes.example, { params: { type }, query: { format } }),
+  /** The example set as a zip of CSV files, numbered in the order of the uploads. */
+  examples: () => sendBlob(dataAdminRoutes.examples),
   /** What a session has received; the latest one when no date is given. */
   coverage: (date: string | null, signal?: AbortSignal) =>
     send(dataAdminRoutes.coverage, { query: { date }, signal }),

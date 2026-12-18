@@ -1,9 +1,9 @@
 import { createRequire } from 'node:module'
 import { expect, test, type Page } from '@playwright/test'
 
-// The order of the uploads on IMP (ROADMAP step 106, decision 121): the files the others wait for
-// first, each file's templates, what it waits for and its rules; the upload form says what the
-// chosen file waits for.
+// The order of the uploads on IMP (ROADMAP steps 106 and 107, decisions 121 and 122): the files
+// the others wait for first, each file's template and example, what it waits for (a link to it)
+// and its rules, the example set; the upload form says what the chosen file waits for.
 
 const axeSource = createRequire(import.meta.url).resolve('axe-core/axe.min.js')
 
@@ -27,6 +27,7 @@ test('IMP shows the order of the uploads, the templates and their rules', async 
   const guide = page.getByRole('dialog', { name: 'Upload order, templates and rules' })
   await expect(guide.getByRole('heading', { level: 3 })).toHaveText([
     'Rules of every file',
+    'Example files',
     '1. Calendar and listed securities',
     '2. Indices',
     '3. Prices and levels',
@@ -52,6 +53,27 @@ test('IMP shows the order of the uploads, the templates and their rules', async 
   const download = page.waitForEvent('download')
   await securities.getByRole('button', { name: 'Securities template, CSV' }).click()
   expect((await download).suggestedFilename()).toBe('cmarkets_template_securities.csv')
+
+  // "Upload after" goes to the file it names, its name in bold and focused (ROADMAP decision 122).
+  const constituents = guide.getByRole('listitem').filter({
+    has: page.getByRole('heading', { name: 'Index constituents', exact: true }),
+  })
+  await constituents.getByRole('button', { name: 'Index list', exact: true }).click()
+  const indexList = guide.getByRole('heading', { name: 'Index list', level: 4 })
+  await expect(indexList).toBeFocused()
+  await expect(indexList).toHaveCSS('font-weight', '700')
+  await expect(indexList).toBeInViewport()
+  await prices.getByRole('button', { name: 'Securities', exact: true }).click()
+  await expect(guide.getByRole('heading', { name: 'Securities', level: 4 })).toBeFocused()
+  await expect(indexList).not.toHaveCSS('font-weight', '700')
+
+  // The example set: one file, then the whole of it.
+  const example = page.waitForEvent('download')
+  await securities.getByRole('button', { name: 'Securities example, CSV' }).click()
+  expect((await example).suggestedFilename()).toBe('cmarkets_example_securities.csv')
+  const set = page.waitForEvent('download')
+  await guide.getByRole('button', { name: 'Download all the example files (zip)' }).click()
+  expect((await set).suggestedFilename()).toBe('cmarkets_examples.zip')
 
   await page.addScriptTag({ path: axeSource })
   const violations = await page.evaluate(async () => {
