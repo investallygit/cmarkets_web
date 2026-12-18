@@ -145,6 +145,8 @@ by which step, and what is still to do. The terminal's screens are in
   figures), a file of each type beside its template and the whole set as a zip, which a site without
   the demo takes in order; "Upload after" links to the files it names (decision 122). See
   [step 107](steps/step-107-example-upload-set.md).
+- **Built in step 108**: each column of each file in the guide shows its meaning, values, units
+  and formats on hover or focus (decision 123). See [step 108](steps/step-108-column-help.md).
 - **Built in step 98**: `AUCTION_NONCOMP` (an auction's non-competitive round: deadline, cap,
   rate or price, amount raised) and `PAYMENT_INCIDENTS` (a bond's coupon or redemption paid late,
   pro rata or not yet), with their templates (decision 112). See

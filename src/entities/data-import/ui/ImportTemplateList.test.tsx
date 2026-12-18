@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { ImportType, ImportTypeDto } from '@/shared/api/contracts'
@@ -26,7 +26,7 @@ function renderList() {
   return userEvent.setup()
 }
 
-describe('ImportTemplateList (ROADMAP decisions 121 and 122)', () => {
+describe('ImportTemplateList (ROADMAP decisions 121 to 123)', () => {
   afterEach(() => vi.restoreAllMocks())
 
   it('goes to a file named in "Upload after", its name in bold and focused', async () => {
@@ -61,5 +61,26 @@ describe('ImportTemplateList (ROADMAP decisions 121 and 122)', () => {
     expect(example).toHaveBeenCalledWith('securities', 'csv')
     await user.click(screen.getByRole('button', { name: 'Download all the example files (zip)' }))
     expect(all).toHaveBeenCalled()
+  })
+
+  it("shows a column's meaning on hover and on focus", async () => {
+    const user = renderList()
+    const securities = (
+      await screen.findByRole('heading', { name: 'Securities', level: 4 })
+    ).closest('li') as HTMLElement
+    await user.hover(within(securities).getByText('code'))
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(
+      "The share's code, which every other file uses",
+    )
+    await user.unhover(within(securities).getByText('code'))
+    // The card closes a moment after the pointer leaves (WCAG 1.4.13: time to move onto it).
+    await waitFor(() => expect(screen.queryByRole('tooltip')).toBeNull())
+    const constituents = screen
+      .getByRole('heading', { name: 'Index constituents', level: 4 })
+      .closest('li') as HTMLElement
+    within(constituents).getByText('code').focus()
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(
+      "A member: a share's code or a bond's ticker, already listed.",
+    )
   })
 })

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import type { ImportType, ImportTypeDto } from '@/shared/api/contracts'
 import { useFormat } from '@/shared/i18n'
 import { IMPORT_NEEDS, RULED_IMPORT_TYPES, type RuledImportType } from '../config/importOrder'
+import { ImportColumnList } from './ImportColumnList'
 import { TemplateLinks } from './TemplateLinks'
 
 const isRuled = (type: string): type is RuledImportType =>
@@ -22,8 +23,8 @@ interface ImportTemplateItemProps {
 /**
  * A file of the templates (spec section 11): how often it comes, its template and example
  * downloads, the files to publish before it, each a link to its place in the list, its columns (in
- * this order, optional ones marked), its checks and, for the files the others wait for and the
- * prices, its rules (ROADMAP decisions 121 and 122).
+ * this order, optional ones marked, each explained on hover or focus), its checks and, for the files the others wait for and the
+ * prices, its rules (ROADMAP decisions 121 to 123).
  */
 export function ImportTemplateItem({
   definition,
@@ -90,15 +91,7 @@ export function ImportTemplateItem({
           ))}
         </p>
       )}
-      <p className="font-mono text-data break-words text-secondary">
-        {definition.columns
-          .map((column) =>
-            column.required
-              ? column.name
-              : `${column.name} (${t('dataImport.templates.optional')})`,
-          )
-          .join(' ; ')}
-      </p>
+      <ImportColumnList type={definition.type} columns={definition.columns} />
       <p className="font-sans text-data text-secondary">
         {[...definition.checks.map((check) => t(`dataImport.checkNames.${check}`)), threshold]
           .filter(Boolean)
