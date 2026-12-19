@@ -102,6 +102,18 @@ export function sendForm<Path extends string, Response>(
   throw new Error(`A form goes with POST or PUT, not ${endpoint.method} ${endpoint.path}`)
 }
 
+/** Sends raw bytes (a part of a file uploaded in parts) to a PUT endpoint. */
+export function sendBytes<Path extends string, Response>(
+  endpoint: Route<Path, Response>,
+  bytes: Blob,
+  ...[options]: OptionsArgument<Path>
+): Promise<Response> {
+  const { params, ...rest } = (options ?? {}) as CallOptions<string>
+  if (endpoint.method !== 'PUT')
+    throw new Error(`Bytes go with PUT, not ${endpoint.method} ${endpoint.path}`)
+  return apiClient.putBytes<Response>(fillPath(endpoint.path, params), bytes, rest)
+}
+
 /** Reads a file (a PDF, an export) from a GET endpoint, with the session. */
 export function sendBlob<Path extends string>(
   endpoint: Route<Path, Blob>,

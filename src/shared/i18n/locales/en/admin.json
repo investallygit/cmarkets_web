@@ -367,7 +367,8 @@
       "content": "News and documents",
       "payments": "Media payments",
       "mobileMoney": "Mobile money and bank transfers (CMarkets Payments)",
-      "staffReads": "Reads by CMarkets staff"
+      "staffReads": "Reads by CMarkets staff",
+      "backups": "Backups of the data"
     },
     "actions": {
       "user-create": "Account created",
@@ -444,7 +445,12 @@
       "payment-incident-save": "Payment incident saved",
       "payment-incident-delete": "Payment incident removed",
       "agreement-read": "Agreement read by CMarkets staff",
-      "svt-report-read": "SVT report downloaded by CMarkets staff"
+      "svt-report-read": "SVT report downloaded by CMarkets staff",
+      "backup-create": "Backup started",
+      "backup-download": "Backup downloaded",
+      "backup-upload": "Backup uploaded",
+      "backup-delete": "Backup deleted",
+      "backup-restore": "Restore started"
     },
     "fields": {
       "accountType": "Type",
@@ -576,7 +582,8 @@
       "calendarEvent": "Calendar event",
       "paymentIncident": "Payment incident",
       "agreement": "RFQ agreement",
-      "svtReport": "SVT report"
+      "svtReport": "SVT report",
+      "backup": "Backup"
     },
     "quotaOf": "{{quota}}, {{type}}",
     "fieldOf": "{{field}}, {{type}}",

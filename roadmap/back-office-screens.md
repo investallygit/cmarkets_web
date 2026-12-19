@@ -363,6 +363,11 @@ by which step, and what is still to do. The terminal's screens are in
   and privacy", the terms of use and the privacy policy, each in French and in English, written as
   HTML in a visual editor or beside a preview, saved a document at a time and audited by the
   length of each language's HTML; "Open the page" shows `/terms` or `/privacy`.
+- **Built in step 109** ([step 109](steps/step-109-data-backups.md), decision 124): "Backups",
+  under the first panels: back up every part of the data or some, with each part's size and the
+  time its backup takes, the total beside the space left on the server; restore parts of a
+  backup after a backup of what they hold, the links between the data checked; download a
+  backup, upload one downloaded before; the list with its actions. Each action in AUDT.
 
 ## AUDT · Audit log (no mockup): done
 

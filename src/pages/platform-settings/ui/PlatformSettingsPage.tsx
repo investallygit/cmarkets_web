@@ -1,5 +1,6 @@
 import { ScreenWorkspace, type ScreenPanel } from '@/features/workspace-layout'
 import {
+  BackupsPanel,
   DemoDataPanel,
   DirectorySettingsPanel,
   LegalDocumentsPanel,
@@ -23,18 +24,20 @@ const LAYOUT: readonly ScreenPanel[] = [
   { i: 'permissions', name: 'permissions', x: 4, y: 0, w: 8, h: 14, minW: 5, minH: 8 },
   { i: 'directory', name: 'directorySettings', x: 4, y: 14, w: 4, h: 12, minW: 3, minH: 8 },
   { i: 'specialties', name: 'specialties', x: 8, y: 14, w: 4, h: 12, minW: 3, minH: 8 },
-  { i: 'macro', name: 'macroSettings', x: 0, y: 26, w: 6, h: 16, minW: 3, minH: 8 },
-  { i: 'rfq', name: 'rfqSettings', x: 6, y: 26, w: 6, h: 16, minW: 3, minH: 8 },
+  // The backups of the data and their restores (ROADMAP step 109), under the first panels.
+  { i: 'backups', name: 'backups', x: 0, y: 26, w: 12, h: 24, minW: 6, minH: 10 },
+  { i: 'macro', name: 'macroSettings', x: 0, y: 50, w: 6, h: 16, minW: 3, minH: 8 },
+  { i: 'rfq', name: 'rfqSettings', x: 6, y: 50, w: 6, h: 16, minW: 3, minH: 8 },
   // DL's sources and limits (screen 30, fifth version; ROADMAP decision 41).
-  { i: 'exports', name: 'exportAdmin', x: 0, y: 42, w: 8, h: 16, minW: 5, minH: 8 },
+  { i: 'exports', name: 'exportAdmin', x: 0, y: 66, w: 8, h: 16, minW: 5, minH: 8 },
   // The demo data in one click (client's question of 28 November 2026).
-  { i: 'demoData', name: 'demoData', x: 8, y: 42, w: 4, h: 16, minW: 3, minH: 8 },
+  { i: 'demoData', name: 'demoData', x: 8, y: 66, w: 4, h: 16, minW: 3, minH: 8 },
   // What the clients pay to (ROADMAP step 82): the mobile money numbers and the bank account.
   {
     i: 'paymentInformation',
     name: 'paymentInformation',
     x: 0,
-    y: 58,
+    y: 82,
     w: 8,
     h: 18,
     minW: 5,
@@ -46,14 +49,14 @@ const LAYOUT: readonly ScreenPanel[] = [
     i: 'svtCompliance',
     name: 'svtComplianceSettings',
     x: 0,
-    y: 76,
+    y: 100,
     w: 12,
     h: 20,
     minW: 6,
     minH: 8,
   },
   // The terms of use and the privacy policy (ROADMAP step 100): HTML, in French and in English.
-  { i: 'legal', name: 'legalDocuments', x: 0, y: 96, w: 12, h: 30, minW: 6, minH: 12 },
+  { i: 'legal', name: 'legalDocuments', x: 0, y: 120, w: 12, h: 30, minW: 6, minH: 12 },
 ]
 
 /**
@@ -61,12 +64,14 @@ const LAYOUT: readonly ScreenPanel[] = [
  * moderation mode of research, the risk-free rate, the permissions of each account type, the
  * defaults and limits of the directory and the messaging, the list of specialties, and the
  * currencies FX shows (spec section 10, /admin/macro/settings), the RFQ's switch and licensed SVTs
- * (/admin/rfq/svt), the terms of use and the privacy policy (ROADMAP step 100).
+ * (/admin/rfq/svt), the terms of use and the privacy policy (ROADMAP step 100), and the backups of
+ * the data with their restores (ROADMAP step 109).
  */
 export function PlatformSettingsPage() {
   const panels = {
     settings: <PlatformSettingsPanel />,
     permissions: <PermissionsPanel />,
+    backups: <BackupsPanel />,
     directory: <DirectorySettingsPanel />,
     specialties: <SpecialtiesPanel />,
     macro: <MacroSettingsPanel />,

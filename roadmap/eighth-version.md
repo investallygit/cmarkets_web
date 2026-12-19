@@ -351,7 +351,19 @@ Numbered after the seventh version's (62 to 96). Each is also an
       IMP's guide, each column of each file shows its meaning, values, units and formats when the
       pointer is over it or the focus on it, a file's own wording before the one the files share.
       A hover card in a modal dialog goes into it, and Escape closes the card alone.
-124.  **The latest session stored, an index history, Excel's figures** (taken in step 110, the
+124.  **The Admin's backups of the data** (taken in step 109, the user's request of 19 December): on
+      ADMCFG, beside the database's own backups that the operators keep (spec section 7). The
+      data is in 13 parts by its tables, most by schema, the stored files a fourteenth; the code's
+      lookups, sessions, codes and jobs are in none. A backup copies the parts chosen, in one
+      snapshot, into a zip kept on the server, which downloads; its estimate (size and time, by
+      part, adding up) comes from the last backup's speed. A restore puts parts back in one
+      transaction, after a backup of what they hold unless the Admin unticks it: a part's tables
+      get the backup's rows, the audit logs only get back what they lack, the invoices' counter
+      never goes back, the files missing are written back; a link the restore would break undoes
+      it and names the parts to add. The settings of every schema make one part; the Admin who
+      restores the accounts must stay an active Admin. A backup restores on the database engine
+      it was made on, and SQL Server's message bodies only on the database that encrypted them.
+125.  **The latest session stored, an index history, Excel's figures** (taken in step 110, the
       client's load of the pre-production site, 19 December): a security's quote and an index's
       level follow the latest session stored, whatever the order of the files: the first one, or
       one left on an older session, takes it, and a session opens at the latest close stored before

@@ -8,6 +8,7 @@ import { adminRoutes } from './admin'
 import { alertsRoutes } from './alerts'
 import { analysisRoutes } from './analysis'
 import { authRoutes } from './auth'
+import { adminBackupRoutes } from './backups'
 import { bondsRoutes } from './bonds'
 import { chartsRoutes } from './charts'
 import { contentRoutes } from './content'
@@ -46,6 +47,7 @@ export {
 export { alertsApi, alertsRoutes } from './alerts'
 export { analysisApi, analysisRoutes, type FinancialsQuery } from './analysis'
 export { authApi, authRoutes } from './auth'
+export { adminBackupRoutes, backupsApi } from './backups'
 export {
   bondsApi,
   bondsRoutes,
@@ -107,6 +109,7 @@ export {
   route,
   send,
   sendBlob,
+  sendBytes,
   sendForm,
   type CallOptions,
   type Method,
@@ -118,6 +121,7 @@ export {
 export const ROUTE_TABLES: Readonly<Record<string, RouteTable>> = {
   Admin: {
     ...adminRoutes,
+    ...adminBackupRoutes,
     ...adminLegalRoutes,
     ...adminSvtComplianceRoutes,
     ...adminSvtReportRoutes,

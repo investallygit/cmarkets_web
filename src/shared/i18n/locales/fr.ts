@@ -21,6 +21,7 @@ import legal from './fr/legal.json'
 import downloads from './fr/downloads.json'
 import liquidity from './fr/liquidity.json'
 import backtest from './fr/backtest.json'
+import backups from './fr/backups.json'
 import macro from './fr/macro.json'
 import messaging from './fr/messaging.json'
 import mobileMoney from './fr/mobileMoney.json'
@@ -100,6 +101,7 @@ const fr = {
   ...importGuide,
   ...importColumns,
   ...admin,
+  ...backups,
   ...subscriptions,
 }
 
