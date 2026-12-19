@@ -1,6 +1,6 @@
 import { ArchiveRestore, Download, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { isRestorable } from '@/entities/backup'
+import { isDownloadable, isRestorable } from '@/entities/backup'
 import { BACKUP_PARTS, type BackupDto, type BackupStatus } from '@/shared/api/contracts'
 import { useFormat } from '@/shared/i18n'
 import { Badge, type BadgeTone } from '@/shared/ui/Badge'
@@ -24,8 +24,9 @@ interface BackupListProps {
 }
 
 /**
- * The backups, newest first (ROADMAP step 109): when their data was copied, where they come from,
- * their parts, size and author, and where they stand; each made one downloaded, restored or
+ * The backups, newest first (ROADMAP steps 109 and 111): when their data was copied, where they
+ * come from, their parts, size and author, and where they stand: waiting on the server until a
+ * time, or gone from it and why. One waiting is downloaded (then leaves the server), restored or
  * deleted. A failed one says why.
  */
 export function BackupList({
@@ -103,10 +104,26 @@ export function BackupList({
                 </td>
                 <td className="py-1.5 pr-3">{backup.by}</td>
                 <td className="py-1.5 pr-3">
-                  <Badge tone={STATUS_TONES[backup.status]}>
-                    {t(`backups.statuses.${backup.status}`)}
-                  </Badge>
-                  {backup.blocker && (
+                  {backup.removal ? (
+                    <Badge tone="neutral">{t(`backups.removals.${backup.removal}`)}</Badge>
+                  ) : (
+                    <Badge tone={STATUS_TONES[backup.status]}>
+                      {t(`backups.statuses.${backup.status}`)}
+                    </Badge>
+                  )}
+                  {backup.keptUntil && (
+                    <span className="block text-caption text-text-secondary">
+                      {t(
+                        backup.origin === 'uploaded'
+                          ? 'backups.keptForRestore'
+                          : 'backups.keptUntil',
+                        {
+                          date: `${format.date(backup.keptUntil)} ${format.time(backup.keptUntil)}`,
+                        },
+                      )}
+                    </span>
+                  )}
+                  {backup.blocker && backup.blocker !== 'removed' && (
                     <span className="block text-caption text-accent-amber">
                       {t(`backups.blockers.${backup.blocker}`)}
                     </span>
@@ -123,7 +140,7 @@ export function BackupList({
                       icon={Download}
                       aria-label={t('backups.download', { file: backup.fileName })}
                       title={t('backups.download', { file: backup.fileName })}
-                      disabled={backup.status !== 'done'}
+                      disabled={!isDownloadable(backup)}
                       busy={downloading === backup.id}
                       onClick={() => onDownload(backup)}
                     />
@@ -142,7 +159,7 @@ export function BackupList({
                       icon={Trash2}
                       aria-label={t('backups.delete', { file: backup.fileName })}
                       title={t('backups.delete', { file: backup.fileName })}
-                      disabled={busy}
+                      disabled={busy || backup.status !== 'done' || backup.removedAt !== null}
                       onClick={() => onDelete(backup)}
                     />
                   </div>

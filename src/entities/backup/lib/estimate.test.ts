@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import type { BackupPartEstimateDto } from '@/shared/api/contracts'
-import { backupEstimate, progressOf, readDuration, restoreEstimate } from './estimate'
+import {
+  backupEstimate,
+  isDownloadable,
+  isRestorable,
+  progressOf,
+  readDuration,
+  restoreEstimate,
+} from './estimate'
 
 const part = (
   name: BackupPartEstimateDto['part'],
@@ -85,5 +92,32 @@ describe('the estimates', () => {
     expect(progressOf({ done: 0, total: 0 })).toBeNull()
     expect(progressOf({ done: 50, total: 200 })).toBe(0.25)
     expect(progressOf({ done: 300, total: 200 })).toBe(1)
+  })
+})
+
+describe('where a backup stands (ROADMAP step 111)', () => {
+  const made = {
+    status: 'done',
+    origin: 'manual',
+    removedAt: null,
+    blocker: null,
+  } as const
+
+  it('downloads a backup made here while its file waits on the server', () => {
+    expect(isDownloadable(made)).toBe(true)
+    expect(isDownloadable({ ...made, origin: 'beforeRestore' })).toBe(true)
+    expect(isDownloadable({ ...made, status: 'running' })).toBe(false)
+    expect(isDownloadable({ ...made, removedAt: '2026-12-19T19:00:00Z' })).toBe(false)
+  })
+
+  it('never downloads back a file the Admin uploaded, which waits for its restore', () => {
+    expect(isDownloadable({ ...made, origin: 'uploaded' })).toBe(false)
+    expect(isRestorable({ status: 'done', blocker: null })).toBe(true)
+  })
+
+  it('restores nothing whose file left the server', () => {
+    expect(isRestorable({ status: 'done', blocker: null })).toBe(true)
+    expect(isRestorable({ status: 'done', blocker: 'removed' })).toBe(false)
+    expect(isRestorable({ status: 'done', blocker: 'provider' })).toBe(false)
   })
 })

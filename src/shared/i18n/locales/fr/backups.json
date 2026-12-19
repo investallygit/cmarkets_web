@@ -1,11 +1,9 @@
 {
   "backups": {
-    "intro": "Des copies des données de la plateforme, gardées sur le serveur. Sauvegardez toutes les parties ou quelques-unes, téléchargez une copie à garder ailleurs, et restaurez des parties depuis une sauvegarde : une restauration sauvegarde d'abord ce qu'elle remplace, pour pouvoir être annulée.",
+    "intro": "Des copies des données de la plateforme, faites sur le serveur et téléchargées aussitôt sur cet ordinateur : le serveur n'en garde aucune. Sauvegardez toutes les parties ou quelques-unes ; pour restaurer, choisissez un fichier de sauvegarde sur votre ordinateur, puis les parties à remettre. Une restauration sauvegarde d'abord ce qu'elle remplace, et le télécharge aussi, pour pouvoir être annulée.",
     "backUp": "Sauvegarder les données",
     "restore": "Restaurer des données",
-    "upload": "Envoyer une sauvegarde",
     "uploading": "Envoi de la sauvegarde : {{sent}} sur {{size}}",
-    "uploaded": "{{file}} envoyé : il est dans la liste, prêt à restaurer.",
     "free": "Espace libre sur le serveur : {{size}}.",
     "none": "Aucune sauvegarde pour l'instant.",
     "listCaption": "Sauvegardes, de la plus récente à la plus ancienne",
@@ -57,7 +55,8 @@
       "failed": "Échouée"
     },
     "blockers": {
-      "provider": "Faite sur un autre moteur de base de données : elle ne peut pas être restaurée ici."
+      "provider": "Faite sur un autre moteur de base de données : elle ne peut pas être restaurée ici.",
+      "removed": "Son fichier n'est plus sur le serveur."
     },
     "columns": {
       "madeAt": "Données au",
@@ -80,7 +79,7 @@
       "nothing": "Choisissez au moins une partie.",
       "basisLast": "Estimé d'après la vitesse de la dernière sauvegarde, le {{date}}.",
       "basisDefault": "Estimé d'après une première mesure : les estimations apprennent de chaque sauvegarde faite ici.",
-      "noSpace": "Le serveur n'a plus que {{free}}, moins que ce qu'il faut à cette sauvegarde : supprimez d'abord d'anciennes sauvegardes."
+      "noSpace": "Le serveur n'a plus que {{free}}, moins que ce qu'il faut à cette sauvegarde : téléchargez ou supprimez d'abord les sauvegardes qui attendent sur le serveur."
     },
     "duration": {
       "seconds_one": "environ {{value}} seconde",
@@ -92,7 +91,7 @@
     },
     "backupDialog": {
       "title": "Sauvegarder les données",
-      "intro": "Toutes les parties sont choisies : décochez celles dont vous n'avez pas besoin. La sauvegarde est faite sur le serveur, et la liste la montre une fois prête.",
+      "intro": "Toutes les parties sont choisies : décochez celles dont vous n'avez pas besoin. La sauvegarde est faite sur le serveur, puis se télécharge d'elle-même sur cet ordinateur et est supprimée du serveur : gardez cette page ouverte jusque-là.",
       "parts": "Parties à sauvegarder",
       "note": "Note",
       "noteHint": "Facultative : la raison de cette sauvegarde, telle que la liste la montrera.",
@@ -101,9 +100,9 @@
     },
     "restoreDialog": {
       "title": "Restaurer des données",
-      "backup": "Sauvegarde",
+      "backup": "Fichier de sauvegarde",
       "parts": "Parties à restaurer",
-      "backupFirst": "Sauvegarder d'abord ce que ces parties contiennent, pour pouvoir annuler la restauration ({{time}})",
+      "backupFirst": "Sauvegarder d'abord ce que ces parties contiennent, et le télécharger, pour pouvoir annuler la restauration ({{time}})",
       "replaces": "Chaque partie choisie retrouve les données de la sauvegarde : ce qu'elle contient maintenant est remplacé. Les autres parties restent telles quelles. Le journal d'audit ne retrouve que les entrées qui lui manquent, les fichiers stockés que ceux qui manquent.",
       "accounts": "Les comptes retrouvent leurs mots de passe et statuts d'alors, le vôtre compris.",
       "version": "Cette sauvegarde a été faite sur une version antérieure de CMarkets : ce qui a été ajouté depuis prend sa valeur par défaut.",
@@ -111,7 +110,11 @@
       "estimate": "Estimation : {{time}} en tout.",
       "acknowledge": "Je comprends que les données des parties choisies seront remplacées par celles de la sauvegarde.",
       "start": "Restaurer",
-      "started": "La restauration a commencé sur le serveur."
+      "started": "La restauration a commencé sur le serveur.",
+      "chooseFile": "Choisir un fichier de sauvegarde sur cet ordinateur",
+      "fileHint": "Un fichier téléchargé depuis ce panneau, cmarkets-backup-….zip. Il est envoyé au serveur, qui lit ses parties, puis supprimé du serveur une fois restauré, ou au bout d'un jour.",
+      "onServer": "Ou une sauvegarde encore sur le serveur",
+      "uploaded": "{{file}} est lu : choisissez les parties à restaurer."
     },
     "run": {
       "backup": "Sauvegarde :",
@@ -128,8 +131,9 @@
       "progress": "{{done}} sur {{total}}"
     },
     "finished": {
-      "backup": "Sauvegarde prête : {{file}}.",
-      "restore": "Restauration faite : {{rows}} lignes écrites. Chaque écran relit ses données."
+      "backup": "Sauvegarde prête : {{file}} se télécharge.",
+      "restore": "Restauration faite : {{rows}} lignes écrites. Chaque écran relit ses données.",
+      "safety": "La sauvegarde faite avant la restauration se télécharge : {{file}}. Gardez-la pour annuler la restauration."
     },
     "failed": {
       "backup": "La sauvegarde a échoué : {{error}}",
@@ -146,8 +150,20 @@
       "again": "Restaurer de nouveau avec ces parties"
     },
     "deleteTitle": "Supprimer cette sauvegarde ?",
-    "deleteMessage": "{{file}}, les données au {{date}}, est supprimé du serveur. Une copie que vous avez téléchargée reste la vôtre.",
+    "deleteMessage": "{{file}}, les données au {{date}}, est supprimé du serveur sans être téléchargé.",
     "deleteConfirm": "Supprimer",
-    "deleted": "Sauvegarde supprimée."
+    "deleted": "Sauvegarde supprimée.",
+    "downloading": "Téléchargement de {{file}}…",
+    "downloaded": "{{file}} est téléchargé sur cet ordinateur et supprimé du serveur.",
+    "downloadFailed": "Le téléchargement de {{file}} a échoué : {{error}} Il reste sur le serveur jusqu'au {{date}} : téléchargez-le depuis la liste.",
+    "keptUntil": "Sur le serveur jusqu'au {{date}}, puis supprimé",
+    "keptForRestore": "Gardé pour sa restauration jusqu'au {{date}}",
+    "removals": {
+      "downloaded": "Téléchargée, supprimée du serveur",
+      "expired": "Pas téléchargée en un jour : supprimée du serveur",
+      "restored": "Restaurée, supprimée du serveur",
+      "unused": "La restauration n'a rien changé : supprimée",
+      "deleted": "Supprimée du serveur"
+    }
   }
 }

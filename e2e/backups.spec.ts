@@ -1,9 +1,11 @@
 import { createRequire } from 'node:module'
 import { expect, test, type Page } from '@playwright/test'
 
-// ADMCFG's backups (ROADMAP step 109, decision 124): the Admin backs up a part of the data, the
-// dialog giving each part's size and time and the total; restores it after a backup of what it
-// replaces; downloads it; deletes it. axe finds nothing in either dialog, in English and French.
+// ADMCFG's backups (ROADMAP steps 109 and 111, decisions 124 and 126): the Admin backs up a part
+// of the data, the dialog giving each part's size and time and the total; the backup downloads by
+// itself and leaves the server (here the confirmation fails, so it waits there and is deleted);
+// the file downloaded is chosen again to restore it, after a backup of what it replaces, which
+// downloads too. axe finds nothing in either dialog, in English and French.
 
 const axeSource = createRequire(import.meta.url).resolve('axe-core/axe.min.js')
 
@@ -39,7 +41,7 @@ async function axeViolations(page: Page) {
   })
 }
 
-test('the Admin backs up the settings with an estimate, restores them, downloads and deletes the backup', async ({
+test('the Admin backs up the settings with an estimate, gets the file and restores it from this computer', async ({
   page,
 }) => {
   test.setTimeout(180_000)
@@ -70,24 +72,45 @@ test('the Admin backs up the settings with an estimate, restores them, downloads
   await expect(dialog.getByRole('button', { name: 'Back up', exact: true })).toBeDisabled()
   await parts.getByRole('checkbox', { name: 'Platform settings' }).check({ force: true })
   await dialog.getByRole('textbox', { name: 'Note' }).fill(note)
+
+  // Ready, it downloads by itself; the server's copy stays when the browser cannot say it has it.
+  await page.route('**/api/v1/admin/backups/*/downloaded', (route) => route.abort())
+  const download = page.waitForEvent('download', { timeout: 90_000 })
   await dialog.getByRole('button', { name: 'Back up', exact: true }).click()
   await expect(page.getByText('The backup has started on the server.')).toBeVisible()
-  const row = backups.getByRole('row', { name: new RegExp(note) })
-  await expect(row.getByText('Ready')).toBeVisible({ timeout: 60_000 })
-  await expect(row).toContainText('Platform settings')
-  const fileName = (await row
-    .getByRole('button', { name: /^Download / })
-    .getAttribute('aria-label'))!.slice('Download '.length)
+  const archive = await download
+  const fileName = archive.suggestedFilename()
   expect(fileName).toMatch(/^cmarkets-backup-\d{4}-\d{2}-\d{2}-\d{4}\.zip$/)
+  const saved = test.info().outputPath(fileName)
+  await archive.saveAs(saved)
+  await expect(
+    page.getByText(new RegExp(`^The download of ${fileName.replace('.', '\\.')} failed`)),
+  ).toBeVisible()
+  await page.unroute('**/api/v1/admin/backups/*/downloaded')
+  const row = backups.getByRole('row', { name: new RegExp(note) })
+  await expect(row.getByText('Ready')).toBeVisible()
+  await expect(row).toContainText('Platform settings')
+  await expect(row).toContainText(/On the server until .+, then deleted/)
 
-  // Its archive, a zip under its name.
-  const download = page.waitForEvent('download')
-  await row.getByRole('button', { name: `Download ${fileName}` }).click()
-  expect((await download).suggestedFilename()).toBe(fileName)
+  // Deleted from the server, after a confirmation; the row stays, saying so.
+  await row.getByRole('button', { name: `Delete ${fileName}` }).click()
+  const confirm = page.getByRole('dialog', { name: 'Delete this backup?' })
+  await expect(confirm).toContainText(fileName)
+  await confirm.getByRole('button', { name: 'Delete', exact: true }).click()
+  await expect(page.getByText('Backup deleted.')).toBeVisible()
+  await expect(row.getByText('Deleted from the server')).toBeVisible()
+  await expect(row.getByRole('button', { name: `Download ${fileName}` })).toBeDisabled()
 
-  // The restore: the part of the backup, the backup made first, a box to tick before "Restore".
-  await row.getByRole('button', { name: `Restore from ${fileName}` }).click()
+  // The restore: the file chosen on this computer, its part, the backup made first, a box to tick.
+  await backups.getByRole('button', { name: 'Restore data' }).click()
   const restore = page.getByRole('dialog', { name: 'Restore data' })
+  await expect(
+    restore.getByRole('button', { name: 'Choose a backup file on this computer' }),
+  ).toBeVisible()
+  await restore.locator('input[type="file"]').setInputFiles(saved)
+  await expect(restore.getByText(`${fileName} is read: choose the parts to restore.`)).toBeVisible({
+    timeout: 30_000,
+  })
   const restored = restore.getByRole('group', { name: 'Parts to restore' })
   await expect(restored.getByRole('listitem')).toHaveCount(1)
   await expect(restored.getByRole('checkbox', { name: 'Platform settings' })).toBeChecked()
@@ -97,24 +120,23 @@ test('the Admin backs up the settings with an estimate, restores them, downloads
   await expect(restore.getByRole('button', { name: 'Restore', exact: true })).toBeDisabled()
   expect(await axeViolations(page)).toEqual([])
   await restore.getByRole('checkbox', { name: /^I understand/ }).check({ force: true })
+  const safety = page.waitForEvent('download', { timeout: 90_000 })
   await restore.getByRole('button', { name: 'Restore', exact: true }).click()
   await expect(page.getByText('The restore has started on the server.')).toBeVisible()
   await expect(
     backups.getByText(
       new RegExp(`Last restore, .*: ${fileName.replace('.', '\\.')} \\(Platform settings\\)`),
     ),
-  ).toBeVisible({
-    timeout: 60_000,
-  })
-  await expect(backups.getByRole('row', { name: /Made before a restore/ }).first()).toBeVisible()
+  ).toBeVisible({ timeout: 60_000 })
 
-  // Deleted, after a confirmation.
-  await row.getByRole('button', { name: `Delete ${fileName}` }).click()
-  const confirm = page.getByRole('dialog', { name: 'Delete this backup?' })
-  await expect(confirm).toContainText(fileName)
-  await confirm.getByRole('button', { name: 'Delete', exact: true }).click()
-  await expect(page.getByText('Backup deleted.')).toBeVisible()
-  await expect(row).toHaveCount(0)
+  // The backup made before it downloads by itself, then leaves the server; so does the file restored.
+  expect((await safety).suggestedFilename()).toMatch(/-before-restore\.zip$/)
+  await expect(backups.getByRole('row', { name: /Made before a restore/ }).first()).toContainText(
+    'Downloaded, deleted from the server',
+  )
+  await expect(backups.getByRole('row', { name: /Uploaded/ }).first()).toContainText(
+    'Restored, deleted from the server',
+  )
 
   // In French, both dialogs pass axe too; the profile goes back to English for the other flows.
   await language(page, 'Français')

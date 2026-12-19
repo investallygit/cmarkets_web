@@ -1,13 +1,8 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { ArchiveRestore, DatabaseBackup, Upload } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { ArchiveRestore, DatabaseBackup } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  isRestorable,
-  useDeleteBackup,
-  useDownloadBackup,
-  useUploadBackup,
-} from '@/entities/backup'
+import { useDeleteBackup, useDownloadBackup } from '@/entities/backup'
 import type { BackupDto, BackupPart, BackupRunDto, BackupsDto } from '@/shared/api/contracts'
 import { useFormat } from '@/shared/i18n'
 import { ConfirmDialog } from '@/shared/ui/ConfirmDialog'
@@ -27,10 +22,11 @@ type Asking =
   | null
 
 /**
- * ADMCFG's backups (ROADMAP step 109, decision 124): "Back up data", "Restore data" and "Upload a
- * backup"; the operation running with its progress, the last restore and what it found, the space
- * left, and the backups. When an operation ends, it says how; after a restore, every screen's
- * data is read again.
+ * ADMCFG's backups (ROADMAP steps 109 and 111, decisions 124 and 126): "Back up data" and "Restore
+ * data", which takes a backup file from this computer; the operation running with its progress,
+ * the last restore and what it found, the space left, and the backups. When an operation ends, it
+ * says how: a backup made downloads by itself and leaves the server, so does the backup made
+ * before a restore; after a restore, every screen's data is read again.
  */
 export function BackupsManager({ status }: { status: BackupsDto }) {
   const { t } = useTranslation()
@@ -39,12 +35,31 @@ export function BackupsManager({ status }: { status: BackupsDto }) {
   const queryClient = useQueryClient()
   const remove = useDeleteBackup()
   const download = useDownloadBackup()
-  const upload = useUploadBackup()
-  const fileInput = useRef<HTMLInputElement>(null)
   const [asking, setAsking] = useState<Asking>(null)
   const busy = status.running !== null
-  const restorable = status.backups.some(isRestorable)
   const lastRestore = status.restores[0]
+
+  // The archive to this computer, then off the server; a failure leaves it there for a day.
+  const { mutate: downloadBackup } = download
+  const save = useCallback(
+    (backup: BackupDto) => {
+      const failed = (error: Error) => {
+        const until = backup.keptUntil
+        toast.error(
+          t('backups.downloadFailed', {
+            file: backup.fileName,
+            error: error.message,
+            date: until ? `${format.date(until)} ${format.time(until)}` : '—',
+          }),
+        )
+      }
+      downloadBackup(backup, {
+        onSuccess: () => toast.success(t('backups.downloaded', { file: backup.fileName })),
+        onError: failed,
+      })
+    },
+    [downloadBackup, t, format],
+  )
 
   // An operation that ends while the panel is open says how; a restore has every screen read again.
   const previous = useRef<BackupRunDto | null>(status.running)
@@ -52,19 +67,32 @@ export function BackupsManager({ status }: { status: BackupsDto }) {
     const ended = previous.current
     previous.current = status.running
     if (!ended || status.running) return
-    if (ended.kind === 'restore') {
-      const restore = status.restores.find((candidate) => candidate.id === ended.id)
-      if (restore?.status === 'done') {
+    // A restore is named by its own id until its backup first starts, by that backup's id while it
+    // runs, then by its own again: whichever the panel saw last.
+    const restore =
+      ended.kind === 'backup'
+        ? undefined
+        : status.restores.find(
+            (candidate) => candidate.id === ended.id || candidate.safetyBackupId === ended.id,
+          )
+    if (restore) {
+      if (restore.status === 'done') {
         void queryClient.invalidateQueries()
         toast.success(t('backups.finished.restore', { rows: figures.count(restore.rows) }))
-      } else if (restore) toast.error(t('backups.failed.restore'))
+        const safety = status.backups.find((candidate) => candidate.id === restore.safetyBackupId)
+        if (safety?.status === 'done' && safety.removedAt === null) {
+          toast.info(t('backups.finished.safety', { file: safety.fileName }))
+          save(safety)
+        }
+      } else toast.error(t('backups.failed.restore'))
       return
     }
     const backup = status.backups.find((candidate) => candidate.id === ended.id)
-    if (backup?.status === 'done')
-      toast.success(t('backups.finished.backup', { file: backup.fileName }))
-    else if (backup) toast.error(t('backups.failed.backup', { error: backup.error ?? '' }))
-  }, [status, queryClient, t, figures])
+    if (backup?.status === 'done') {
+      toast.info(t('backups.finished.backup', { file: backup.fileName }))
+      save(backup)
+    } else if (backup) toast.error(t('backups.failed.backup', { error: backup.error ?? '' }))
+  }, [status, queryClient, t, figures, save])
 
   return (
     <div className="flex flex-col gap-3 p-3 font-sans text-label">
@@ -80,39 +108,15 @@ export function BackupsManager({ status }: { status: BackupsDto }) {
         </Button>
         <Button
           icon={ArchiveRestore}
-          disabled={busy || !restorable}
+          disabled={busy}
           onClick={() => setAsking({ kind: 'restore' })}
         >
           {t('backups.restore')}
         </Button>
-        <Button icon={Upload} busy={upload.isPending} onClick={() => fileInput.current?.click()}>
-          {t('backups.upload')}
-        </Button>
-        <input
-          ref={fileInput}
-          type="file"
-          accept=".zip,application/zip"
-          className="sr-only"
-          tabIndex={-1}
-          aria-hidden="true"
-          onChange={(event) => {
-            const file = event.target.files?.[0]
-            event.target.value = ''
-            if (!file) return
-            upload.mutate(file, {
-              onSuccess: (backup) =>
-                toast.success(t('backups.uploaded', { file: backup.fileName })),
-              onError: (error) => toast.error(error.message),
-            })
-          }}
-        />
       </div>
-      {upload.progress && (
+      {download.isPending && download.variables && (
         <p role="status" className="text-info">
-          {t('backups.uploading', {
-            sent: figures.size(upload.progress.sent),
-            size: figures.size(upload.progress.size),
-          })}
+          {t('backups.downloading', { file: download.variables.fileName })}
         </p>
       )}
       {status.running && <RunLine run={status.running} />}
@@ -131,9 +135,7 @@ export function BackupsManager({ status }: { status: BackupsDto }) {
         backups={status.backups}
         busy={busy}
         downloading={download.isPending ? (download.variables?.id ?? null) : null}
-        onDownload={(backup) =>
-          download.mutate(backup, { onError: (error) => toast.error(error.message) })
-        }
+        onDownload={save}
         onRestore={(backup) => setAsking({ kind: 'restore', backupId: backup.id })}
         onDelete={(backup) => setAsking({ kind: 'delete', backup })}
       />
