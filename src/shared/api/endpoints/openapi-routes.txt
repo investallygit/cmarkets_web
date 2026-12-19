@@ -5,6 +5,14 @@ POST /admin/analyst-requests/{id}/approve
 GET /admin/analyst-requests/{id}/documents/{kind}
 POST /admin/analyst-requests/{id}/reject
 GET /admin/audit-log
+GET /admin/backups
+POST /admin/backups
+DELETE /admin/backups/{id}
+GET /admin/backups/{id}/file
+POST /admin/backups/{id}/restore
+POST /admin/backups/uploads
+PUT /admin/backups/uploads/{id}
+POST /admin/backups/uploads/{id}/finish
 GET /admin/conversations/{id}
 GET /admin/demo-data
 POST /admin/demo-data/remove

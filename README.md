@@ -67,88 +67,89 @@ before upload.
 
 ### Status
 
-| Screen                                                                    | State                                                          |
-| ------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| Home page: the product, markets, users and plans; trial and login         | Done; the plans come from the server before login              |
-| App shell: top bar, command bar, ticker, menu by account type, status bar | Done; MSG in the menu counts the unread messages               |
-| Shared UI kit: form controls, dialogs, toasts, price chart, Excel export  | Done, shown on `/_kit`                                         |
-| 1 · Market dashboard (MKT)                                                | Done, real-time quotes and indices, watchlists                 |
-| 2 · Security profile (DES, GP, FA, DVD, N, DOC, HDS, ANA)                 | Done; DES opens the profile of the security's type             |
-| 3 · Equity screener and fundamental analysis (EQS, FA)                    | Done, saved screens; each security's description               |
-| 4 · Yield curves and bond calculator (YCRV)                               | Done; the API computes spec section 14.1                       |
-| 5 · Portfolio (PORT)                                                      | Done; sections 14.2 and 14.3, other currencies at the ECB's    |
-| 7 · Publishing studio (PUB NEW)                                           | Done, autosave, versions, frozen charts                        |
-| 8 · Research library (PUB)                                                | Done; mobile money by a transfer to CMarkets' number, card     |
-| News (N), market calendar (CAL), alerts (ALRT): no mockup                 | Done; each news item has a link to share                       |
-| Settings (CFG): profile, security, subscription, organisation, invoices   | Done; a change of plan prorated by the day, as in SUBS         |
-| Login, OTP, sign-up, password reset, token refresh, logout                | Done; logout after 30 minutes without activity                 |
-| Journalist and CEO account types                                          | Done; a CEO reads the portfolios shared with the organisation  |
-| 10 · Professional directory (NET), public profile page                    | Done; the demo data lists 1,178 profiles                       |
-| 11 · Messaging (MSG)                                                      | Done; read, typing and presence in real time                   |
-| 12 · My profile, visibility and contact (NET ME)                          | Done; the API applies the contact rules of section 15          |
-| 6 · Data import (IMP) with DATA, HIST and EODH                            | Done; files checked and rolled back; upload order, example set |
-| Data corrections (CORR), news and documents (NEWS): no mockup             | Done; NEWS moderates the news and names the publishers         |
-| 9 · Account administration (USER) with ANLY and MOD                       | Done; MOD reviews the directory reports and the news too       |
-| Platform settings (ADMCFG), audit log (AUDT), payouts (PAY): no mockup    | Done; ADMCFG also sets the directory; every action is logged   |
-| An employee's own settings (ME): profile and security, no mockup          | Done; the Data admin's and the Admin's, from the user menu     |
-| News provider account type (third version)                                | Done; it writes in its studio, NEWS NEW                        |
-| News rebuilt: ARTICLE and FLASH, newspapers, tags, unique clicks          | Done; the content shown 3 seconds counts a unique click        |
-| 13 · News studio (NEWS NEW)                                               | Done; drafts, schedule, withdrawal, file import, earnings      |
-| News sources (SRC), AI ingestion, international news: no mockup           | Done; the AI pushes signed items, EODHD news every 15 minutes  |
-| 18 · Media payments (MPAY)                                                | Done; a second Admin above XAF 300,000; disputes in NEWS NEW   |
-| 17 · Bond screener (BS)                                                   | Done; computed each evening, model prices, yield to worst      |
-| 16 · Bond pricing (BP), which YAS opens                                   | Done; a bond of the list or by hand, at the platform's yield   |
-| 20 · Bond profile (DES on a bond: DES, GP, BP, CF, RAT, DOC)              | Done; a year of daily figures, model prices drawn lighter      |
-| 15 · Fund screener (FS)                                                   | Done; prices in XAF, the ETF box, saved screens                |
-| 19 · ETF profile (DES on an ETF)                                          | Done; prices in XAF, history with NAV, holdings, PERF, DIST    |
-| 14 · Subscription management (SUBS)                                       | Done; renewals charged, failures retried, plans prorated       |
-| Security descriptions on EQS (screen 3), written in CORR                  | Done; in French and English, EODHD's English standing in       |
-| Rate series, CEMAC sovereign yields file (IMP), stale points on YCRV      | Done; EODHD's yields each day, a replaced point confirmed      |
-| 26 · FX dashboard (FX)                                                    | Done; the ECB's rates each business day, MKT's on them too     |
-| 25 · Macroeconomic dashboard (ECO)                                        | Done; the World Bank's figures each month, a file fills gaps   |
-| 21 · Commodities (CMDTY, DES on a commodity)                              | Done; EODHD's 23 series twice a day, the CEMAC's by file       |
-| 28, 29 · Portfolio optimisation (OPT, OPT RES)                            | Done; section 14.6's solver, scenarios computed again          |
-| SVT account type (fourth version), licensed SVTs, trader links            | Done; links confirmed on TRD, the traders written to on MSG    |
-| 22 · Government securities RFQ (RFQ)                                      | Done; ranked answers, the selection confirmed at its version   |
-| 27 · SVT approval (SVT)                                                   | Done; both SVTs approve, the ticket e-mailed to four           |
-| 23 · Agreements (RFQ AGR)                                                 | Done; tickets resent, cancelled on two letters, disputes       |
-| 24 · Daily reporting to the BEAC (RFQ REP)                                | Done; PDF and Excel (22 columns) at 18:00, kept 5 years        |
-| The CMarket curve fed by the RFQ agreements (ADMCFG, YCRV)                | Done; an Admin option, off, from XAF 250 million of face       |
-| CMarket.Api's messages in the page's language                             | Done; its errors in French on a French page, dates day first   |
-| 2 · Security profile at the BVMAC fixing (fifth version), descriptions    | Done; recent sessions, descriptions in versions, DES's Edit    |
-| 16 · Bond pricing from a yield curve, custom curves                       | Done; spreads to a reference, paste from Excel, saved curves   |
-| 31 · Index profile (DES on an index)                                      | Done; constituents' contributions, BVMAC's reviews on IMP      |
-| 30 · Data download (DL), the Download buttons                             | Done; 8 datasets, files over 50,000 rows by a job, schedules   |
-| 22 · RFQ by criteria (sixth version): the amount alone                    | Done; eligible list, offers checked and ranked by yield        |
-| 22 · RFQ completion ratio, on the board, NET and SVT                      | Done; thresholds, disputes, the Admin's RFQ CPL                |
-| 16 · Bond pricing: the rate entry panel of the sixth version              | Done; entry status, keyboard, helpers beside the table         |
-| 33 · BTA and OTA auctions (AUC, AUC NEXT, APE)                            | Done; bids by rate, coming auctions, APE entered in CORR       |
-| 34 · BEAC monetary policy and liquidity (BEAC)                            | Done; corridor since 2019, MPC releases, four BEAC files       |
-| 35 · Sovereign debt (DEBT)                                                | Done; outstanding, schedule, comparison, ratings behind ADMCFG |
-| 32 · Event calendar (CAL), calendar alerts                                | Done; nine types, agenda by day, ICS, calendar alerts, CORR    |
-| Every Trader's full menu (seventh version), plans of the Admin's accounts | Done; the RFQ read only without an SVT, no 403                 |
-| 22c · RFQ drafts and the two confirmation windows                         | Done; kept 24 h, nothing published without window ②            |
-| 22c · Company RFQ requests (RFQ ORG)                                      | Done; colleagues' requests read only, by trader, XLSX          |
-| 15, 19 · The ETFs' prices in XAF, the currency in brackets                | Done; FS's column, the profile's header and chart, PORT        |
-| 36, 37 · Financial analysis of a company and of a bank (FA)               | Done; versions approved twice, COBAC ratios, IMP FIN           |
-| 38 · Security liquidity (LIQ)                                             | Done; scores each evening, exit calculator, portfolio's        |
-| 39 · Backtesting (BT)                                                     | Done; five strategies, run by a job, OTA CEMAC benchmark       |
-| Mobile money by transfer; the Payment admin's app (CMarkets Payments)     | Done; the phone forwards the SMS, a rule confirms (step 81)    |
-| The payment information (ADMCFG), a reference for each payment            | Done; numbers, bank account, reference in the SMS (step 82)    |
-| The balance (CFG, PUB), topped up through the Payment Hub                 | Done; plans and notes paid from it, renewals too (step 84)     |
-| The balance topped up by card, on Stripe's page through the hub           | Done; back on the screen left, told how it went (step 85)      |
-| CMarkets' mobile money moved to the Payment Hub, behind a setting         | Done; the balance alone, the app's SMS refused (step 86)       |
-| The bank transfer kept once CMarkets moves to the hub                     | Done; beside the balance, the Payment admin's (step 87)        |
-| Plans and notes paid by card, through the balance                         | Done; Stripe's page, back on the screen left (step 88)         |
-| The Admin and the Data admin view CMarkets as another account type        | Done; read only, under a banner leading back (step 89)         |
-| Government securities (eighth version): CIU, BTA, T+2, lots, client       | Done; chosen on request and answer, author reads it (step 91)  |
-| Back Office and Middle Office roles, SVT brokerage firms                  | Done; CFG's roles, RFQ LIM's limits, USER's AML (step 92)      |
-| 45 · SVT quotes (RFQ QTE)                                                 | Done (step 94)                                                 |
-| 46 · Post-trade (RFQ PTM)                                                 | Done; reconciliation and contract notes (steps 95 and 96)      |
-| 47 · SVT compliance (SVT REP)                                             | Done (step 97)                                                 |
-| 33, 35 · Non-competitive bids, Treasury payment incidents                 | Done; ONC on AUC, payment history on DEBT, CAL (step 98)       |
-| Section 17: information barrier, staff reads logged, non-residents        | Done; RFQ REP's SVT reports, AUDT, PTM's NR flag (step 99)     |
-| Terms of use and privacy policy (/terms, /privacy), written in ADMCFG     | Done; HTML, French and English; texts to come (step 100)       |
+| Screen                                                                    | State                                                            |
+| ------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Home page: the product, markets, users and plans; trial and login         | Done; the plans come from the server before login                |
+| App shell: top bar, command bar, ticker, menu by account type, status bar | Done; MSG in the menu counts the unread messages                 |
+| Shared UI kit: form controls, dialogs, toasts, price chart, Excel export  | Done, shown on `/_kit`                                           |
+| 1 · Market dashboard (MKT)                                                | Done, real-time quotes and indices, watchlists                   |
+| 2 · Security profile (DES, GP, FA, DVD, N, DOC, HDS, ANA)                 | Done; DES opens the profile of the security's type               |
+| 3 · Equity screener and fundamental analysis (EQS, FA)                    | Done, saved screens; each security's description                 |
+| 4 · Yield curves and bond calculator (YCRV)                               | Done; the API computes spec section 14.1                         |
+| 5 · Portfolio (PORT)                                                      | Done; sections 14.2 and 14.3, other currencies at the ECB's      |
+| 7 · Publishing studio (PUB NEW)                                           | Done, autosave, versions, frozen charts                          |
+| 8 · Research library (PUB)                                                | Done; mobile money by a transfer to CMarkets' number, card       |
+| News (N), market calendar (CAL), alerts (ALRT): no mockup                 | Done; each news item has a link to share                         |
+| Settings (CFG): profile, security, subscription, organisation, invoices   | Done; a change of plan prorated by the day, as in SUBS           |
+| Login, OTP, sign-up, password reset, token refresh, logout                | Done; logout after 30 minutes without activity                   |
+| Journalist and CEO account types                                          | Done; a CEO reads the portfolios shared with the organisation    |
+| 10 · Professional directory (NET), public profile page                    | Done; the demo data lists 1,178 profiles                         |
+| 11 · Messaging (MSG)                                                      | Done; read, typing and presence in real time                     |
+| 12 · My profile, visibility and contact (NET ME)                          | Done; the API applies the contact rules of section 15            |
+| 6 · Data import (IMP) with DATA, HIST and EODH                            | Done; files checked and rolled back; upload order, example set   |
+| Data corrections (CORR), news and documents (NEWS): no mockup             | Done; NEWS moderates the news and names the publishers           |
+| 9 · Account administration (USER) with ANLY and MOD                       | Done; MOD reviews the directory reports and the news too         |
+| Platform settings (ADMCFG), audit log (AUDT), payouts (PAY): no mockup    | Done; ADMCFG also sets the directory; every action is logged     |
+| An employee's own settings (ME): profile and security, no mockup          | Done; the Data admin's and the Admin's, from the user menu       |
+| News provider account type (third version)                                | Done; it writes in its studio, NEWS NEW                          |
+| News rebuilt: ARTICLE and FLASH, newspapers, tags, unique clicks          | Done; the content shown 3 seconds counts a unique click          |
+| 13 · News studio (NEWS NEW)                                               | Done; drafts, schedule, withdrawal, file import, earnings        |
+| News sources (SRC), AI ingestion, international news: no mockup           | Done; the AI pushes signed items, EODHD news every 15 minutes    |
+| 18 · Media payments (MPAY)                                                | Done; a second Admin above XAF 300,000; disputes in NEWS NEW     |
+| 17 · Bond screener (BS)                                                   | Done; computed each evening, model prices, yield to worst        |
+| 16 · Bond pricing (BP), which YAS opens                                   | Done; a bond of the list or by hand, at the platform's yield     |
+| 20 · Bond profile (DES on a bond: DES, GP, BP, CF, RAT, DOC)              | Done; a year of daily figures, model prices drawn lighter        |
+| 15 · Fund screener (FS)                                                   | Done; prices in XAF, the ETF box, saved screens                  |
+| 19 · ETF profile (DES on an ETF)                                          | Done; prices in XAF, history with NAV, holdings, PERF, DIST      |
+| 14 · Subscription management (SUBS)                                       | Done; renewals charged, failures retried, plans prorated         |
+| Security descriptions on EQS (screen 3), written in CORR                  | Done; in French and English, EODHD's English standing in         |
+| Rate series, CEMAC sovereign yields file (IMP), stale points on YCRV      | Done; EODHD's yields each day, a replaced point confirmed        |
+| 26 · FX dashboard (FX)                                                    | Done; the ECB's rates each business day, MKT's on them too       |
+| 25 · Macroeconomic dashboard (ECO)                                        | Done; the World Bank's figures each month, a file fills gaps     |
+| 21 · Commodities (CMDTY, DES on a commodity)                              | Done; EODHD's 23 series twice a day, the CEMAC's by file         |
+| 28, 29 · Portfolio optimisation (OPT, OPT RES)                            | Done; section 14.6's solver, scenarios computed again            |
+| SVT account type (fourth version), licensed SVTs, trader links            | Done; links confirmed on TRD, the traders written to on MSG      |
+| 22 · Government securities RFQ (RFQ)                                      | Done; ranked answers, the selection confirmed at its version     |
+| 27 · SVT approval (SVT)                                                   | Done; both SVTs approve, the ticket e-mailed to four             |
+| 23 · Agreements (RFQ AGR)                                                 | Done; tickets resent, cancelled on two letters, disputes         |
+| 24 · Daily reporting to the BEAC (RFQ REP)                                | Done; PDF and Excel (22 columns) at 18:00, kept 5 years          |
+| The CMarket curve fed by the RFQ agreements (ADMCFG, YCRV)                | Done; an Admin option, off, from XAF 250 million of face         |
+| CMarket.Api's messages in the page's language                             | Done; its errors in French on a French page, dates day first     |
+| 2 · Security profile at the BVMAC fixing (fifth version), descriptions    | Done; recent sessions, descriptions in versions, DES's Edit      |
+| 16 · Bond pricing from a yield curve, custom curves                       | Done; spreads to a reference, paste from Excel, saved curves     |
+| 31 · Index profile (DES on an index)                                      | Done; constituents' contributions, BVMAC's reviews on IMP        |
+| 30 · Data download (DL), the Download buttons                             | Done; 8 datasets, files over 50,000 rows by a job, schedules     |
+| 22 · RFQ by criteria (sixth version): the amount alone                    | Done; eligible list, offers checked and ranked by yield          |
+| 22 · RFQ completion ratio, on the board, NET and SVT                      | Done; thresholds, disputes, the Admin's RFQ CPL                  |
+| 16 · Bond pricing: the rate entry panel of the sixth version              | Done; entry status, keyboard, helpers beside the table           |
+| 33 · BTA and OTA auctions (AUC, AUC NEXT, APE)                            | Done; bids by rate, coming auctions, APE entered in CORR         |
+| 34 · BEAC monetary policy and liquidity (BEAC)                            | Done; corridor since 2019, MPC releases, four BEAC files         |
+| 35 · Sovereign debt (DEBT)                                                | Done; outstanding, schedule, comparison, ratings behind ADMCFG   |
+| 32 · Event calendar (CAL), calendar alerts                                | Done; nine types, agenda by day, ICS, calendar alerts, CORR      |
+| Every Trader's full menu (seventh version), plans of the Admin's accounts | Done; the RFQ read only without an SVT, no 403                   |
+| 22c · RFQ drafts and the two confirmation windows                         | Done; kept 24 h, nothing published without window ②              |
+| 22c · Company RFQ requests (RFQ ORG)                                      | Done; colleagues' requests read only, by trader, XLSX            |
+| 15, 19 · The ETFs' prices in XAF, the currency in brackets                | Done; FS's column, the profile's header and chart, PORT          |
+| 36, 37 · Financial analysis of a company and of a bank (FA)               | Done; versions approved twice, COBAC ratios, IMP FIN             |
+| 38 · Security liquidity (LIQ)                                             | Done; scores each evening, exit calculator, portfolio's          |
+| 39 · Backtesting (BT)                                                     | Done; five strategies, run by a job, OTA CEMAC benchmark         |
+| Mobile money by transfer; the Payment admin's app (CMarkets Payments)     | Done; the phone forwards the SMS, a rule confirms (step 81)      |
+| The payment information (ADMCFG), a reference for each payment            | Done; numbers, bank account, reference in the SMS (step 82)      |
+| The balance (CFG, PUB), topped up through the Payment Hub                 | Done; plans and notes paid from it, renewals too (step 84)       |
+| The balance topped up by card, on Stripe's page through the hub           | Done; back on the screen left, told how it went (step 85)        |
+| CMarkets' mobile money moved to the Payment Hub, behind a setting         | Done; the balance alone, the app's SMS refused (step 86)         |
+| The bank transfer kept once CMarkets moves to the hub                     | Done; beside the balance, the Payment admin's (step 87)          |
+| Plans and notes paid by card, through the balance                         | Done; Stripe's page, back on the screen left (step 88)           |
+| The Admin and the Data admin view CMarkets as another account type        | Done; read only, under a banner leading back (step 89)           |
+| Government securities (eighth version): CIU, BTA, T+2, lots, client       | Done; chosen on request and answer, author reads it (step 91)    |
+| Back Office and Middle Office roles, SVT brokerage firms                  | Done; CFG's roles, RFQ LIM's limits, USER's AML (step 92)        |
+| 45 · SVT quotes (RFQ QTE)                                                 | Done (step 94)                                                   |
+| 46 · Post-trade (RFQ PTM)                                                 | Done; reconciliation and contract notes (steps 95 and 96)        |
+| 47 · SVT compliance (SVT REP)                                             | Done (step 97)                                                   |
+| 33, 35 · Non-competitive bids, Treasury payment incidents                 | Done; ONC on AUC, payment history on DEBT, CAL (step 98)         |
+| Section 17: information barrier, staff reads logged, non-residents        | Done; RFQ REP's SVT reports, AUDT, PTM's NR flag (step 99)       |
+| Terms of use and privacy policy (/terms, /privacy), written in ADMCFG     | Done; HTML, French and English; texts to come (step 100)         |
+| Backups of the data and their restores (ADMCFG)                           | Done; every part or some, estimates, download, upload (step 109) |
 
 How the screens were built, step by step, what the second version of the spec added (the
 Journalist and CEO account types, screens 10 to 12 and what they change on screen 9), what the
@@ -287,6 +288,7 @@ src/
               manage-account, check-organization-aml (USER's AML check),
               review-analyst-request, moderate-publication, moderate-report, mark-payout-paid,
               edit-platform-settings, manage-demo-data (ADMCFG's demo in one click),
+              manage-backups (ADMCFG's backups: back up, restore, upload, the list),
               edit-legal-document (ADMCFG's terms and privacy, visual or as HTML),
               edit-permissions, switch-language, switch-account, workspace-layout
   entities/   business data: session, data-export (DL), subscription (CFG's plan and
@@ -316,7 +318,8 @@ src/
               (MPAY's statements, click anomalies and payment settings),
               calendar-event (CAL's events, agenda by day, words and badges), notification, data-import, data-provider (EODHD), stored-price,
               account, analyst-request, moderation, payout, platform-settings, legal-document
-              (the terms of use and the privacy policy), audit, profile
+              (the terms of use and the privacy policy), backup (ADMCFG's backups, their
+              estimates and the upload in parts), audit, profile
               (the professional profiles of the directory), conversation (the messaging)
   shared/     no business knowledge: the API (client, contracts and the module of its endpoints,
               api/endpoints), real-time, config (.env), routes, screen list and the profile of
@@ -532,7 +535,8 @@ Office, RFQ LIM's limits, the AML check),
 reference, and ADMCFG's payment information), `legal` (the terms of use and the privacy policy,
 their pages and ADMCFG's editor),
 `dataAdmin`, `importGuide` (IMP's order of the uploads and the rules of its files),
-`importColumns` (the meaning of each column of each file), `admin`,
+`importColumns` (the meaning of each column of each file), `admin`, `backups` (ADMCFG's
+backups and restores),
 `permissions` (the permissions' names)), which `en.ts` and `fr.ts` merge.
 Add a key to the same area file in both languages. Keys are typed:
 `t('panels.indices')` is checked at compile time. A top-level key lives in one area file only, and

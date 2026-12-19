@@ -1,0 +1,153 @@
+{
+  "backups": {
+    "intro": "Des copies des données de la plateforme, gardées sur le serveur. Sauvegardez toutes les parties ou quelques-unes, téléchargez une copie à garder ailleurs, et restaurez des parties depuis une sauvegarde : une restauration sauvegarde d'abord ce qu'elle remplace, pour pouvoir être annulée.",
+    "backUp": "Sauvegarder les données",
+    "restore": "Restaurer des données",
+    "upload": "Envoyer une sauvegarde",
+    "uploading": "Envoi de la sauvegarde : {{sent}} sur {{size}}",
+    "uploaded": "{{file}} envoyé : il est dans la liste, prêt à restaurer.",
+    "free": "Espace libre sur le serveur : {{size}}.",
+    "none": "Aucune sauvegarde pour l'instant.",
+    "listCaption": "Sauvegardes, de la plus récente à la plus ancienne",
+    "wholeData": "Toutes les parties",
+    "rowsCount_one": "{{value}} ligne",
+    "rowsCount_other": "{{value}} lignes",
+    "allParts_one": "La partie",
+    "allParts_other": "Toutes les parties ({{count}})",
+    "parts": {
+      "accounts": "Comptes et organisations",
+      "settings": "Paramètres de la plateforme",
+      "billing": "Formules, abonnements et paiements",
+      "workspace": "Portefeuilles, listes de suivi et alertes",
+      "directory": "Annuaire et messagerie",
+      "research": "Recherche",
+      "news": "Actualités et journaux",
+      "reference": "Titres et données de référence",
+      "market": "Cours et données de marché",
+      "fundamentals": "États financiers",
+      "imports": "Fichiers chargés et documents",
+      "rfq": "RFQ, post-marché et SVT",
+      "audit": "Journal d'audit",
+      "files": "Fichiers stockés"
+    },
+    "partHints": {
+      "accounts": "utilisateurs, leurs documents et invitations, organisations",
+      "settings": "ADMCFG : quotas, permissions, recherche, annuaire, actualités, RFQ, téléchargements, documents légaux",
+      "billing": "formules, abonnements, factures, paiements, mobile money, soldes",
+      "workspace": "portefeuilles, listes de suivi, alertes, dispositions, filtres, courbes et téléchargements de chaque utilisateur",
+      "directory": "profils, règles de contact, conversations et leurs messages",
+      "research": "publications, ventes, notes, abonnements, versements",
+      "news": "actualités, sources, relevés et paiements des journaux",
+      "reference": "titres, émetteurs, indices, caractéristiques des obligations, ETF, matières premières, séances",
+      "market": "cours, niveaux des indices, adjudications, taux, taux de change, chiffres macroéconomiques, calendrier",
+      "fundamentals": "comptes des sociétés et des banques",
+      "imports": "fichiers du Data admin, documents, corrections de cours, chargements EODHD",
+      "rfq": "demandes, réponses, accords, post-marché, cotations et conformité des SVT",
+      "audit": "une restauration rajoute les entrées qui lui manquent et n'en retire aucune",
+      "files": "documents, pièces jointes, photos, rapports ; une restauration réécrit ceux qui manquent"
+    },
+    "origins": {
+      "manual": "Faite dans ADMCFG",
+      "beforeRestore": "Faite avant une restauration",
+      "uploaded": "Envoyée"
+    },
+    "statuses": {
+      "running": "En cours",
+      "done": "Prête",
+      "failed": "Échouée"
+    },
+    "blockers": {
+      "provider": "Faite sur un autre moteur de base de données : elle ne peut pas être restaurée ici."
+    },
+    "columns": {
+      "madeAt": "Données au",
+      "parts": "Parties",
+      "size": "Taille",
+      "by": "Par",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "download": "Télécharger {{file}}",
+    "restoreThis": "Restaurer depuis {{file}}",
+    "delete": "Supprimer {{file}}",
+    "estimate": {
+      "columns": "Taille · durée",
+      "rows_one": "{{value}} ligne dans {{tables}} tables",
+      "rows_other": "{{value}} lignes dans {{tables}} tables",
+      "files_one": "{{value}} fichier",
+      "files_other": "{{value}} fichiers",
+      "total": "Estimation : un fichier d'environ {{size}}, fait en {{time}}.",
+      "nothing": "Choisissez au moins une partie.",
+      "basisLast": "Estimé d'après la vitesse de la dernière sauvegarde, le {{date}}.",
+      "basisDefault": "Estimé d'après une première mesure : les estimations apprennent de chaque sauvegarde faite ici.",
+      "noSpace": "Le serveur n'a plus que {{free}}, moins que ce qu'il faut à cette sauvegarde : supprimez d'abord d'anciennes sauvegardes."
+    },
+    "duration": {
+      "seconds_one": "environ {{value}} seconde",
+      "seconds_other": "environ {{value}} secondes",
+      "minutes_one": "environ {{value}} minute",
+      "minutes_other": "environ {{value}} minutes",
+      "hours_one": "environ {{value}} heure",
+      "hours_other": "environ {{value}} heures"
+    },
+    "backupDialog": {
+      "title": "Sauvegarder les données",
+      "intro": "Toutes les parties sont choisies : décochez celles dont vous n'avez pas besoin. La sauvegarde est faite sur le serveur, et la liste la montre une fois prête.",
+      "parts": "Parties à sauvegarder",
+      "note": "Note",
+      "noteHint": "Facultative : la raison de cette sauvegarde, telle que la liste la montrera.",
+      "start": "Sauvegarder",
+      "started": "La sauvegarde a commencé sur le serveur."
+    },
+    "restoreDialog": {
+      "title": "Restaurer des données",
+      "backup": "Sauvegarde",
+      "parts": "Parties à restaurer",
+      "backupFirst": "Sauvegarder d'abord ce que ces parties contiennent, pour pouvoir annuler la restauration ({{time}})",
+      "replaces": "Chaque partie choisie retrouve les données de la sauvegarde : ce qu'elle contient maintenant est remplacé. Les autres parties restent telles quelles. Le journal d'audit ne retrouve que les entrées qui lui manquent, les fichiers stockés que ceux qui manquent.",
+      "accounts": "Les comptes retrouvent leurs mots de passe et statuts d'alors, le vôtre compris.",
+      "version": "Cette sauvegarde a été faite sur une version antérieure de CMarkets : ce qui a été ajouté depuis prend sa valeur par défaut.",
+      "wait": "Pendant la restauration, les écrans qui lisent ces parties attendent. Si une partie restaurée seule brisait un lien avec une autre partie, rien ne change et les parties à ajouter sont nommées.",
+      "estimate": "Estimation : {{time}} en tout.",
+      "acknowledge": "Je comprends que les données des parties choisies seront remplacées par celles de la sauvegarde.",
+      "start": "Restaurer",
+      "started": "La restauration a commencé sur le serveur."
+    },
+    "run": {
+      "backup": "Sauvegarde :",
+      "safetyBackup": "Sauvegarde des données actuelles avant la restauration :",
+      "restore": "Restauration :",
+      "steps": {
+        "tables": "copie des tables",
+        "files": "copie des fichiers",
+        "deleting": "vidage des tables",
+        "writing": "écriture des lignes",
+        "checking": "vérification des liens entre les données",
+        "saving": "enregistrement"
+      },
+      "progress": "{{done}} sur {{total}}"
+    },
+    "finished": {
+      "backup": "Sauvegarde prête : {{file}}.",
+      "restore": "Restauration faite : {{rows}} lignes écrites. Chaque écran relit ses données."
+    },
+    "failed": {
+      "backup": "La sauvegarde a échoué : {{error}}",
+      "restore": "La restauration n'a rien changé : voyez pourquoi ci-dessous."
+    },
+    "lastRestore": {
+      "done": "Dernière restauration, {{time}} : {{file}} ({{parts}}), {{rows}} lignes et {{files}} fichiers réécrits.",
+      "cleared_one": "{{value}} lien vers une ligne qui n'existe plus a été vidé.",
+      "cleared_other": "{{value}} liens vers des lignes qui n'existent plus ont été vidés.",
+      "failed": "Dernière restauration, {{time}} ({{parts}}), sans changement : {{error}}",
+      "problems": "Dernière restauration, {{time}} : {{file}} ({{parts}}) n'a rien changé, car elle briserait ces liens :",
+      "problem_one": "{{rows}} ligne de {{table}} pointe vers {{references}} : restaurez aussi « {{part}} ».",
+      "problem_other": "{{rows}} lignes de {{table}} pointent vers {{references}} : restaurez aussi « {{part}} ».",
+      "again": "Restaurer de nouveau avec ces parties"
+    },
+    "deleteTitle": "Supprimer cette sauvegarde ?",
+    "deleteMessage": "{{file}}, les données au {{date}}, est supprimé du serveur. Une copie que vous avez téléchargée reste la vôtre.",
+    "deleteConfirm": "Supprimer",
+    "deleted": "Sauvegarde supprimée."
+  }
+}

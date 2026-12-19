@@ -367,7 +367,8 @@
       "content": "Actualités et documents",
       "payments": "Paiements aux médias",
       "mobileMoney": "Mobile money et virements (CMarkets Payments)",
-      "staffReads": "Consultations par CMarkets"
+      "staffReads": "Consultations par CMarkets",
+      "backups": "Sauvegardes des données"
     },
     "actions": {
       "user-create": "Compte créé",
@@ -444,7 +445,12 @@
       "payment-incident-save": "Incident de paiement enregistré",
       "payment-incident-delete": "Incident de paiement supprimé",
       "agreement-read": "Accord consulté par CMarkets",
-      "svt-report-read": "Rapport SVT téléchargé par CMarkets"
+      "svt-report-read": "Rapport SVT téléchargé par CMarkets",
+      "backup-create": "Sauvegarde lancée",
+      "backup-download": "Sauvegarde téléchargée",
+      "backup-upload": "Sauvegarde envoyée",
+      "backup-delete": "Sauvegarde supprimée",
+      "backup-restore": "Restauration lancée"
     },
     "fields": {
       "accountType": "Type",
@@ -576,7 +582,8 @@
       "calendarEvent": "Événement du calendrier",
       "paymentIncident": "Incident de paiement",
       "agreement": "Accord RFQ",
-      "svtReport": "Rapport SVT"
+      "svtReport": "Rapport SVT",
+      "backup": "Sauvegarde"
     },
     "quotaOf": "{{quota}}, {{type}}",
     "fieldOf": "{{field}}, {{type}}",

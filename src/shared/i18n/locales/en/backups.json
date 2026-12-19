@@ -1,0 +1,153 @@
+{
+  "backups": {
+    "intro": "Copies of the platform's data, kept on the server. Back up every part or only some, download a copy to keep elsewhere, and restore parts from a backup: a restore first backs up what it replaces, so that it can be undone.",
+    "backUp": "Back up data",
+    "restore": "Restore data",
+    "upload": "Upload a backup",
+    "uploading": "Uploading the backup: {{sent}} of {{size}}",
+    "uploaded": "{{file}} uploaded: it is in the list, ready to restore.",
+    "free": "Space left on the server: {{size}}.",
+    "none": "No backup yet.",
+    "listCaption": "Backups, newest first",
+    "wholeData": "Every part",
+    "rowsCount_one": "{{value}} row",
+    "rowsCount_other": "{{value}} rows",
+    "allParts_one": "The part",
+    "allParts_other": "Every part ({{count}})",
+    "parts": {
+      "accounts": "Accounts and organisations",
+      "settings": "Platform settings",
+      "billing": "Plans, subscriptions and payments",
+      "workspace": "Portfolios, watchlists and alerts",
+      "directory": "Directory and messaging",
+      "research": "Research",
+      "news": "News and newspapers",
+      "reference": "Securities and reference data",
+      "market": "Prices and market data",
+      "fundamentals": "Financial statements",
+      "imports": "Uploads and documents",
+      "rfq": "RFQ, post-trade and SVTs",
+      "audit": "Audit log",
+      "files": "Stored files"
+    },
+    "partHints": {
+      "accounts": "users, their documents and invitations, organisations",
+      "settings": "ADMCFG: quotas, permissions, research, directory, news, RFQ, downloads, legal documents",
+      "billing": "plans, subscriptions, invoices, payments, mobile money, balances",
+      "workspace": "each user's portfolios, watchlists, alerts, layouts, screens, curves, downloads",
+      "directory": "profiles, contact rules, conversations and their messages",
+      "research": "publications, sales, ratings, follows, payouts",
+      "news": "news, sources, newspapers' statements and payments",
+      "reference": "securities, issuers, indices, bonds' terms, ETFs, commodities, sessions",
+      "market": "prices, index levels, auctions, rates, exchange rates, macro figures, calendar",
+      "fundamentals": "companies' and banks' accounts",
+      "imports": "the Data admin's files, documents, price corrections, EODHD's loads",
+      "rfq": "requests, answers, agreements, post-trade, SVT quotes and compliance",
+      "audit": "a restore adds back the entries it lacks and never takes one away",
+      "files": "documents, attachments, photos, reports; a restore writes back those missing"
+    },
+    "origins": {
+      "manual": "Made on ADMCFG",
+      "beforeRestore": "Made before a restore",
+      "uploaded": "Uploaded"
+    },
+    "statuses": {
+      "running": "Running",
+      "done": "Ready",
+      "failed": "Failed"
+    },
+    "blockers": {
+      "provider": "Made on another database engine: it cannot be restored here."
+    },
+    "columns": {
+      "madeAt": "Data as of",
+      "parts": "Parts",
+      "size": "Size",
+      "by": "By",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "download": "Download {{file}}",
+    "restoreThis": "Restore from {{file}}",
+    "delete": "Delete {{file}}",
+    "estimate": {
+      "columns": "Size · time",
+      "rows_one": "{{value}} row in {{tables}} tables",
+      "rows_other": "{{value}} rows in {{tables}} tables",
+      "files_one": "{{value}} file",
+      "files_other": "{{value}} files",
+      "total": "Estimate: a file of about {{size}}, made in {{time}}.",
+      "nothing": "Choose at least one part.",
+      "basisLast": "Estimated from the speed of the last backup, {{date}}.",
+      "basisDefault": "Estimated from a first measure: the estimates learn from each backup made here.",
+      "noSpace": "The server has {{free}} left, less than this backup needs: delete older backups first."
+    },
+    "duration": {
+      "seconds_one": "about {{value}} second",
+      "seconds_other": "about {{value}} seconds",
+      "minutes_one": "about {{value}} minute",
+      "minutes_other": "about {{value}} minutes",
+      "hours_one": "about {{value}} hour",
+      "hours_other": "about {{value}} hours"
+    },
+    "backupDialog": {
+      "title": "Back up data",
+      "intro": "Every part is chosen: untick those you do not need. The backup is made on the server, and the list shows it once it is ready.",
+      "parts": "Parts to back up",
+      "note": "Note",
+      "noteHint": "Optional: why this backup, as the list will show it.",
+      "start": "Back up",
+      "started": "The backup has started on the server."
+    },
+    "restoreDialog": {
+      "title": "Restore data",
+      "backup": "Backup",
+      "parts": "Parts to restore",
+      "backupFirst": "Back up what these parts hold now first, so that the restore can be undone ({{time}})",
+      "replaces": "Each part chosen gets back the data of the backup: what it holds now is replaced. The other parts stay as they are. The audit log only gets back the entries it lacks, the stored files only those missing.",
+      "accounts": "The accounts get back their passwords and statuses as they were, yours included.",
+      "version": "This backup was made on an earlier version of CMarkets: what was added since takes its default value.",
+      "wait": "While it runs, the screens that read these parts wait. If a part restored alone would break a link with another part, nothing changes and the parts to add are named.",
+      "estimate": "Estimate: {{time}} in all.",
+      "acknowledge": "I understand that the data of the parts chosen will be replaced by the backup's.",
+      "start": "Restore",
+      "started": "The restore has started on the server."
+    },
+    "run": {
+      "backup": "Backing up:",
+      "safetyBackup": "Backing up the current data before the restore:",
+      "restore": "Restoring:",
+      "steps": {
+        "tables": "copying the tables",
+        "files": "copying the files",
+        "deleting": "emptying the tables",
+        "writing": "writing the rows",
+        "checking": "checking the links between the data",
+        "saving": "saving"
+      },
+      "progress": "{{done}} of {{total}}"
+    },
+    "finished": {
+      "backup": "Backup ready: {{file}}.",
+      "restore": "Restore done: {{rows}} rows written. Every screen reads its data again."
+    },
+    "failed": {
+      "backup": "The backup failed: {{error}}",
+      "restore": "The restore changed nothing: see why below."
+    },
+    "lastRestore": {
+      "done": "Last restore, {{time}}: {{file}} ({{parts}}), {{rows}} rows and {{files}} files written back.",
+      "cleared_one": "{{value}} link to a row that no longer exists was emptied.",
+      "cleared_other": "{{value}} links to rows that no longer exist were emptied.",
+      "failed": "Last restore, {{time}} ({{parts}}), changed nothing: {{error}}",
+      "problems": "Last restore, {{time}}: {{file}} ({{parts}}) changed nothing, as it would break these links:",
+      "problem_one": "{{rows}} row of {{table}} points to {{references}}: restore \"{{part}}\" too.",
+      "problem_other": "{{rows}} rows of {{table}} point to {{references}}: restore \"{{part}}\" too.",
+      "again": "Restore again with these parts"
+    },
+    "deleteTitle": "Delete this backup?",
+    "deleteMessage": "{{file}}, the data as of {{date}}, is deleted from the server. A copy you downloaded stays yours.",
+    "deleteConfirm": "Delete",
+    "deleted": "Backup deleted."
+  }
+}

@@ -92,6 +92,17 @@ export const AUDIT_ACTION_GROUPS: readonly {
   },
   /** Section 17: CMarket's staff reading an organisation's data, named and logged (step 99). */
   { label: 'audit.groups.staffReads', actions: ['agreement-read', 'svt-report-read'] },
+  /** ADMCFG's backups of the data and their restores (step 109). */
+  {
+    label: 'audit.groups.backups',
+    actions: [
+      'backup-create',
+      'backup-download',
+      'backup-upload',
+      'backup-delete',
+      'backup-restore',
+    ],
+  },
 ]
 
 export const isAuditAction = (value: unknown): value is AuditAction =>

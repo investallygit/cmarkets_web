@@ -122,6 +122,22 @@ async function requestForm<T>(
   return readJson<T>(await send(buildUrl(path, options.query), init, options.anonymous))
 }
 
+/** Raw bytes, such as a part of a file uploaded in parts (ROADMAP step 109). */
+async function requestBytes<T>(
+  method: 'PUT',
+  path: string,
+  bytes: Blob,
+  options: Omit<RequestOptions, 'body'> = {},
+): Promise<T> {
+  const init = {
+    method,
+    headers: { Accept: 'application/json', 'Content-Type': 'application/octet-stream' },
+    body: bytes,
+    signal: options.signal,
+  }
+  return readJson<T>(await send(buildUrl(path, options.query), init))
+}
+
 /** A file, such as a PDF document, fetched with the same session as the JSON calls. */
 async function requestBlob(path: string, options: Omit<RequestOptions, 'body'> = {}) {
   const response = await send(buildUrl(path, options.query), { signal: options.signal })
@@ -146,6 +162,8 @@ export const apiClient = {
     requestForm<T>('PUT', path, form, options),
   put: <T>(path: string, body?: unknown, options?: Omit<RequestOptions, 'body'>) =>
     request<T>('PUT', path, { ...options, body }),
+  putBytes: <T>(path: string, bytes: Blob, options?: Omit<RequestOptions, 'body'>) =>
+    requestBytes<T>('PUT', path, bytes, options),
   patch: <T>(path: string, body?: unknown, options?: Omit<RequestOptions, 'body'>) =>
     request<T>('PATCH', path, { ...options, body }),
   delete: <T>(path: string, options?: Omit<RequestOptions, 'body'>) =>

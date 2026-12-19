@@ -21,6 +21,7 @@ import legal from './en/legal.json'
 import downloads from './en/downloads.json'
 import liquidity from './en/liquidity.json'
 import backtest from './en/backtest.json'
+import backups from './en/backups.json'
 import macro from './en/macro.json'
 import messaging from './en/messaging.json'
 import mobileMoney from './en/mobileMoney.json'
@@ -104,6 +105,7 @@ const en = {
   ...importGuide,
   ...importColumns,
   ...admin,
+  ...backups,
   ...subscriptions,
 }
 

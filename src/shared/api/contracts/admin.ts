@@ -453,6 +453,12 @@ export const AUDIT_ACTIONS = [
    */
   'agreement-read',
   'svt-report-read',
+  /** ADMCFG's backups (ROADMAP decision 124): made, downloaded, uploaded, deleted, restored. */
+  'backup-create',
+  'backup-download',
+  'backup-upload',
+  'backup-delete',
+  'backup-restore',
 ] as const
 export type AuditAction = (typeof AUDIT_ACTIONS)[number]
 
@@ -498,6 +504,8 @@ export type AuditTargetType =
   /** An RFQ agreement, an SVT's report, read by CMarket's staff (step 99). */
   | 'agreement'
   | 'svtReport'
+  /** A backup of the data, labelled by its archive's name and the parts concerned (step 109). */
+  | 'backup'
 
 /** What a change is about; `scope` says which account type, permission or security. */
 export const AUDIT_FIELDS = [
