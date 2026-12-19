@@ -1,11 +1,9 @@
 {
   "backups": {
-    "intro": "Copies of the platform's data, kept on the server. Back up every part or only some, download a copy to keep elsewhere, and restore parts from a backup: a restore first backs up what it replaces, so that it can be undone.",
+    "intro": "Copies of the platform's data, made on the server and downloaded to this computer at once: the server keeps none. Back up every part or only some; to restore, choose a backup file on your computer, then the parts to put back. A restore first backs up what it replaces, and downloads it too, so that it can be undone.",
     "backUp": "Back up data",
     "restore": "Restore data",
-    "upload": "Upload a backup",
     "uploading": "Uploading the backup: {{sent}} of {{size}}",
-    "uploaded": "{{file}} uploaded: it is in the list, ready to restore.",
     "free": "Space left on the server: {{size}}.",
     "none": "No backup yet.",
     "listCaption": "Backups, newest first",
@@ -57,7 +55,8 @@
       "failed": "Failed"
     },
     "blockers": {
-      "provider": "Made on another database engine: it cannot be restored here."
+      "provider": "Made on another database engine: it cannot be restored here.",
+      "removed": "Its file is no longer on the server."
     },
     "columns": {
       "madeAt": "Data as of",
@@ -80,7 +79,7 @@
       "nothing": "Choose at least one part.",
       "basisLast": "Estimated from the speed of the last backup, {{date}}.",
       "basisDefault": "Estimated from a first measure: the estimates learn from each backup made here.",
-      "noSpace": "The server has {{free}} left, less than this backup needs: delete older backups first."
+      "noSpace": "The server has {{free}} left, less than this backup needs: download or delete the backups waiting on the server first."
     },
     "duration": {
       "seconds_one": "about {{value}} second",
@@ -92,7 +91,7 @@
     },
     "backupDialog": {
       "title": "Back up data",
-      "intro": "Every part is chosen: untick those you do not need. The backup is made on the server, and the list shows it once it is ready.",
+      "intro": "Every part is chosen: untick those you do not need. The backup is made on the server, then downloads to this computer by itself and is deleted from the server: keep this page open until then.",
       "parts": "Parts to back up",
       "note": "Note",
       "noteHint": "Optional: why this backup, as the list will show it.",
@@ -101,9 +100,9 @@
     },
     "restoreDialog": {
       "title": "Restore data",
-      "backup": "Backup",
+      "backup": "Backup file",
       "parts": "Parts to restore",
-      "backupFirst": "Back up what these parts hold now first, so that the restore can be undone ({{time}})",
+      "backupFirst": "Back up what these parts hold now first, and download it, so that the restore can be undone ({{time}})",
       "replaces": "Each part chosen gets back the data of the backup: what it holds now is replaced. The other parts stay as they are. The audit log only gets back the entries it lacks, the stored files only those missing.",
       "accounts": "The accounts get back their passwords and statuses as they were, yours included.",
       "version": "This backup was made on an earlier version of CMarkets: what was added since takes its default value.",
@@ -111,7 +110,11 @@
       "estimate": "Estimate: {{time}} in all.",
       "acknowledge": "I understand that the data of the parts chosen will be replaced by the backup's.",
       "start": "Restore",
-      "started": "The restore has started on the server."
+      "started": "The restore has started on the server.",
+      "chooseFile": "Choose a backup file on this computer",
+      "fileHint": "A file downloaded from this panel, cmarkets-backup-….zip. It is sent to the server, which reads its parts, and deleted from it once restored, or after a day.",
+      "onServer": "Or a backup still on the server",
+      "uploaded": "{{file}} is read: choose the parts to restore."
     },
     "run": {
       "backup": "Backing up:",
@@ -128,8 +131,9 @@
       "progress": "{{done}} of {{total}}"
     },
     "finished": {
-      "backup": "Backup ready: {{file}}.",
-      "restore": "Restore done: {{rows}} rows written. Every screen reads its data again."
+      "backup": "Backup ready: {{file}} is downloading.",
+      "restore": "Restore done: {{rows}} rows written. Every screen reads its data again.",
+      "safety": "The backup made before the restore is downloading: {{file}}. Keep it to undo the restore."
     },
     "failed": {
       "backup": "The backup failed: {{error}}",
@@ -146,8 +150,20 @@
       "again": "Restore again with these parts"
     },
     "deleteTitle": "Delete this backup?",
-    "deleteMessage": "{{file}}, the data as of {{date}}, is deleted from the server. A copy you downloaded stays yours.",
+    "deleteMessage": "{{file}}, the data as of {{date}}, is deleted from the server without being downloaded.",
     "deleteConfirm": "Delete",
-    "deleted": "Backup deleted."
+    "deleted": "Backup deleted.",
+    "downloading": "Downloading {{file}}…",
+    "downloaded": "{{file}} is downloaded to this computer and deleted from the server.",
+    "downloadFailed": "The download of {{file}} failed: {{error}} It stays on the server until {{date}}: download it from the list.",
+    "keptUntil": "On the server until {{date}}, then deleted",
+    "keptForRestore": "Kept for its restore until {{date}}",
+    "removals": {
+      "downloaded": "Downloaded, deleted from the server",
+      "expired": "Not downloaded within a day: deleted from the server",
+      "restored": "Restored, deleted from the server",
+      "unused": "The restore changed nothing: deleted",
+      "deleted": "Deleted from the server"
+    }
   }
 }

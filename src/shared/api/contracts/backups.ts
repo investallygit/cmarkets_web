@@ -68,7 +68,14 @@ export interface BackupContentDto {
 /**
  * Why this database cannot restore a backup: "provider", it was made on another database engine.
  */
-export type BackupBlocker = 'provider'
+export type BackupBlocker = 'provider' | 'removed'
+
+/**
+ * Why a backup's file left the server (ROADMAP step 111, decision 126): downloaded, kept a day
+ * without a download, an uploaded one restored, made before a restore that changed nothing, or
+ * deleted by an Admin.
+ */
+export type BackupRemoval = 'downloaded' | 'expired' | 'restored' | 'unused' | 'deleted'
 
 export interface BackupDto {
   id: string
@@ -91,6 +98,11 @@ export interface BackupDto {
   sameVersion: boolean
   blocker: BackupBlocker | null
   error: string | null
+  /** Until when its file waits on the server for its download (or, uploaded, its restore). */
+  keptUntil: string | null
+  /** When its file left the server, and why; the record stays. */
+  removedAt: string | null
+  removal: BackupRemoval | null
 }
 
 /**

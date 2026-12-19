@@ -40,7 +40,8 @@ the CEMAC texts: the SVTs' quotes (screen 45), the post-trade (screen 46), the S
 steps 90 to 99, under [Eighth version of the spec](roadmap/eighth-version.md). Step 100 adds
 the terms of use and the privacy policy, which the Admin writes in ADMCFG; step 101 lists the
 shares from the Securities file and adds a calendar to the date fields; step 109 lets the Admin
-back up the data and restore it, every part or some, from ADMCFG. What
+back up the data and restore it, every part or some, from ADMCFG, and step 111 downloads each
+backup at once instead of keeping it on the server. What
 remains is listed under "Still to do" for each screen and for the
 [shared groundwork](roadmap/shared-groundwork.md),
 in those steps and in the [open questions for the spec author](roadmap/open-questions.md).
@@ -192,6 +193,7 @@ in the order below, the screens it touched and the README's status are brought u
 | 108  | [Each column of the files explained on hover](roadmap/steps/step-108-column-help.md)                                 | Done   |
 | 109  | [Backups of the data and their restores, on ADMCFG](roadmap/steps/step-109-data-backups.md)                          | Done   |
 | 110  | [What loading the pre-production site showed, fixed](roadmap/steps/step-110-data-load-fixes.md)                      | Done   |
+| 111  | [Backups downloaded at once, not kept on the server](roadmap/steps/step-111-backups-downloaded.md)                   | Done   |
 
 Steps 41 to 48 run in three lanes at once, each with its own steps: see [Lanes](roadmap/lanes.md),
 which also says what waits for what. Step 49 came after them, on a rule step 48 had left open.

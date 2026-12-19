@@ -373,3 +373,9 @@ Numbered after the seventh version's (62 to 96). Each is also an
       a figure in scientific notation (2E+11) is read with an alert to tick, as Excel may have
       rounded it. A rollback of a Securities file still keeps a sector it added: the company it
       created holds it, and its share is taken off the lists, not deleted (step 101).
+126.  **The backups downloaded, not kept** (taken in step 111, the user's request of 19 December):
+      a backup downloads to the Admin's computer as soon as it is made, and the server deletes its
+      copy once the browser holds it whole; a file nobody downloads goes a day after, an uploaded
+      one once restored or a day after, the backup made before a restore that changed nothing at
+      once. The records stay, for the list and the estimates. A restore starts from a file chosen
+      on the computer. The server keeps no backup: the copies are the Admin's to keep.

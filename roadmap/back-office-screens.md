@@ -368,6 +368,10 @@ by which step, and what is still to do. The terminal's screens are in
   time its backup takes, the total beside the space left on the server; restore parts of a
   backup after a backup of what they hold, the links between the data checked; download a
   backup, upload one downloaded before; the list with its actions. Each action in AUDT.
+- **Built in step 111** ([step 111](steps/step-111-backups-downloaded.md), decision 126): a
+  backup downloads by itself once made and leaves the server, so does the one made before a
+  restore; "Restore data" starts from a backup file chosen on this computer; the list says why a
+  file left the server.
 
 ## AUDT · Audit log (no mockup): done
 

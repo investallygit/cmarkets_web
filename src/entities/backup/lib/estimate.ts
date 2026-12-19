@@ -82,7 +82,14 @@ export function progressOf(run: Pick<BackupRunDto, 'done' | 'total'>): number | 
   return run.total > 0 ? Math.min(1, run.done / run.total) : null
 }
 
-/** A backup the Admin may restore: made, its file on the server, on this database's engine. */
+/** A backup the Admin may restore: made, its file still on the server, on this database's engine. */
 export function isRestorable(backup: Pick<BackupDto, 'status' | 'blocker'>): boolean {
   return backup.status === 'done' && backup.blocker === null
+}
+
+/** A backup whose file waits on the server for its download: made here, not deleted since. */
+export function isDownloadable(
+  backup: Pick<BackupDto, 'status' | 'origin' | 'removedAt'>,
+): boolean {
+  return backup.status === 'done' && backup.removedAt === null && backup.origin !== 'uploaded'
 }

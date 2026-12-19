@@ -8,6 +8,7 @@ GET /admin/audit-log
 GET /admin/backups
 POST /admin/backups
 DELETE /admin/backups/{id}
+POST /admin/backups/{id}/downloaded
 GET /admin/backups/{id}/file
 POST /admin/backups/{id}/restore
 POST /admin/backups/uploads

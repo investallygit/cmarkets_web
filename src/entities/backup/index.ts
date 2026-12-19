@@ -9,6 +9,7 @@ export {
 export { uploadBackupFile, useUploadBackup, type UploadProgress } from './api/upload'
 export {
   backupEstimate,
+  isDownloadable,
   isRestorable,
   partsOf,
   progressOf,

@@ -1,5 +1,5 @@
-import { ArchiveRestore } from 'lucide-react'
-import { useState } from 'react'
+import { ArchiveRestore, FolderOpen } from 'lucide-react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   backupEstimate,
@@ -7,8 +7,9 @@ import {
   partsOf,
   restoreEstimate,
   useStartRestore,
+  useUploadBackup,
 } from '@/entities/backup'
-import type { BackupPart, BackupsDto } from '@/shared/api/contracts'
+import type { BackupDto, BackupPart, BackupsDto } from '@/shared/api/contracts'
 import { useFormat } from '@/shared/i18n'
 import { Dialog, DialogBody, DialogFooter } from '@/shared/ui/Dialog'
 import { Button } from '@/shared/ui/form/Button'
@@ -22,7 +23,7 @@ import { useFigures } from './useFigures'
 
 interface RestoreDialogProps {
   status: BackupsDto
-  /** The backup the Admin restores from: the newest that can be restored when none is given. */
+  /** The backup the Admin restores from: the newest still on the server when none is given. */
   backupId?: string
   /** The parts chosen at first: every part of the backup when none are given. */
   parts?: readonly BackupPart[]
@@ -30,16 +31,26 @@ interface RestoreDialogProps {
 }
 
 /**
- * "Restore data" (ROADMAP step 109): a backup, its parts (each with the time its restore takes),
- * the backup of what they hold now made first unless the Admin unticks it, what a restore
- * replaces and keeps, and a box to tick before the danger button does anything.
+ * "Restore data" (ROADMAP steps 109 and 111): a backup file chosen on this computer, sent to the
+ * server in parts and read there, or one still on the server; its parts (each with the time its
+ * restore takes), the backup of what they hold now made first, and downloaded, unless the Admin
+ * unticks it, what a restore replaces and keeps, and a box to tick before the danger button does
+ * anything.
  */
 export function RestoreDialog({ status, backupId, parts, onClose }: RestoreDialogProps) {
   const { t } = useTranslation()
   const format = useFormat()
   const figures = useFigures()
   const start = useStartRestore()
-  const restorable = status.backups.filter(isRestorable)
+  const upload = useUploadBackup()
+  const fileInput = useRef<HTMLInputElement>(null)
+  // The file just uploaded, until the list read again has it.
+  const [uploaded, setUploaded] = useState<BackupDto | null>(null)
+  const onServer = status.backups.filter(isRestorable)
+  const restorable =
+    uploaded && !onServer.some((candidate) => candidate.id === uploaded.id)
+      ? [uploaded, ...onServer]
+      : onServer
   const [id, setId] = useState(backupId ?? restorable[0]?.id ?? '')
   const backup = restorable.find((candidate) => candidate.id === id)
   const held = backup ? partsOf(backup) : []
@@ -76,20 +87,76 @@ export function RestoreDialog({ status, backupId, parts, onClose }: RestoreDialo
         }}
       >
         <DialogBody className="flex flex-col gap-3">
-          <Field label={t('backups.restoreDialog.backup')}>
-            <Select
-              value={id}
-              onChange={(value) => {
-                setId(value)
-                const next = restorable.find((candidate) => candidate.id === value)
-                setChosen(next ? partsOf(next) : [])
+          <div className="flex flex-col gap-1.5 font-sans text-label">
+            <span className="text-text-secondary">{t('backups.restoreDialog.backup')}</span>
+            <div>
+              <Button
+                type="button"
+                icon={FolderOpen}
+                busy={upload.isPending}
+                onClick={() => fileInput.current?.click()}
+              >
+                {t('backups.restoreDialog.chooseFile')}
+              </Button>
+            </div>
+            <input
+              ref={fileInput}
+              type="file"
+              accept=".zip,application/zip"
+              className="sr-only"
+              tabIndex={-1}
+              aria-hidden="true"
+              onChange={(event) => {
+                const file = event.target.files?.[0]
+                event.target.value = ''
+                if (!file) return
+                upload.mutate(file, {
+                  onSuccess: (backup) => {
+                    setUploaded(backup)
+                    setId(backup.id)
+                    setChosen(partsOf(backup))
+                  },
+                })
               }}
-              options={restorable.map((candidate) => ({
-                value: candidate.id,
-                label: `${format.date(candidate.madeAt)} ${format.time(candidate.madeAt)} · ${candidate.fileName}`,
-              }))}
             />
-          </Field>
+            <p className="text-caption text-text-secondary">
+              {t('backups.restoreDialog.fileHint')}
+            </p>
+            {upload.progress && (
+              <p role="status" className="text-info">
+                {t('backups.uploading', {
+                  sent: figures.size(upload.progress.sent),
+                  size: figures.size(upload.progress.size),
+                })}
+              </p>
+            )}
+            {upload.error && (
+              <p role="alert" className="text-down">
+                {upload.error.message}
+              </p>
+            )}
+            {uploaded && id === uploaded.id && (
+              <p role="status" className="text-up">
+                {t('backups.restoreDialog.uploaded', { file: uploaded.fileName })}
+              </p>
+            )}
+          </div>
+          {restorable.length > 0 && (
+            <Field label={t('backups.restoreDialog.onServer')}>
+              <Select
+                value={id}
+                onChange={(value) => {
+                  setId(value)
+                  const next = restorable.find((candidate) => candidate.id === value)
+                  setChosen(next ? partsOf(next) : [])
+                }}
+                options={restorable.map((candidate) => ({
+                  value: candidate.id,
+                  label: `${format.date(candidate.madeAt)} ${format.time(candidate.madeAt)} · ${candidate.fileName}`,
+                }))}
+              />
+            </Field>
+          )}
           {backup && (
             <PartChecklist
               legend={t('backups.restoreDialog.parts')}

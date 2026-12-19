@@ -149,7 +149,7 @@ before upload.
 | 33, 35 · Non-competitive bids, Treasury payment incidents                 | Done; ONC on AUC, payment history on DEBT, CAL (step 98)         |
 | Section 17: information barrier, staff reads logged, non-residents        | Done; RFQ REP's SVT reports, AUDT, PTM's NR flag (step 99)       |
 | Terms of use and privacy policy (/terms, /privacy), written in ADMCFG     | Done; HTML, French and English; texts to come (step 100)         |
-| Backups of the data and their restores (ADMCFG)                           | Done; every part or some, estimates, download, upload (step 109) |
+| Backups of the data and their restores (ADMCFG)                           | Done; every part or some, estimates, downloaded (steps 109, 111) |
 
 How the screens were built, step by step, what the second version of the spec added (the
 Journalist and CEO account types, screens 10 to 12 and what they change on screen 9), what the
@@ -288,7 +288,7 @@ src/
               manage-account, check-organization-aml (USER's AML check),
               review-analyst-request, moderate-publication, moderate-report, mark-payout-paid,
               edit-platform-settings, manage-demo-data (ADMCFG's demo in one click),
-              manage-backups (ADMCFG's backups: back up, restore, upload, the list),
+              manage-backups (ADMCFG's backups: back up, download, restore a file, the list),
               edit-legal-document (ADMCFG's terms and privacy, visual or as HTML),
               edit-permissions, switch-language, switch-account, workspace-layout
   entities/   business data: session, data-export (DL), subscription (CFG's plan and
