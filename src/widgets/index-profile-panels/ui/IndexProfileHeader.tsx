@@ -55,6 +55,9 @@ export function IndexProfileHeader({ code }: { code: string }) {
       ]
     : []
 
+  // An index without a close stored yet: CMarket.Api gives 0 on the day (ROADMAP decision 125).
+  const closed = data !== undefined && (data.value !== 0 || data.previousValue !== null)
+
   return (
     <section
       aria-label={data?.name ?? code}
@@ -72,10 +75,12 @@ export function IndexProfileHeader({ code }: { code: string }) {
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
           <span className="flex flex-col">
             <span className="font-mono text-price font-semibold">
-              {format.number(data.value, 2)}
+              {closed ? format.number(data.value, 2) : '—'}
             </span>
             <span className="font-sans text-caption text-secondary">
-              {t('indexProfile.header.closeOf', { date: format.isoDate(data.closeDate) })}
+              {closed
+                ? t('indexProfile.header.closeOf', { date: format.isoDate(data.closeDate) })
+                : t('indexProfile.header.noClose')}
             </span>
           </span>
           <span className="flex items-baseline gap-3 font-mono text-label font-semibold">

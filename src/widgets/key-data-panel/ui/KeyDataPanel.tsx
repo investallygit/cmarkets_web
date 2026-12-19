@@ -61,7 +61,10 @@ export function KeyDataPanel({ profile }: { profile: SecurityProfileDto }) {
     ],
     [
       t('keyData.range52w'),
-      `${format.number(profile.high52w, decimals)} / ${format.number(profile.low52w, decimals)}`,
+      // A share without a price yet has no range, not 0 / 0 (ROADMAP decision 125).
+      profile.high52w === 0 && profile.low52w === 0
+        ? MISSING
+        : `${format.number(profile.high52w, decimals)} / ${format.number(profile.low52w, decimals)}`,
     ],
     // The liquidity in place of the beta (fifth version): BVMAC trades at a fixing, and a
     // session without trades has no price.

@@ -4,6 +4,7 @@
     "types": {
       "daily-prices": "BVMAC daily prices",
       "indices": "BVMAC indices",
+      "index-history": "Index history",
       "corporate-actions": "Corporate actions",
       "auctions": "Auction results",
       "cemac-sov-yields": "CEMAC sovereign yields",
@@ -96,7 +97,8 @@
       "zeroVolumeChanged": "zero volume with a changed price",
       "codeTaken": "a code another security holds",
       "replacesStored": "replacement of a stored point",
-      "newSector": "a sector not yet listed"
+      "newSector": "a sector not yet listed",
+      "scientificNotation": "a figure written as 2E+11"
     },
     "points": "{{value}} pt",
     "typeLabel": "Type: {{type}}",
@@ -244,6 +246,7 @@
       "isinTaken": "{{column}}: the ISIN of another security",
       "indexCodeTaken": "{{code}} is a security's code: an index takes another",
       "newSector": "New sector “{{text}}”: added on publication",
+      "scientificNotation": "{{column}}: “{{text}}” read as {{value}}: check it is the full figure, which Excel may have rounded",
       "bondThroughList": "{{column}}: a bond comes with the “{{file}}” file",
       "scheduleShares": "The shares repaid fall on payment dates, add up to 100% and end at maturity",
       "weightsOver": "{{column}}: the weights add up to {{total}}, over 100%",
@@ -272,6 +275,7 @@
       "daily-prices": "the BVMAC price bulletin",
       "history": "the BVMAC price history",
       "indices": "the BVMAC index bulletin",
+      "index-history": "the BVMAC index bulletins",
       "corporate-actions": "the issuer's notice",
       "auctions": "the BEAC release",
       "cemac-sov-yields": "the source named in the row",
@@ -331,6 +335,7 @@
       "daily-prices": "On publish: indices, portfolios and alerts are recalculated; a DataPublished event is sent to open screens.",
       "history": "On publish: the price history, indices and portfolios are recalculated; a DataPublished event is sent to open screens.",
       "indices": "On publish: the indices of the market screens are replaced; a DataPublished event is sent to open screens.",
+      "index-history": "On publish: the index levels of the past sessions are stored and the current level follows the latest one; a DataPublished event is sent to open screens.",
       "corporate-actions": "On publish: dividends and the calendar are updated; a DataPublished event is sent to open screens.",
       "auctions": "On publish: yield curves, indices and alerts are recalculated; the planned auction is marked held, its BTA added to the master when missing; AuctionResultPublished and DataPublished are sent to open screens.",
       "cemac-sov-yields": "On publish: the CEMAC sovereign yield series, the yield curves and the bond spreads are recalculated; a DataPublished event is sent to open screens.",

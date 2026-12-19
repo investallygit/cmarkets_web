@@ -351,3 +351,13 @@ Numbered after the seventh version's (62 to 96). Each is also an
       IMP's guide, each column of each file shows its meaning, values, units and formats when the
       pointer is over it or the focus on it, a file's own wording before the one the files share.
       A hover card in a modal dialog goes into it, and Escape closes the card alone.
+124.  **The latest session stored, an index history, Excel's figures** (taken in step 110, the
+      client's load of the pre-production site, 19 December): a security's quote and an index's
+      level follow the latest session stored, whatever the order of the files: the first one, or
+      one left on an older session, takes it, and a session opens at the latest close stored before
+      it however far back. The levels of past sessions come in one "Index history" file, as the
+      prices in the price history; the BVMAC indices file stays one session's. An index profile
+      reads back from its last close, and counts its first. The Bond list reads ACT/365 as ACT/365F;
+      a figure in scientific notation (2E+11) is read with an alert to tick, as Excel may have
+      rounded it. A rollback of a Securities file still keeps a sector it added: the company it
+      created holds it, and its share is taken off the lists, not deleted (step 101).

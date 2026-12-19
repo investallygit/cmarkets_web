@@ -12,7 +12,7 @@ export const IMPORT_STEPS = [
     types: ['session-calendar', 'securities', 'bond-master', 'etf-profiles'],
   },
   { id: 'indices', types: ['index-list', 'index-constituents'] },
-  { id: 'prices', types: ['history', 'daily-prices', 'indices', 'etf-nav'] },
+  { id: 'prices', types: ['history', 'daily-prices', 'index-history', 'indices', 'etf-nav'] },
   {
     id: 'details',
     types: [
@@ -60,6 +60,7 @@ export const IMPORT_NEEDS: Readonly<
   'index-constituents': [['index-list'], LISTED],
   history: [LISTED],
   'daily-prices': [LISTED],
+  'index-history': [['index-list']],
   indices: [['index-list']],
   'etf-nav': [['etf-profiles']],
   'corporate-actions': [['securities']],

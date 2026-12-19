@@ -122,6 +122,11 @@
       "volume": "The number of securities traded, a whole number; 0 when nothing traded, the close then unchanged.",
       "value": "Optional: the amount traded in XAF, about the volume times the price."
     },
+    "index-history": {
+      "date": "A past BVMAC session: a file holds as many as needed.",
+      "index": "A code of the Index list whose source is file (BVMAC-A).",
+      "value": "The index's closing level that session (1284.37)."
+    },
     "indices": {
       "date": "The session chosen on upload.",
       "index": "A code of the Index list whose source is file (BVMAC-A).",

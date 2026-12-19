@@ -798,6 +798,10 @@ The spec of 14 December 2026 and the client's note `changes.pdf`; each question 
 - **The texts to obtain** (section 17): the SVT Association's code of conduct (screen 47 cannot
   ask its acceptance without it), the CRCT membership agreement, the SVT specifications of the
   States other than Cameroon (thresholds per State).
+- **The Bond list's seniority** (19 December, the client's load of the pre-production site): its
+  files write SECURED, which the spec's list (SENIOR_UNSECURED, SUBORDINATED_T2, AT1, COVERED,
+  SECURITIZED) lacks. Add a senior secured rank, or write such a bond COVERED? Until then the file
+  refuses it (step 110).
 - **The status of the platform**: section 17 says CMarket asks the BEAC to recognise it; do the
   new screens wait for that answer, behind the RFQ's switch (the plan: built now, opened by the
   Admin's switch as the RFQ is)?

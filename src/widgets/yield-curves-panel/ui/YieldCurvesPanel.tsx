@@ -123,7 +123,11 @@ function CurvesChart({ curves, pastCurve, focusCountry, pastLabel }: CurvesChart
   const visible = curves.filter(
     (curve) => isCemacCountry(curve.country) && !hidden.includes(curve.country),
   )
-  const past = pastCurve && !hidden.includes(pastCurve.country) ? pastCurve : undefined
+  // A country without points at that date has no comparison to draw, nor a legend (ROADMAP decision 125).
+  const past =
+    pastCurve && pastCurve.points.length > 0 && !hidden.includes(pastCurve.country)
+      ? pastCurve
+      : undefined
   const maturities = [
     ...new Set(curves.flatMap((curve) => curve.points.map((point) => point.years))),
   ].sort((a, b) => a - b)

@@ -928,6 +928,9 @@ what is still to do. The Data admin's and the Admin's screens are in
   the CMarkets indices are worked out from the Data admin's price files, a new one from 1,000, and
   BVMAC-A takes its first level from its file, on a site without the demo too (decision 118). See
   [step 102](steps/step-102-index-list-and-session-calendar.md).
+- **Built in step 110**: the header shows the index's last close however old, and its first level;
+  "No close yet" before any; the levels of past sessions come with one "Index history" file
+  (decision 125). See [step 110](steps/step-110-data-load-fixes.md).
 
 ## DL · Data download (screen 30): done
 

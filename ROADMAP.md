@@ -189,6 +189,7 @@ in the order below, the screens it touched and the README's status are brought u
 | 106  | [The order of the uploads, templates and rules on IMP](roadmap/steps/step-106-upload-order-guide.md)                 | Done   |
 | 107  | [An example file of each upload; "Upload after" as links](roadmap/steps/step-107-example-upload-set.md)              | Done   |
 | 108  | [Each column of the files explained on hover](roadmap/steps/step-108-column-help.md)                                 | Done   |
+| 110  | [What loading the pre-production site showed, fixed](roadmap/steps/step-110-data-load-fixes.md)                      | Done   |
 
 Steps 41 to 48 run in three lanes at once, each with its own steps: see [Lanes](roadmap/lanes.md),
 which also says what waits for what. Step 49 came after them, on a rule step 48 had left open.
@@ -233,7 +234,10 @@ confirm before logging out. Step 106, asked the same day from the client's messa
 the order of the uploads, the files the others wait for first, with each file's template and
 rules; step 107 adds an example set of the uploads, which a site without the demo takes whole, and
 makes the files "Upload after" names links to their place; step 108 explains each column of each
-file on hover.
+file on hover. Step 110, after the whole upload was tried on the pre-production site on 19
+December, makes the quotes and index levels follow the latest session stored whatever the order of
+the files, adds an "Index history" file for the levels of past sessions, shows an index's last
+close however old, and reads the Bond list's ACT/365 and Excel's 2E+11.
 
 Steps 1 to 10 built the first version, screen by screen, and have no file of their own: their
 record is under each screen in [Client screens](roadmap/client-screens.md) and
