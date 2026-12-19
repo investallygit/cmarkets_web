@@ -147,6 +147,10 @@ by which step, and what is still to do. The terminal's screens are in
   [step 107](steps/step-107-example-upload-set.md).
 - **Built in step 108**: each column of each file in the guide shows its meaning, values, units
   and formats on hover or focus (decision 123). See [step 108](steps/step-108-column-help.md).
+- **Built in step 110**: the "Index history" file, the levels of past sessions in one file; the
+  quotes and levels follow the latest session stored whatever the order of the files; the Bond
+  list reads ACT/365 and, with an alert, Excel's 2E+11 (decision 125). See
+  [step 110](steps/step-110-data-load-fixes.md).
 - **Built in step 98**: `AUCTION_NONCOMP` (an auction's non-competitive round: deadline, cap,
   rate or price, amount raised) and `PAYMENT_INCIDENTS` (a bond's coupon or redemption paid late,
   pro rata or not yet), with their templates (decision 112). See

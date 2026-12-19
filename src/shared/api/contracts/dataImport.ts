@@ -44,6 +44,8 @@ export type ImportType =
   | 'index-list'
   /** BVMAC's holidays and special hours (the spec's "Session calendar" file, ROADMAP decision 118). */
   | 'session-calendar'
+  /** The levels of past sessions in one file, as the price history (ROADMAP decision 125). */
+  | 'index-history'
 
 /** How often a file is expected: each session, each auction, weekly, or when there is news. */
 export type ImportFrequency = 'session' | 'auction' | 'weekly' | 'onDemand' | 'periodic' | 'once'
@@ -81,6 +83,8 @@ export type ImportCheckCode =
   | 'replacesStored'
   /** The Securities file names a sector no list holds yet, added once it is published (ROADMAP decision 117). */
   | 'newSector'
+  /** A figure written in scientific notation (2E+11), as Excel saves a long one: read, to check (ROADMAP decision 125). */
+  | 'scientificNotation'
 
 /** GET /data/import-types: the columns and the checks of each file. */
 export interface ImportTypeDto {

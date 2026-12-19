@@ -19,6 +19,7 @@
       "constituents": "{{count}} valeurs",
       "fixing": "fixing",
       "closeOf": "Clôture du {{date}}",
+      "noClose": "Pas encore de clôture",
       "previous": "Précédent",
       "ytd": "Depuis le 1er janv.",
       "oneYear": "1 an",

@@ -19,6 +19,7 @@
       "constituents": "{{count}} constituents",
       "fixing": "fixing",
       "closeOf": "Close of {{date}}",
+      "noClose": "No close yet",
       "previous": "Previous",
       "ytd": "YTD",
       "oneYear": "1 year",

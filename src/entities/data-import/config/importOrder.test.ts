@@ -47,9 +47,21 @@ describe('the order of the uploads (ROADMAP decision 121)', () => {
     expect(IMPORT_NEEDS.securities).toBeUndefined()
   })
 
+  it('puts the levels of past sessions before those of a session, after the index list (ROADMAP decision 125)', () => {
+    expect(IMPORT_STEPS[2].types).toEqual([
+      'history',
+      'daily-prices',
+      'index-history',
+      'indices',
+      'etf-nav',
+    ])
+    expect(IMPORT_NEEDS['index-history']).toEqual([['index-list']])
+  })
+
   it('spells out the rules of the first three steps', () => {
-    expect(RULED_IMPORT_TYPES).toHaveLength(10)
+    expect(RULED_IMPORT_TYPES).toHaveLength(11)
     expect(RULED_IMPORT_TYPES).toContain('index-list')
+    expect(RULED_IMPORT_TYPES).toContain('index-history')
     expect(RULED_IMPORT_TYPES).not.toContain('auctions')
   })
 })

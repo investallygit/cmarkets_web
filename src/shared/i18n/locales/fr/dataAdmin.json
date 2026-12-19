@@ -4,6 +4,7 @@
     "types": {
       "daily-prices": "Cours quotidiens BVMAC",
       "indices": "Indices BVMAC",
+      "index-history": "Historique des indices",
       "corporate-actions": "Opérations sur titres",
       "auctions": "Résultats d'adjudication",
       "cemac-sov-yields": "Taux souverains CEMAC",
@@ -96,7 +97,8 @@
       "zeroVolumeChanged": "volume nul avec un cours modifié",
       "codeTaken": "un code déjà pris par un autre titre",
       "replacesStored": "remplacement d’un point enregistré",
-      "newSector": "un secteur pas encore dans la liste"
+      "newSector": "un secteur pas encore dans la liste",
+      "scientificNotation": "un chiffre écrit 2E+11"
     },
     "points": "{{value}} pt",
     "typeLabel": "Type : {{type}}",
@@ -244,6 +246,7 @@
       "isinTaken": "{{column}} : l’ISIN d’un autre titre",
       "indexCodeTaken": "{{code}} est le code d’un titre : un indice en prend un autre",
       "newSector": "Nouveau secteur « {{text}} » : ajouté à la publication",
+      "scientificNotation": "{{column}} : « {{text}} » lu {{value}} : vérifiez que c’est le chiffre entier, qu’Excel a pu arrondir",
       "bondThroughList": "{{column}} : une obligation vient par le fichier « {{file}} »",
       "scheduleShares": "Les parts remboursées tombent à des dates de paiement, font 100 % et finissent à l’échéance",
       "weightsOver": "{{column}} : les poids font {{total}}, plus de 100 %",
@@ -272,6 +275,7 @@
       "daily-prices": "le bulletin des cours BVMAC",
       "history": "l’historique des cours BVMAC",
       "indices": "le bulletin des indices BVMAC",
+      "index-history": "les bulletins des indices BVMAC",
       "corporate-actions": "l’avis de l’émetteur",
       "auctions": "le communiqué de la BEAC",
       "cemac-sov-yields": "la source indiquée sur la ligne",
@@ -331,6 +335,7 @@
       "daily-prices": "À la publication : indices, portefeuilles et alertes sont recalculés ; un événement DataPublished est envoyé aux écrans ouverts.",
       "history": "À la publication : l’historique des cours, les indices et les portefeuilles sont recalculés ; un événement DataPublished est envoyé aux écrans ouverts.",
       "indices": "À la publication : les indices des écrans de marché sont remplacés ; un événement DataPublished est envoyé aux écrans ouverts.",
+      "index-history": "À la publication : les niveaux des séances passées sont enregistrés et le niveau courant suit la dernière ; un événement DataPublished est envoyé aux écrans ouverts.",
       "corporate-actions": "À la publication : dividendes et calendrier sont mis à jour ; un événement DataPublished est envoyé aux écrans ouverts.",
       "auctions": "À la publication : les courbes des taux, les indices et les alertes sont recalculés ; l'adjudication prévue est marquée tenue, son BTA ajouté au référentiel s'il manque ; AuctionResultPublished et DataPublished sont envoyés aux écrans ouverts.",
       "cemac-sov-yields": "À la publication : les séries de taux souverains CEMAC, les courbes de taux et les écarts des obligations sont recalculés ; un événement DataPublished est envoyé aux écrans ouverts.",

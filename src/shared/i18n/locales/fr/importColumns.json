@@ -122,6 +122,11 @@
       "volume": "Le nombre de titres échangés, un nombre entier ; 0 sans échange, la clôture restant alors inchangée.",
       "value": "Facultatif : le montant échangé en XAF, environ le volume fois le cours."
     },
+    "index-history": {
+      "date": "Une séance passée de la BVMAC : un fichier en contient autant qu'il faut.",
+      "index": "Un code de la Liste des indices de source file (BVMAC-A).",
+      "value": "Le niveau de clôture de l'indice ce jour-là (1284,37)."
+    },
     "indices": {
       "date": "La séance choisie au chargement.",
       "index": "Un code de la Liste des indices de source file (BVMAC-A).",

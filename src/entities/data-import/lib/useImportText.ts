@@ -90,6 +90,13 @@ export function useIssueText() {
             previous: format.percent(Number(params.previous ?? 0), 2, false),
           })
         }
+        // A figure Excel saved as 2E+11 (ROADMAP decision 125): read, its full figure to check.
+        case 'scientificNotation':
+          return t('dataImport.issues.scientificNotation', {
+            column,
+            text: String(params.text ?? ''),
+            value: number('value', 0),
+          })
         case 'zeroVolumeChanged':
           return t('dataImport.issues.zeroVolumeChanged', { previous: number('previous') })
         case 'duplicate':

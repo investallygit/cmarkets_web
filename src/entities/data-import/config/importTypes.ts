@@ -30,6 +30,7 @@ export const IMPORT_TYPES: readonly ImportType[] = [
   'payment-incidents',
   'index-list',
   'session-calendar',
+  'index-history',
 ]
 
 /**
