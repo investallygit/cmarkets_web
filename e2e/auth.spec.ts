@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { cemacPortfolioId } from './demoIds.js'
 import { panel } from './msg.js'
-import { logIn, NO_SESSION } from './session.js'
+import { logIn, NO_SESSION, verifyAndLogIn } from './session.js'
 
 // Login, one-time code, sign-up, password reset and logout of step 7 (ROADMAP.md).
 
@@ -78,9 +78,11 @@ test('a Student signs up with a school address and starts the free trial', async
 
   await page.getByLabel('E-mail address').fill('n.ewane@univ-douala.cm')
   await page.getByRole('button', { name: 'Create the account' }).click()
-  await expect(page.getByText('A code was sent by e-mail to n•••@univ-douala.cm.')).toBeVisible()
-  await page.getByRole('button', { name: 'Fill in' }).click()
-  await page.getByRole('button', { name: 'Verify' }).click()
+  // A link verifies the address before the first login (ROADMAP decision 128).
+  await expect(page.getByRole('status')).toContainText(
+    'A link to verify your address was sent to n•••@univ-douala.cm.',
+  )
+  await verifyAndLogIn(page, 'etudiant2026')
   await expect(page).toHaveURL(/\/mkt$/)
   await expect(page.getByRole('link', { name: 'Trial · 14 days' })).toBeVisible()
   await expect(page.getByRole('button', { name: /N\. Student/i })).toBeVisible()

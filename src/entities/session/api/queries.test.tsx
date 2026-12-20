@@ -27,6 +27,7 @@ const ME: MeDto = {
   viewedFrom: null,
   viewAsRoles: [],
   deskRoles: [],
+  mustChangePassword: false,
 }
 
 function renderUpdate(cached: MeDto) {

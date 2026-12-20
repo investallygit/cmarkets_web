@@ -7,7 +7,10 @@ CMarket.Api's changes on its `pre-product` branch. The user asks (20 December), 
 > On the pre-prod branch, whatever has to do with the demo is not needed, this panel for one:
 > check carefully which things are related and remove them all on pre-prod, and write it down.
 
-Decision 129 records the choices. Steps 112 and 113 and decisions 127 and 128 are `main`'s.
+Decision 129 records the choices. Step 112 and decision 127 are `main`'s. Step 113 (decision 128)
+came onto `pre-product` the same day, after this step: its sign-up page and the Admin's dialog show
+the link and the temporary password only where no e-mail leaves the server (`DemoNote`), never on
+the pre-production, which sends them by e-mail.
 
 ## What the pre-production had of the demo
 

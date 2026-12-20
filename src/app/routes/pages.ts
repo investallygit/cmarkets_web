@@ -284,6 +284,12 @@ export const LoginPage = lazyPage(() =>
 export const SignUpPage = lazyPage(() =>
   import('@/pages/auth').then((module) => ({ default: module.SignUpPage })),
 )
+export const FirstPasswordPage = lazyPage(() =>
+  import('@/pages/auth').then((module) => ({ default: module.FirstPasswordPage })),
+)
+export const VerifyEmailPage = lazyPage(() =>
+  import('@/pages/auth').then((module) => ({ default: module.VerifyEmailPage })),
+)
 export const PasswordResetPage = lazyPage(() =>
   import('@/pages/auth').then((module) => ({ default: module.PasswordResetPage })),
 )

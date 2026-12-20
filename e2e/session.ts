@@ -19,6 +19,21 @@ export async function logIn(page: Page, email: string, password = DEMO_PASSWORD)
 }
 
 /**
+ * After a sign-up: the development API e-mails nothing and shows the link instead (ROADMAP decision
+ * 128), which verifies the address; then the login, its address filled in, with the password.
+ */
+export async function verifyAndLogIn(page: Page, password: string) {
+  await page.getByRole('link', { name: 'Open the verification link' }).click()
+  await expect(page.getByRole('status')).toContainText('Your address is verified')
+  await page.getByRole('link', { name: 'Log in' }).click()
+  await page.getByLabel('Password', { exact: true }).fill(password)
+  await page.getByRole('button', { name: 'Log in' }).click()
+  await page.getByRole('button', { name: 'Fill in' }).click()
+  await page.getByRole('button', { name: 'Verify' }).click()
+  await expect(page).not.toHaveURL(/\/login|\/verify-email/)
+}
+
+/**
  * Before a flow that logs out: the stored session is one the other flows share, which a logout
  * ends on the server, so the flow logs in for a session of its own.
  */

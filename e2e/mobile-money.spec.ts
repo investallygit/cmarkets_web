@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { PaymentsPhone } from './mobileMoney.js'
 import { panel } from './msg.js'
-import { ownSession } from './session.js'
+import { ownSession, verifyAndLogIn } from './session.js'
 
 // Mobile money paid by a transfer to CMarkets' number (ROADMAP step 81): the checkout shows where
 // to send it and the payment's reference (step 82), the phone of CMarkets Payments forwards the
@@ -141,8 +141,7 @@ async function signUp(page: Page, name: string) {
   await page.getByLabel('Confirm the password').fill('gerant2026')
   await page.getByRole('checkbox', { name: /^I accept the terms of use/ }).check({ force: true })
   await page.getByRole('button', { name: 'Create the account' }).click()
-  await page.getByRole('button', { name: 'Fill in' }).click()
-  await page.getByRole('button', { name: 'Verify' }).click()
+  await verifyAndLogIn(page, 'gerant2026')
   await expect(page.getByRole('link', { name: 'Trial · 14 days' })).toBeVisible()
 }
 

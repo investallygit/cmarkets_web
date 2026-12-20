@@ -105,11 +105,16 @@ export interface AdminUserDetailsDto extends AdminUserDto {
    */
   reportsReceived: { total: number; open: number; referred: boolean } | null
   suspension: AdminDecisionDto | null
+  /** A sign-up's link opened, or an Admin's account; a temporary password unchanged (decision 128). */
+  emailVerified: boolean
+  mustChangePassword: boolean
+  /** POST /admin/users' answer where no e-mail leaves the server (demo): the e-mail's password. */
+  demoTemporaryPassword: string | null
 }
 
 /**
  * POST /admin/users. Employee accounts (Data admin, Admin) belong to CMarket and log in with a
- * code every time; the user chooses a password from the invitation e-mail.
+ * code every time; a temporary password goes by e-mail, changed at the first login.
  */
 export interface AdminUserCreateDto {
   displayName: string

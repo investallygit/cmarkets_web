@@ -33,10 +33,27 @@ export function useVerifyOtp() {
   })
 }
 
-/** POST /auth/register, a multipart form with the documents; a code then confirms the address. */
+/**
+ * POST /auth/register, a multipart form with the documents; a link then verifies the address
+ * (ROADMAP decision 128).
+ */
 export function useRegister() {
   return useMutation({
     mutationFn: authApi.register,
+  })
+}
+
+/** POST /auth/email/verify: the link's id and token; the address is verified, the user logs in. */
+export function useVerifyEmail() {
+  return useMutation({
+    mutationFn: authApi.verifyEmail,
+  })
+}
+
+/** POST /auth/email/verification: a new link, if a sign-up at the address waits for one. */
+export function useResendEmailVerification() {
+  return useMutation({
+    mutationFn: authApi.resendEmailVerification,
   })
 }
 

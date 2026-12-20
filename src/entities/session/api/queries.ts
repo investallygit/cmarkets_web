@@ -85,7 +85,10 @@ export function useUpdatePreferences() {
 
 /** PUT /me/password: the current password, then the new one. */
 export function useChangePassword() {
+  const queryClient = useQueryClient()
   return useMutation({
     mutationFn: meApi.changePassword,
+    // A temporary password no longer holds the app back (ROADMAP decision 128).
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: sessionKeys.me }),
   })
 }

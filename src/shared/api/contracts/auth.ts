@@ -8,8 +8,8 @@ export interface LoginRequestDto {
 }
 
 /**
- * Answer of POST /auth/login and /auth/register: a one-time code was sent, to give to
- * POST /auth/otp/verify. A new code is asked by logging in again.
+ * Answer of POST /auth/login: a one-time code was sent, to give to POST /auth/otp/verify. A new
+ * code is asked by logging in again.
  */
 export interface OtpChallengeDto {
   challengeId: string
@@ -20,6 +20,39 @@ export interface OtpChallengeDto {
   expiresAt: IsoDateTime
   /** A new code may be asked from then on. */
   resendAt: IsoDateTime
+}
+
+/**
+ * Answer of POST /auth/register (ROADMAP decision 128): a link went to the address, which the user
+ * opens before logging in; a login before answers 403 with the code `emailNotVerified`.
+ */
+export interface EmailVerificationDto {
+  /** Where the link went, masked by the server: "k•••@analyst.example". */
+  destination: string
+  expiresAt: IsoDateTime
+  /** A new link may be asked from then on (POST /auth/email/verification). */
+  resendAt: IsoDateTime
+  /**
+   * The link itself, only where no e-mail leaves the server (development, the demo site), so that
+   * testers go on without a mailbox; null where the e-mail goes out.
+   */
+  demoLink: string | null
+}
+
+/** POST /auth/email/verify: the id and the token of the link (/verify-email?id=…&token=…). */
+export interface EmailVerifyRequestDto {
+  id: string
+  token: string
+}
+
+/** Answer of POST /auth/email/verify: the address verified, which the login page fills in. */
+export interface EmailVerifiedDto {
+  email: string
+}
+
+/** POST /auth/email/verification: a new link, if a sign-up at the address waits for one. */
+export interface EmailVerificationRequestDto {
+  email: string
 }
 
 /** POST /auth/otp/verify */

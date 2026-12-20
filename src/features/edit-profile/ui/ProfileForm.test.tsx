@@ -27,6 +27,7 @@ const ME: MeDto = {
   viewedFrom: null,
   viewAsRoles: [],
   deskRoles: [],
+  mustChangePassword: false,
 }
 
 /** CFG's profile, a menu link to MKT beside it. */
