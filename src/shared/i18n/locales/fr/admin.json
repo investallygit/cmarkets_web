@@ -62,16 +62,17 @@
       "action": "Créer un compte",
       "title": "Créer un compte",
       "submit": "Créer le compte",
-      "done": "{{name}} : compte créé, une invitation a été envoyée par e-mail.",
+      "done": "{{name}} : compte créé, un mot de passe temporaire a été envoyé par e-mail.",
       "chooseBank": "Choisir son établissement",
       "svtNote": "Un SVT travaille pour une banque ou une société de bourse des SVT agréés (ADMCFG, RFQ) : choisissez-la. Son code arrive à chaque connexion.",
       "employeeNote": "Les comptes Admin données et Admin appartiennent à CMarkets et se connectent chaque fois avec un code envoyé par e-mail.",
       "trialNote": "Un compte client démarre l'essai d'une inscription, sauf si la formule de son organisation le couvre ; SUBS le prolonge ou change sa formule.",
       "verifiedNote": "Créé par un Admin, le statut {{type}} n'a pas besoin d'une autre approbation.",
-      "invitationNote": "Un e-mail invite l'utilisateur à choisir un mot de passe. Dans le prototype, le mot de passe de démonstration fonctionne.",
+      "invitationNote": "Un mot de passe temporaire est envoyé à l'utilisateur par e-mail ; à la première connexion, il en choisit un à lui.",
       "errors": {
         "name": "De 2 à 80 caractères."
-      }
+      },
+      "demoPassword": "Aucun e-mail ne part de ce site de démonstration : le mot de passe temporaire que l'utilisateur recevrait est"
     },
     "actions": {
       "changeType": "Changer de type",
@@ -99,7 +100,10 @@
     "publicationsWithdrawn_one": "{{total}} ({{count}} retirée)",
     "publicationsWithdrawn_other": "{{total}} ({{count}} retirées)",
     "reportsOpen_one": "{{total}} ({{count}} ouvert)",
-    "reportsOpen_other": "{{total}} ({{count}} ouverts)"
+    "reportsOpen_other": "{{total}} ({{count}} ouverts)",
+    "firstLogin": "Première connexion",
+    "temporaryPassword": "Mot de passe temporaire pas encore changé",
+    "emailUnverified": "Adresse pas encore confirmée"
   },
   "analystRequests": {
     "pending_one": "{{count}} en attente",

@@ -194,6 +194,7 @@ in the order below, the screens it touched and the README's status are brought u
 | 109  | [Backups of the data and their restores, on ADMCFG](roadmap/steps/step-109-data-backups.md)                          | Done   |
 | 110  | [What loading the pre-production site showed, fixed](roadmap/steps/step-110-data-load-fixes.md)                      | Done   |
 | 111  | [Backups downloaded at once, not kept on the server](roadmap/steps/step-111-backups-downloaded.md)                   | Done   |
+| 113  | [A sign-up verified by a link; a first password e-mailed](roadmap/steps/step-113-account-opening.md)                 | Done   |
 
 Steps 41 to 48 run in three lanes at once, each with its own steps: see [Lanes](roadmap/lanes.md),
 which also says what waits for what. Step 49 came after them, on a rule step 48 had left open.
@@ -241,7 +242,9 @@ makes the files "Upload after" names links to their place; step 108 explains eac
 file on hover. Step 110, after the whole upload was tried on the pre-production site on 19
 December, makes the quotes and index levels follow the latest session stored whatever the order of
 the files, adds an "Index history" file for the levels of past sessions, shows an index's last
-close however old, and reads the Bond list's ACT/365 and Excel's 2E+11.
+close however old, and reads the Bond list's ACT/365 and Excel's 2E+11. Step 113, asked on 20
+December, has a sign-up verify its address with a link e-mailed to it before its first login, and
+an account the Admin opens receive a temporary password by e-mail, to change at its first login.
 
 Steps 1 to 10 built the first version, screen by screen, and have no file of their own: their
 record is under each screen in [Client screens](roadmap/client-screens.md) and

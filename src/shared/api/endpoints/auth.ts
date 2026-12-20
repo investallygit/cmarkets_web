@@ -1,5 +1,9 @@
 import type {
   AccessTokenDto,
+  EmailVerificationDto,
+  EmailVerificationRequestDto,
+  EmailVerifiedDto,
+  EmailVerifyRequestDto,
   LoginRequestDto,
   OtpChallengeDto,
   OtpVerifyRequestDto,
@@ -16,7 +20,9 @@ export const authRoutes = {
   refresh: route('POST', '/auth/refresh', answer<AccessTokenDto>()),
   logout: route('POST', '/auth/logout'),
   resetPassword: route('POST', '/auth/password/reset'),
-  register: route('POST', '/auth/register', answer<OtpChallengeDto>()),
+  register: route('POST', '/auth/register', answer<EmailVerificationDto>()),
+  verifyEmail: route('POST', '/auth/email/verify', answer<EmailVerifiedDto>()),
+  resendEmailVerification: route('POST', '/auth/email/verification'),
 }
 
 /** The login pages call the API without a session; the refresh cookie goes both ways. */
@@ -33,6 +39,12 @@ export const authApi = {
   /** Second step: the code and the new password. */
   confirmPasswordReset: (request: PasswordResetConfirmDto) =>
     send(authRoutes.resetPassword, { body: request, anonymous }),
-  /** A multipart form with the documents; a code then confirms the address. */
+  /** A multipart form with the documents; a link then verifies the address (ROADMAP decision 128). */
   register: (form: FormData) => sendForm(authRoutes.register, form, { anonymous }),
+  /** The link's id and token: the address is verified, the user may log in. */
+  verifyEmail: (request: EmailVerifyRequestDto) =>
+    send(authRoutes.verifyEmail, { body: request, anonymous }),
+  /** A new link, if a sign-up at the address waits for one: the same answer either way. */
+  resendEmailVerification: (request: EmailVerificationRequestDto) =>
+    send(authRoutes.resendEmailVerification, { body: request, anonymous }),
 }

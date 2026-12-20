@@ -1,13 +1,13 @@
 import { clsx } from 'clsx'
 import { useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import { Link, useNavigate } from 'react-router'
-import { OtpForm, useLogin, useRegister } from '@/entities/session'
+import { Link } from 'react-router'
+import { useRegister } from '@/entities/session'
 import { isApiError } from '@/shared/api'
 import {
   CLIENT_ACCOUNT_TYPES,
   type ClientAccountType,
-  type OtpChallengeDto,
+  type EmailVerificationDto,
 } from '@/shared/api/contracts'
 import { useLocale, type TranslationKey } from '@/shared/i18n'
 import { routes } from '@/shared/routes/paths'
@@ -25,6 +25,7 @@ import {
   type SignUpField,
   type SignUpForm as Form,
 } from '../lib/signUpForm'
+import { CheckInbox } from './CheckInbox'
 
 const DOCUMENT_TYPES = '.pdf,.png,.jpg,.jpeg'
 const DOCUMENT_MAX_SIZE = 5 * 1024 * 1024
@@ -46,33 +47,19 @@ const ORGANIZATION_HINTS: Partial<Record<ClientAccountType, TranslationKey>> = {
 
 /**
  * Sign-up (spec section 12): the account type, the user, the documents of the type, the terms;
- * then the code sent to the address confirms it and opens the free trial. `accountType` comes
- * chosen from the home page.
+ * then the link sent to the address verifies it, after which the user logs in to the free trial
+ * (ROADMAP decision 128). `accountType` comes chosen from the home page.
  */
 export function SignUpForm({ accountType }: { accountType?: ClientAccountType }) {
   const { t } = useTranslation()
   const language = useLocale()
-  const navigate = useNavigate()
   const register = useRegister()
-  const login = useLogin()
   const [form, setForm] = useState<Form>({ ...EMPTY_SIGN_UP, accountType: accountType ?? null })
   const [submitted, setSubmitted] = useState(false)
-  const [challenge, setChallenge] = useState<OtpChallengeDto | null>(null)
+  const [sent, setSent] = useState<EmailVerificationDto | null>(null)
   const set = (patch: Partial<Form>) => setForm((current) => ({ ...current, ...patch }))
 
-  if (challenge) {
-    return (
-      <OtpForm
-        challenge={challenge}
-        // The account exists now: a new code comes from a login.
-        onResend={() =>
-          login.mutate({ email: form.email, password: form.password }, { onSuccess: setChallenge })
-        }
-        resending={login.isPending}
-        onBack={() => navigate(routes.login)}
-      />
-    )
-  }
+  if (sent) return <CheckInbox email={form.email.trim()} sent={sent} />
 
   const issues = submitted ? signUpIssues(form) : {}
   const serverErrors = isApiError(register.error, 400) ? (register.error.problem.errors ?? {}) : {}
@@ -91,7 +78,7 @@ export function SignUpForm({ accountType }: { accountType?: ClientAccountType })
         event.preventDefault()
         setSubmitted(true)
         if (Object.keys(signUpIssues(form)).length > 0) return
-        register.mutate(toFormData(form, language), { onSuccess: setChallenge })
+        register.mutate(toFormData(form, language), { onSuccess: setSent })
       }}
     >
       <fieldset className="flex flex-col gap-1.5">

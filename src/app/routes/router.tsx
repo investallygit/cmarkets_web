@@ -18,7 +18,9 @@ import {
   PublicProfilePage,
   SignUpPage,
   UiKitPage,
+  VerifyEmailPage,
 } from './pages'
+import { RequirePasswordChosen } from './RequirePasswordChosen'
 import { RequireSession } from './RequireSession'
 import { ScreenRoute } from './ScreenRoute'
 import { YasRedirect } from './YasRedirect'
@@ -43,6 +45,7 @@ const publicRoutes = [
   { path: routes.login, element: <LoginPage /> },
   { path: routes.signUp, element: <SignUpPage /> },
   { path: routes.resetPassword, element: <PasswordResetPage /> },
+  { path: routes.verifyEmail, element: <VerifyEmailPage /> },
   { path: routes.publicProfile, element: <PublicProfilePage /> },
   { path: routes.terms, element: <LegalPage kind="terms" /> },
   { path: routes.privacy, element: <LegalPage kind="privacy" /> },
@@ -57,7 +60,9 @@ export const router = createBrowserRouter([
   {
     element: (
       <RequireSession>
-        <AppShell />
+        <RequirePasswordChosen>
+          <AppShell />
+        </RequirePasswordChosen>
       </RequireSession>
     ),
     errorElement: <RouteErrorPage />,

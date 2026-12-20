@@ -533,6 +533,10 @@ what is still to do. The Data admin's and the Admin's screens are in
 
 - **Built in step 105** ([step 105](steps/step-105-logout-confirmation.md), decision 120): "Log
   out" asks first, the focus on Cancel; the automatic logout asks nothing.
+- **Built in step 113** ([step 113](steps/step-113-account-opening.md), decision 128): the sign-up
+  sends a link to the address instead of a code, valid a day, which `/verify-email` opens; the
+  login waits for it, with a new link to ask. An account the Admin opened logs in first with the
+  temporary password it received by e-mail, then chooses its own before the app opens.
 
 ## NEWS NEW · News studio (screen 13): done
 

@@ -154,6 +154,8 @@ GET /auctions
 GET /auctions/{id}
 GET /auctions/rates
 GET /auctions/summary
+POST /auth/email/verification
+POST /auth/email/verify
 POST /auth/login
 POST /auth/logout
 POST /auth/otp/verify

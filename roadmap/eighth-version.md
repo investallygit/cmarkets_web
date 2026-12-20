@@ -379,3 +379,17 @@ Numbered after the seventh version's (62 to 96). Each is also an
       one once restored or a day after, the backup made before a restore that changed nothing at
       once. The records stay, for the list and the estimates. A restore starts from a file chosen
       on the computer. The server keeps no backup: the copies are the Admin's to keep.
+
+<!-- Decision 127 is step 112's, IMP's wording, written with that step. -->
+
+128.  **A sign-up verified by a link, an Admin's account by a temporary password** (taken in step
+      113, the user's request of 20 December): a sign-up's address is verified by a link e-mailed
+      to it, valid a day, a new one after a minute; the login waits for it, telling a right
+      password only, and a code received by a password reset verifies the address too. The link
+      verifies only, and opens no session: the user logs in afterwards with the password and the
+      code. An account the Admin opens receives a temporary password by e-mail at once, sent from
+      the request so that no job keeps it (a job sends a new one when that e-mail fails); its
+      address needs no link. At the first login, after the code, the user chooses a password of
+      their own before anything else, and the API answers nothing else until then but the market's
+      hub. Where no e-mail leaves the server (the demo site), the answers carry the link and the
+      password, which the pages show. The accounts made before are verified.

@@ -142,6 +142,12 @@ export interface MeDto {
   viewAsRoles: AccountType[]
   /** The desk roles in the organisation (ROADMAP decision 102); none while viewing as another type. */
   deskRoles: DeskRole[]
+  /**
+   * The password is the temporary one e-mailed when an Admin opened the account (ROADMAP decision
+   * 128): the user chooses another before anything else, the API answering nothing else until then
+   * (403, code `passwordChangeRequired`).
+   */
+  mustChangePassword: boolean
 }
 
 /** What the screens remember for the user: RFQ ORG's "My RFQs only" (seventh version, step 72). */

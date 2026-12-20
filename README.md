@@ -81,7 +81,7 @@ before upload.
 | 8 · Research library (PUB)                                                | Done; mobile money by a transfer to CMarkets' number, card       |
 | News (N), market calendar (CAL), alerts (ALRT): no mockup                 | Done; each news item has a link to share                         |
 | Settings (CFG): profile, security, subscription, organisation, invoices   | Done; a change of plan prorated by the day, as in SUBS           |
-| Login, OTP, sign-up, password reset, token refresh, logout                | Done; logout after 30 minutes without activity                   |
+| Login, OTP, sign-up, password reset, token refresh, logout                | Done; sign-up verified by link, first password changed           |
 | Journalist and CEO account types                                          | Done; a CEO reads the portfolios shared with the organisation    |
 | 10 · Professional directory (NET), public profile page                    | Done; the demo data lists 1,178 profiles                         |
 | 11 · Messaging (MSG)                                                      | Done; read, typing and presence in real time                     |
@@ -183,7 +183,9 @@ The dev server needs `CMarket.Api` running on port 5001 (`dotnet run --project s
 [Connecting the back end](#connecting-the-back-end).
 
 With the API's development tools, the login page lists a demo account per account type, all with
-the password `cmarket2026`, and fills in the one-time code; a sign-up gets the 14-day free trial.
+the password `cmarket2026`, and fills in the one-time code; a sign-up gets the 14-day free trial
+once its address is verified, the link shown on its page as no e-mail leaves a development API (an
+account the Admin creates shows its temporary password the same way).
 
 | Script                          | Purpose                                                                                    |
 | ------------------------------- | ------------------------------------------------------------------------------------------ |
@@ -230,7 +232,8 @@ src/
               auction-market (AUC, AUC NEXT, APE), beac-monetary-policy (BEAC), sovereign-debt (DEBT),
               security-liquidity (LIQ), backtesting (BT),
               audit-log (AUDT), account-settings (ME), home,
-              auth (login, sign-up, password reset), status, ui-kit (/_kit)
+              auth (login, sign-up, address verified, first password, password reset), status,
+              ui-kit (/_kit)
   widgets/    self-contained blocks: the panels (indices-panel, recent-sessions-panel, news-panel,
               subscription-panel, wallet-panel (CFG's balance), current-upload-panel,
               messaging-panels, news-studio-panels,

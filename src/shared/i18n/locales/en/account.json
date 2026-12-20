@@ -22,7 +22,8 @@
       "suspended": "This account is suspended. Contact CMarkets.",
       "locked_one": "Too many wrong passwords: try again in {{count}} minute.",
       "locked_other": "Too many wrong passwords: try again in {{count}} minutes.",
-      "tooManyAttempts": "Too many attempts: try again later."
+      "tooManyAttempts": "Too many attempts: try again later.",
+      "notVerified": "Your address is not verified yet: open the link we sent to it."
     },
     "otp": {
       "sentTo": {
@@ -106,6 +107,26 @@
       "code": "Prototype: the code sent is",
       "fill": "Fill in",
       "accounts": "Prototype: demo accounts, password {{password}}"
+    },
+    "verifyEmail": {
+      "title": "Verify your address",
+      "sentTo": "Your account is created. A link to verify your address was sent to {{destination}}.",
+      "openIt": "Open it within 24 hours, then log in with your e-mail address and password. Nothing came? Look in the spam folder, or ask for a new link.",
+      "demo": "No e-mail leaves this demo site: the link it would hold is here.",
+      "openLink": "Open the verification link",
+      "sentAgain": "If a sign-up at this address waits for its link, a new one was sent.",
+      "resend": "Send the link again",
+      "resendIn": "New link in {{seconds}} s",
+      "verified": "Your address is verified: log in to open your account.",
+      "invalid": "This link has expired or was used already. If your address is verified, log in; otherwise log in to ask for a new link."
+    },
+    "firstPassword": {
+      "title": "Choose your password",
+      "subtitle": "Your account was opened with a temporary password sent by e-mail: choose your own to go on.",
+      "temporary": "Temporary password (from the e-mail)",
+      "same": "Choose a password other than the temporary one.",
+      "submit": "Save and continue",
+      "logOut": "Log out"
     }
   },
   "settings": {

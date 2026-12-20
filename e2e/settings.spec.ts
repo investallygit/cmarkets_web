@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { ownSession } from './session.js'
+import { ownSession, verifyAndLogIn } from './session.js'
 
 // CFG of step 7 (ROADMAP.md): profile, security, subscription, organisation and invoices.
 
@@ -192,8 +192,7 @@ test('a new Analyst gets the trial and waits for the approval to publish', async
     .nth(1)
     .setInputFiles({ ...pdf, name: 'cv.pdf' })
   await page.getByRole('button', { name: 'Create the account' }).click()
-  await page.getByRole('button', { name: 'Fill in' }).click()
-  await page.getByRole('button', { name: 'Verify' }).click()
+  await verifyAndLogIn(page, 'analyste2026')
   await expect(page.getByRole('link', { name: 'Trial · 14 days' })).toBeVisible()
   // The studio waits for an Admin's approval of the Analyst status.
   await page.goto('/pub/new')

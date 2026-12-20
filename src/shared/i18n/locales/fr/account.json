@@ -22,7 +22,8 @@
       "suspended": "Ce compte est suspendu. Contactez CMarkets.",
       "locked_one": "Trop de mots de passe erronés : réessayez dans {{count}} minute.",
       "locked_other": "Trop de mots de passe erronés : réessayez dans {{count}} minutes.",
-      "tooManyAttempts": "Trop de tentatives : réessayez plus tard."
+      "tooManyAttempts": "Trop de tentatives : réessayez plus tard.",
+      "notVerified": "Votre adresse n'est pas encore confirmée : ouvrez le lien que nous y avons envoyé."
     },
     "otp": {
       "sentTo": {
@@ -106,6 +107,26 @@
       "code": "Prototype : le code envoyé est",
       "fill": "Remplir",
       "accounts": "Prototype : comptes de démonstration, mot de passe {{password}}"
+    },
+    "verifyEmail": {
+      "title": "Confirmez votre adresse",
+      "sentTo": "Votre compte est créé. Un lien pour confirmer votre adresse a été envoyé à {{destination}}.",
+      "openIt": "Ouvrez-le dans les 24 heures, puis connectez-vous avec votre adresse e-mail et votre mot de passe. Rien reçu ? Regardez dans les courriers indésirables, ou demandez un nouveau lien.",
+      "demo": "Aucun e-mail ne part de ce site de démonstration : le lien qu'il contiendrait est ici.",
+      "openLink": "Ouvrir le lien de confirmation",
+      "sentAgain": "Si une inscription à cette adresse attend son lien, un nouveau lien a été envoyé.",
+      "resend": "Renvoyer le lien",
+      "resendIn": "Nouveau lien dans {{seconds}} s",
+      "verified": "Votre adresse est confirmée : connectez-vous pour ouvrir votre compte.",
+      "invalid": "Ce lien a expiré ou a déjà servi. Si votre adresse est confirmée, connectez-vous ; sinon, connectez-vous pour demander un nouveau lien."
+    },
+    "firstPassword": {
+      "title": "Choisissez votre mot de passe",
+      "subtitle": "Votre compte a été ouvert avec un mot de passe temporaire envoyé par e-mail : choisissez le vôtre pour continuer.",
+      "temporary": "Mot de passe temporaire (de l'e-mail)",
+      "same": "Choisissez un mot de passe différent du mot de passe temporaire.",
+      "submit": "Enregistrer et continuer",
+      "logOut": "Se déconnecter"
     }
   },
   "settings": {

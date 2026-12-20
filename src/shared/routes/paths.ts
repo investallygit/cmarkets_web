@@ -8,6 +8,8 @@ export const routes = {
   login: '/login',
   signUp: '/signup',
   resetPassword: '/reset-password',
+  /** The link of a sign-up's e-mail, ?id=…&token=… (ROADMAP decision 128). */
+  verifyEmail: '/verify-email',
   publicProfile: '/p/:handle',
   /** The terms of use and the privacy policy, as the Admin writes them in ADMCFG (step 100). */
   terms: '/terms',

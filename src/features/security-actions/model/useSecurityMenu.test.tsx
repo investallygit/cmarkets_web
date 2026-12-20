@@ -28,6 +28,7 @@ const analyst: MeDto = {
   viewedFrom: null,
   viewAsRoles: [],
   deskRoles: [],
+  mustChangePassword: false,
 }
 
 const list = (id: string, code: string, name: string, securityIds: string[]): WatchlistDto => ({

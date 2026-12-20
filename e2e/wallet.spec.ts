@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { panel } from './msg.js'
 import { PaymentHub } from './paymentHub.js'
-import { ownSession } from './session.js'
+import { ownSession, verifyAndLogIn } from './session.js'
 
 // The balance (ROADMAP step 84): a new client tops it up by a mobile money transfer naming their
 // reference, which the Payment Hub reads and credits (the hub played by the flow, its requests
@@ -246,7 +246,6 @@ async function signUp(page: Page, name: string) {
   await page.getByLabel('Confirm the password').fill('gerant2026')
   await page.getByRole('checkbox', { name: /^I accept the terms of use/ }).check({ force: true })
   await page.getByRole('button', { name: 'Create the account' }).click()
-  await page.getByRole('button', { name: 'Fill in' }).click()
-  await page.getByRole('button', { name: 'Verify' }).click()
+  await verifyAndLogIn(page, 'gerant2026')
   await expect(page.getByRole('link', { name: 'Trial · 14 days' })).toBeVisible()
 }

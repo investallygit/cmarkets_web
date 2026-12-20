@@ -7,7 +7,7 @@ import {
   useOrganizations,
 } from '@/entities/account'
 import { useRfqSettings } from '@/entities/platform-settings'
-import { isEmailAddress } from '@/entities/session'
+import { DemoNote, isEmailAddress } from '@/entities/session'
 import { isApiError } from '@/shared/api'
 import {
   ACCOUNT_TYPES,
@@ -36,7 +36,8 @@ interface CreateAccountDialogProps {
 /**
  * "+ Create account" of screen 9 (POST /admin/users): any type, Data admin and Admin included,
  * which belong to CMarket and log in with a code every time (spec section 12); an SVT for a bank
- * of the licensed SVTs, its organisation (ROADMAP decision 16).
+ * of the licensed SVTs, its organisation (ROADMAP decision 16). A temporary password goes to the
+ * user by e-mail (ROADMAP decision 128); where no e-mail leaves the server, the dialog shows it.
  */
 export function CreateAccountDialog({ open, onClose, onCreated }: CreateAccountDialogProps) {
   const { t } = useTranslation()
@@ -59,6 +60,7 @@ function CreateAccountForm({ onClose, onCreated }: Omit<CreateAccountDialogProps
   const [phone, setPhone] = useState('')
   const [language, setLanguage] = useState<UserLanguage>('fr')
   const [submitted, setSubmitted] = useState(false)
+  const [created, setCreated] = useState<AdminUserDetailsDto | null>(null)
   const employee = isEmployeeType(accountType)
   const svt = accountType === 'svt'
   const rfq = useRfqSettings(svt)
@@ -90,6 +92,27 @@ function CreateAccountForm({ onClose, onCreated }: Omit<CreateAccountDialogProps
             .map((organization) => ({ value: organization.id, label: organization.name })),
         ]
 
+  if (created) {
+    return (
+      <>
+        <DialogBody>
+          <p role="status" className="font-sans text-label">
+            {t('accounts.create.done', { name: created.displayName })}
+          </p>
+          <DemoNote>
+            <span>{t('accounts.create.demoPassword')}</span>
+            <span className="font-mono text-primary">{created.demoTemporaryPassword}</span>
+          </DemoNote>
+        </DialogBody>
+        <DialogFooter>
+          <Button variant="primary" onClick={() => onCreated(created)} autoFocus>
+            {t('common.done')}
+          </Button>
+        </DialogFooter>
+      </>
+    )
+  }
+
   return (
     <form
       noValidate
@@ -109,6 +132,10 @@ function CreateAccountForm({ onClose, onCreated }: Omit<CreateAccountDialogProps
           },
           {
             onSuccess: (account) => {
+              if (account.demoTemporaryPassword) {
+                setCreated(account)
+                return
+              }
               toast.success(t('accounts.create.done', { name: account.displayName }))
               onCreated(account)
             },

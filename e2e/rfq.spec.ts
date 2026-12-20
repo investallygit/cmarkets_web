@@ -157,9 +157,10 @@ test(
     ])
     await bank.selectOption({ label: 'Bank F' })
     await form.getByRole('button', { name: 'Create the account' }).click()
-    await expect(
-      page.getByText('C. Ndjock: account created, an invitation was sent by e-mail.'),
-    ).toBeVisible()
+    await expect(form.getByRole('status')).toHaveText(
+      'C. Ndjock: account created, a temporary password was sent by e-mail.',
+    )
+    await form.getByRole('button', { name: 'Done' }).click()
 
     await page.goto('/admin/settings')
     const rfq = panel(page, /^RFQ$/)

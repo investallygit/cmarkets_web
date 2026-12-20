@@ -272,6 +272,10 @@ by which step, and what is still to do. The terminal's screens are in
   show the organisation's AML check (licence, managers, beneficial owners, who checked it when),
   which the Admin records or updates, audited (decision 113). See
   [step 92](steps/step-92-back-office-and-middle-office.md).
+- **Built in step 113** ([step 113](steps/step-113-account-opening.md), decision 128): "+ Create
+  account" e-mails the user a temporary password, changed at the first login (the demo site shows
+  it in the dialog); the details say "Temporary password not changed yet" or "Address not verified
+  yet" until the first login.
 
 ## ADMCFG · Platform settings (no mockup): done
 

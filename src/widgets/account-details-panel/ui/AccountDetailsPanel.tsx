@@ -105,6 +105,16 @@ function AccountDetails({ account }: { account: AdminUserDetailsDto }) {
             <span className="text-secondary"> · {t('accounts.paidByOrganization')}</span>
           )}
         </Row>
+        {/* Until the user logs in the first time (ROADMAP decision 128). */}
+        {(account.mustChangePassword || !account.emailVerified) && (
+          <Row label={t('accounts.firstLogin')}>
+            {t(
+              account.mustChangePassword
+                ? 'accounts.temporaryPassword'
+                : 'accounts.emailUnverified',
+            )}
+          </Row>
+        )}
         <Row label={t('accounts.twoFactor')}>
           {t(account.twoFactor.mandatory ? 'accounts.mfaMandatory' : 'accounts.mfaEnabled', {
             channel: t(`accounts.channels.${account.twoFactor.channel}`),

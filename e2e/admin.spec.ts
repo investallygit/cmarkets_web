@@ -97,9 +97,12 @@ test('an Admin creates a Data admin, then suspends a trader, who can no longer l
   await dialog.getByRole('combobox', { name: 'Account type' }).selectOption('dataAdmin')
   await expect(dialog.getByRole('combobox', { name: 'Organisation' })).toBeDisabled()
   await dialog.getByRole('button', { name: 'Create the account' }).click()
-  await expect(
-    page.getByText('N. Abessolo: account created, an invitation was sent by e-mail.'),
-  ).toBeVisible()
+  // No e-mail leaves the development API: the dialog shows the temporary password (decision 128).
+  await expect(dialog.getByRole('status')).toHaveText(
+    'N. Abessolo: account created, a temporary password was sent by e-mail.',
+  )
+  await expect(dialog).toContainText(/the user would receive is\s*[A-Za-z0-9]{12}/)
+  await dialog.getByRole('button', { name: 'Done' }).click()
   const details = panel(page, 'Account details')
   await expect(details).toContainText('Mandatory · e-mail')
   await expect(

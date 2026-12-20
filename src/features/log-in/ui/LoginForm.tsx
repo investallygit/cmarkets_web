@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
-import { OtpForm, SlowServerNote, useLogin } from '@/entities/session'
+import { Link, useSearchParams } from 'react-router'
+import { OtpForm, SlowServerNote, useLogin, useResendEmailVerification } from '@/entities/session'
 import { isApiError } from '@/shared/api'
 import type { LoginRequestDto, OtpChallengeDto } from '@/shared/api/contracts'
 import { env } from '@/shared/config/env'
@@ -14,14 +14,26 @@ import { DemoAccounts } from './DemoAccounts'
 
 /**
  * Login (spec section 6): e-mail and password, then the one-time code sent by e-mail or SMS. The
- * page moves on once the session starts.
+ * page moves on once the session starts. A sign-up whose address waits for its link is told so,
+ * with a new link to ask (ROADMAP decision 128); ?email= fills in the address, as the page that
+ * verified it links here.
  */
 export function LoginForm() {
   const { t } = useTranslation()
+  const [searchParams] = useSearchParams()
   const login = useLogin()
-  const [credentials, setCredentials] = useState<LoginRequestDto>({ email: '', password: '' })
+  const resend = useResendEmailVerification()
+  const [credentials, setCredentials] = useState<LoginRequestDto>(() => ({
+    email: searchParams.get('email') ?? '',
+    password: '',
+  }))
   const [challenge, setChallenge] = useState<OtpChallengeDto | null>(null)
-  const submit = () => login.mutate(credentials, { onSuccess: setChallenge })
+  const submit = () => {
+    resend.reset()
+    login.mutate(credentials, { onSuccess: setChallenge })
+  }
+  const notVerified =
+    isApiError(login.error, 403) && login.error.problem.code === 'emailNotVerified'
 
   if (challenge) {
     return (
@@ -39,6 +51,7 @@ export function LoginForm() {
 
   function loginError(error: Error): string {
     if (isApiError(error, 401)) return t('auth.login.wrongCredentials')
+    if (notVerified) return t('auth.login.notVerified')
     if (isApiError(error, 403)) return t('auth.login.suspended')
     if (isApiError(error, 429)) {
       const minutes = error.problem.retryAfterMinutes
@@ -86,6 +99,21 @@ export function LoginForm() {
           {loginError(login.error)}
         </p>
       )}
+      {notVerified &&
+        (resend.isSuccess ? (
+          <p role="status" className="font-sans text-data text-up">
+            {t('auth.verifyEmail.sentAgain')}
+          </p>
+        ) : (
+          <Button
+            variant="link"
+            className="self-start"
+            busy={resend.isPending}
+            onClick={() => resend.mutate({ email: credentials.email })}
+          >
+            {t('auth.verifyEmail.resend')}
+          </Button>
+        ))}
       <Button type="submit" variant="brand" size="lg" busy={login.isPending}>
         {t('auth.login.submit')}
       </Button>

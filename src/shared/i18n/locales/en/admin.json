@@ -62,16 +62,17 @@
       "action": "Create account",
       "title": "Create an account",
       "submit": "Create the account",
-      "done": "{{name}}: account created, an invitation was sent by e-mail.",
+      "done": "{{name}}: account created, a temporary password was sent by e-mail.",
       "chooseBank": "Choose its firm",
       "svtNote": "An SVT works for a bank or a brokerage firm of the licensed SVTs (ADMCFG, RFQ): choose it. Its code comes at every login.",
       "employeeNote": "Data admin and Admin accounts belong to CMarkets and log in with a code sent by e-mail every time.",
       "trialNote": "A client account starts the trial a sign-up starts, unless its organisation's plan covers it; SUBS extends it or changes its plan.",
       "verifiedNote": "Created by an Admin, the {{type}} status needs no other approval.",
-      "invitationNote": "An e-mail invites the user to choose a password. In the prototype, the demo password works.",
+      "invitationNote": "A temporary password goes to the user by e-mail; at the first login, the user chooses one of their own.",
       "errors": {
         "name": "2 to 80 characters."
-      }
+      },
+      "demoPassword": "No e-mail leaves this demo site: the temporary password the user would receive is"
     },
     "actions": {
       "changeType": "Change type",
@@ -99,7 +100,10 @@
     "publicationsWithdrawn_one": "{{total}} ({{count}} withdrawn)",
     "publicationsWithdrawn_other": "{{total}} ({{count}} withdrawn)",
     "reportsOpen_one": "{{total}} ({{count}} open)",
-    "reportsOpen_other": "{{total}} ({{count}} open)"
+    "reportsOpen_other": "{{total}} ({{count}} open)",
+    "firstLogin": "First login",
+    "temporaryPassword": "Temporary password not changed yet",
+    "emailUnverified": "Address not verified yet"
   },
   "analystRequests": {
     "pending_one": "{{count}} pending",

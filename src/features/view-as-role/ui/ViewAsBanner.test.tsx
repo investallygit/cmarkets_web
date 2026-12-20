@@ -28,6 +28,7 @@ const admin: MeDto = {
   viewedFrom: null,
   viewAsRoles: ['student', 'trader', 'svt', 'dataAdmin'],
   deskRoles: [],
+  mustChangePassword: false,
 }
 
 const asTrader: MeDto = { ...admin, accountType: 'trader', viewedFrom: 'admin' }
