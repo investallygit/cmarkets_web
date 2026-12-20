@@ -1,7 +1,6 @@
 import { ScreenWorkspace, type ScreenPanel } from '@/features/workspace-layout'
 import {
   BackupsPanel,
-  DemoDataPanel,
   DirectorySettingsPanel,
   LegalDocumentsPanel,
   MacroSettingsPanel,
@@ -29,9 +28,7 @@ const LAYOUT: readonly ScreenPanel[] = [
   { i: 'macro', name: 'macroSettings', x: 0, y: 50, w: 6, h: 16, minW: 3, minH: 8 },
   { i: 'rfq', name: 'rfqSettings', x: 6, y: 50, w: 6, h: 16, minW: 3, minH: 8 },
   // DL's sources and limits (screen 30, fifth version; ROADMAP decision 41).
-  { i: 'exports', name: 'exportAdmin', x: 0, y: 66, w: 8, h: 16, minW: 5, minH: 8 },
-  // The demo data in one click (client's question of 28 November 2026).
-  { i: 'demoData', name: 'demoData', x: 8, y: 66, w: 4, h: 16, minW: 3, minH: 8 },
+  { i: 'exports', name: 'exportAdmin', x: 0, y: 66, w: 12, h: 16, minW: 5, minH: 8 },
   // What the clients pay to (ROADMAP step 82): the mobile money numbers and the bank account.
   {
     i: 'paymentInformation',
@@ -77,7 +74,6 @@ export function PlatformSettingsPage() {
     macro: <MacroSettingsPanel />,
     rfq: <RfqSettingsPanel />,
     exports: <ExportSettingsPanel />,
-    demoData: <DemoDataPanel />,
     paymentInformation: <PaymentInformationPanel />,
     svtCompliance: <SvtComplianceSettingsPanel />,
     legal: <LegalDocumentsPanel />,

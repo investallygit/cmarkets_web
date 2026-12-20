@@ -2,7 +2,6 @@ export {
   settingsKeys,
   useAddSpecialty,
   useAdminSpecialties,
-  useDemoData,
   useDirectorySettings,
   useExportRfqAudit,
   useMacroSettings,
@@ -17,6 +16,5 @@ export {
   useSavePaymentInformation,
   useSaveRfqSettings,
   useSavePlatformSettings,
-  useStartDemoData,
   useSaveRolePermissions,
 } from './api/queries'

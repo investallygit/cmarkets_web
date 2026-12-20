@@ -379,3 +379,14 @@ Numbered after the seventh version's (62 to 96). Each is also an
       one once restored or a day after, the backup made before a restore that changed nothing at
       once. The records stay, for the list and the estimates. A restore starts from a file chosen
       on the computer. The server keeps no backup: the copies are the Admin's to keep.
+
+<!-- Decisions 127 and 128 are main's (steps 112 and 113), not on pre-product yet. -->
+
+129.  **The pre-production without the demo** (taken in step 114 on `pre-product`, the user's
+      request of 20 December): nothing of the demo shows or works on the pre-production. ADMCFG's
+      "Demo data" and `/admin/demo-data` are removed from the branch; without a Payment Hub the API
+      simulates no payment (`PaymentHub:Simulate`, on only in development and the tests), so the
+      card is not offered there and no top-up is simulated; CFG shows the balance only where the
+      settings offer it; the wording no longer names the demo or the prototype. The demo's data,
+      the development tools and the market's simulator stay in the code, off in the
+      pre-production's settings: the tests and the development run on them.

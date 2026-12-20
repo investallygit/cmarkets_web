@@ -41,7 +41,8 @@ steps 90 to 99, under [Eighth version of the spec](roadmap/eighth-version.md). S
 the terms of use and the privacy policy, which the Admin writes in ADMCFG; step 101 lists the
 shares from the Securities file and adds a calendar to the date fields; step 109 lets the Admin
 back up the data and restore it, every part or some, from ADMCFG, and step 111 downloads each
-backup at once instead of keeping it on the server. What
+backup at once instead of keeping it on the server. On `pre-product`, step 114 takes the demo
+off the pre-production: ADMCFG's "Demo data", the payments the API simulated, the wording. What
 remains is listed under "Still to do" for each screen and for the
 [shared groundwork](roadmap/shared-groundwork.md),
 in those steps and in the [open questions for the spec author](roadmap/open-questions.md).
@@ -194,6 +195,7 @@ in the order below, the screens it touched and the README's status are brought u
 | 109  | [Backups of the data and their restores, on ADMCFG](roadmap/steps/step-109-data-backups.md)                          | Done   |
 | 110  | [What loading the pre-production site showed, fixed](roadmap/steps/step-110-data-load-fixes.md)                      | Done   |
 | 111  | [Backups downloaded at once, not kept on the server](roadmap/steps/step-111-backups-downloaded.md)                   | Done   |
+| 114  | [The pre-production without the demo](roadmap/steps/step-114-preproduction-without-demo.md)                          | Done   |
 
 Steps 41 to 48 run in three lanes at once, each with its own steps: see [Lanes](roadmap/lanes.md),
 which also says what waits for what. Step 49 came after them, on a rule step 48 had left open.

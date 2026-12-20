@@ -15,9 +15,6 @@ POST /admin/backups/uploads
 PUT /admin/backups/uploads/{id}
 POST /admin/backups/uploads/{id}/finish
 GET /admin/conversations/{id}
-GET /admin/demo-data
-POST /admin/demo-data/remove
-POST /admin/demo-data/restore
 GET /admin/descriptions/{type}/{id}
 PUT /admin/descriptions/{type}/{id}
 GET /admin/exports/log

@@ -338,7 +338,8 @@ by which step, and what is still to do. The terminal's screens are in
   of it (the demo accounts, BVMAC and BEAC securities, news, conversations, notes, RFQ requests),
   the demo logins always kept, and two actions after a confirmation, run on the server for a few
   minutes while the panel follows them: remove the demo, restore it. SQL Server only; refused
-  once the Data admin has loaded real files.
+  once the Data admin has loaded real files. Removed from `pre-product` in step 114 (decision
+  129): the pre-production keeps no demo.
 - **Built in step 70 (seventh version)**: the permission table locks the Trader's ten keys of its
   11 entries, saying why; the RFQ's switch no longer hides the RFQ, it stops trading (decisions 62
   and 64). The COBAC thresholds (step 76) and, under them, the sessions within which LIQ counts a

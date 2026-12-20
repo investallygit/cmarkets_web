@@ -1,5 +1,4 @@
 export { BackupsPanel } from './ui/BackupsPanel'
-export { DemoDataPanel } from './ui/DemoDataPanel'
 export { DirectorySettingsPanel } from './ui/DirectorySettingsPanel'
 export { LegalDocumentsPanel } from './ui/LegalDocumentsPanel'
 export { MacroSettingsPanel } from './ui/MacroSettingsPanel'

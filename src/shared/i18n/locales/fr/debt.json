@@ -83,7 +83,7 @@
       "pdf": "PDF",
       "open": "PDF de {{title}}",
       "none": "Aucun document sur cet État pour l'instant : l'administrateur des données les publie dans NEWS avec l'État pour sujet.",
-      "note": "Notations : affichées sous réserve des licences des agences ; « (exemple) » signale les valeurs de la démo."
+      "note": "Notations : affichées sous réserve des licences des agences."
     },
     "links": {
       "eco": "Dette souveraine (DEBT)",

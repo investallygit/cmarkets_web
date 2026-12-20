@@ -83,7 +83,7 @@
       "pdf": "PDF",
       "open": "PDF of {{title}}",
       "none": "No document about this state yet: the Data admin publishes them in NEWS with the state as subject.",
-      "note": "Ratings: shown subject to the agencies' licences; \"(example)\" marks the demo's values."
+      "note": "Ratings: shown subject to the agencies' licences."
     },
     "links": {
       "eco": "Sovereign debt (DEBT)",

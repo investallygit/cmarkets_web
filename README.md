@@ -48,7 +48,9 @@ CMarkets, Investally and Citea share (repositories of its own): a mobile money t
 number, with the client's reference in its message, which the hub reads and credits, or a card on
 Stripe's page, which the hub opens and credits once Stripe confirms; CFG's checkout and PUB's
 purchase pay from it at once, or by card (ROADMAP step 88): the card tops up the balance by the
-amount, which then pays at once. The demo site simulates the transfer and the card. With the hub's
+amount, which then pays at once. The demo site simulates the transfer and the card; the
+pre-production, which has no hub, simulates nothing and offers neither the balance nor the card
+(ROADMAP step 114). With the hub's
 deployment, a setting moves CMarkets' own mobile money to it (ROADMAP step 86): the clients pay
 from the balance or by bank transfer (step 87), CMarkets Payments' SMS are refused, the payments
 waiting for a mobile money transfer are cancelled and the plans renewed by mobile money renew from
@@ -287,7 +289,7 @@ src/
               create-account,
               manage-account, check-organization-aml (USER's AML check),
               review-analyst-request, moderate-publication, moderate-report, mark-payout-paid,
-              edit-platform-settings, manage-demo-data (ADMCFG's demo in one click),
+              edit-platform-settings,
               manage-backups (ADMCFG's backups: back up, download, restore a file, the list),
               edit-legal-document (ADMCFG's terms and privacy, visual or as HTML),
               edit-permissions, switch-language, switch-account, workspace-layout
